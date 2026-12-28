@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+     data-category="travel" data-color="#0F8A7E" data-motion="flip" data-pivot="12 12" data-sound="flip" data-face="12 10.2 .6">
+  <g id="base"><path d="M7 2 H18 A1 1 0 0 1 19 3 V21 A1 1 0 0 1 18 22 H7 A2 2 0 0 1 5 20 V4 A2 2 0 0 1 7 2 Z"/></g>
+  <g id="detail"><circle cx="12" cy="10" r="3.5"/><path d="M9 17 H15"/></g>
+</svg>

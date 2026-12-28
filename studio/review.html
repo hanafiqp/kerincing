@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerincing review</title>
+<style>
+  :root { --bg: #fbfaf8; --fg: #16181d; --muted: #737680; --line: #ecebe7; --card: #fff; --ok: #15803d; --bad: #b91c1c; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111216; --fg: #f2f2f4; --muted: #9a9ca6; --line: #24262d; --card: #191b21; --ok: #4ade80; --bad: #f87171; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .sum { margin: 0 0 24px; font-weight: 600; }
+  .sheet { overflow-x: auto; background: var(--card); border-radius: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -14px rgba(0,0,0,.2); }
+  table { border-collapse: collapse; width: 100%; min-width: 960px; }
+  th { font-weight: 500; font-size: 12px; color: var(--muted); padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; padding-left: 16px; width: 210px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: center; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td svg { width: 64px; height: 64px; overflow: visible; }
+  .name b { display: block; }
+  .name small { color: var(--muted); }
+  .chk { font-size: 12px; margin-top: 4px; }
+  .chk.ok { color: var(--ok); } .chk.bad { color: var(--bad); }
+  .play { appearance: none; border: 0; background: none; cursor: pointer; padding: 0; border-radius: 12px; }
+  .play:hover { background: var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Review sheet</h1>
+  <p class="lead">Every icon as a filmstrip: one row, one frame per moment. Scan for frames that look wrong; click the last column to play with sound. <a href="./">← Studio</a></p>
+  <p class="sum" id="sum"></p>
+  <div class="sheet"><table id="sheet"></table></div>
+</main>
+<script type="module" src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Studio tests</title>
+<style>body{font:14px/1.6 ui-monospace,monospace;padding:24px;background:#fff;color:#111}.ok{color:#15803d}.bad{color:#b91c1c}</style>
+</head>
+<body>
+<h1 id="sum">running…</h1>
+<pre id="out"></pre>
+<script type="module">
+import { spring } from "./player.js";
+
+const out = [];
+let fails = 0;
+const check = (name, ok, info = "") => {
+  out.push(`<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span> ${name} ${info}`);
+  if (!ok) fails++;
+};
+
+// Reference damped spring, independent of player.js.
+function ref(k, c) {
+  const w = Math.sqrt(k), z = c / (2 * w), wd = w * Math.sqrt(Math.max(0, 1 - z * z));
+  return (t) => (z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t));
+}
+
+// spring() must not end while the real spring is still swinging:
+// after its duration the curve must stay within 0.2% of rest.
+for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
+  const { duration } = spring({ stiffness: k, damping: c });
+  const f = ref(k, c);
+  let worst = 0;
+  for (let t = duration / 1000; t < duration / 1000 + 2; t += 0.002) worst = Math.max(worst, Math.abs(1 - f(t)));
+  check(`spring k=${k} c=${c} settled at end`, worst < 0.002, `(duration ${duration} ms, swing after end ${(worst * 100).toFixed(2)}%)`);
+}
+
+// The checker must catch the "floating latch" bug: a latch that says it is
+// attached to the lid but sits outside it in the SVG.
+{
+  const { checkIcon } = await import("./verbs.js");
+  const { all } = await import("./icons/index.js");
+  const mk = (markup) => {
+    const d = document.createElement("div");
+    d.innerHTML = markup;
+    return d.firstElementChild;
+  };
+  const motion = [{ verb: "open", part: "lid", hinge: [6, 22], latches: "latch" }];
+  const parts = { body: null, lid: null, latch: "lid" };
+  const floating = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"/><g data-part="latch"/></svg>`);
+  const attached = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"><g data-part="latch"/></g></svg>`);
+  const e1 = checkIcon({ motion, parts }, floating);
+  check("checker catches a latch outside its lid", e1.some((e) => e.includes("will not move with it")), JSON.stringify(e1));
+  check("checker accepts a latch inside its lid", checkIcon({ motion, parts }, attached).length === 0);
+  const undeclared = checkIcon({ motion, parts: { body: null, lid: null } }, attached);
+  check("checker catches an undeclared part", undeclared.some((e) => e.includes("not declared")), JSON.stringify(undeclared));
+  const missing = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: [6, 22], latches: "clasp" }], parts }, attached);
+  check("checker catches a verb naming a missing part", missing.some((e) => e.includes('"clasp" not found')), JSON.stringify(missing));
+  // Review round 2.
+  const env = all.find((i) => i.name === "envelope");
+  const typo = checkIcon({ ...env, motion: [{ ...env.motion[0], back: "flapBak" }] }, mk(env.svg));
+  check("checker catches a typo in open.back", typo.some((e) => e.includes('"flapBak" not found')), JSON.stringify(typo));
+
+  const hb = all.find((i) => i.name === "handbell");
+  const lagOut = checkIcon({ ...hb, motion: [{ ...hb.motion[0], lag: { part: "clapper", pivot: [24, 99] } }] }, mk(hb.svg));
+  check("checker catches lag.pivot outside the grid", lagOut.some((e) => e.includes("lag.pivot")), JSON.stringify(lagOut));
+
+  let crashed = false, strHinge = [];
+  try { strHinge = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: "6,22" }], parts: { body: null, lid: null, latch: "lid" } }, attached); } catch { crashed = true; }
+  check("checker reports a non-array hinge instead of crashing", !crashed && strHinge.some((e) => e.includes("hinge")), crashed ? "threw" : JSON.stringify(strHinge));
+  const shortHinge = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: [6] }], parts: { body: null, lid: null, latch: "lid" } }, attached);
+  check("checker catches a hinge with the wrong length", shortHinge.some((e) => e.includes("hinge")), JSON.stringify(shortHinge));
+
+  const dup = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"><g data-part="latch"/></g><g data-part="lid"/></svg>`);
+  const dupErrs = checkIcon({ motion, parts }, dup);
+  check("checker catches duplicate part names", dupErrs.some((e) => e.includes("more than once")), JSON.stringify(dupErrs));
+
+  // Run verbs against a fake context and inspect the keyframes they make.
+  const { verbs } = await import("./verbs.js");
+  const record = (step) => {
+    const anims = [];
+    const ctx = {
+      part: () => ({ style: {} }),
+      anim: (name, keyframes, opts) => anims.push({ name, keyframes, opts }),
+      sound: new Proxy({}, { get: () => () => {} }),
+    };
+    let threw = null, end = 0;
+    try { end = verbs[step.verb].run(ctx, step); } catch (e) { threw = e; }
+    return { anims, end, threw };
+  };
+  const ordered = (kf) => kf.every((k, i) => k.offset == null || (k.offset >= 0 && k.offset <= 1 && (i === 0 || kf[i - 1].offset == null || kf[i - 1].offset <= k.offset)));
+
+  const shortHold = record({ verb: "open", part: "lid", hinge: [6, 22], hold: 40, reveal: "gift" });
+  check("open with a short hold keeps keyframes in order", !shortHold.threw && shortHold.anims.every((a) => ordered(a.keyframes)), shortHold.threw?.message ?? "");
+
+  const three = record({ verb: "open", part: "lid", hinge: [6, 22], latches: ["l1", "l2", "l3"] });
+  const lidStart = (() => { const a = three.anims.find((x) => x.name === "lid"); return a.keyframes[1].offset * a.opts.duration; })();
+  const latchOpenEnds = three.anims.filter((x) => /^l\d$/.test(x.name)).map((a) => a.keyframes[2].offset * a.opts.duration);
+  check("every latch is open before the lid moves", latchOpenEnds.every((t) => t <= lidStart + 0.5), `lid starts ${lidStart.toFixed(0)} ms, latches open at ${latchOpenEnds.map((t) => t.toFixed(0)).join(", ")} ms`);
+
+  const lastFrame = (r) => Math.max(...r.anims.map((a) => (a.opts.delay ?? 0) + a.opts.duration));
+  const rg = record(hb.motion[0]);
+  check("ring returns an end time that covers the clapper", rg.end >= lastFrame(rg) - 0.5, `end ${rg.end}, last frame ${lastFrame(rg)}`);
+  const pr = record({ verb: "press", part: "up", glow: "g" });
+  check("press returns an end time that covers the glow", pr.end >= lastFrame(pr) - 0.5, `end ${pr.end}, last frame ${lastFrame(pr)}`);
+
+  // Every real verb icon must pass.
+  for (const icon of all.filter((i) => i.motion)) {
+    const errs = checkIcon(icon, mk(icon.svg));
+    check(`icon ${icon.name} passes the checker`, errs.length === 0, errs.join("; "));
+  }
+}
+
+document.getElementById("out").innerHTML = out.join("\n");
+document.getElementById("sum").textContent = fails ? `${fails} failed` : "all passed";
+document.getElementById("sum").className = fails ? "bad" : "ok";
+</script>
+</body>
+</html>

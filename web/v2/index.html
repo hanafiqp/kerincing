@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerincing v2</title>
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --fg: #18181b; --muted: #71717a; --line: #ececec;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e10; --card: #18181b; --fg: #fafafa; --muted: #a1a1aa; --line: #27272a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 16px 80px; }
+  h1 { font-size: 34px; letter-spacing: -0.03em; margin: 0 0 6px; font-weight: 650; }
+  .lead { color: var(--muted); margin: 0 0 36px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .tile {
+    position: relative; border: 0; cursor: pointer; font: inherit; color: var(--fg);
+    background: var(--card); border-radius: 28px; padding: 36px 16px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    box-shadow: 0 1px 0 var(--line) inset, 0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.04);
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line), 0 12px 28px -12px rgba(0,0,0,.18); }
+  .tile:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+  .tile:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+  .badge { width: 132px; height: 132px; border-radius: 36px; display: grid; place-items: center;
+           background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+  .badge svg { width: 96px; height: 96px; overflow: visible; }
+  .tile b { font-weight: 560; font-size: 14px; }
+  .tile small { color: var(--muted); font-size: 12px; margin-top: -14px; }
+  svg g, svg rect, svg path, svg circle { transform-box: view-box; }
+  h2 { font-size: 15px; font-weight: 560; margin: 48px 0 14px; color: var(--muted); }
+  .sizes { display: flex; flex-wrap: wrap; gap: 28px; align-items: end; background: var(--card);
+           border-radius: 24px; padding: 24px; box-shadow: 0 0 0 1px var(--line); }
+  .sizes button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font: 11px/1 inherit; }
+  .sizes svg { overflow: visible; }
+  .bar { display: flex; gap: 18px; color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  .bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kerincing v2</h1>
+  <p class="lead">Three icons, redrawn from scratch. Each one tells a small story when clicked. Turn sound on.</p>
+  <div class="bar">
+    <label><input type="checkbox" id="sound" checked> Sound</label>
+    <label><input type="checkbox" id="slow"> Slow motion (5× slower)</label>
+  </div>
+  <div class="row" id="row"></div>
+  <pre id="log" style="color:var(--muted);font-size:12px;white-space:pre-wrap;min-height:1.5em"></pre>
+  <h2>At real sizes: 24, 32, 48, 64 px</h2>
+  <div class="sizes" id="sizes"></div>
+</main>
+<script type="module">
+  import { icons, playback } from "./icons.js";
+  import { settings } from "./audio.js";
+  document.getElementById("slow").onchange = (e) => (playback.speed = e.target.checked ? 0.2 : 1);
+  document.getElementById("sound").onchange = (e) => (settings.muted = !e.target.checked);
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const svgOf = (ic, size) =>
+    `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${ic.svg}</svg>`;
+
+  function wire(btn, ic) {
+    btn.onclick = () => {
+      const svg = btn.querySelector("svg");
+      if (reduce.matches) return;
+      // Restart cleanly if clicked mid-story.
+      svg.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      const r = svg.getBoundingClientRect();
+      const pan = ((r.left + r.width / 2) / innerWidth) * 2 - 1;
+      const log = document.getElementById("log");
+      log.textContent = `${ic.name}: playing…`;
+      Promise.resolve()
+        .then(() => ic.play(svg, pan))
+        .then(() => (log.textContent = `${ic.name}: done`))
+        .catch((e) => (log.textContent = `${ic.name}: ERROR ${e && e.stack ? e.stack : e}`));
+    };
+  }
+
+  const row = document.getElementById("row");
+  const sizes = document.getElementById("sizes");
+  for (const ic of icons) {
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.style.setProperty("--c", ic.color);
+    const [name, verb] = ic.label.split(" — ");
+    b.innerHTML = `<div class="badge">${svgOf(ic, 96)}</div><b>${name}</b><small>${verb}</small>`;
+    b.setAttribute("aria-label", ic.label);
+    wire(b, ic);
+    row.append(b);
+  }
+  for (const ic of icons) {
+    for (const s of [24, 32, 48, 64]) {
+      const b = document.createElement("button");
+      b.innerHTML = `${svgOf(ic, s)}<span>${s}</span>`;
+      b.setAttribute("aria-label", `${ic.label} ${s}px`);
+      wire(b, ic);
+      sizes.append(b);
+    }
+  }
+</script>
+</body>
+</html>

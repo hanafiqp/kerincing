@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+     data-category="travel" data-color="#E8772E" data-motion="hop" data-pivot="12 20" data-sound="thud" data-face="12 13.5 1">
+  <g id="base"><rect x="3" y="7" width="18" height="13" rx="2"/></g>
+  <g id="detail"><path d="M7.5 10 V17 M16.5 10 V17"/></g>
+  <g id="frame"><path d="M9 7 V5 A1 1 0 0 1 10 4 H14 A1 1 0 0 1 15 5 V7"/></g>
+</svg>

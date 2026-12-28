@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerincing preview</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #111827; --muted: #6b7280; --line: #e5e7eb; --chip: #f3f4f6; --tile-mix: 12%;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --fg: #f3f4f6; --muted: #9ca3af; --line: #262a33; --chip: #1b1f27; --tile-mix: 22%; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  p.lead { margin: 0 0 24px; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 20px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 9px; font: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  label.opt { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+  select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+  .tile { border: 0; cursor: pointer; border-radius: 20px; padding: 18px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+          background: color-mix(in srgb, var(--c) var(--tile-mix), var(--bg)); color: var(--c); font: inherit; overflow: hidden; }
+  .tile:focus-visible, .cell:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  .tile svg { width: 56px; height: 56px; overflow: visible; }
+  .tile span { color: var(--muted); font-size: 12px; }
+  .matrix { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; text-align: center; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 14px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  td { text-align: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  .cell { border: 0; background: transparent; color: var(--c); cursor: pointer; padding: 6px; border-radius: 10px; }
+  .cell:hover { background: color-mix(in srgb, var(--c) var(--tile-mix), var(--bg)); }
+  .cell svg { width: 32px; height: 32px; display: block; overflow: visible; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kerincing — pilot</h1>
+  <p class="lead">10 reference icons × 8 styles. Click an icon to see it move and hear it. The sound follows the icon left and right.</p>
+
+  <div class="bar">
+    <div class="seg" id="styles" role="group" aria-label="Style"></div>
+  </div>
+  <div class="bar">
+    <label class="opt">Sound pack <select id="pack"></select></label>
+    <label class="opt"><input type="checkbox" id="sound" checked> Sound</label>
+    <label class="opt"><input type="checkbox" id="reduce"> Reduce motion</label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <h2>All styles</h2>
+  <div class="matrix"><table id="matrix"></table></div>
+  <p class="note">Every style is made by the build from one source drawing per icon. Only the paint changes, never the shape.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
