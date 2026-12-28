@@ -5,6 +5,12 @@
 //   press  a part is pushed down or in and springs back (buttons, staplers)
 //   tear   two parts pull apart along a seam and rejoin (tickets, receipts)
 //   ring   a part swings or rattles while it sounds (bells, phones)
+//   spin   a part turns around a pivot, smoothly or in ticks (fans, clock hands)
+//   pour   a part tilts, a stream flows, a level rises (pots, bottles, cans)
+//   light  parts glow on, maybe flicker or blink, then fade (bulbs, lamps)
+//   slide  a part slides out along a line and back (drawers, zips, switches)
+//
+// Any step can take `delay` (ms) to start later, so steps can follow each other.
 //
 // Every verb returns its end time in ms. All points are in the 48x48 grid.
 
@@ -100,13 +106,15 @@ const materials = {
 
 const open = {
   required: ["part", "hinge"],
-  partKeys: ["part", "back", "latches", "reveal", "squash", "flash"],
+  partKeys: ["part", "back", "latches", "pop", "reveal", "squash", "flash"],
   run(ctx, p) {
     const { part, hinge, mode = "rotate", angle = -16, fold = 0.2, axis = "y", lift = [0, 0], material = "hard" } = p;
     const hold = Math.max(0, p.hold ?? 180);
     const latches = list(p.latches);
+    const pops = list(p.pop);
     const settle = spring({ stiffness: 300, damping: 13 });
-    const t0 = latches.length ? (latches.length - 1) * 70 + 170 : 0; // every latch is open first
+    // Every latch is open, and every snap has popped, before the part moves.
+    const t0 = latches.length ? (latches.length - 1) * 70 + 170 : pops.length ? 130 : 0;
     const tOpen = t0 + 240;
     const tClose = tOpen + hold;
     const tSlam = tClose + 120;
@@ -128,8 +136,24 @@ const open = {
         { opacity: 0 }, { opacity: 0, offset: mid / end }, { opacity: 1, offset: (mid + 1) / end },
         { opacity: 1, offset: (midC - 1) / end }, { opacity: 0, offset: midC / end }, { opacity: 0 },
       ], { duration: end });
+    } else if (p.flop) {
+      // Soft things (leather, cloth) overshoot the open pose and flop back.
+      const k = 1 + p.flop;
+      const far = mode === "fold" ? sc(fold * k) : `translate(${lift[0]}px, ${lift[1]}px) rotate(${angle * k}deg)`;
+      const flopEnd = Math.min(tOpen + 150, tClose);
+      const soft = spring({ stiffness: 260, damping: 11 });
+      timeline(ctx, part, [[0, "none"], [t0, "none", ease.out], [tOpen, far, soft.easing], [flopEnd, pose], [tClose, pose, ease.in], [tSlam, over, settle.easing], [end, "none"]]);
     } else {
       timeline(ctx, part, [[0, "none"], [t0, "none", ease.out], [tOpen, pose], [tClose, pose, ease.in], [tSlam, over, settle.easing], [end, "none"]]);
+    }
+
+    for (const sn of pops) {
+      // A press stud: pops up as it lets go, and clicks home again on the slam.
+      originAt(ctx, sn, "50% 50%");
+      timeline(ctx, sn, [[0, "none"], [50, "scale(1.35)", ease.out], [130, "scale(.92)", ease.inOut], [200, "none"],
+        [tSlam, "none", ease.out], [tSlam + 40, "scale(.85)", settle.easing], [end, "none"]]);
+      sfx.click(ctx.sound, 0.02, 1.25);
+      sfx.click(ctx.sound, (tSlam + 30) / 1000, 1.1);
     }
 
     latches.forEach((l, i) => {
@@ -169,13 +193,17 @@ const press = {
     const { part, depth = 1.5, hinge, angle = 6, material = "button", ding } = p;
     const up = spring({ stiffness: 420, damping: 15 });
     const tDown = material === "stapler" ? 90 : 70;
-    const end = tDown + up.duration;
+    const hold = Math.max(0, p.hold ?? 0); // keep it pressed (a foot on a pedal)
+    const tUp = tDown + hold;
+    const end = tUp + up.duration;
     let pose = `translateY(${depth}px)`;
     if (hinge) {
       pivotAt(ctx, part, hinge);
       pose = `rotate(${angle}deg)`;
     }
-    timeline(ctx, part, [[0, "none", ease.in], [tDown, pose, up.easing], [end, "none"]]);
+    timeline(ctx, part, hold
+      ? [[0, "none", ease.in], [tDown, pose], [tUp, pose, up.easing], [end, "none"]]
+      : [[0, "none", ease.in], [tDown, pose, up.easing], [end, "none"]]);
 
     let end2 = end;
     for (const g of list(p.glow)) {
@@ -198,6 +226,7 @@ const press = {
       sfx.click(s, t + 0.11, 1.15, 0.5);
     }
     if (ding) sfx.chime(s, t + 0.1, ding, 0.9);
+    if (hold && material !== "stapler") sfx.click(s, tUp / 1000 + 0.02, 1.1, 0.4);
     return end2;
   },
 };
@@ -291,6 +320,11 @@ const ring = {
     }
 
     for (const [t, g] of strikes) {
+      if (tone === "none") continue; // a silent swing (paper hanger, sign)
+      if (tone === "tick") {
+        sfx.click(s, Math.max(0, t), 0.9 + g * 0.3, 0.5 * g);
+        continue;
+      }
       if (tone === "phone") {
         for (let k = 0; k < 12; k++) s.tone(t + k * 0.032, k % 2 ? 1400 : 1150, 0.04, { type: "triangle", gain: 0.09 });
       } else {
@@ -301,12 +335,190 @@ const ring = {
   },
 };
 
-export const verbs = { open, press, tear, ring };
+const spin = {
+  required: ["part", "pivot"],
+  partKeys: ["part"],
+  run(ctx, p) {
+    const { part, pivot, turns = 1, dir = 1, style = "spin", step = 30, steps = 3, duration = 900, sound = "whirr" } = p;
+    const s = ctx.sound;
+    pivotAt(ctx, part, pivot);
+    if (style === "tick") {
+      // Clock hand: jumps one step at a time with a tiny overshoot, then springs home.
+      const gap = 260, back = spring({ stiffness: 170, damping: 14 });
+      const f = [[0, "none"]];
+      for (let i = 1; i <= steps; i++) {
+        const t = i * gap;
+        f.push([t - 200, `rotate(${dir * (i - 1) * step}deg)`, ease.out]);
+        f.push([t - 120, `rotate(${dir * (i * step + 4)}deg)`, ease.out]);
+        f.push([t, `rotate(${dir * i * step}deg)`]);
+        s.noise((t - 200) / 1000, 0.015, { f: 3800, q: 6, gain: 0.35 });
+      }
+      const tHome = steps * gap + 150;
+      f.push([tHome, `rotate(${dir * steps * step}deg)`, back.easing], [tHome + back.duration, "none"]);
+      return timeline(ctx, part, f);
+    }
+    const settle = spring({ stiffness: 200, damping: 14 });
+    const full = dir * 360 * turns;
+    const end = timeline(ctx, part, [
+      [0, "none", "cubic-bezier(.45,0,.2,1)"],
+      [duration, `rotate(${full + dir * 10}deg)`, settle.easing],
+      [duration + settle.duration, `rotate(${full}deg)`],
+    ]);
+    if (sound === "whoosh") {
+      s.noise(0, duration / 1000 + 0.2, { f: 300, f2: 900, q: 0.9, gain: 0.14, attack: duration / 2500 });
+    } else if (sound === "whirr") {
+      let d = 0;
+      for (let i = 0; i < 14 && d < duration / 1000; i++) {
+        s.noise(d, 0.016, { f: 3600, q: 5, gain: 0.4 });
+        d += 0.022 + i * i * 0.0011;
+      }
+    }
+    return end;
+  },
+};
 
+const pour = {
+  required: ["part", "pivot"],
+  partKeys: ["part", "stream", "fill"],
+  run(ctx, p) {
+    const { part, pivot, angle = -40, hold = 550 } = p;
+    const back = spring({ stiffness: 220, damping: 15 });
+    const tUp = 280, tHold = tUp + hold, end = tHold + back.duration;
+    pivotAt(ctx, part, pivot);
+    timeline(ctx, part, [[0, "none", ease.inOut], [tUp, `rotate(${angle}deg)`], [tHold, `rotate(${angle}deg)`, back.easing], [end, "none"]]);
+    for (const st of list(p.stream)) {
+      // The stream grows down from the spout, then breaks off and falls.
+      originAt(ctx, st, "50% 0%");
+      timeline(ctx, st, [
+        [0, { opacity: 0, transform: "scaleY(0)" }],
+        [tUp - 60, { opacity: 0, transform: "scaleY(0)" }, ease.out],
+        [tUp + 120, { opacity: 1, transform: "scaleY(1)" }],
+        [tHold - 40, { opacity: 1, transform: "scaleY(1)" }, ease.in],
+        [tHold + 120, { opacity: 0, transform: "translateY(3px) scaleY(.4)" }],
+        [end, { opacity: 0, transform: "scaleY(0)" }],
+      ]);
+    }
+    for (const f of list(p.fill)) {
+      originAt(ctx, f, "50% 100%");
+      timeline(ctx, f, [[0, "scaleY(.3)"], [tUp + 100, "scaleY(.3)", ease.inOut], [tHold + 80, "scaleY(1)"], [end, "scaleY(1)"]]);
+    }
+    const s = ctx.sound;
+    s.noise(tUp / 1000, hold / 1000, { filter: "lowpass", f: 900, gain: 0.12, attack: 0.1 });
+    let seed = 3;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let t = tUp / 1000 + 0.05; t < tHold / 1000; t += 0.04 + rnd() * 0.05) {
+      s.noise(t, 0.03, { f: 500 + rnd() * 700, q: 8, gain: 0.18 });
+    }
+    return end;
+  },
+};
+
+const light = {
+  required: [],
+  partKeys: ["glow", "rays", "sequence", "press"],
+  run(ctx, p) {
+    const { flicker = false, blink = 0, hold = 700, tone = "ping" } = p;
+    const s = ctx.sound;
+    let t0 = 0;
+    for (const sw of list(p.press)) {
+      // A switch or button that turns the light on.
+      timeline(ctx, sw, [[0, "none", ease.in], [70, "translateY(1.2px)", ease.out], [200, "none"]]);
+      sfx.click(s, 0);
+      t0 = 90;
+    }
+    // Light-on curve, shared by glow parts.
+    const on = flicker
+      ? [[t0, 0], [t0 + 40, 0.9], [t0 + 80, 0.1], [t0 + 140, 1], [t0 + 190, 0.3], [t0 + 260, 1]]
+      : [[t0, 0], [t0 + 120, 1]];
+    let tOn = on[on.length - 1][0];
+    const blinks = [];
+    for (let i = 0; i < blink; i++) {
+      blinks.push([tOn + 80, 0], [tOn + 160, 1]);
+      tOn += 160;
+    }
+    const tOff = tOn + hold;
+    for (const g of list(p.glow)) {
+      timeline(ctx, g, [[0, { opacity: 0 }], ...on.map(([t, o]) => [t, { opacity: o }]), ...blinks.map(([t, o]) => [t, { opacity: o }]), [tOff, { opacity: 1 }, ease.inOut], [tOff + 350, { opacity: 0 }]]);
+    }
+    for (const r of list(p.rays)) {
+      originAt(ctx, r, "50% 50%");
+      // Clamped so a short hold cannot put the rays' keyframes out of order.
+      const tFull = Math.min(tOn + 200, tOff);
+      timeline(ctx, r, [
+        [0, { opacity: 0, transform: "scale(.7)" }], [Math.max(0, tOn - 60), { opacity: 0, transform: "scale(.7)" }, ease.out],
+        [tFull, { opacity: 1, transform: "scale(1)" }], [tOff, { opacity: 1, transform: "scale(1.04)" }, ease.in],
+        [tOff + 300, { opacity: 0, transform: "scale(1.1)" }],
+      ]);
+    }
+    let end = tOff + 350;
+    const seq = list(p.sequence);
+    const allOff = (seq.length - 1) * 380 + 380 + hold;
+    seq.forEach((part, i) => {
+      // Lit one after another (traffic light); the last one stays on longest.
+      // With fill, each stays lit as the next comes on (battery charging).
+      const a = i * 380, last = i === seq.length - 1;
+      const off = last || p.fill ? allOff : a + 380;
+      timeline(ctx, part, [[0, { opacity: 0 }], [a, { opacity: 0 }], [a + 60, { opacity: 1 }], [off, { opacity: 1 }], [off + 120, { opacity: 0 }]]);
+      s.tone(a / 1000, 880 + i * 220, 0.08, { gain: 0.12 });
+      end = Math.max(end, off + 120);
+    });
+    if (tone === "ping") sfx.chime(s, t0 / 1000 + 0.04, 2093, 0.5);
+    if (tone === "hum") s.tone(t0 / 1000, 120, hold / 1000 + 0.3, { gain: 0.06, attack: 0.05 });
+    if (flicker) on.forEach(([t]) => s.noise(t / 1000, 0.012, { filter: "highpass", f: 3000, gain: 0.12 }));
+    if (!list(p.press).length && tone !== "none") sfx.click(s, 0, 1.1, 0.6);
+    return end;
+  },
+};
+
+const slide = {
+  required: ["part", "by"],
+  partKeys: ["part"],
+  run(ctx, p) {
+    const { part, by: [dx, dy], grow = 1, hold = 320, material = "drawer" } = p;
+    const back = spring({ stiffness: 260, damping: 15 });
+    const tOut = material === "switch" ? 90 : 300;
+    const tBack = tOut + hold, end = tBack + back.duration;
+    const pose = `translate(${dx}px, ${dy}px)${grow !== 1 ? ` scale(${grow})` : ""}`;
+    if (grow !== 1) originAt(ctx, part, "50% 100%");
+    timeline(ctx, part, [[0, "none", ease.out], [tOut, pose], [tBack, pose, back.easing], [end, "none"]]);
+    const s = ctx.sound;
+    if (material === "drawer") {
+      s.noise(0, tOut / 1000, { filter: "lowpass", f: 500, f2: 900, gain: 0.12, attack: 0.05 });
+      s.tone(tOut / 1000, 150, 0.08, { gain: 0.25 });
+      s.noise(tBack / 1000, 0.2, { filter: "lowpass", f: 900, f2: 500, gain: 0.1, attack: 0.04 });
+      sfx.thud(s, tBack / 1000 + 0.2, 0.5);
+    } else if (material === "zip") {
+      for (let i = 0; i < 14; i++) s.noise((i / 14) * (tOut / 1000), 0.008, { filter: "highpass", f: 3000, gain: 0.25 });
+      for (let i = 0; i < 14; i++) s.noise(tBack / 1000 + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3200, gain: 0.2 });
+    } else {
+      sfx.click(s, 0);
+      sfx.click(s, tBack / 1000, 0.9);
+    }
+    return end;
+  },
+};
+
+export const verbs = { open, press, tear, ring, spin, pour, light, slide };
+
+// Run every step; `delay` shifts a step's motion and sound together.
 export function runMotion(ctx, motion) {
   let end = 0;
-  for (const step of motion) end = Math.max(end, verbs[step.verb].run(ctx, step));
+  for (const step of motion) {
+    const d = step.delay ?? 0;
+    end = Math.max(end, d + verbs[step.verb].run(d ? delayed(ctx, d) : ctx, step));
+  }
   return end;
+}
+
+function delayed(ctx, d) {
+  const shift = new Set(["tone", "noise"]);
+  return {
+    part: ctx.part,
+    anim: (n, k, o = {}) => ctx.anim(n, k, { ...o, delay: (o.delay ?? 0) + d }),
+    sound: new Proxy(ctx.sound, {
+      get: (t, m) => (shift.has(m) ? (sec, ...rest) => t[m](sec + d / 1000, ...rest) : t[m]),
+    }),
+  };
 }
 
 // ---------- checker ----------
@@ -318,6 +530,7 @@ export function runMotion(ctx, motion) {
 //  - every part a verb names exists; pivots are inside the grid
 export function checkIcon(icon, svg) {
   const errs = [];
+  if (!icon.group) errs.push("missing group (the category the icon is listed under)");
   if (!icon.motion) return errs; // hero icon with its own play()
   const els = [...svg.querySelectorAll("[data-part]")];
   const parts = new Map();
@@ -360,10 +573,16 @@ export function checkIcon(icon, svg) {
       for (const n of list(step[k])) {
         const name = typeof n === "object" ? n.part : n;
         if (!parts.has(name)) errs.push(`${step.verb}.${k}: part "${name}" not found`);
+        // Decoration is hidden in line styles and at small sizes; the story must not vanish with it.
+        else if (parts.get(name).closest(".dt")) errs.push(`${step.verb}.${k}: part "${name}" is marked dt (decoration), so it disappears in outline and at 24px`);
       }
     }
     for (const k of ["hinge", "pivot", "hingeA", "hingeB"]) if (step[k] != null) point(`${step.verb}.${k}`, step[k]);
     if (step.lag?.pivot != null) point(`${step.verb}.lag.pivot`, step.lag.pivot);
+    if (step.delay != null && !(typeof step.delay === "number" && step.delay >= 0)) errs.push(`${step.verb}.delay must be a number >= 0`);
+    if (step.by != null && !(Array.isArray(step.by) && step.by.length === 2 && step.by.every((c) => typeof c === "number"))) errs.push(`${step.verb}.by must be [dx, dy]`);
+    if (step.flop != null && !(typeof step.flop === "number" && step.flop > 0 && step.flop <= 0.5)) errs.push(`${step.verb}.flop must be a number in (0, 0.5]`);
+    if (step.verb === "light" && !list(step.glow).length && !list(step.sequence).length) errs.push("light: needs glow or sequence");
   }
   return errs;
 }

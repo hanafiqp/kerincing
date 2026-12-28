@@ -5,7 +5,27 @@
 // never stack up into a long tail. A compressor on the master keeps many
 // icons at once from clipping.
 
-let ctx, master, noiseBuf;
+let ctx, master, noiseBuf, shaper;
+
+// Sound packs: the same motions, voiced differently. Each pack shifts pitch,
+// can force a waveform, and colors the whole mix with one filter.
+export const PACKS = {
+  crisp: { label: "Crisp", pitch: 1, gain: 1, filter: ["allpass", 1000] },
+  felt: { label: "Felt", pitch: 0.82, gain: 1.25, filter: ["lowpass", 1300, 0.6] },
+  glass: { label: "Glass", pitch: 1.45, gain: 0.9, filter: ["highpass", 450, 0.7] },
+  arcade: { label: "Arcade", pitch: 1, gain: 0.45, type: "square", filter: ["lowpass", 4200, 0.7] },
+};
+let pack = PACKS.crisp;
+export function setPack(name) {
+  pack = PACKS[name] ?? PACKS.crisp;
+  if (shaper) applyShaper();
+}
+function applyShaper() {
+  const [type, f, q = 0.7] = pack.filter;
+  shaper.type = type;
+  shaper.frequency.value = f;
+  shaper.Q.value = q;
+}
 
 function ac() {
   if (!ctx) {
@@ -15,7 +35,9 @@ function ac() {
     comp.ratio.value = 6;
     master = ctx.createGain();
     master.gain.value = 0.8;
-    master.connect(comp).connect(ctx.destination);
+    shaper = ctx.createBiquadFilter();
+    applyShaper();
+    master.connect(shaper).connect(comp).connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -62,7 +84,10 @@ export class Voice {
     const c = this.c, t = this.at(sec);
     const o = c.createOscillator();
     const g = c.createGain();
-    o.type = type;
+    freq *= pack.pitch;
+    if (to) to *= pack.pitch;
+    gain *= pack.gain;
+    o.type = pack.type ?? type;
     o.detune.value = detune;
     o.frequency.setValueAtTime(freq, t);
     if (to) o.frequency.exponentialRampToValueAtTime(to, t + Math.max(dur * 0.8, 0.01));
@@ -77,6 +102,9 @@ export class Voice {
     const c = this.c, t = this.at(sec);
     const src = c.createBufferSource();
     src.buffer = noiseBuf;
+    f *= pack.pitch;
+    if (f2) f2 *= pack.pitch;
+    gain *= pack.gain;
     const flt = c.createBiquadFilter();
     flt.type = filter;
     flt.frequency.setValueAtTime(f, t);

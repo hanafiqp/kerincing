@@ -1,0 +1,38 @@
+import { solid, gloss } from "./kit.js";
+const C = { base: "#C026D3", shade: "#911BA0", light: "#F5C8FA" };
+// Headband: a tall arch whose ends tuck under the ear cups.
+const BAND = "M10 28 A14 21 0 0 1 38 28 H34.5 A10.5 17.5 0 0 0 13.5 28 Z";
+const CUP = (x) => `M${x + 3.5} 25 H${x + 6.5} A3.5 3.5 0 0 1 ${x + 10} 28.5 V40.5 A3.5 3.5 0 0 1 ${x + 6.5} 44 H${x + 3.5} A3.5 3.5 0 0 1 ${x} 40.5 V28.5 A3.5 3.5 0 0 1 ${x + 3.5} 25 Z`;
+// Sound waves beside the cups, the same in every layer ("glyph" has no strokes: filled bands).
+const P = (r, a) => `${(24 + r * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(34.5 + r * Math.sin((a * Math.PI) / 180)).toFixed(2)}`;
+const arc = (kind, r, mid, s = 20) => kind === "glyph"
+  ? `<path d="M${P(r + 1.2, mid - s)} A${r + 1.2} ${r + 1.2} 0 0 1 ${P(r + 1.2, mid + s)} L${P(r - 1.2, mid + s)} A${r - 1.2} ${r - 1.2} 0 0 0 ${P(r - 1.2, mid - s)} Z"/>`
+  : `<path d="M${P(r, mid - s)} A${r} ${r} 0 0 1 ${P(r, mid + s)}"/>`;
+const music = (kind) => {
+  const paint = kind === "svg" ? ` fill="none" stroke="${C.shade}" stroke-width="2.4" stroke-linecap="round"` : "";
+  return `<g data-part="waveL" opacity="0"${paint}>${arc(kind, 18, 180)}${arc(kind, 22.5, 180)}</g>
+  <g data-part="waveR" opacity="0"${paint}>${arc(kind, 18, 0)}${arc(kind, 22.5, 0)}</g>`;
+};
+export default {
+  name: "headphones", label: "Headphones", group: "Office & tech", story: "Bob to the beat, sound flows out", color: C.base,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  ${music("svg")}
+  <g data-part="phones">
+    ${solid(BAND, C, 1.4)}
+    <rect class="dt" x="19" y="28" width="2.4" height="13" rx="1.2" fill="${C.shade}"/>
+    <rect class="dt" x="26.6" y="28" width="2.4" height="13" rx="1.2" fill="${C.shade}"/>
+    ${solid(CUP(10), C)}${solid(CUP(28), C)}
+    <circle class="dt" cx="15" cy="34.5" r="1.8" fill="${C.light}"/><circle class="dt" cx="33" cy="34.5" r="1.8" fill="${C.light}"/>
+    ${gloss(17, 9.5, 6)}</g>
+</svg>`,
+  glyph: `
+  ${music("glyph")}
+  <g data-part="phones"><path d="${BAND}"/>
+    <path class="gap" d="${CUP(10)}"/><path d="${CUP(10)}"/><path class="gap" d="${CUP(28)}"/><path d="${CUP(28)}"/>
+    <circle class="ko dt" cx="15" cy="34.5" r="1.8"/><circle class="ko dt" cx="33" cy="34.5" r="1.8"/></g>`,
+  line: `
+  ${music("line")}
+  <g data-part="phones"><path class="s" d="${BAND}"/><path class="s" d="${CUP(10)}"/><path class="s" d="${CUP(28)}"/></g>`,
+  parts: { waveL: null, waveR: null, phones: null },
+  motion: [{ verb: "ring", part: "phones", pivot: [24, 7], style: "swing", amp: 6, cycles: 3, waves: ["waveL", "waveR"], pitch: 659 }],
+};

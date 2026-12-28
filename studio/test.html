@@ -42,34 +42,36 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     d.innerHTML = markup;
     return d.firstElementChild;
   };
+  // Test icons get a group so only the rule under test fires.
+  const chk = (icon, svg) => checkIcon({ group: "Test", ...icon }, svg);
   const motion = [{ verb: "open", part: "lid", hinge: [6, 22], latches: "latch" }];
   const parts = { body: null, lid: null, latch: "lid" };
   const floating = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"/><g data-part="latch"/></svg>`);
   const attached = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"><g data-part="latch"/></g></svg>`);
-  const e1 = checkIcon({ motion, parts }, floating);
+  const e1 = chk({ motion, parts }, floating);
   check("checker catches a latch outside its lid", e1.some((e) => e.includes("will not move with it")), JSON.stringify(e1));
-  check("checker accepts a latch inside its lid", checkIcon({ motion, parts }, attached).length === 0);
-  const undeclared = checkIcon({ motion, parts: { body: null, lid: null } }, attached);
+  check("checker accepts a latch inside its lid", chk({ motion, parts }, attached).length === 0);
+  const undeclared = chk({ motion, parts: { body: null, lid: null } }, attached);
   check("checker catches an undeclared part", undeclared.some((e) => e.includes("not declared")), JSON.stringify(undeclared));
-  const missing = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: [6, 22], latches: "clasp" }], parts }, attached);
+  const missing = chk({ motion: [{ verb: "open", part: "lid", hinge: [6, 22], latches: "clasp" }], parts }, attached);
   check("checker catches a verb naming a missing part", missing.some((e) => e.includes('"clasp" not found')), JSON.stringify(missing));
   // Review round 2.
   const env = all.find((i) => i.name === "envelope");
-  const typo = checkIcon({ ...env, motion: [{ ...env.motion[0], back: "flapBak" }] }, mk(env.svg));
+  const typo = chk({ ...env, motion: [{ ...env.motion[0], back: "flapBak" }] }, mk(env.svg));
   check("checker catches a typo in open.back", typo.some((e) => e.includes('"flapBak" not found')), JSON.stringify(typo));
 
   const hb = all.find((i) => i.name === "handbell");
-  const lagOut = checkIcon({ ...hb, motion: [{ ...hb.motion[0], lag: { part: "clapper", pivot: [24, 99] } }] }, mk(hb.svg));
+  const lagOut = chk({ ...hb, motion: [{ ...hb.motion[0], lag: { part: "clapper", pivot: [24, 99] } }] }, mk(hb.svg));
   check("checker catches lag.pivot outside the grid", lagOut.some((e) => e.includes("lag.pivot")), JSON.stringify(lagOut));
 
   let crashed = false, strHinge = [];
-  try { strHinge = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: "6,22" }], parts: { body: null, lid: null, latch: "lid" } }, attached); } catch { crashed = true; }
+  try { strHinge = chk({ motion: [{ verb: "open", part: "lid", hinge: "6,22" }], parts: { body: null, lid: null, latch: "lid" } }, attached); } catch { crashed = true; }
   check("checker reports a non-array hinge instead of crashing", !crashed && strHinge.some((e) => e.includes("hinge")), crashed ? "threw" : JSON.stringify(strHinge));
-  const shortHinge = checkIcon({ motion: [{ verb: "open", part: "lid", hinge: [6] }], parts: { body: null, lid: null, latch: "lid" } }, attached);
+  const shortHinge = chk({ motion: [{ verb: "open", part: "lid", hinge: [6] }], parts: { body: null, lid: null, latch: "lid" } }, attached);
   check("checker catches a hinge with the wrong length", shortHinge.some((e) => e.includes("hinge")), JSON.stringify(shortHinge));
 
   const dup = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"><g data-part="latch"/></g><g data-part="lid"/></svg>`);
-  const dupErrs = checkIcon({ motion, parts }, dup);
+  const dupErrs = chk({ motion, parts }, dup);
   check("checker catches duplicate part names", dupErrs.some((e) => e.includes("more than once")), JSON.stringify(dupErrs));
 
   // Run verbs against a fake context and inspect the keyframes they make.
@@ -100,6 +102,55 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
   check("ring returns an end time that covers the clapper", rg.end >= lastFrame(rg) - 0.5, `end ${rg.end}, last frame ${lastFrame(rg)}`);
   const pr = record({ verb: "press", part: "up", glow: "g" });
   check("press returns an end time that covers the glow", pr.end >= lastFrame(pr) - 0.5, `end ${pr.end}, last frame ${lastFrame(pr)}`);
+
+  // Detail rule, groups, snap pop and soft flop.
+  check("checker catches a missing group", checkIcon({ motion, parts }, attached).some((e) => e.includes("missing group")));
+  const dtLatch = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g data-part="lid"><g data-part="latch" class="dt"/></g></svg>`);
+  const dtErrs = chk({ motion, parts }, dtLatch);
+  check("checker catches a verb part marked dt", dtErrs.some((e) => e.includes("marked dt")), JSON.stringify(dtErrs));
+  const dtInside = mk(`<svg viewBox="0 0 48 48"><g data-part="body"/><g class="dt"><g data-part="lid"><g data-part="latch"/></g></g></svg>`);
+  check("checker catches a verb part inside a dt group", chk({ motion, parts }, dtInside).some((e) => e.includes("marked dt")));
+  const badFlop = chk({ motion: [{ ...motion[0], flop: 2 }], parts }, attached);
+  check("checker catches flop out of range", badFlop.some((e) => e.includes("flop")), JSON.stringify(badFlop));
+
+  const popped = record({ verb: "open", part: "lid", hinge: [6, 22], pop: "snap" });
+  const lidA = popped.anims.find((x) => x.name === "lid");
+  const snapA = popped.anims.find((x) => x.name === "snap");
+  const lidMoves = lidA.keyframes[1].offset * lidA.opts.duration;
+  check("a snap pops before the flap moves", !!snapA && lidMoves >= 130 - 0.5, `lid moves at ${lidMoves.toFixed(0)} ms`);
+  check("open returns an end time that covers the snap", popped.end >= lastFrame(popped) - 0.5, `end ${popped.end}, last ${lastFrame(popped)}`);
+  const flopShort = record({ verb: "open", part: "lid", hinge: [40, 26], mode: "fold", fold: -0.4, flop: 0.2, hold: 40 });
+  check("flop with a short hold keeps keyframes in order", !flopShort.threw && flopShort.anims.every((a) => ordered(a.keyframes)), flopShort.threw?.message ?? "");
+
+  // The four newer verbs run, keep keyframes in order and report an end that covers every frame.
+  for (const step of [
+    { verb: "spin", part: "blades", pivot: [24, 20], turns: 2 },
+    { verb: "spin", part: "hand", pivot: [24, 24], style: "tick", step: 30, steps: 3 },
+    { verb: "pour", part: "pot", pivot: [30, 30], stream: "stream", fill: "fill" },
+    { verb: "light", glow: "glow", rays: "rays", press: "switch", flicker: true, blink: 1 },
+    { verb: "light", sequence: ["red", "amber", "green"] },
+    { verb: "slide", part: "drawer", by: [0, 6], grow: 1.05 },
+    { verb: "press", part: "pedal", hinge: [10, 40], angle: 12, hold: 500 },
+    { verb: "light", sequence: ["c1", "c2", "c3"], fill: true },
+    { verb: "light", glow: "flash", rays: "rays", hold: 120 }, // short hold with rays used to throw
+    { verb: "light", glow: "flash", rays: "rays", hold: 0, blink: 2 },
+  ]) {
+    const r = record(step);
+    const label = `${step.verb}${step.style ? ` (${step.style})` : step.sequence ? " (sequence)" : step.hold != null ? ` (hold ${step.hold})` : ""}`;
+    check(`${label} runs with keyframes in order`, !r.threw && r.anims.length > 0 && r.anims.every((a) => ordered(a.keyframes)), r.threw?.message ?? "");
+    check(`${label} end covers its last frame`, r.end >= lastFrame(r) - 0.5, `end ${r.end}, last ${lastFrame(r)}`);
+  }
+
+  // press.hold keeps the part down; light.sequence fill keeps earlier parts lit.
+  {
+    const held = record({ verb: "press", part: "pedal", depth: 2, hold: 500 });
+    const a = held.anims.find((x) => x.name === "pedal");
+    const downUntil = a.keyframes.filter((k) => k.transform !== "none").map((k) => k.offset * a.opts.duration);
+    check("press with hold stays down for the hold", Math.max(...downUntil) - Math.min(...downUntil) >= 499, `down from ${Math.min(...downUntil).toFixed(0)} to ${Math.max(...downUntil).toFixed(0)} ms`);
+    const filled = record({ verb: "light", sequence: ["c1", "c2", "c3"], fill: true });
+    const offAt = (n) => { const x = filled.anims.find((y) => y.name === n); const k = x.keyframes; return k[k.length - 2].offset * x.opts.duration; };
+    check("light fill keeps the first part lit until the last goes off", Math.abs(offAt("c1") - offAt("c3")) < 1, `c1 off ${offAt("c1").toFixed(0)}, c3 off ${offAt("c3").toFixed(0)}`);
+  }
 
   // Every real verb icon must pass.
   for (const icon of all.filter((i) => i.motion)) {

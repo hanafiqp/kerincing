@@ -3,6 +3,7 @@
 //	kerincing check            check every source icon against the rules
 //	kerincing build            write dist/svg/<style>/<name>.svg and dist/icons.json
 //	kerincing serve [-addr]    serve the preview page (runs build first)
+//	kerincing index            rewrite studio/icons/index.js from the icon files
 package main
 
 import (
@@ -34,6 +35,13 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
+	case "index":
+		n, err := writeStudioIndex()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		fmt.Printf("studio/icons/index.js: %d icons\n", n)
 	case "serve":
 		fs := flag.NewFlagSet("serve", flag.ExitOnError)
 		addr := fs.String("addr", "127.0.0.1:5177", "listen address")
@@ -51,7 +59,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: kerincing check | build | serve [-addr host:port]")
+	fmt.Fprintln(os.Stderr, "usage: kerincing check | build | index | serve [-addr host:port]")
 	os.Exit(2)
 }
 

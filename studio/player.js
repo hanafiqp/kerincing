@@ -5,6 +5,7 @@
 // Nothing queues, so 10 fast clicks never leave a delayed tail.
 
 import { Voice } from "./audio.js";
+import { spring } from "./easing.js";
 
 export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -41,6 +42,18 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
     },
     sound: voice ?? silent,
   };
+  // Joyful press: the whole icon squashes down and springs back, on top of its own story.
+  const body = svg.querySelector(":scope > g.k-v");
+  if (body) {
+    body.style.transformBox = "fill-box";
+    body.style.transformOrigin = "50% 100%";
+    const pop = spring({ stiffness: 520, damping: 14 });
+    ctx.anim(body, [
+      { transform: "none", easing: "cubic-bezier(.3,0,.6,1)" },
+      { transform: "scale(1.08, .9)", offset: 70 / (70 + pop.duration), easing: pop.easing },
+      { transform: "none" },
+    ], { duration: 70 + pop.duration });
+  }
   if (voice) {
     running.set(svg, voice);
     voices.add(voice);

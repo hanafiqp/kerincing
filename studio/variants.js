@@ -1,0 +1,224 @@
+// Style variants for studio icons.
+//
+// An icon can carry three hand-drawn layers, all with the same data-parts at
+// the same places, so every verb animates every layer:
+//   glyph  one-color silhouette with knockout details  -> solid, tonal, glass, dots, sticker, alive
+//   line   strokes; closed main shapes have class "s"  -> outline, duotone
+//   svg    the full-color illustration                 -> color
+// The shown layer is swapped in when the style changes. An icon without
+// glyph/line falls back to deriving those styles from its color drawing:
+//
+//   solid    the icon as drawn
+//   outline  silhouette and key shapes become lines in the icon color
+//   duotone  light fill + line, in the icon color
+//   tonal    one color: the drawing mapped onto shades of the icon color
+//   glass    glossy, see-through, with a light highlight
+//   dots     the icon seen through a dot screen
+//   sticker  white cut-out edge with a soft shadow
+//   alive    cute eyes and cheeks
+//
+// Conventions icons follow (kit.js does it): depth copies have class "sh",
+// gloss strips have class "hl", decoration has class "dt". Line styles drop
+// sh and hl. In line styles, thin shapes (straps, text bars, dots) are drawn
+// as solid lines in the icon color instead of being outlined, so details stay
+// but never turn into double lines. Small sizes (24px and under) drop hl and
+// dt, so what is left is the silhouette plus the details that carry meaning. The icon's parts and motion are untouched:
+// the drawing is wrapped in <g class="k-v">, and the style is applied to it.
+
+const NS = "http://www.w3.org/2000/svg";
+export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
+const layerFor = (style) => (style === "color" ? "svg" : style === "outline" || style === "duotone" || style === "fun" ? "line" : "glyph");
+
+let ready = false;
+function ensureDefs() {
+  if (ready) return;
+  ready = true;
+  const css = document.createElement("style");
+  css.textContent = `
+    svg[data-variant=outline] .sh, svg[data-variant=outline] .hl,
+    svg[data-variant=duotone] .sh, svg[data-variant=duotone] .hl,
+    svg[data-small] .dt, svg[data-small] .hl { display: none; }
+    svg[data-missing] { opacity: .28; filter: grayscale(1); }
+    svg[data-variant=outline] .k-v [fill]:not([fill=none]) { fill: var(--k-paper, #fff); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
+    svg[data-variant=outline] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
+    svg[data-variant=duotone] .k-v [fill]:not([fill=none]) { fill: color-mix(in srgb, var(--c) 28%, var(--k-paper, #fff)); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
+    svg[data-variant=duotone] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
+    svg[data-variant=outline] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
+
+    /* Hand-drawn layers. Paint comes from here, never from the drawing. */
+    svg[data-layer=glyph] .k-v * { fill: var(--c); stroke: none; }
+    svg[data-layer=glyph] .k-v .ko { fill: var(--k-ko, #fff); }
+    /* Tonal: light body, details in the full color (knockouts and t2 shapes). */
+    svg[data-layer=glyph][data-variant=tonal] .k-v * { fill: color-mix(in srgb, var(--c) 40%, #fff); }
+    svg[data-layer=glyph][data-variant=tonal] .k-v .ko, svg[data-layer=glyph][data-variant=tonal] .k-v .t2,
+    svg[data-layer=glyph][data-variant=tonal] .k-v .t2 * { fill: var(--c); }
+    svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
+    /* Detail dots are sized from the line weight, so they stay small and even across icons. */
+    svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
+    svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
+    svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
+    /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
+    svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * 1.25); }
+    svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
+    svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
+    svg[data-layer=line][data-variant=fun] .k-v .dot, svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-ink, #1b2340); }
+    svg[data-layer=line][data-variant=duotone] .k-v .s { fill: color-mix(in srgb, var(--c) 26%, var(--k-paper, #fff)); }
+    svg[data-layer] .k-v g { fill: none; stroke: none; }
+    svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }
+    svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
+  `;
+  document.head.append(css);
+  const defs = document.createElementNS(NS, "svg");
+  defs.id = "k-defs";
+  defs.setAttribute("aria-hidden", "true");
+  defs.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+  defs.innerHTML = `
+    <filter id="k-glass" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant=".9" specularExponent="22" lighting-color="#fff" result="s">
+        <fePointLight x="10" y="-20" z="40"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feColorMatrix in="SourceGraphic" type="saturate" values="1.15" result="src"/>
+      <feComponentTransfer in="src" result="srcA"><feFuncA type="linear" slope=".8"/></feComponentTransfer>
+      <feComposite in="si" in2="srcA" operator="arithmetic" k2=".85" k3="1"/>
+    </filter>
+    <!-- Soft: blur, then cut the edge sharp again, so every corner comes out rounded. -->
+    <filter id="k-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/>
+      <feComponentTransfer in="b"><feFuncA type="linear" slope="18" intercept="-7.5"/></feComponentTransfer>
+    </filter>
+    <filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%">
+      <feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/>
+      <feFlood flood-color="#1b2340"/><feComposite in2="o" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="k-sticker" x="-25%" y="-25%" width="150%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
+      <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
+      <feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/>
+      <feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="k-dotpat" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".95" fill="#fff"/></pattern>
+    <mask id="k-dots" maskUnits="userSpaceOnUse" x="-12" y="-12" width="72" height="72">
+      <rect x="-12" y="-12" width="72" height="72" fill="url(#k-dotpat)"/></mask>`;
+  document.body.prepend(defs);
+}
+
+function tonalFilter(color) {
+  const id = `k-tonal-${color.replace("#", "")}`;
+  if (document.getElementById(id)) return id;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255);
+  const dark = [r, g, b].map((c) => (c * 0.55).toFixed(3));
+  const light = [r, g, b].map((c) => (c + (1 - c) * 0.72).toFixed(3));
+  const f = document.createElementNS(NS, "filter");
+  f.id = id;
+  f.setAttribute("color-interpolation-filters", "sRGB");
+  f.innerHTML = `<feColorMatrix type="saturate" values="0"/><feComponentTransfer>
+    <feFuncR type="table" tableValues="${dark[0]} ${light[0]}"/><feFuncG type="table" tableValues="${dark[1]} ${light[1]}"/>
+    <feFuncB type="table" tableValues="${dark[2]} ${light[2]}"/></feComponentTransfer>`;
+  document.getElementById("k-defs").append(f);
+  return id;
+}
+
+// Wrap the drawing once so styles never touch the animated parts directly.
+function wrap(svg) {
+  let w = svg.querySelector(":scope > g.k-v");
+  if (!w) {
+    w = document.createElementNS(NS, "g");
+    w.setAttribute("class", "k-v");
+    while (svg.firstChild) w.append(svg.firstChild);
+    svg.append(w);
+  }
+  return w;
+}
+
+// Call right after the svg is in the page, before any animation runs.
+export function prepare(svg) {
+  ensureDefs();
+  wrap(svg);
+}
+
+// size: the px size the icon is shown at (read from the page if left out).
+// color: one color for every icon (a "look"); left out, each icon uses its own.
+export function applyVariant(svg, style, icon, { size, color } = {}) {
+  ensureDefs();
+  const w = wrap(svg);
+  setLayer(svg, w, icon, style);
+  const px = size ?? Math.round(svg.getBoundingClientRect().width) ?? 48;
+  svg.dataset.variant = style;
+  if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from;
+  else delete svg.dataset.layer;
+  svg.toggleAttribute("data-small", px > 0 && px <= 24);
+  // Line weight: 2 grid units (1px at 24, 2px at 48), never under 1px on screen.
+  svg.style.setProperty("--k-sw", `${px > 0 ? Math.max(2, 48 / px).toFixed(2) : 2}px`);
+  svg.style.setProperty("--c", color ?? icon.color);
+  w.style.filter = "";
+  w.removeAttribute("mask");
+  svg.querySelectorAll(".k-face").forEach((f) => f.remove());
+  if ((style === "outline" || style === "duotone") && !svg.dataset.layer) markThin(w);
+  // Hand-drawn glyphs get tonal from CSS; the filter is only for icons still drawn in color alone.
+  if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(color ?? icon.color)})`;
+  // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
+  const soft = svg.dataset.layer === "glyph" ? "url(#k-soft) " : "";
+  if (soft) w.style.filter = soft;
+  if (style === "glass") w.style.filter = soft + "url(#k-glass)";
+  if (style === "fun") w.style.filter = "url(#k-fun)";
+  if (style === "sticker") w.style.filter = soft + "url(#k-sticker)";
+  if (style === "dots") w.setAttribute("mask", "url(#k-dots)");
+  if (style === "alive") addFace(svg, w, icon);
+}
+
+// Show the layer this style is drawn from (or the color drawing if the icon
+// has no such layer). Swapping drops running animations; parts are looked up
+// fresh on every play, so the next click animates the new layer.
+const inner = (markup) => markup.slice(markup.indexOf(">") + 1, markup.lastIndexOf("</svg>"));
+function setLayer(svg, w, icon, style) {
+  const want = layerFor(style);
+  const have = want !== "svg" && icon[want] ? want : "svg";
+  // Auto-derived outline/glyph is never good enough to ship: show it faded and marked until the layer is drawn.
+  if (have !== want) svg.dataset.missing = want;
+  else delete svg.dataset.missing;
+  if ((w.dataset.from ?? "svg") === have) return;
+  for (const a of svg.getAnimations({ subtree: true })) a.cancel();
+  w.innerHTML = have === "svg" ? inner(icon.svg) : icon[have];
+  w.dataset.from = have;
+  delete w.dataset.thin;
+}
+
+// A filled shape no wider than a line (on its short side) reads as a line:
+// fill it with the line color rather than drawing two strokes round it.
+const THIN = 4.5;
+function markThin(w) {
+  if (w.dataset.thin) return;
+  w.dataset.thin = "1";
+  for (const el of w.querySelectorAll("path, rect, circle, ellipse, polygon")) {
+    if (el.closest(".sh, .hl") || el.getAttribute("fill") === "none" || !el.hasAttribute("fill")) continue;
+    let bb;
+    try { bb = el.getBBox(); } catch { continue; }
+    if (bb.width && bb.height && Math.min(bb.width, bb.height) <= THIN) el.classList.add("k-thin");
+  }
+}
+
+// Eyes go where the icon says (icon.face = { part, x, y, s }), or on the
+// middle of the drawing. Inside a part, they move with it.
+function addFace(svg, w, icon) {
+  let { part, x, y, s } = icon.face ?? {};
+  if (x == null) {
+    const bb = w.getBBox();
+    if (!bb.width) return;
+    x = bb.x + bb.width / 2;
+    y = bb.y + bb.height * 0.56;
+    s = Math.max(0.5, Math.min(1.2, Math.min(bb.width, bb.height) / 26));
+  }
+  s ??= 1;
+  const host = (part && svg.querySelector(`[data-part="${part}"]`)) || w;
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "k-face");
+  const dx = 2.3 * s;
+  g.innerHTML = [-1, 1].map((d) => `
+    <circle cx="${x + d * (dx + 1.9 * s)}" cy="${y + 2 * s}" r="${1.1 * s}" fill="#ff7a90" opacity=".5"/>
+    <ellipse cx="${x + d * dx}" cy="${y}" rx="${1.55 * s}" ry="${1.85 * s}" fill="#fff"/>
+    <circle cx="${x + d * dx + 0.2 * s}" cy="${y + 0.25 * s}" r="${0.95 * s}" fill="#1f2937"/>
+    <circle cx="${x + d * dx + 0.55 * s}" cy="${y - 0.25 * s}" r="${0.33 * s}" fill="#fff"/>`).join("");
+  host.append(g);
+}

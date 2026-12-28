@@ -1,20 +1,29 @@
 import { trigger, reducedMotion, stopAllSounds } from "./player.js";
 import { all as icons } from "./icons/index.js";
+import { STYLES, prepare, applyVariant } from "./variants.js";
+import { PACKS, setPack } from "./audio.js";
 const $ = (id) => document.getElementById(id);
-const state = { sound: true, reduce: reducedMotion.matches };
-$("reduce").checked = state.reduce;
-$("sound").onchange = (e) => {
-  state.sound = e.target.checked;
-  if (!state.sound) stopAllSounds();
-};
-$("reduce").onchange = (e) => (state.reduce = e.target.checked);
-reducedMotion.addEventListener("change", (e) => ($("reduce").checked = state.reduce = e.matches));
+
+// Everything the sidebar controls. Kept in the URL hash so a look can be shared.
+const LOOKS = [
+  ["own", "Own colors", "conic-gradient(#e5484d, #f76b15, #c98b00, #1f9d55, #2f6feb, #8e4ec6, #d6409f, #e5484d)"],
+  ["#1f2328", "Ink"], ["#e5484d", "Red"], ["#f76b15", "Orange"], ["#c98b00", "Amber"],
+  ["#1f9d55", "Green"], ["#2f6feb", "Blue"], ["#8e4ec6", "Purple"], ["#d6409f", "Pink"],
+];
+const SIZES = [16, 20, 24, 32, 40, 48, 64];
+const state = { style: "fun", look: "own", size: 32, pack: "crisp", magnify: false, reduce: reducedMotion.matches, group: "All", q: "" };
+try { Object.assign(state, JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}")); } catch {}
+const save = () => history.replaceState(null, "", `#${encodeURIComponent(JSON.stringify({ style: state.style, look: state.look, size: state.size, pack: state.pack, magnify: state.magnify }))}`);
+
+const iconOf = new WeakMap(); // svg -> icon
+const lookColor = () => (state.look === "own" ? undefined : state.look);
+const sample = icons.find((i) => i.name === "laptop") ?? icons[0];
 
 function play(el, icon) {
   const svg = el.querySelector("svg");
   const r = svg.getBoundingClientRect();
   const pan = innerWidth ? ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8 : 0;
-  trigger(svg, icon, { pan, sound: state.sound, reduced: state.reduce });
+  trigger(svg, icon, { pan, sound: state.pack !== "off", reduced: state.reduce });
 }
 
 // Mouse plays on pointerdown, so it feels instant. Touch, pen and keyboard
@@ -32,42 +41,138 @@ function bind(el, icon) {
   });
 }
 
+// ---- style picker: each button shows the sample icon in that style ----
+for (const st of STYLES) {
+  const b = document.createElement("button");
+  b.dataset.style = st;
+  b.innerHTML = `${sample.svg}<span>${st[0].toUpperCase() + st.slice(1)}</span>`;
+  b.onclick = () => { state.style = st; restyle(); };
+  $("styles").append(b);
+  prepare(b.querySelector("svg"));
+}
+
+// ---- look: one color for every icon, or each icon's own ----
+for (const [val, name, bg] of LOOKS) {
+  const b = document.createElement("button");
+  b.dataset.look = val;
+  b.title = name;
+  b.setAttribute("aria-label", name);
+  b.style.setProperty("--sw", bg ?? val);
+  b.onclick = () => { state.look = val; restyle(); };
+  $("swatches").append(b);
+}
+
+// ---- size ----
+const step = (d) => {
+  const i = SIZES.indexOf(state.size);
+  state.size = SIZES[Math.max(0, Math.min(SIZES.length - 1, (i < 0 ? 3 : i) + d))];
+  restyle();
+};
+$("smaller").onclick = () => step(-1);
+$("bigger").onclick = () => step(1);
+
+// ---- sound pack: click cycles through the packs, then off ----
+const packNames = [...Object.keys(PACKS), "off"];
+$("pack").onclick = () => {
+  state.pack = packNames[(packNames.indexOf(state.pack) + 1) % packNames.length];
+  if (state.pack === "off") stopAllSounds();
+  else setPack(state.pack);
+  restyle();
+};
+
+$("reduce").checked = state.reduce;
+$("reduce").onchange = (e) => (state.reduce = e.target.checked);
+reducedMotion.addEventListener("change", (e) => ($("reduce").checked = state.reduce = e.matches));
+$("magnify").checked = state.magnify;
+$("magnify").onchange = (e) => { state.magnify = e.target.checked; if (!state.magnify) clearMag(); save(); };
+
+// ---- groups and tiles ----
+const ORDER = ["Room", "Front desk", "Food & drink", "Travel", "Transport", "Office & tech", "Leisure"];
+const groups = [...new Set(icons.map((i) => i.group ?? "Other"))]
+  .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+const gridFor = {};
+for (const g of groups) {
+  const sec = document.createElement("section");
+  sec.className = "group";
+  sec.innerHTML = `<h2>${g}<small>${icons.filter((i) => (i.group ?? "Other") === g).length}</small></h2><div class="grid"></div>`;
+  $("stage").append(sec);
+  gridFor[g] = sec.querySelector(".grid");
+}
+for (const g of ["All", ...groups]) {
+  const c = document.createElement("button");
+  c.dataset.g = g;
+  c.textContent = g === "All" ? `All ${icons.length}` : g;
+  c.onclick = () => { state.group = g; applyFilter(); };
+  $("groups").append(c);
+}
 for (const icon of icons) {
   const b = document.createElement("button");
   b.className = "tile";
-  b.style.setProperty("--c", icon.color);
-  b.innerHTML = `<div class="well">${icon.svg}</div><div class="meta"><b>${icon.label}</b><span>${icon.story}</span>${icon.motion ? `<i>${icon.motion.map((m) => m.verb).join(" + ")}</i>` : "<i class=hero>bespoke</i>"}</div>`;
+  b.innerHTML = `<span class="mag">${icon.svg}</span><span class="tip">${icon.label}</span>`;
   b.setAttribute("aria-label", `${icon.label}: ${icon.story}`);
   bind(b, icon);
-  $("stage").append(b);
+  gridFor[icon.group ?? "Other"].append(b);
+  const svg = b.querySelector("svg");
+  prepare(svg);
+  iconOf.set(svg, icon);
 }
 
-for (const px of [24, 32, 48]) {
-  const row = document.createElement("div");
-  row.className = "row";
-  row.innerHTML = `<span class="px">${px}px</span>`;
-  for (const icon of icons) {
-    const b = document.createElement("button");
-    b.className = "mini";
-    b.style.setProperty("--c", icon.color);
-    b.innerHTML = icon.svg.replace("<svg ", `<svg width="${px}" height="${px}" `);
-    b.setAttribute("aria-label", icon.label);
-    bind(b, icon);
-    row.append(b);
+function applyFilter() {
+  for (const b of document.querySelectorAll("#stage .tile")) {
+    const i = iconOf.get(b.querySelector("svg"));
+    b.hidden = !((state.group === "All" || (i.group ?? "Other") === state.group) &&
+      (!state.q || `${i.label} ${i.name} ${i.story}`.toLowerCase().includes(state.q)));
   }
-  $("sizes").append(row);
+  for (const sec of document.querySelectorAll("#stage .group")) sec.hidden = !sec.querySelector(".tile:not([hidden])");
+  for (const c of $("groups").children) c.setAttribute("aria-pressed", String(c.dataset.g === state.group));
+}
+$("q").oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); applyFilter(); };
+
+// Apply style, look and size to every icon on the page.
+function restyle() {
+  const color = lookColor();
+  const stage = $("stage");
+  stage.style.setProperty("--icon-size", `${state.size}px`);
+  stage.style.setProperty("--tile-size", `${Math.max(76, state.size + 52)}px`);
+  for (const svg of stage.querySelectorAll(".tile svg")) applyVariant(svg, state.style, iconOf.get(svg), { size: state.size, color });
+  for (const b of $("styles").children) {
+    applyVariant(b.querySelector("svg"), b.dataset.style, sample, { size: 30, color: color ?? sample.color });
+    b.setAttribute("aria-pressed", String(b.dataset.style === state.style));
+  }
+  for (const b of $("swatches").children) b.setAttribute("aria-pressed", String(b.dataset.look === state.look));
+  $("lookName").textContent = state.style[0].toUpperCase() + state.style.slice(1);
+  $("size").innerHTML = `${state.size}<small>px</small>`;
+  $("pack").textContent = state.pack === "off" ? "Off" : PACKS[state.pack].label;
+  save();
 }
 
-// Review aid: ?freeze=400 plays every icon silently and pauses at 400 ms,
-// so a single frame of each motion can be inspected.
-const freeze = Number(new URLSearchParams(location.search).get("freeze"));
-if (freeze >= 0 && location.search.includes("freeze")) {
-  for (const svg of document.querySelectorAll("#stage svg")) {
-    const icon = icons.find((i) => svg.closest(".tile").getAttribute("aria-label").startsWith(i.label));
-    trigger(svg, icon, { sound: false, reduced: false });
-    for (const a of svg.getAnimations({ subtree: true })) {
-      a.pause();
-      a.currentTime = freeze;
+// ---- magnify: icons near the pointer grow, like a dock ----
+const clearMag = () => document.querySelectorAll("#stage .mag").forEach((m) => m.style.removeProperty("--m"));
+let raf = 0;
+$("stage").addEventListener("pointermove", (e) => {
+  if (!state.magnify || e.pointerType !== "mouse" || raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    for (const m of document.querySelectorAll("#stage .tile:not([hidden]) .mag")) {
+      const r = m.parentElement.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      const k = Math.max(0, 1 - d / (r.width * 1.8));
+      m.style.setProperty("--m", (1 + 0.7 * k * k).toFixed(3));
     }
+  });
+});
+$("stage").addEventListener("pointerleave", clearMag);
+
+if (state.pack !== "off") setPack(state.pack);
+restyle();
+applyFilter();
+
+// Review aid: ?freeze=400 plays every icon silently and pauses at 400 ms.
+const q = new URLSearchParams(location.search);
+if (q.has("freeze")) {
+  const t = Number(q.get("freeze")) || 0;
+  for (const svg of document.querySelectorAll("#stage .tile svg")) {
+    trigger(svg, iconOf.get(svg), { sound: false, reduced: false });
+    for (const a of svg.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t; }
   }
 }

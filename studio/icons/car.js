@@ -1,0 +1,41 @@
+import { solid, gloss } from "./kit.js";
+const C = { base: "#E5484D", shade: "#B42A32", light: "#FFD5D6", tyre: "#3A3F4B", lamp: "#FFE6A3", glow: "#FFD23F" };
+// Side view, facing right. Wheel arches are cut 3 units wider than the tyres, so the outline never collides.
+const BODY = "M4 26 A4 4 0 0 1 8 22 H10.5 L15 14 A3.5 3.5 0 0 1 18 12.5 H30 A3.5 3.5 0 0 1 32.8 13.9 L38 21.5 L41 22.3 A4 4 0 0 1 44 26.2 V32 A2 2 0 0 1 42 34 H41.5 A7.5 7.5 0 0 0 26.5 34 H21.5 A7.5 7.5 0 0 0 6.5 34 H6 A2 2 0 0 1 4 32 Z";
+const WINDOW = "M18 20.5 L20.2 16.7 A1.5 1.5 0 0 1 21.5 16 H29.4 A1.5 1.5 0 0 1 30.6 16.6 L33.3 20.5 Z";
+const wheel = (part, cx) => `<g data-part="${part}">
+    <circle cx="${cx}" cy="34" r="4.5" fill="${C.tyre}"/>
+    <rect class="dt" x="${cx - 0.8}" y="31" width="1.6" height="6" rx=".8" fill="${C.light}"/>
+    <rect class="dt" x="${cx - 3}" y="33.2" width="6" height="1.6" rx=".8" fill="${C.light}"/></g>`;
+export default {
+  name: "car", label: "Car", group: "Transport", story: "Wheels roll, headlight flashes on", color: C.base,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  ${solid(BODY, C, 1.5)}
+  <path d="${WINDOW}" fill="${C.light}"/>
+  <rect class="dt" x="25" y="16" width="1.8" height="4.5" fill="${C.base}"/>
+  <rect class="dt" x="20" y="25" width="4" height="1.6" rx=".8" fill="${C.shade}"/>
+  ${gloss(8, 24.5, 8)}
+  <rect class="dt" x="39.5" y="24.6" width="3.5" height="3" rx="1.2" fill="${C.lamp}"/>
+  <rect data-part="lamp" x="39.5" y="24.6" width="3.5" height="3" rx="1.2" fill="${C.glow}" opacity="0"/>
+  ${wheel("wheelB", 14)}
+  ${wheel("wheelF", 34)}
+</svg>`,
+  glyph: `
+  <path d="${BODY}"/><path class="ko" d="${WINDOW}"/><rect class="ko dt" x="25" y="16" width="1.8" height="4.5"/>
+  <rect class="ko dt" x="39.5" y="24.6" width="3.5" height="3" rx="1.2"/>
+  <rect data-part="lamp" class="lit" x="39" y="24.2" width="4" height="3.8" rx="1.4" opacity="0"/>
+  <g data-part="wheelB"><circle cx="14" cy="34" r="4.5"/><circle class="ko" cx="14" cy="34" r="1.6"/><rect class="ko dt" x="13.3" y="29.5" width="1.4" height="2.4"/></g>
+  <g data-part="wheelF"><circle cx="34" cy="34" r="4.5"/><circle class="ko" cx="34" cy="34" r="1.6"/><rect class="ko dt" x="33.3" y="29.5" width="1.4" height="2.4"/></g>`,
+  line: `
+  <path class="s" d="${BODY}"/><path d="${WINDOW}"/><path class="dt" d="M25.9 16 V20.5"/>
+  <circle class="dot" cx="40.5" cy="26" r="1"/>
+  <circle data-part="lamp" class="lit" cx="40.5" cy="26" r="2.2" opacity="0"/>
+  <g data-part="wheelB"><circle class="s" cx="14" cy="34" r="4"/><circle class="dot" cx="14" cy="34" r="1"/><path class="dt" d="M14 30 V32"/></g>
+  <g data-part="wheelF"><circle class="s" cx="34" cy="34" r="4"/><circle class="dot" cx="34" cy="34" r="1"/><path class="dt" d="M34 30 V32"/></g>`,
+  parts: { lamp: null, wheelB: null, wheelF: null },
+  motion: [
+    { verb: "spin", part: "wheelB", pivot: [14, 34], turns: 2, duration: 1000, sound: "whoosh" },
+    { verb: "spin", part: "wheelF", pivot: [34, 34], turns: 2, duration: 1000, sound: "none" },
+    { verb: "light", glow: "lamp", blink: 1, hold: 300, tone: "none", delay: 250 },
+  ],
+};

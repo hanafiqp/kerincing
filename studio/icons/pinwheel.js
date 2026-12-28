@@ -1,0 +1,17 @@
+const C = { base: "#F6BE2B", shade: "#E58E1A", light: "#FFF0C2", stick: "#4F9BD9" };
+// Four sails around a pin; each sail runs from the centre out to a tip and curls back.
+const VANE = "M24 18 V3.5 A10 10 0 0 1 34 13.5 Z";
+const vane = (a, fill) => `<path d="${VANE}" fill="${fill}" transform="rotate(${a} 24 18)"/>`;
+export default {
+  name: "pinwheel", label: "Pinwheel", group: "Leisure", story: "Breeze catches it, the sails spin", color: C.base,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <rect x="22.4" y="18" width="3.2" height="26" rx="1.6" fill="${C.stick}"/>
+  <g data-part="blades">
+    ${vane(0, C.base)}${vane(90, C.shade)}${vane(180, C.base)}${vane(270, C.shade)}
+    <path class="dt" d="M24 18 V6.5 A7 7 0 0 1 28.5 9.5 Z" fill="${C.light}" opacity=".6"/>
+    <path class="dt" d="M24 18 V6.5 A7 7 0 0 1 28.5 9.5 Z" fill="${C.light}" opacity=".6" transform="rotate(180 24 18)"/>
+    <circle cx="24" cy="18" r="3.4" fill="${C.light}"/></g>
+</svg>`,
+  parts: { blades: null },
+  motion: [{ verb: "spin", part: "blades", pivot: [24, 18], turns: 2, duration: 1200, sound: "whoosh" }],
+};
