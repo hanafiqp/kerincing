@@ -39,8 +39,8 @@ go test ./...
 
 ## Site
 
-`site/` is an Astro project: the landing page (`/`) and the studio (`/studio/`). It reads the icons
-from `studio/`, so there is one copy of everything. Needs Node 22+.
+`site/` is an Astro project: one page with the icon browser and the install steps. It reads the
+icons and their runtime from `studio/`. The page in `studio/index.html` is the local tool for drawing and reviewing icons. Needs Node 22+.
 
 ```sh
 cd site && npm install && npm run dev
