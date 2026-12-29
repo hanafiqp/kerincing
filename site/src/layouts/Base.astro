@@ -20,7 +20,7 @@ const { title, description, page } = Astro.props;
 <header class="top" id="top"><div class="bar">
   <div class="brand">
     <a class="name" href="/"><span class="mark" id="mark" aria-hidden="true" set:html={mark.svg} /><span>Kerincing Icons</span></a>
-    <span class="by">by <a href="https://github.com/hanafiqp">hanafiqp</a></span>
+    <span class="by">by <a href="https://hanafiqp.dev">hanafiqp</a></span>
   </div>
   <nav aria-label="Main">
     <a href="/studio/" aria-current={page === "studio" ? "page" : undefined}>Studio</a>
@@ -39,7 +39,7 @@ const { title, description, page } = Astro.props;
   <a class="button" href={coffee}>Buy me a coffee</a>
 </div></section>}
 <footer class="foot">
-  <p><b>Kerincing Icons</b> by <a href="https://github.com/hanafiqp">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
+  <p><b>Kerincing Icons</b> by <a href="https://hanafiqp.dev">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
   <nav aria-label="Footer">
     {coffee && <a href={coffee}>Buy me a coffee</a>}
     <a href="https://github.com/hanafiqp/kerincing">GitHub</a>
