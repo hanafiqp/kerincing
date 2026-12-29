@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "crossed-swords", label: "Crossed swords", group: "More games", story: "Clash", color: "#7C8DB5", accent: "#FF5263",
+  name: "crossed-swords", label: "Crossed swords", group: "Games & toys", story: "Clash", color: "#7C8DB5", accent: "#FF5263",
   body: "metal", size: 2,
   glass: { front: ["a", "b"], back: ["hilts"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

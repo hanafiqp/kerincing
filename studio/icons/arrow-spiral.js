@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-spiral", label: "Arrow spiral", group: "More arrows", story: "Winds outward", color: "#16B8C4",
+  name: "arrow-spiral", label: "Arrow spiral", group: "Arrows & navigation", story: "Winds outward", color: "#16B8C4",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

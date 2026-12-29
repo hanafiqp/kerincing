@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "clarinet", label: "Clarinet", group: "More music", story: "Runs up the scale", color: "#5B6BB5", accent: "#FFBE2E",
+  name: "clarinet", label: "Clarinet", group: "Music", story: "Runs up the scale", color: "#5B6BB5", accent: "#FFBE2E",
   body: "wood", size: 0.6,
   glass: { front: ["tube"], back: ["ends"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

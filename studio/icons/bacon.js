@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bacon", label: "Bacon", group: "More food", story: "Sizzles in the pan", color: "#E2574C",
+  name: "bacon", label: "Bacon", group: "Food", story: "Sizzles in the pan", color: "#E2574C",
   body: "food", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

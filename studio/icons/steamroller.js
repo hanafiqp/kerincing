@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "steamroller", label: "Steamroller", group: "More vehicles", story: "Flattens the road", color: "#FFBE2E", accent: "#7C8DB5",
+  name: "steamroller", label: "Steamroller", group: "Vehicles", story: "Flattens the road", color: "#FFBE2E", accent: "#7C8DB5",
   body: "metal", size: 9,
   glass: { front: ["body"], back: ["drum", "wheel"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

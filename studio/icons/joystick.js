@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "joystick", label: "Joystick", group: "More games", story: "Wiggles to dodge", color: "#FF5263", accent: "#7C8DB5",
+  name: "joystick", label: "Joystick", group: "Games & toys", story: "Wiggles to dodge", color: "#FF5263", accent: "#7C8DB5",
   body: "plastic", size: 0.6,
   glass: { front: ["ball"], back: ["stick", "base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

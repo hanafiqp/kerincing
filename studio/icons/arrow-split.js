@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-split", label: "Arrow split", group: "More arrows", story: "One road, two ways", color: "#8B5CF6",
+  name: "arrow-split", label: "Arrow split", group: "Arrows & navigation", story: "One road, two ways", color: "#8B5CF6",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ghost", label: "Ghost", group: "More games", story: "Floats through the wall", color: "#7FA3E8",
+  name: "ghost", label: "Ghost", group: "Games & toys", story: "Floats through the wall", color: "#7FA3E8",
   body: "cloth", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

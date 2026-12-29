@@ -5,7 +5,7 @@ import { swing, shake, hop, push, pop, spin, lift, hoop } from "./thing.mjs";
 const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", P = "#FF5C93", V = "#8B5CF6", T = "#16B8C4", O = "#FF8A3D", I = "#5B6BD6", GREY = "#7C8DB5", STEEL = "#A3B1CC";
 const tri = (x, y, r, a) => poly(turn([[x + r, y], [x - r * 0.7, y + r * 0.9], [x - r * 0.7, y - r * 0.9]], a, x, y), 1.2);
 export default ({ things }) => {
-  const dev = things("Developer"), ops = things("Infrastructure"), ai = things("AI & data"), gear2 = things("Gadgets"), photo = things("Photo & video"), way = things("More arrows");
+  const dev = things("Developer"), ops = things("Infrastructure"), ai = things("AI & data"), gear2 = things("Gadgets"), photo = things("Photo & video"), way = things("Arrows & navigation");
   const knot = (x, y, r = 5.4) => disc(x, y, r), tie = (...p) => thick(p, 4.6, 1, 4);
   // ---------- git and code ----------
   dev("git-tag", "Pins a version", O, "paper", 0.2, { line: { m: [cap(8, 10, 8, 38, 4.6), knot(8, 10), knot(8, 38)], c: I }, tag: { m: "M18 13 A3 3 0 0 1 21 10 H31 L44 23 A3 3 0 0 1 44 27 L34 37 A3 3 0 0 1 30 37 L18 25 Z", dots: [[25, 17, 2.2]], cc: "#fff" } }, [swing("rustle", 12, [21, 13], { part: "tag" })]);

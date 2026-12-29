@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "dynamite", label: "Dynamite", group: "More games", story: "Stand well back", color: "#FF5263", accent: "#FFBE2E",
+  name: "dynamite", label: "Dynamite", group: "Games & toys", story: "Stand well back", color: "#FF5263", accent: "#FFBE2E",
   body: "paper", size: 0.6,
   glass: { front: ["sticks"], back: ["fuse", "band"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cello", label: "Cello", group: "More music", story: "A long low note", color: "#B5673A", accent: "#FFBE2E",
+  name: "cello", label: "Cello", group: "Music", story: "A long low note", color: "#B5673A", accent: "#FFBE2E",
   body: "wood", size: 3,
   glass: { front: ["body"], back: ["bow", "neck"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

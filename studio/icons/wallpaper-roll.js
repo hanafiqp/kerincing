@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "wallpaper-roll", label: "Wallpaper roll", group: "More home", story: "Unrolls a pattern", color: "#16B8C4", accent: "#FF8A3D",
+  name: "wallpaper-roll", label: "Wallpaper roll", group: "Home & furniture", story: "Unrolls a pattern", color: "#16B8C4", accent: "#FF8A3D",
   body: "paper", size: 1,
   glass: { front: ["sheet"], back: ["roll"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

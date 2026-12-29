@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "excavator", label: "Excavator", group: "More vehicles", story: "Digs in", color: "#FF8A3D", accent: "#7C8DB5",
+  name: "excavator", label: "Excavator", group: "Vehicles", story: "Digs in", color: "#FF8A3D", accent: "#7C8DB5",
   body: "metal", size: 9,
   glass: { front: ["body"], back: ["arm", "tracks"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

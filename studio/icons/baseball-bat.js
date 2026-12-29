@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "baseball-bat", label: "Baseball bat", group: "More sports", story: "Cracks it out of the park", color: "#C98A3A", accent: "#FF5263",
+  name: "baseball-bat", label: "Baseball bat", group: "Sports", story: "Cracks it out of the park", color: "#C98A3A", accent: "#FF5263",
   body: "wood", size: 0.9,
   glass: { front: ["bat"], back: ["ball"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

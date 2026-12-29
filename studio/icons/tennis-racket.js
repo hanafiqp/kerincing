@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tennis-racket", label: "Tennis racket", group: "More sports", story: "Serves an ace", color: "#FF8A3D", accent: "#2FC274",
+  name: "tennis-racket", label: "Tennis racket", group: "Sports", story: "Serves an ace", color: "#FF8A3D", accent: "#2FC274",
   body: "wood", size: 0.6,
   glass: { front: ["racket"], back: ["ball"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

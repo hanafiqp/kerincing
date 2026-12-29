@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "dragon-fruit", label: "Dragon fruit", group: "Fruit & greens", story: "Shows its spots", color: "#FF5C93", accent: "#2FC274",
+  name: "dragon-fruit", label: "Dragon fruit", group: "Fruits & vegetables", story: "Shows its spots", color: "#FF5C93", accent: "#2FC274",
   body: "food", size: 0.4,
   glass: { front: ["fruit"], back: ["leaves"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bra", label: "Bra", group: "More clothing", story: "Hooks on", color: "#FF5C93",
+  name: "bra", label: "Bra", group: "Clothing", story: "Hooks on", color: "#FF5C93",
   body: "cloth", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lottery-ticket", label: "Lottery ticket", group: "More games", story: "Scratch and win", color: "#FF5C93",
+  name: "lottery-ticket", label: "Lottery ticket", group: "Games & toys", story: "Scratch and win", color: "#FF5C93",
   body: "paper", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

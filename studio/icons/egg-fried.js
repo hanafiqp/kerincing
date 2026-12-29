@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "egg-fried", label: "Egg fried", group: "More food", story: "Yolk wobbles", color: "#8FA6C6", accent: "#FFBE2E",
+  name: "egg-fried", label: "Egg fried", group: "Food", story: "Yolk wobbles", color: "#8FA6C6", accent: "#FFBE2E",
   body: "food", size: 0.1,
   glass: { front: ["white"], back: ["yolk"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

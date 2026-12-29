@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bomb", label: "Bomb", group: "More games", story: "Tick, tick, boom", color: "#6C7BA8", accent: "#FFBE2E",
+  name: "bomb", label: "Bomb", group: "Games & toys", story: "Tick, tick, boom", color: "#6C7BA8", accent: "#FFBE2E",
   body: "metal", size: 1,
   glass: { front: ["bomb"], back: ["fuse", "spark"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

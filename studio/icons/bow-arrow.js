@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bow-arrow", label: "Bow arrow", group: "More sports", story: "Straight to the middle", color: "#C98A3A", accent: "#FF5263",
+  name: "bow-arrow", label: "Bow arrow", group: "Sports", story: "Straight to the middle", color: "#C98A3A", accent: "#FF5263",
   body: "wood", size: 0.6,
   glass: { front: ["bow"], back: ["string", "arrow"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

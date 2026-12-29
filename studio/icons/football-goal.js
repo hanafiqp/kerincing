@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "football-goal", label: "Football goal", group: "More sports", story: "The net ripples", color: "#4A90FF", accent: "#C9D6EE",
+  name: "football-goal", label: "Football goal", group: "Sports", story: "The net ripples", color: "#4A90FF", accent: "#C9D6EE",
   body: "metal", size: 5,
   glass: { front: ["net"], back: ["frame"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

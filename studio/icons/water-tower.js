@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "water-tower", label: "Water tower", group: "More buildings", story: "Drips from the tank", color: "#4A90FF", accent: "#7C8DB5",
+  name: "water-tower", label: "Water tower", group: "Buildings", story: "Drips from the tank", color: "#4A90FF", accent: "#7C8DB5",
   body: "stone", size: 6,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

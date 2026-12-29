@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "grid-3x3", label: "Grid 3x3", group: "Layouts", story: "Middle tile pops", color: "#2FC274", accent: "#FFB52E",
+  name: "grid-3x3", label: "Grid 3x3", group: "Layout", story: "Middle tile pops", color: "#2FC274", accent: "#FFB52E",
   body: "ui", size: 0.7,
   glass: { front: ["rest"], back: ["one"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-exit", label: "Arrow exit", group: "More arrows", story: "Steps outside", color: "#FF5263", accent: "#5B6BD6",
+  name: "arrow-exit", label: "Arrow exit", group: "Arrows & navigation", story: "Steps outside", color: "#FF5263", accent: "#5B6BD6",
   body: "ui", size: 0.2,
   glass: { front: ["arrow"], back: ["door"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-curve-down", label: "Arrow curve down", group: "More arrows", story: "Swings downward", color: "#FF8A3D",
+  name: "arrow-curve-down", label: "Arrow curve down", group: "Arrows & navigation", story: "Swings downward", color: "#FF8A3D",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

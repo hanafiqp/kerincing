@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "trampoline", label: "Trampoline", group: "More sports", story: "Boing, up you go", color: "#8B5CF6", accent: "#FF8A3D",
+  name: "trampoline", label: "Trampoline", group: "Sports", story: "Boing, up you go", color: "#8B5CF6", accent: "#FF8A3D",
   body: "cloth", size: 2,
   glass: { front: ["bed"], back: ["arrow", "legs"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

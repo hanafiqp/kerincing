@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "progress-100", label: "Progress 100", group: "More charts", story: "All done", color: "#2FC274", accent: "#CBD5EA",
+  name: "progress-100", label: "Progress 100", group: "Charts", story: "All done", color: "#2FC274", accent: "#CBD5EA",
   body: "ui", size: 0.5,
   glass: { front: ["fill"], back: ["track"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

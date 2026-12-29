@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "skis", label: "Skis", group: "More sports", story: "Fresh powder", color: "#FF5263", accent: "#4A90FF",
+  name: "skis", label: "Skis", group: "Sports", story: "Fresh powder", color: "#FF5263", accent: "#4A90FF",
   body: "plastic", size: 1.4,
   glass: { front: ["skis"], back: ["binding"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

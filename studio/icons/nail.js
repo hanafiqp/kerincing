@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "nail", label: "Nail", group: "More tools", story: "Goes in with one hit", color: "#7C8DB5",
+  name: "nail", label: "Nail", group: "Tools", story: "Goes in with one hit", color: "#7C8DB5",
   body: "metal", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

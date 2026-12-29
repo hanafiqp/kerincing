@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "punching-bag", label: "Punching bag", group: "More sports", story: "Swings back at you", color: "#FF5263", accent: "#7C8DB5",
+  name: "punching-bag", label: "Punching bag", group: "Sports", story: "Swings back at you", color: "#FF5263", accent: "#7C8DB5",
   body: "leather", size: 5,
   glass: { front: ["bag"], back: ["chain"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

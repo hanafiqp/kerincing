@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "gas-station", label: "Gas station", group: "More buildings", story: "Fills the tank", color: "#FF5263", accent: "#FFBE2E",
+  name: "gas-station", label: "Gas station", group: "Buildings", story: "Fills the tank", color: "#FF5263", accent: "#FFBE2E",
   body: "stone", size: 4,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

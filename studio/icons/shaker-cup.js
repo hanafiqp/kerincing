@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shaker-cup", label: "Shaker cup", group: "More drinks", story: "Shakes the protein", color: "#8B5CF6", accent: "#26315C",
+  name: "shaker-cup", label: "Shaker cup", group: "Drinks", story: "Shakes the protein", color: "#8B5CF6", accent: "#26315C",
   body: "plastic", size: 0.5,
   glass: { front: ["cup"], back: ["lid"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shield-knight", label: "Shield knight", group: "More games", story: "Takes the blow", color: "#4A90FF", accent: "#FFBE2E",
+  name: "shield-knight", label: "Shield knight", group: "Games & toys", story: "Takes the blow", color: "#4A90FF", accent: "#FFBE2E",
   body: "metal", size: 3,
   glass: { front: ["shield"], back: ["stud"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

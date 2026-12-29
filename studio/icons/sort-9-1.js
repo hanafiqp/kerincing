@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sort-9-1", label: "Sort 9 1", group: "More arrows", story: "Large to small", color: "#FF8A3D", accent: "#5B6BD6",
+  name: "sort-9-1", label: "Sort 9 1", group: "Arrows & navigation", story: "Large to small", color: "#FF8A3D", accent: "#5B6BD6",
   body: "ui", size: 0.2,
   glass: { front: ["top", "low"], back: ["arrow"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

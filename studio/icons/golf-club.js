@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "golf-club", label: "Golf club", group: "More sports", story: "Taps it in", color: "#7C8DB5", accent: "#FFBE2E",
+  name: "golf-club", label: "Golf club", group: "Sports", story: "Taps it in", color: "#7C8DB5", accent: "#FFBE2E",
   body: "metal", size: 0.6,
   glass: { front: ["club"], back: ["ball"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

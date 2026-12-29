@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tuba", label: "Tuba", group: "More music", story: "Oom-pah", color: "#F0A52E", accent: "#FF8A3D",
+  name: "tuba", label: "Tuba", group: "Music", story: "Oom-pah", color: "#F0A52E", accent: "#FF8A3D",
   body: "metal", size: 4,
   glass: { front: ["bell"], back: ["valves"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

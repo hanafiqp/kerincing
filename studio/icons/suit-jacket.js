@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "suit-jacket", label: "Suit jacket", group: "More clothing", story: "Straightens the lapels", color: "#5B6BB5", accent: "#FF5263",
+  name: "suit-jacket", label: "Suit jacket", group: "Clothing", story: "Straightens the lapels", color: "#5B6BB5", accent: "#FF5263",
   body: "cloth", size: 0.7,
   glass: { front: ["suit"], back: ["tie"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

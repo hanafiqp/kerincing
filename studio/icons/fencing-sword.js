@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "fencing-sword", label: "Fencing sword", group: "More sports", story: "En garde", color: "#7C8DB5", accent: "#FFBE2E",
+  name: "fencing-sword", label: "Fencing sword", group: "Sports", story: "En garde", color: "#7C8DB5", accent: "#FFBE2E",
   body: "metal", size: 0.6,
   glass: { front: ["blade"], back: ["guard", "grip"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

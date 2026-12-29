@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "basketball-hoop", label: "Basketball hoop", group: "More sports", story: "Nothing but net", color: "#FF8A3D", accent: "#4A90FF",
+  name: "basketball-hoop", label: "Basketball hoop", group: "Sports", story: "Nothing but net", color: "#FF8A3D", accent: "#4A90FF",
   body: "metal", size: 2,
   glass: { front: ["rim"], back: ["board", "net"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

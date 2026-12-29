@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-burndown", label: "Chart burndown", group: "More charts", story: "Work melts away to zero", color: "#FF8A3D", accent: "#4B5BD6",
+  name: "chart-burndown", label: "Chart burndown", group: "Charts", story: "Work melts away to zero", color: "#FF8A3D", accent: "#4B5BD6",
   body: "ui", size: 0.6,
   glass: { front: ["data"], back: ["axis", "plan"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

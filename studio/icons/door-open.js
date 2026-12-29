@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "door-open", label: "Door open", group: "More home", story: "Creaks open", color: "#4A90FF", accent: "#9AA9C9",
+  name: "door-open", label: "Door open", group: "Home & furniture", story: "Creaks open", color: "#4A90FF", accent: "#9AA9C9",
   body: "wood", size: 3,
   glass: { front: ["leaf", "floor"], back: ["frame"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

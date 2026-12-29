@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bread-loaf", label: "Bread loaf", group: "More food", story: "Slices fall away", color: "#E8A04A",
+  name: "bread-loaf", label: "Bread loaf", group: "Food", story: "Slices fall away", color: "#E8A04A",
   body: "food", size: 0.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

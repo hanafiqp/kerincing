@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-big-left", label: "Arrow big left", group: "More arrows", story: "A big step back", color: "#FF5C93",
+  name: "arrow-big-left", label: "Arrow big left", group: "Arrows & navigation", story: "A big step back", color: "#FF5C93",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

@@ -4,7 +4,7 @@ import { swing, hop, pop, spin, hoop } from "./thing.mjs";
 
 const M = [24, 24], B = "#5B7CFF", V = "#8B6CFF", G = "#2FC274", O = "#FF8F4A", P = "#FF6FA5", T = "#16B8C4", S = "#3F9BFF", R = "#FF6B5E", Y = "#FFB52E";
 export default ({ things }) => {
-  const lay = things("Layouts"), tab = things("Tables"), al = things("Align & arrange"), art = things("Drawing tools");
+  const lay = things("Layout"), tab = things("Tables"), al = things("Align & arrange"), art = things("Drawing tools");
   // A page with regions. One region has the accent color and moves; the others are pale windows.
   const page = (put, name, story, color, c, main, rest, move, more = {}) => put(name, story, color, "ui", more.size ?? 1, { frame: { m: more.frame ?? box(4, 5, 40, 38, 6), lt: rest, ...more.dress }, main: { m: main, c } }, [move].flat(), { glass: { front: ["frame"], back: [], top: ["main"] } });
   const go = (s, by, o) => hop(s, by, { part: "main", ...o }), grow = (s, scale = 1.08, o) => pop(s, scale, { part: "main", ...o }), r = (x, y, w, h, q = 2) => box(x, y, w, h, q);

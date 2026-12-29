@@ -4,7 +4,7 @@ import { swing, shake, hop, push, pop, spin, lift, hoop } from "./thing.mjs";
 
 const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", P = "#FF5C93", V = "#8B5CF6", T = "#16B8C4", O = "#FF8A3D", TIRE = "#7A88B8", GREY = "#7C8DB5";
 export default ({ things }) => {
-  const road = things("More vehicles"), part = things("Car parts"), air = things("Aircraft"), boat = things("Boats");
+  const road = things("Vehicles"), part = things("Car parts"), air = things("Aircraft"), boat = things("Boats");
   // A vehicle on wheels: body, a second part of another color, wheels at xs.
   const car = (name, story, color, size, body, more, xs, moves, extra = {}, y = 37.4, r = 5.8) => road(name, story, color, "metal", size, { ...extra, body: { m: body, ...more }, wheels: { m: xs.map((x) => (Array.isArray(x) ? disc(...x) : disc(x, y, r))), c: TIRE, dots: xs.filter((x) => !Array.isArray(x)).map((x) => [x, y, 1.9]), cc: "#fff" } }, moves, { accent: Object.values(extra)[0]?.c ?? TIRE });
   const drive = (s, by = [4, 0]) => [hop(s, by, { part: "body" }), hop("none", by, { part: "wheels" })], along = (s, by, parts) => [...drive(s, by), ...parts.map((p) => hop("none", by, { part: p }))];

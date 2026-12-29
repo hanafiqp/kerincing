@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "doormat", label: "Doormat", group: "More home", story: "Wipe your feet", color: "#C98A3A",
+  name: "doormat", label: "Doormat", group: "Home & furniture", story: "Wipe your feet", color: "#C98A3A",
   body: "cloth", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

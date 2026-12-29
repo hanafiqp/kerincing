@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-bubble", label: "Chart bubble", group: "More charts", story: "Bubbles swell by size", color: "#FF5C93", accent: "#4B5BD6",
+  name: "chart-bubble", label: "Chart bubble", group: "Charts", story: "Bubbles swell by size", color: "#FF5C93", accent: "#4B5BD6",
   body: "ui", size: 0.5,
   glass: { front: ["big"], back: ["axis", "mid", "low"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

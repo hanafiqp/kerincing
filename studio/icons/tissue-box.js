@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tissue-box", label: "Tissue box", group: "More home", story: "Pulls one out", color: "#16B8C4", accent: "#C9D6EE",
+  name: "tissue-box", label: "Tissue box", group: "Home & furniture", story: "Pulls one out", color: "#16B8C4", accent: "#C9D6EE",
   body: "paper", size: 0.2,
   glass: { front: ["box"], back: ["tissue"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

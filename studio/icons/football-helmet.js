@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "football-helmet", label: "Football helmet", group: "More sports", story: "Clash of helmets", color: "#FF5263", accent: "#7C8DB5",
+  name: "football-helmet", label: "Football helmet", group: "Sports", story: "Clash of helmets", color: "#FF5263", accent: "#7C8DB5",
   body: "plastic", size: 1.4,
   glass: { front: ["helmet"], back: ["mask"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

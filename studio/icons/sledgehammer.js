@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sledgehammer", label: "Sledgehammer", group: "More tools", story: "Comes down hard", color: "#FF5263", accent: "#C98A3A",
+  name: "sledgehammer", label: "Sledgehammer", group: "Tools", story: "Comes down hard", color: "#FF5263", accent: "#C98A3A",
   body: "metal", size: 4,
   glass: { front: ["head"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

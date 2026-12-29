@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "bongo", label: "Bongo", group: "More music", story: "Tap-tap, tap", color: "#FF5263", accent: "#FFBE2E",
+  name: "bongo", label: "Bongo", group: "Music", story: "Tap-tap, tap", color: "#FF5263", accent: "#FFBE2E",
   body: "wood", size: 1.4,
   glass: { front: ["drums"], back: ["skins"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

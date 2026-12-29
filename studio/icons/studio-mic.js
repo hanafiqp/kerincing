@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "studio-mic", label: "Studio mic", group: "More music", story: "On the air", color: "#FF5263", accent: "#7C8DB5",
+  name: "studio-mic", label: "Studio mic", group: "Music", story: "On the air", color: "#FF5263", accent: "#7C8DB5",
   body: "metal", size: 0.6,
   glass: { front: ["mic"], back: ["arm", "foot"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

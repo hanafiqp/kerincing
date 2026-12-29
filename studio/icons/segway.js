@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "segway", label: "Segway", group: "More vehicles", story: "Leans and rolls", color: "#8B5CF6", accent: "#7C8DB5",
+  name: "segway", label: "Segway", group: "Vehicles", story: "Leans and rolls", color: "#8B5CF6", accent: "#7C8DB5",
   body: "metal", size: 1,
   glass: { front: ["base"], back: ["pole", "wheel"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

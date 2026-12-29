@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mosque", label: "Mosque", group: "More buildings", story: "The call to prayer carries", color: "#2FC274", accent: "#FFBE2E",
+  name: "mosque", label: "Mosque", group: "Buildings", story: "The call to prayer carries", color: "#2FC274", accent: "#FFBE2E",
   body: "stone", size: 5,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

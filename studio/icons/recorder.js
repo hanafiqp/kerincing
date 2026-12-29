@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "recorder", label: "Recorder", group: "More music", story: "First song at school", color: "#16B8C4", accent: "#FF8A3D",
+  name: "recorder", label: "Recorder", group: "Music", story: "First song at school", color: "#16B8C4", accent: "#FF8A3D",
   body: "plastic", size: 0.3,
   glass: { front: ["tube"], back: ["mouth"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

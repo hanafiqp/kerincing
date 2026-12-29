@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "magic-hat", label: "Magic hat", group: "More games", story: "A rabbit pops out", color: "#8B5CF6", accent: "#FF5C93",
+  name: "magic-hat", label: "Magic hat", group: "Games & toys", story: "A rabbit pops out", color: "#8B5CF6", accent: "#FF5C93",
   body: "cloth", size: 0.4,
   glass: { front: ["hat"], back: ["ears"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

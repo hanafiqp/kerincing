@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-grouped", label: "Chart grouped", group: "More charts", story: "Pairs compare side by side", color: "#4A90FF", accent: "#FFBE2E",
+  name: "chart-grouped", label: "Chart grouped", group: "Charts", story: "Pairs compare side by side", color: "#4A90FF", accent: "#FFBE2E",
   body: "ui", size: 0.8,
   glass: { front: ["a"], back: ["b"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

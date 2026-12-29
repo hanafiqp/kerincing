@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "d-pad", label: "D pad", group: "More games", story: "Up, up, down, down", color: "#5B6BB5",
+  name: "d-pad", label: "D pad", group: "Games & toys", story: "Up, up, down, down", color: "#5B6BB5",
   body: "plastic", size: 0.3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

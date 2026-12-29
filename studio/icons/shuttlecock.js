@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shuttlecock", label: "Shuttlecock", group: "More sports", story: "Floats over the net", color: "#16B8C4", accent: "#FF5263",
+  name: "shuttlecock", label: "Shuttlecock", group: "Sports", story: "Floats over the net", color: "#16B8C4", accent: "#FF5263",
   body: "plastic", size: 0.1,
   glass: { front: ["feathers"], back: ["cork"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

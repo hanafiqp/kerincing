@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ice-skate", label: "Ice skate", group: "More sports", story: "Carves the ice", color: "#16B8C4", accent: "#7C8DB5",
+  name: "ice-skate", label: "Ice skate", group: "Sports", story: "Carves the ice", color: "#16B8C4", accent: "#7C8DB5",
   body: "leather", size: 0.8,
   glass: { front: ["boot"], back: ["blade"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -4,7 +4,7 @@ import { swing, shake, hop, push, pop, spin, lift, hoop } from "./thing.mjs";
 
 const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", P = "#FF5C93", V = "#8B5CF6", T = "#16B8C4", O = "#FF8A3D", WOOD = "#C98A3A", GREY = "#7C8DB5", STEEL = "#A3B1CC";
 export default ({ things }) => {
-  const tool = things("More tools"), safe = things("Signs & safety"), home = things("More home"), wear = things("More clothing");
+  const tool = things("Tools"), safe = things("Signs & safety"), home = things("Home & furniture"), wear = things("Clothing");
   tool("pickaxe", "Strikes the rock", GREY, "metal", 2, { handle: { m: rot(box(21, 8, 6, 37, 2.6), 32), c: WOOD }, head: rot("M4 19 C10 9 17 6 24 6 C31 6 38 9 44 19 C38 15 31 13.6 24 13.6 C17 13.6 10 15 4 19 Z", 32) }, [swing("clink", 15, [12, 42], { cycles: 1 })]);
   tool("sledgehammer", "Comes down hard", R, "metal", 4, { handle: { m: rot(box(21, 14, 6, 31, 2.6), 38), c: WOOD }, head: { m: rot(box(9, 3.6, 30, 14, 3.4), 38), cut: [turn([[15, 4.6], [15, 16.6]], 38), turn([[33, 4.6], [33, 16.6]], 38)] } }, [swing("boot", 16, [12, 42], { cycles: 1 })]);
   tool("mallet", "Taps it into place", WOOD, "wood", 1.4, { handle: { m: rot(box(21, 18, 6, 27, 2.6), -35), c: "#8A5636" }, head: rot(box(8, 4, 32, 17, 5), -35) }, [swing("chop", -15, [36, 42], { cycles: 1 })]);

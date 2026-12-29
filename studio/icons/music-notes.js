@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "music-notes", label: "Music notes", group: "More music", story: "Skip along together", color: "#FF5C93",
+  name: "music-notes", label: "Music notes", group: "Music", story: "Skip along together", color: "#FF5C93",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

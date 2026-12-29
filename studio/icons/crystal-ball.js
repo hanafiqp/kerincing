@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "crystal-ball", label: "Crystal ball", group: "More games", story: "Sees what's coming", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "crystal-ball", label: "Crystal ball", group: "Games & toys", story: "Sees what's coming", color: "#8B5CF6", accent: "#FFBE2E",
   body: "glass", size: 1.4,
   glass: { front: ["ball"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

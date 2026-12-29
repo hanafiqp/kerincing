@@ -4,7 +4,7 @@ import { swing, shake, hop, push, pop, spin, lift, hoop } from "./thing.mjs";
 
 const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", P = "#FF5C93", V = "#8B5CF6", T = "#16B8C4", O = "#FF8A3D", WOOD = "#C98A3A", GREY = "#7C8DB5", STEEL = "#A3B1CC";
 export default ({ things }) => {
-  const sport = things("More sports"), tune = things("More music"), game = things("More games"), school = things("School & office"), cash = things("Money"), med = things("Medicine");
+  const sport = things("Sports"), tune = things("Music"), game = things("Games & toys"), school = things("School & office"), cash = things("Money"), med = things("Medicine");
   sport("cricket-bat", "Hits it for six", WOOD, "wood", 1, { grip: { m: rot(box(21, 2, 6, 15, 2.6), 40), c: B }, bat: rot(box(17.4, 15, 13.2, 31, 4), 40), ball: { m: disc(38, 36, 5.4), c: R } }, [swing("chop", 13, [36, 8], { part: "bat", cycles: 1 }), swing("none", 13, [36, 8], { part: "grip", cycles: 1 }), hop("none", [3, 1], { part: "ball", delay: 80 })], { accent: R });
   sport("hockey-stick", "Slap shot", B, "wood", 0.8, { stick: thick([[38, 4], [24, 34], [18, 40.4], [6, 40.4]], 7, 2.6, 4), tape: { m: rot(box(29.6, 5, 8, 13, 1.6), 25, 34, 11), c: O }, puck: { m: box(30, 36, 14, 7.6, 2.6), c: O } }, [swing("skate", 11, [38, 5], { part: "stick", cycles: 1 }), hop("none", [4, 0], { part: "puck", delay: 90 })]);
   sport("ice-skate", "Carves the ice", T, "leather", 0.8, { blade: { m: [thick([[5, 37], [9, 41.6], [44, 41.6]], 4.6, 2.2, 3), cap(14, 35, 14, 41, 4), cap(34, 35, 34, 41, 4)], c: GREY }, boot: { m: "M10 4 H25 V17 C31 18 41 20 41 28 V34 H7 V24 C9 18 10 12 10 4 Z", cut: [[[19, 12], [25, 12]], [[19, 18.4], [26, 18.4]]], cc: "#fff", w: 3 } }, [hop("skate", [5, 0], { hold: 120 })]);

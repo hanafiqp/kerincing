@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-sparkline", label: "Chart sparkline", group: "More charts", story: "A tiny line twitches", color: "#16B8C4", accent: "#FF5263",
+  name: "chart-sparkline", label: "Chart sparkline", group: "Charts", story: "A tiny line twitches", color: "#16B8C4", accent: "#FF5263",
   body: "ui", size: 0.3,
   glass: { front: ["line"], back: ["dot"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

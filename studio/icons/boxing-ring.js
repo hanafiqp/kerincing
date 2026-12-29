@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "boxing-ring", label: "Boxing ring", group: "More sports", story: "Round one", color: "#FF5263", accent: "#4A90FF",
+  name: "boxing-ring", label: "Boxing ring", group: "Sports", story: "Round one", color: "#FF5263", accent: "#4A90FF",
   body: "cloth", size: 4,
   glass: { front: ["ropes", "floor"], back: ["posts"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

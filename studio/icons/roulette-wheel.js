@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "roulette-wheel", label: "Roulette wheel", group: "More games", story: "Round and round it goes", color: "#FF5263", accent: "#FFBE2E",
+  name: "roulette-wheel", label: "Roulette wheel", group: "Games & toys", story: "Round and round it goes", color: "#FF5263", accent: "#FFBE2E",
   body: "wood", size: 1,
   glass: { front: ["wheel"], back: ["ball"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

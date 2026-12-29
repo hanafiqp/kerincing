@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pumpkin", label: "Pumpkin", group: "Fruit & greens", story: "Settles with a thud", color: "#FF8A3D", accent: "#2FC274",
+  name: "pumpkin", label: "Pumpkin", group: "Fruits & vegetables", story: "Settles with a thud", color: "#FF8A3D", accent: "#2FC274",
   body: "food", size: 2,
   glass: { front: ["sides", "mid"], back: ["stem"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

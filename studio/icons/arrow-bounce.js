@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-bounce", label: "Arrow bounce", group: "More arrows", story: "Hits the wall and comes back", color: "#FF8A3D", accent: "#5B6BD6",
+  name: "arrow-bounce", label: "Arrow bounce", group: "Arrows & navigation", story: "Hits the wall and comes back", color: "#FF8A3D", accent: "#5B6BD6",
   body: "ui", size: 0.2,
   glass: { front: ["arrow"], back: ["wall"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "triangle-instrument", label: "Triangle instrument", group: "More music", story: "Ting", color: "#7C8DB5", accent: "#FF5263",
+  name: "triangle-instrument", label: "Triangle instrument", group: "Music", story: "Ting", color: "#7C8DB5", accent: "#FF5263",
   body: "metal", size: 0.2,
   glass: { front: ["triangle"], back: ["beater"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

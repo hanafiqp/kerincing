@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-gantt", label: "Chart gantt", group: "More charts", story: "Tasks slide into place", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "chart-gantt", label: "Chart gantt", group: "Charts", story: "Tasks slide into place", color: "#8B5CF6", accent: "#FFBE2E",
   body: "ui", size: 0.7,
   glass: { front: ["a"], back: ["b", "c"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

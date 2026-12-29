@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "garage", label: "Garage", group: "More buildings", story: "Door opens for the car", color: "#4A90FF", accent: "#FF5263",
+  name: "garage", label: "Garage", group: "Buildings", story: "Door opens for the car", color: "#4A90FF", accent: "#FF5263",
   body: "stone", size: 3,
   glass: { front: ["body"], top: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "screw", label: "Screw", group: "More tools", story: "Turns itself in", color: "#7C8DB5",
+  name: "screw", label: "Screw", group: "Tools", story: "Turns itself in", color: "#7C8DB5",
   body: "metal", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

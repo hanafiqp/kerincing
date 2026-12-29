@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hockey-stick", label: "Hockey stick", group: "More sports", story: "Slap shot", color: "#4A90FF", accent: "#FF8A3D",
+  name: "hockey-stick", label: "Hockey stick", group: "Sports", story: "Slap shot", color: "#4A90FF", accent: "#FF8A3D",
   body: "wood", size: 0.8,
   glass: { front: ["stick"], back: ["tape", "puck"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "roller-skate", label: "Roller skate", group: "More sports", story: "Rolls away", color: "#FF5C93", accent: "#FF8A3D",
+  name: "roller-skate", label: "Roller skate", group: "Sports", story: "Rolls away", color: "#FF5C93", accent: "#FF8A3D",
   body: "leather", size: 0.8,
   glass: { front: ["boot"], back: ["wheels", "plate"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

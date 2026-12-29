@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pruning-shears", label: "Pruning shears", group: "More tools", story: "Snips a twig", color: "#FF5263", accent: "#A3B1CC",
+  name: "pruning-shears", label: "Pruning shears", group: "Tools", story: "Snips a twig", color: "#FF5263", accent: "#A3B1CC",
   body: "metal", size: 0.4,
   glass: { front: ["handles"], back: ["blades"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "caliper", label: "Caliper", group: "More tools", story: "Measures to a hair", color: "#4A90FF", accent: "#A3B1CC",
+  name: "caliper", label: "Caliper", group: "Tools", story: "Measures to a hair", color: "#4A90FF", accent: "#A3B1CC",
   body: "metal", size: 0.6,
   glass: { front: ["slide"], back: ["rule"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-elbow-right", label: "Arrow elbow right", group: "More arrows", story: "Turns the corner", color: "#4A90FF",
+  name: "arrow-elbow-right", label: "Arrow elbow right", group: "Arrows & navigation", story: "Turns the corner", color: "#4A90FF",
   body: "ui", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

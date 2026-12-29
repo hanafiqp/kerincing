@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-sunburst", label: "Chart sunburst", group: "More charts", story: "Rings turn like a sun", color: "#FF8A3D", accent: "#FF5263",
+  name: "chart-sunburst", label: "Chart sunburst", group: "Charts", story: "Rings turn like a sun", color: "#FF8A3D", accent: "#FF5263",
   body: "ui", size: 0.6,
   glass: { front: ["ring"], back: ["core"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

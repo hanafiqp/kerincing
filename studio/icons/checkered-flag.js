@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "checkered-flag", label: "Checkered flag", group: "More sports", story: "First over the line", color: "#7C8DB5", accent: "#FF8A3D",
+  name: "checkered-flag", label: "Checkered flag", group: "Sports", story: "First over the line", color: "#7C8DB5", accent: "#FF8A3D",
   body: "cloth", size: 0.4,
   glass: { front: ["flag"], back: ["pole"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

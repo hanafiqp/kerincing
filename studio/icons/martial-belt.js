@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "martial-belt", label: "Martial belt", group: "More sports", story: "Ties the black belt", color: "#6C7BA8", accent: "#FF5263",
+  name: "martial-belt", label: "Martial belt", group: "Sports", story: "Ties the black belt", color: "#6C7BA8", accent: "#FF5263",
   body: "cloth", size: 0.4,
   glass: { front: ["belt"], back: ["knot"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

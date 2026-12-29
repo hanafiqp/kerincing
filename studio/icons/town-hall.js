@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "town-hall", label: "Town hall", group: "More buildings", story: "The clock strikes", color: "#16B8C4", accent: "#FF5263",
+  name: "town-hall", label: "Town hall", group: "Buildings", story: "The clock strikes", color: "#16B8C4", accent: "#FF5263",
   body: "stone", size: 5,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

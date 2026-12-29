@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arcade-machine", label: "Arcade machine", group: "More games", story: "Insert coin", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "arcade-machine", label: "Arcade machine", group: "Games & toys", story: "Insert coin", color: "#8B5CF6", accent: "#FFBE2E",
   body: "plastic", size: 5,
   glass: { front: ["cabinet"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

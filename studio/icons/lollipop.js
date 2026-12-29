@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lollipop", label: "Lollipop", group: "More food", story: "Swirl spins", color: "#FF5263", accent: "#F0C48A",
+  name: "lollipop", label: "Lollipop", group: "Food", story: "Swirl spins", color: "#FF5263", accent: "#F0C48A",
   body: "food", size: 0.2,
   glass: { front: ["pop"], back: ["stick"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

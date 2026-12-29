@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "trophy-star", label: "Trophy star", group: "More games", story: "The winner takes it", color: "#FFBE2E", accent: "#FF8A3D",
+  name: "trophy-star", label: "Trophy star", group: "Games & toys", story: "The winner takes it", color: "#FFBE2E", accent: "#FF8A3D",
   body: "metal", size: 1.4,
   glass: { front: ["cup"], back: ["ears"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

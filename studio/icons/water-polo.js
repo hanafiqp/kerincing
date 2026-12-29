@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "water-polo", label: "Water polo", group: "More sports", story: "Splash", color: "#FFBE2E", accent: "#4A90FF",
+  name: "water-polo", label: "Water polo", group: "Sports", story: "Splash", color: "#FFBE2E", accent: "#4A90FF",
   body: "rubber", size: 0.4,
   glass: { front: ["water"], back: ["ball"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

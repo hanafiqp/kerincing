@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "face-cream", label: "Face cream", group: "More home", story: "Lid comes off", color: "#16B8C4", accent: "#C9D6EE",
+  name: "face-cream", label: "Face cream", group: "Home & furniture", story: "Lid comes off", color: "#16B8C4", accent: "#C9D6EE",
   body: "glass", size: 0.2,
   glass: { front: ["jar"], back: ["cream"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mixing-desk", label: "Mixing desk", group: "More music", story: "Slides the faders", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "mixing-desk", label: "Mixing desk", group: "Music", story: "Slides the faders", color: "#8B5CF6", accent: "#FFBE2E",
   body: "plastic", size: 1.4,
   glass: { front: ["desk"], back: ["faders"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
