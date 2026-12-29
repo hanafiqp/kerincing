@@ -18,6 +18,7 @@ export const questions = [
   ["Is it free?", "Yes. The icons, their motion and their sounds are under the MIT license, so you can use them in personal and commercial projects."],
   ["How do I add an icon?", "Run npx kerincing add bell. It copies the icon and a small runtime into your project, as files that are yours to change. Add --for react, --for vue or --for svelte to get a component too."],
   ["Where do the sounds come from?", "The browser makes each one as it plays, with the Web Audio API, so there are no audio files to load. The one exception is the lion, which roars with a recording of a real lion. A sound follows its icon from left to right."],
+  ["Can I turn off the sound or the motion?", "Yes, each on its own. Pass sound: false or motion: false for one icon, or a function to follow a mute button in your app. Visitors who asked their system for less motion never see any."],
   ["Does it work in Flutter, SwiftUI or Compose?", "Partly. You can download each icon as an SVG picture and a WAV sound in the studio. The motion needs a browser."],
   ["Can my coding agent use it?", "Yes. Kerincing has an MCP server, so an agent such as Claude Code can search the icons and add the right one: claude mcp add kerincing -- npx -y kerincing mcp"],
   ["What does kerincing mean?", "It is Indonesian for small bells that jingle, like the ones round a Javanese dancer's ankle."],

@@ -2,6 +2,7 @@
 // headline standing on the lowest one. Brush a string and the wave runs along it; every bell it
 // passes rings from where it hangs, and the letters ride it.
 import { Voice } from "../../../studio/audio.js";
+import { tally } from "./plays.js";
 import { trigger } from "../../../studio/player.js";
 import { Str, calm, sharp } from "./string.js";
 import { canRing, onSound } from "./shared.js";
@@ -127,7 +128,7 @@ export function chime(root, icons) {
     const it = items.find((i) => Math.hypot(x - i.x, y - i.y) < i.size * 0.6);
     // Touch screens let sound start only when the tap ends, so ring then.
     const go = () => {
-      if (it) { it.hit = 0; return touch(it, 0.05, 1); }
+      if (it) { it.hit = 0; tally(it.icon.name); return touch(it, 0.05, 1); }
       const s = strings.reduce((a, b) => (Math.abs(y - heightAt(a, x / W)) < Math.abs(y - heightAt(b, x / W)) ? a : b));
       if (Math.abs(y - heightAt(s, x / W)) < 60) pluck(s, x / W, 26);
     };

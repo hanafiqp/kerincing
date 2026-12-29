@@ -1,4 +1,4 @@
-# Publishes npm/ when a tag like v0.2.0 is pushed. See "Release" in README.md.
+# Publishes npm/ when a tag like v0.2.0 is pushed. See "Release" in CONTRIBUTING.md.
 # Signs in with npm trusted publishing (OIDC), so there is no npm token to store.
 name: release
 on:

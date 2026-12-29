@@ -31,6 +31,8 @@ ${questions.slice(1).map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
 
 - [Home](${site}): what it is, with examples
 - [Studio](${new URL("studio/", site)}): try every icon, style, color and tone, and copy the code
+- [Most played icons](${new URL("ranks/", site)})
+- [Request an icon](${new URL("request/", site)})
 - [npm package](https://www.npmjs.com/package/kerincing): the command line tool and the MCP server
 - [Every icon by name](${new URL("llms-full.txt", site)}): plain text
 

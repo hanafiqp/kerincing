@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-     data-category="travel" data-color="#0EA5E9" data-motion="spin" data-pivot="12 12" data-sound="whirr" data-face="12 12.5 1.1 hide">
-  <g id="base"><circle cx="12" cy="12" r="10"/></g>
-  <g id="detail"><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12 H22"/></g>
-</svg>
