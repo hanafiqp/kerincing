@@ -177,19 +177,23 @@ export function placed(s, name, o, cues, t0, length) {
   };
   const near = (sec) => (passing ? 0.4 + 0.75 * Math.sin(Math.PI * clamp(0.12 + along(sec) * 0.8, 0, 1)) : 1);
   const doppler = (sec) => (passing ? 1.055 - 0.11 * along(sec) ** 1.5 : 1);
-  const when = (sec) => t0 + (sec - t0) * (passing ? 1 : o.tempo);
+  // Its own tempo, counted from the last landing, so a sound meant for a landing falls right on it.
+  const lands = hits.map((h) => h.t + t0);
+  const when = (sec) => { const from0 = lands.filter((h) => h <= sec + 1e-4).pop() ?? t0; return from0 + (sec - from0) * (passing ? 1 : o.tempo); };
   const place = (sec, d) => {
     const w = spread ? (Math.random() * 2 - 1) * spread : 0;
     return { pan: clamp(x(sec) + w, -1, 1), panTo: clamp(x(sec + d) + w * 0.6, -1, 1) };
   };
+  // A preset that says where a sound is (pan) keeps it there, unless it also says where it goes (panTo).
+  const spot = (sec, d, p) => ({ ...place(sec, d), ...(p.pan != null && { panTo: p.pan }), ...p });
   return {
     hits,
-    tone: (sec, f, d, p = {}) => s.tone(when(sec), f * tune * doppler(sec), d, { ...place(sec, d), ...p, to: p.to && p.to * tune * doppler(sec + d), gain: (p.gain ?? 0.4) * near(sec) }),
+    tone: (sec, f, d, p = {}) => s.tone(when(sec), f * tune * doppler(sec), d, { ...spot(sec, d, p), to: p.to && p.to * tune * doppler(sec + d), gain: (p.gain ?? 0.4) * near(sec) }),
     voiced: (sec, d, p = {}) => { // one long sound: the passing (near, doppler) is drawn into its own curves
       const many = (v) => (Array.isArray(v) ? v : [v, v]), at = (v, k) => { const l = many(v), i = k * (l.length - 1), a = Math.min(l.length - 2, Math.floor(i)); return l[a] + (l[a + 1] - l[a]) * (i - a); };
       const steps = passing ? 8 : 0, spreadOut = (v, f) => (steps ? Array.from({ length: steps + 1 }, (_, i) => at(v, i / steps) * f(sec + (d * i) / steps)) : many(v).map((q) => q * f(sec)));
-      s.voiced(when(sec), d, { ...place(sec, d), ...p, f: spreadOut(p.f ?? 200, (q) => tune * doppler(q)), env: spreadOut(p.env ?? [0, 1, 0.9, 0], near) });
+      s.voiced(when(sec), d, { ...spot(sec, d, p), f: spreadOut(p.f ?? 200, (q) => tune * doppler(q)), env: spreadOut(p.env ?? [0, 1, 0.9, 0], near) });
     },
-    noise: (sec, d, p = {}) => s.noise(when(sec), d, { ...place(sec, d), ...p, f: (p.f ?? 1000) * tune * doppler(sec), f2: p.f2 && p.f2 * tune * doppler(sec + d), gain: (p.gain ?? 0.3) * near(sec) }),
+    noise: (sec, d, p = {}) => s.noise(when(sec), d, { ...spot(sec, d, p), f: (p.f ?? 1000) * tune * doppler(sec), f2: p.f2 && p.f2 * tune * doppler(sec + d), gain: (p.gain ?? 0.3) * near(sec) }),
   };
 }

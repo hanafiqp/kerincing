@@ -255,6 +255,7 @@ export class Voice {
     const c = this.c, t = this.at(sec), pack = this.pack;
     const src = c.createBufferSource();
     src.buffer = this.desk.noise;
+    src.loop = true; // it starts anywhere in 3 s of noise, so a long hiss would run out and stop dead
     f *= pack.pitch;
     if (f2) f2 *= pack.pitch;
     gain *= pack.gain;

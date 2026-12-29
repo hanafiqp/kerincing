@@ -71,13 +71,13 @@ export const STYLE_CSS = `
   svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
   ` + GLASS_CSS;
 
-let ready = false;
+let css;
 function ensureDefs() {
-  if (ready) return;
-  ready = true;
-  const css = document.createElement("style");
-  css.textContent = STYLE_CSS;
-  document.head.append(css);
+  if (!css?.isConnected) {
+    css ??= Object.assign(document.createElement("style"), { textContent: STYLE_CSS });
+    document.head.append(css);
+  }
+  if (document.getElementById("k-defs")) return; // looked up each time: a page router may have swapped the body
   const defs = document.createElementNS(NS, "svg");
   defs.id = "k-defs";
   defs.setAttribute("aria-hidden", "true");
@@ -128,18 +128,56 @@ function tonalFilter(color) {
 // Soft: blur, then cut the edge sharp again, so every corner comes out rounded (inside corners
 // fill in, outside corners trim off). The unblurred colors, clipped to that outline, go on top,
 // so knockouts and gaps inside the glyph stay crisp.
-export const softMarkup = (id, slope) => `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+// slope: from edgeSlope(); 0 leaves the drawing as it is.
+export const softMarkup = (id, slope) => (!slope ? `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceGraphic"/></filter>` : `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
   <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/>
   <feComponentTransfer in="b" result="round"><feFuncA type="linear" slope="${slope}" intercept="${cutAt(slope)}"/></feComponentTransfer>
   <feComposite in="SourceGraphic" in2="round" operator="in" result="crisp"/>
-  <feMerge><feMergeNode in="round"/><feMergeNode in="crisp"/></feMerge></filter>`;
+  <feMerge><feMergeNode in="round"/><feMergeNode in="crisp"/></feMerge></filter>`);
 function softFilter(slope) {
   const id = `k-soft-${String(slope).replace(".", "_")}`;
   if (!document.getElementById(id)) document.getElementById("k-defs").insertAdjacentHTML("beforeend", softMarkup(id, slope));
   return id;
 }
 
-const hexOf = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : /^#[0-9a-f]{3}$/i.test(c) ? "#" + [...c.slice(1)].map((d) => d + d).join("") : "#6b7280");
+// The filters need numbers. Any other CSS color ("tomato", rgb(), var(--brand)) is worked out by the
+// browser: `svg` resolves it where the icon stands, one painted pixel turns it into numbers.
+let pixel;
+export function hexOf(c, svg, own = "#6b7280") {
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+  if (/^#[0-9a-f]{3}$/i.test(c)) return "#" + [...c.slice(1)].map((d) => d + d).join("");
+  const was = svg.style.color;
+  svg.style.color = "";
+  svg.style.color = c;
+  const known = svg.style.color !== "", seen = getComputedStyle(svg).color;
+  svg.style.color = was;
+  pixel ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  if (!known || !seen || !pixel) return own;
+  pixel.clearRect(0, 0, 1, 1);
+  pixel.fillStyle = seen;
+  pixel.fillRect(0, 0, 1, 1);
+  return "#" + [...pixel.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+// A hidden icon has no size to measure, and glass sorts its shapes by size. Do it again when it shows.
+let shows;
+const later = new WeakMap();
+export function whenShown(svg, redo) {
+  later.delete(svg);
+  shows?.unobserve(svg);
+  if (!redo || !globalThis.ResizeObserver || svg.getClientRects().length) return;
+  shows ??= new ResizeObserver((list) => {
+    for (const { target } of list) {
+      if (!target.getClientRects().length) continue;
+      const go = later.get(target);
+      later.delete(target);
+      shows.unobserve(target);
+      go?.();
+    }
+  });
+  later.set(svg, redo);
+  shows.observe(svg);
+}
 
 // Wrap the drawing once so styles never touch the animated parts directly.
 function wrap(svg) {
@@ -163,7 +201,8 @@ export function prepare(svg) {
 // color: one color for every icon (a "look"); left out, each icon uses its own.
 export function applyVariant(svg, style, icon, { size, color } = {}) {
   ensureDefs();
-  const w = wrap(svg);
+  const w = wrap(svg), hex = () => hexOf(color ?? icon.color, svg, icon.color);
+  whenShown(svg, (style === "glass" || size == null) && (() => applyVariant(svg, style, icon, { size, color })));
   setLayer(svg, w, icon, style);
   const px = size ?? Math.round(svg.getBoundingClientRect().width) ?? 48;
   svg.dataset.variant = style;
@@ -183,14 +222,14 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   svg.querySelectorAll(".k-face").forEach((f) => f.remove());
   if ((style === "outline" || style === "duotone") && !svg.dataset.layer) markThin(w);
   // Hand-drawn glyphs get tonal from CSS; the filter is only for icons still drawn in color alone.
-  if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(color ?? icon.color)})`;
+  if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(hex())})`;
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
   const edge = edgeSlope(px, globalThis.devicePixelRatio);
   const soft = svg.dataset.layer === "glyph" ? `url(#${softFilter(edge)}) ` : "";
   if (soft) w.style.filter = soft;
   svg.toggleAttribute("data-glass", style === "glass" && !!soft);
   // The old gloss is only for icons that have no glyph yet.
-  if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hexOf(color ?? icon.color), sortGlass(w, icon), edge)})` : "url(#k-glass)";
+  if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hex(), sortGlass(w, icon), edge)})` : "url(#k-glass)";
   if (style === "fun") w.style.filter = "url(#k-fun)";
   if (style === "sticker") w.style.filter = soft + "url(#k-sticker)";
   if (style === "dots") w.setAttribute("mask", "url(#k-dots)");

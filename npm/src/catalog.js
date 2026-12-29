@@ -32,7 +32,9 @@ export function search(query = "", { group, limit = Infinity } = {}) {
   return hits.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name)).slice(0, limit).map((h) => h[1]);
 }
 
-const ident = (name) => name.replace(/-(.)/g, (_, c) => c.toUpperCase());
+// "user-check" -> userCheck. A word JavaScript keeps for itself gets a tail: package -> packageIcon.
+const KEPT = new Set("arguments await break case catch class const continue debugger default delete do else enum eval export extends false finally for function if implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void while with yield".split(" "));
+const ident = (name) => (KEPT.has(name) ? `${name}Icon` : name.replace(/-(.)/g, (_, c) => c.toUpperCase()));
 
 export function usage(name, framework, dir = "./kerincing") {
   const id = ident(name), icon = `import ${id} from "${dir}/icons/${name}.js";`;

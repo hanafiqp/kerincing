@@ -42,6 +42,6 @@ for (const [k, label] of [["key", "same sound, same timing"], ["timbre", "same s
   const same = [...by.values()].filter((v) => v.length > 1).sort((a, b) => b.length - a.length);
   const cross = same.filter((v) => new Set(v.map((r) => r.group)).size > 1).flat().length;
   console.log(`${label}: ${same.flat().length} of ${heard.length} icons share it with another (${cross} across groups), largest set ${same[0]?.length ?? 0}`);
-  if (args.includes("--list")) for (const v of same.slice(0, 5)) console.log("  ", v.length, v.map((r) => r.name).slice(0, 12).join(" "));
+  if (args.includes("--list")) for (const v of same) console.log("  ", v.length, v.map((r) => r.name).slice(0, 12).join(" "));
 }
 console.log(`moves left/right: ${heard.filter((r) => r.moves).length} of ${heard.length}; silent: ${rows.length - heard.length}`);

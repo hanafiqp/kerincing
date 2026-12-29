@@ -12,7 +12,7 @@ import { STYLE_CSS, softMarkup } from "../../studio/variants.js";
 import { edgeSlope, glassMarkup, sortGlass } from "../../studio/glass.js";
 import { checkIcon, runMotion } from "../../studio/verbs.js";
 import { spring } from "../../studio/easing.js";
-import { BODIES } from "../../studio/bodies.js";
+import { BODIES, GROUPS } from "../../studio/bodies.js";
 
 const root = new URL("../../", import.meta.url);
 const sharp = createRequire(new URL("site/package.json", root))("sharp");
@@ -131,8 +131,10 @@ function problems(icon, file) {
     } catch (e) { errs.push(`${layer}: ${e.message}`); }
   }
   if (icon.name !== file) errs.push(`name "${icon.name}" is not the file name`);
-  if (!(icon.body in BODIES)) errs.push(`body ${icon.body ? `"${icon.body}" is not known` : "is missing"}`);
-  if (!(icon.size > 0)) errs.push("size is missing");
+  // Older icons take body and size from their group; a new group has no such entry, so its icons must say.
+  const old = icon.group in GROUPS;
+  if (icon.body ? !(icon.body in BODIES) : !old) errs.push(`body ${icon.body ? `"${icon.body}" is not known` : "is missing"}`);
+  if (icon.size == null ? !old : !(icon.size > 0)) errs.push("size is missing");
   return errs;
 }
 // Share of the painted pixels that is navy ink in fun (mean of 30, 32 and 34px). Reads about 3 points lower

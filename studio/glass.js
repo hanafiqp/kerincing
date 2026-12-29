@@ -27,9 +27,12 @@ const WHITE = [255, 255, 255], INK = [16, 18, 34];
 // screen pixel: steeper turns a small icon into stairs, flatter leaves a big one blurry.
 // px: size the icon is shown at. dpr: screen pixels per CSS pixel. In steps, so icons share filters.
 // The numbers are measured: they give an edge as soft as a plain shape's (tools/draw/draw.test.mjs).
+// 0 means leave the edge alone: up to 36 screen pixels the rounding is under half a pixel, too small to
+// see, while the cut still costs smoothness.
 export function edgeSlope(px, dpr) {
-  const want = 1.4 * (((px || 48) / 48) * (dpr || 1)) ** 1.2;
-  return [1.5, 2, 2.8, 4, 5.6, 8, 11].find((s) => want <= s * 1.19) ?? 16;
+  const dots = (px || 48) * (dpr || 1), want = 1.4 * (dots / 48) ** 1.2;
+  if (dots <= 36) return 0;
+  return [1.2, 1.5, 2, 2.8, 4, 5.6, 8, 11].find((s) => want <= s * 1.19) ?? 16;
 }
 export const cutAt = (slope) => +(0.5 - 0.444 * slope).toFixed(3); // the edge stays where it is, however steep
 
@@ -43,7 +46,7 @@ export function glassMarkup(id, color, solo, slope) {
   const c = hex(color);
   const pick = (ch) => `0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${["1 0 0", "0 1 0", "0 0 1"][ch]} 0 0`;
   // Rounds the corners the way the soft filter does for the other glyph styles.
-  const round = (from, to) => `<feGaussianBlur in="${from}" stdDeviation=".8"/><feComponentTransfer result="${to}"><feFuncA type="linear" slope="${slope}" intercept="${cutAt(slope)}"/></feComponentTransfer>`;
+  const round = (from, to) => (!slope ? `<feOffset in="${from}" result="${to}"/>` : `<feGaussianBlur in="${from}" stdDeviation=".8"/><feComponentTransfer result="${to}"><feFuncA type="linear" slope="${slope}" intercept="${cutAt(slope)}"/></feComponentTransfer>`);
   const fill = (col, mask, out, op = 1) => `<feFlood flood-color="${col}" flood-opacity="${op}"/><feComposite in2="${mask}" operator="in" result="${out}"/>`;
   return `<filter id="${id}" x="-14" y="-14" width="76" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
     <feFlood flood-color="#000" result="black"/>
