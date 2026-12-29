@@ -12,8 +12,8 @@ const ring = (cx, cy, rx, ry) => `M${cx - rx} ${cy} A${rx} ${ry} 0 1 0 ${cx + rx
 const S = [24, 22];
 const BLADE_A = "M22.4 3.5 L26.8 22.5 A3.8 3.8 0 0 1 18.8 24 C18.2 16 19.4 9.5 22.4 3.5 Z";
 const BLADE_B = "M25.6 3.5 L21.2 22.5 A3.8 3.8 0 0 0 29.2 24 C29.8 16 28.6 9.5 25.6 3.5 Z";
-const NECK_A = bar(24, 22, 31, 33, 3.2);
-const NECK_B = bar(24, 22, 17, 33, 3.2);
+const NECK_A = bar(24, 22, 31, 33, 4);
+const NECK_B = bar(24, 22, 17, 33, 4);
 const LOOP_A = ring(33.5, 35.5, 8.2, 7.6), HOLE_A = ring(33.5, 35.5, 3.8, 3.2);
 const LOOP_B = ring(14.5, 35.5, 8.2, 7.6), HOLE_B = ring(14.5, 35.5, 3.8, 3.2);
 const piece = (blade, neck, loop, hole, gap) => ({

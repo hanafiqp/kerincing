@@ -19,7 +19,7 @@ export default {
     ${[27, 32, 37].map((x) => `<rect class="dt" x="${x}" y="33.3" width="2.4" height="2.4" rx=".6" fill="#FFF0C2"/>`).join("")}</g>
   <g data-part="reel">${solid(REEL, C, 1.6)}
     ${HOLES.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${HOLE_R}" fill="${C.light}"/>`).join("")}
-    <circle cx="${CX}" cy="${CY}" r="2.2" fill="${C.shade}"/></g>
+    <circle class="dt" cx="${CX}" cy="${CY}" r="2.2" fill="${C.shade}"/></g>
 </svg>`,
   glyph: `
   <g data-part="film"><path d="${FILM}"/></g>
