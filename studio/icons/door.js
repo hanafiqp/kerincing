@@ -5,6 +5,7 @@ const FRAME = "M12 4 H36 A3 3 0 0 1 39 7 V44 H9 V7 A3 3 0 0 1 12 4 Z";
 const DOOR = "M16 8 H32 A3 3 0 0 1 35 11 V44 H13 V11 A3 3 0 0 1 16 8 Z";
 export default {
   name: "door", label: "Door", group: "Room", story: "Swings open, warm light inside", color: C.base,
+  body: "wood", size: 2.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(FRAME, { base: C.frame, shade: C.frameShade }, 1.5)}
   <path d="${DOOR}" fill="${C.glow}"/>

@@ -162,11 +162,20 @@ export class Voice {
     };
   }
 
-  tone(sec, freq, dur, { to, type = "sine", gain = 0.4, attack = 0.004, detune = 0 } = {}) {
+  // Where one sound sits (pan, -1 left .. 1 right) and where it has moved to when it ends (panTo).
+  _side(node, t, dur, pan, panTo) {
+    if (pan == null && panTo == null) return node.connect(this.bus);
+    const p = this.c.createStereoPanner();
+    p.pan.setValueAtTime(clamp(pan ?? 0), t);
+    if (panTo != null && panTo !== pan) p.pan.linearRampToValueAtTime(clamp(panTo), t + dur);
+    node.connect(p).connect(this.bus);
+  }
+
+  tone(sec, freq, dur, { to, type = "sine", gain = 0.4, attack = 0.004, detune = 0, pan, panTo } = {}) {
     const c = this.c, t = this.at(sec), pack = this.pack;
     if (pack.octave && freq < 5000 && !this._upper) {
       this._upper = true; // the octave does not get an octave of its own
-      this.tone(sec, freq * 2, dur * 0.6, { to: to && to * 2, gain: gain * pack.octave, attack, detune: detune + 4 });
+      this.tone(sec, freq * 2, dur * 0.6, { to: to && to * 2, gain: gain * pack.octave, attack, detune: detune + 4, pan, panTo });
       this._upper = false;
     }
     const o = c.createOscillator();
@@ -181,13 +190,14 @@ export class Voice {
     o.frequency.setValueAtTime(freq, t);
     if (to) o.frequency.exponentialRampToValueAtTime(to, t + Math.max(dur * 0.8, 0.01));
     envelope(g.gain, t, gain, attack, dur);
-    o.connect(g).connect(this.bus);
+    o.connect(g);
+    this._side(g, t, dur, pan, panTo);
     o.start(t);
     o.stop(t + dur + 0.02);
     this._track(o, t + dur + 0.02);
   }
 
-  noise(sec, dur, { filter = "bandpass", f = 1000, f2, q = 1, gain = 0.3, attack = 0.002 } = {}) {
+  noise(sec, dur, { filter = "bandpass", f = 1000, f2, q = 1, gain = 0.3, attack = 0.002, pan, panTo } = {}) {
     const c = this.c, t = this.at(sec), pack = this.pack;
     const src = c.createBufferSource();
     src.buffer = this.desk.noise;
@@ -203,7 +213,8 @@ export class Voice {
     flt.Q.value = q;
     const g = c.createGain();
     envelope(g.gain, t, gain, attack, dur);
-    src.connect(flt).connect(g).connect(this.bus);
+    src.connect(flt).connect(g);
+    this._side(g, t, dur, pan, panTo);
     src.start(t, Math.random() * 1.5);
     src.stop(t + dur + 0.02);
     this._track(src, t + dur + 0.02);

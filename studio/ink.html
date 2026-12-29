@@ -31,9 +31,17 @@ for (const icon of list) {
   cell.innerHTML = icon.svg;
   const svg = cell.querySelector("svg");
   svg.style.width = svg.style.height = `${size}px`;
+  grid.append(cell); // in the page first: some styles measure the shapes
   prepare(svg);
   applyVariant(svg, style, icon, { size });
-  grid.append(cell);
+}
+// ?t=300: freeze every icon 300 ms into its motion.
+if (q.has("t")) {
+  const { trigger } = await import("./player.js");
+  grid.querySelectorAll("svg").forEach((svg, i) => {
+    trigger(svg, list[i], { sound: false, reduced: false });
+    for (const a of svg.getAnimations({ subtree: true })) { a.pause(); a.currentTime = +q.get("t"); }
+  });
 }
 document.getElementById("names").textContent = list.map((i) => i.name).join("\n");
 </script>

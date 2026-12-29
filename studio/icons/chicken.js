@@ -10,6 +10,7 @@ const WING = "M30.5 25.5 C30.5 30.5 26 33.5 20.5 33 C17.5 32.7 15 31.5 13 29.5 C
 const LEGS = "M19.8 39 H22.8 V44 H19.8 Z M26 39 H29 V44 H26 Z";
 export default {
   name: "chicken", label: "Chicken", group: "Pets & farm", story: "Hen pecks the ground twice, clucks", color: C.base, accent: C.comb,
+  body: "creature", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="hen">
     <path d="${LEGS}" fill="${C.beak}"/>

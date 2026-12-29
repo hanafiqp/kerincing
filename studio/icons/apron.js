@@ -10,6 +10,7 @@ const TIE_L = "M10.6 21.8 L5 25.6 L3.8 30.4 L6.2 30.8 L7.3 27.2 L10.6 24.8 Z";
 const TIE_R = "M37.4 21.8 L43 25.6 L44.2 30.4 L41.8 30.8 L40.7 27.2 L37.4 24.8 Z";
 export default {
   name: "apron", label: "Apron", group: "Kitchen", story: "Apron sways on its peg, ties swing", color: C.base,
+  body: "cloth", size: 1.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="apron">
     <path d="${LOOP}" fill="none" stroke="${C.shade}" stroke-width="2.6" stroke-linecap="round"/>

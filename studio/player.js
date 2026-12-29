@@ -74,7 +74,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
     running.delete(svg);
   }
   // Verb icons describe motion as data; hero icons have their own play().
-  if (icon.motion) runMotion(ctx, icon.motion);
+  if (icon.motion) runMotion(ctx, icon.motion, icon);
   else icon.play(ctx);
   for (const w of waiting) {
     const shared = anims.some((a) => a !== w.a && a.effect.target === w.el);
@@ -91,7 +91,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
 export const renderSound = (icon, options) =>
   render((sound) => {
     const ctx = { part: () => null, anim() {}, sound };
-    icon.motion ? runMotion(ctx, icon.motion) : icon.play(ctx);
+    icon.motion ? runMotion(ctx, icon.motion, icon) : icon.play(ctx);
   }, options);
 
 const silent = new Proxy({}, { get: () => () => {} });

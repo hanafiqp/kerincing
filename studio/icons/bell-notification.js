@@ -8,6 +8,7 @@ const CLAPPER = disc(24, 40.3, 3.6);
 const BADGE = disc(36, 11.5, 5.5);
 export default {
   name: "bell-notification", label: "Notification", group: "Interface", story: "Bell swings and dings, badge pops", color: C.base,
+  body: "metal", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="bell">
     <path d="${LOOP}" fill="${C.shade}"/>

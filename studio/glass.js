@@ -1,0 +1,115 @@
+// Glass style: frosted glass, not just gloss. The icon's main shape is a pale sheet of glass;
+// what lies behind it is solid and dark, and is really blurred where the glass covers it.
+//
+// Browsers cannot blur "what is behind" one SVG shape, and copies of the drawing would not
+// follow the animation. So the drawing itself carries the depth as color: back shapes are
+// painted red, the glass green, details blue, blended so overlaps keep all of them. One filter
+// on the whole icon then reads each color as a mask and builds the material, every frame.
+//
+// Which shape is what: the biggest shape is the glass (the front one, if two are about as big); smaller shapes lying on it are details;
+// the rest is behind. An icon can overrule that per part:  glass: { front: ["lid"], back: ["body"] }
+// An icon that is one single shape gets a shifted copy of itself behind the glass.
+
+const NS = "http://www.w3.org/2000/svg";
+
+export const GLASS_CSS = `
+  svg[data-glass] .k-v * { mix-blend-mode: screen; stroke: none; }
+  svg[data-glass] .k-v .gap { display: none; }
+  svg[data-glass][data-layer=glyph] .k-v .g-back { fill: #f00; }
+  svg[data-glass][data-layer=glyph] .k-v .g-front { fill: #0f0; }
+  svg[data-glass][data-layer=glyph] .k-v .g-top { fill: #00f; }
+  svg[data-glass][data-layer=glyph] .k-v .lit { fill: #000; mix-blend-mode: normal; }
+`;
+
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mix = (c, to, k) => `rgb(${c.map((v, i) => Math.round(v + (to[i] - v) * k)).join(",")})`;
+const WHITE = [255, 255, 255], INK = [16, 18, 34];
+
+// One filter per color, and one more for single shapes (`solo`).
+export function glassFilter(defs, color, solo) {
+  const id = `k-glass-${color.replace("#", "")}${solo ? "-solo" : ""}`;
+  if (document.getElementById(id)) return id;
+  const c = hex(color);
+  const pick = (ch) => `0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${["1 0 0", "0 1 0", "0 0 1"][ch]} 0 0`;
+  // Rounds the corners the way the soft filter does for the other glyph styles.
+  const round = (from, to) => `<feGaussianBlur in="${from}" stdDeviation=".8"/><feComponentTransfer result="${to}"><feFuncA type="linear" slope="9" intercept="-3.6"/></feComponentTransfer>`;
+  const fill = (col, mask, out, op = 1) => `<feFlood flood-color="${col}" flood-opacity="${op}"/><feComposite in2="${mask}" operator="in" result="${out}"/>`;
+  const f = document.createElementNS(NS, "filter");
+  f.id = id;
+  for (const [k, v] of Object.entries({ x: -14, y: -14, width: 76, height: 76, filterUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" })) f.setAttribute(k, v);
+  f.innerHTML = `
+    <feFlood flood-color="#000" result="black"/>
+    <feMerge result="flat"><feMergeNode in="black"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <feColorMatrix in="flat" values="${pick(1)}" result="f0"/>${round("f0", "front")}
+    ${solo ? `<feOffset in="front" dx="-3.6" dy="-2.6" result="back"/>` : `<feColorMatrix in="flat" values="${pick(0)}" result="b0"/>${round("b0", "back")}`}
+    <feColorMatrix in="flat" values="${pick(2)}" result="top"/>
+    <!-- A soft ramp from top (1) to bottom (0), for the shading. -->
+    <feFlood x="-14" y="-40" width="76" height="62" flood-color="#fff"/><feGaussianBlur x="-14" y="-40" width="76" height="104" stdDeviation="0 10" result="ramp"/>
+
+    ${fill(mix(c, INK, 0.5), "back", "backDark")}
+    <feComposite in="back" in2="ramp" operator="in" result="backTop"/>${fill(mix(c, INK, 0.12), "backTop", "backLight", 0.85)}
+    <feMerge result="backAll"><feMergeNode in="backDark"/><feMergeNode in="backLight"/></feMerge>
+    <!-- The glass throws a soft shadow on what is behind it. -->
+    <feGaussianBlur in="front" stdDeviation="1.6" result="fb"/><feOffset in="fb" dy=".8"/><feComposite in2="back" operator="in" result="cast"/>${fill("#000", "cast", "shadow", 0.35)}
+    <feMerge><feMergeNode in="backAll"/><feMergeNode in="shadow"/></feMerge><feComposite in2="front" operator="out" result="behind"/>
+
+    ${fill(mix(c, WHITE, 0.46), "front", "sheet", 0.88)}
+    <feComposite in="front" in2="ramp" operator="in" result="frontTop"/>${fill(mix(c, WHITE, 0.86), "frontTop", "sheen", 0.86)}
+    <!-- The frosting: what is behind, blurred, seen only through the glass. -->
+    <feGaussianBlur in="backAll" stdDeviation="2.3"/><feComponentTransfer result="blurred"><feFuncA type="linear" slope=".78"/></feComponentTransfer>
+    <feComposite in="blurred" in2="front" operator="in" result="frost"/>
+    <!-- Light catches the upper edge; a hair of it runs all the way round. -->
+    <feOffset in="front" dx=".25" dy=".75" result="down"/><feComposite in="front" in2="down" operator="out" result="edgeTop"/>${fill("#fff", "edgeTop", "rimTop", 0.95)}
+    <feMorphology in="front" operator="erode" radius=".4" result="less"/><feComposite in="front" in2="less" operator="out" result="edge"/>${fill("#fff", "edge", "rim", 0.38)}
+
+    <!-- Details: dark on the glass or on their own, light on the dark shapes behind. -->
+    <feComposite in="back" in2="front" operator="out" result="bare"/>
+    <feComposite in="top" in2="bare" operator="out" result="onGlass"/>${fill(mix(c, INK, 0.58), "onGlass", "detail")}
+    <feComposite in="top" in2="bare" operator="in" result="onDark"/>${fill(mix(c, WHITE, 0.82), "onDark", "detailLight")}
+    <feMerge><feMergeNode in="behind"/><feMergeNode in="sheet"/><feMergeNode in="sheen"/><feMergeNode in="frost"/><feMergeNode in="rim"/><feMergeNode in="rimTop"/><feMergeNode in="detail"/><feMergeNode in="detailLight"/></feMerge>`;
+  defs.append(f);
+  return id;
+}
+
+// Sort the glyph's shapes into glass, behind and details. Returns true if it is one single shape.
+export function sortGlass(w, icon) {
+  const shapes = [...w.querySelectorAll("path, rect, circle, ellipse, polygon")].filter((e) => !e.closest(".gap, .lit, defs"));
+  const partsOf = (e) => { const out = []; for (let p = e.closest("[data-part]"); p; p = p.parentElement?.closest("[data-part]")) out.push(p.dataset.part); return out; };
+  const said = (e) => partsOf(e).map((p) => (icon.glass?.front?.includes(p) ? "front" : icon.glass?.back?.includes(p) ? "back" : icon.glass?.top?.includes(p) ? "top" : null)).find(Boolean);
+  const hidden = (e) => { for (let p = e; p && p !== w; p = p.parentElement) if (p.getAttribute("opacity") === "0") return true; return false; };
+  const box = (e) => { // in the icon's own grid, so shapes inside moved groups compare fairly
+    try {
+      const b = e.getBBox(), m = w.getCTM().inverse().multiply(e.getCTM());
+      const xs = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      const x = Math.min(...xs.map((p) => p[0])), y = Math.min(...xs.map((p) => p[1]));
+      return { x, y, r: Math.max(...xs.map((p) => p[0])), b: Math.max(...xs.map((p) => p[1])) };
+    } catch { return { x: 0, y: 0, r: 0, b: 0 }; }
+  };
+  const area = (b) => Math.max(0, b.r - b.x) * Math.max(0, b.b - b.y);
+  const inside = (a, b) => { const o = area({ x: Math.max(a.x, b.x), y: Math.max(a.y, b.y), r: Math.min(a.r, b.r), b: Math.min(a.b, b.b) }); return area(a) ? o / area(a) : 0; };
+  const main = shapes.filter((e) => !e.closest(".ko")).map((e) => ({ e, b: box(e), said: said(e), hidden: hidden(e) }));
+  const seen = main.filter((m) => !m.hidden);
+  const front = seen.filter((m) => m.said === "front");
+  if (!front.length) {
+    // The biggest shape; between shapes of about that size, the one drawn last lies in front.
+    const open = seen.filter((m) => !m.said), most = Math.max(0, ...open.map((m) => area(m.b)));
+    const free = open.filter((m) => area(m.b) >= most * 0.6).pop();
+    if (free) { free.said = "front"; front.push(free); }
+  }
+  for (const e of shapes) e.classList.remove("g-back", "g-front", "g-top");
+  let behind = 0;
+  for (const m of main) {
+    const lead = front[0];
+    let role = m.said;
+    if (!role) {
+      const later = lead && main.indexOf(m) > main.indexOf(lead), on = lead && inside(m.b, lead.b) > 0.85;
+      // A twin of the glass (the other wheel, the second slice) is glass too.
+      const twin = lead && !m.hidden && inside(m.b, lead.b) < 0.1 && area(m.b) > area(lead.b) * 0.7;
+      role = m.hidden ? "back" : twin ? "front" : later && on && area(m.b) < area(lead.b) * 0.6 ? "top" : "back";
+    }
+    if (role === "back" && !m.hidden) behind++;
+    m.e.classList.add(`g-${role}`);
+  }
+  for (const e of shapes) if (e.closest(".ko")) e.classList.add("g-top");
+  return behind === 0;
+}

@@ -12,7 +12,7 @@
 //   outline  silhouette and key shapes become lines in the icon color
 //   duotone  light fill + line, in the icon color
 //   tonal    one color: the drawing mapped onto shades of the icon color
-//   glass    glossy, see-through, with a light highlight
+//   glass    frosted: the main shape is a pale sheet, what is behind it is dark and blurred through it (glass.js)
 //   dots     the icon seen through a dot screen
 //   sticker  white cut-out edge with a soft shadow
 //   alive    cute eyes and cheeks
@@ -24,6 +24,8 @@
 // but never turn into double lines. Small sizes (24px and under) drop hl and
 // dt, so what is left is the silhouette plus the details that carry meaning. The icon's parts and motion are untouched:
 // the drawing is wrapped in <g class="k-v">, and the style is applied to it.
+
+import { GLASS_CSS, glassFilter, sortGlass } from "./glass.js";
 
 const NS = "http://www.w3.org/2000/svg";
 export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
@@ -71,7 +73,7 @@ function ensureDefs() {
     svg[data-layer] .k-v g { fill: none; stroke: none; }
     svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }
     svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
-  `;
+  ` + GLASS_CSS;
   document.head.append(css);
   const defs = document.createElementNS(NS, "svg");
   defs.id = "k-defs";
@@ -129,6 +131,8 @@ function tonalFilter(color) {
   return id;
 }
 
+const hexOf = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : /^#[0-9a-f]{3}$/i.test(c) ? "#" + [...c.slice(1)].map((d) => d + d).join("") : "#6b7280");
+
 // Wrap the drawing once so styles never touch the animated parts directly.
 function wrap(svg) {
   let w = svg.querySelector(":scope > g.k-v");
@@ -175,7 +179,9 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
   const soft = svg.dataset.layer === "glyph" ? "url(#k-soft) " : "";
   if (soft) w.style.filter = soft;
-  if (style === "glass") w.style.filter = soft + "url(#k-glass)";
+  svg.toggleAttribute("data-glass", style === "glass" && !!soft);
+  // The old gloss is only for icons that have no glyph yet.
+  if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hexOf(color ?? icon.color), sortGlass(w, icon))})` : "url(#k-glass)";
   if (style === "fun") w.style.filter = "url(#k-fun)";
   if (style === "sticker") w.style.filter = soft + "url(#k-sticker)";
   if (style === "dots") w.setAttribute("mask", "url(#k-dots)");

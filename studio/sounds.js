@@ -2,12 +2,31 @@
 // sound like a bell and a car goes "brum brum". A motion step names one with
 // `sfx: "engine"`; it then replaces the verb's own sound for that step.
 //
-// Each preset is (s, t, dur): s has tone() and noise() (see audio.js),
+// Each preset is (s, t, dur, i): s has tone() and noise() (see audio.js),
 // t is the start in seconds, dur is how long the step's motion lasts.
+// i is the icon's object and its motion (bodies.js):
+//   i.object  what it is made of (body), how big (size), and its own fixed random row (seed())
+//   i.hits    when and where something lands in the motion: [{ t, x, gain }]
+//   i.obj     sounds of that material: hit, tap, rub, rustle, chime
+// s already shifts pitch and tempo per icon and follows the motion left and right,
+// so a preset only gives `pan` when it wants a place of its own.
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const notes = (s, t, freqs, step, { type = "triangle", gain = 0.22, dur = 0.22 } = {}) =>
   freqs.forEach((f, i) => s.tone(t + i * step, f, dur, { type, gain, attack: 0.006 }));
+
+const plain = { object: { body: "plastic", size: 1, seed: () => () => 0.5 }, hits: [], obj: null };
+
+// When the strikes of a preset fall: on the hits of the motion, or on its own rhythm if there are none.
+function beats(i, t, own, most = 4) {
+  const hits = [];
+  for (const h of i.hits) if (!hits.length || h.t - hits[hits.length - 1].t > 0.06) hits.push(h);
+  // More hits than wanted: keep the strongest, in order.
+  while (hits.length > most) hits.splice(hits.reduce((w, h, k) => (h.gain < hits[w].gain ? k : w), 0), 1);
+  return hits.length ? hits.map((h) => ({ t: t + h.t, g: Math.max(0.35, Math.min(1, h.gain)), x: h.x })) : own.map((d, k) => ({ t: t + d, g: 1 - k * 0.15, x: undefined }));
+}
+const choose = (next, list) => list[Math.min(list.length - 1, Math.floor(next() * list.length))];
+const at = (b) => (b.x == null ? {} : { pan: b.x, panTo: b.x });
 
 export const presets = {
   // ---- vehicles ----
@@ -52,13 +71,21 @@ export const presets = {
   },
 
   // ---- devices & media ----
-  beep(s, t) {
-    [0, 0.12].forEach((d) => s.tone(t + d, 1250, 0.07, { type: "square", gain: 0.06 }));
+  beep(s, t, dur, i = plain) {
+    // Every device has its own beep: how many, which interval, how long, how sharp.
+    const next = i.object.seed(), f = choose(next, [880, 1050, 1250, 1480, 1760]), up = choose(next, [1, 1, 1.25, 1.335, 1.5, 0.75]);
+    const n = choose(next, [1, 2, 2, 3]), len = choose(next, [0.05, 0.07, 0.11]), type = choose(next, ["square", "square", "sine", "triangle"]);
+    const start = i.hits[0]?.t ?? 0;
+    for (let k = 0; k < n; k++) s.tone(t + start + k * (len + 0.05), k === n - 1 ? f * up : f, k === n - 1 ? len * 1.5 : len, { type, gain: type === "square" ? 0.06 : 0.2 });
   },
-  boot(s, t) { notes(s, t, [523, 659, 784, 1047], 0.07, { type: "sine", gain: 0.18, dur: 0.3 }); },
-  music(s, t) { notes(s, t, [523, 659, 784, 659, 1047], 0.11); },
+  boot(s, t, dur, i = plain) { notes(s, t, choose(i.object.seed(), [[523, 659, 784, 1047], [392, 587, 784], [523, 784, 698, 1047], [440, 554, 659, 880]]), 0.07, { type: "sine", gain: 0.18, dur: 0.3 }); },
+  music(s, t, dur, i = plain) {
+    const next = i.object.seed(), step = choose(next, [0.09, 0.11, 0.14]);
+    const tune = choose(next, [[523, 659, 784, 659, 1047], [587, 784, 880, 1175], [784, 659, 523, 587, 784], [523, 587, 659, 784, 880, 1047], [659, 523, 784, 523, 1047]]);
+    tune.forEach((f, k) => s.tone(t + k * step, f, 0.24, { type: "triangle", gain: 0.22, attack: 0.006, pan: (k / (tune.length - 1) - 0.5) * 0.9 }));
+  },
   strum(s, t) {
-    [196, 247, 294, 392, 494].forEach((f, i) => s.tone(t + i * 0.018, f, 0.7, { type: "triangle", gain: 0.12, attack: 0.002 }));
+    [196, 247, 294, 392, 494].forEach((f, k) => s.tone(t + k * 0.018, f, 0.7, { type: "triangle", gain: 0.12, attack: 0.002, pan: (k - 2) * 0.16 }));
   },
   typing(s, t, dur) {
     for (let i = 0, n = Math.max(4, Math.round(dur / 0.09)); i < n; i++) s.noise(t + i * rnd(0.06, 0.11), 0.015, { filter: "highpass", f: 2500, gain: 0.25 });
@@ -82,12 +109,12 @@ export const presets = {
       s.noise(t + t0, 0.12, { filter: "highpass", f: 6500, gain: 0.05 * loud, attack: 0.004 });
     }
   },
-  coin(s, t) {
-    s.tone(t, 1900, 0.12, { gain: 0.16 }); s.tone(t + 0.08, 2850, 0.45, { gain: 0.16 });
+  coin(s, t, dur, i = plain) {
+    const b = beats(i, t, [0], 1)[0]; // it lands once, on the drop
+    s.tone(b.t, 1900, 0.12, { gain: 0.16, ...at(b) }); s.tone(b.t + 0.08, 2850, 0.45, { gain: 0.16, ...at(b) });
   },
   sparkle(s, t) { for (let i = 0; i < 5; i++) s.tone(t + i * 0.06, rnd(2400, 4200), 0.18, { gain: 0.06 }); },
-  success(s, t) { notes(s, t, [784, 1175], 0.1, { type: "sine", gain: 0.2, dur: 0.3 }); },
-
+  success(s, t, dur, i = plain) { notes(s, t, choose(i.object.seed(), [[784, 1175], [659, 988], [784, 988, 1175], [880, 1319], [587, 784, 1175]]), 0.1, { type: "sine", gain: 0.2, dur: 0.3 }); },
   // ---- nature ----
   thunder(s, t, dur) {
     s.noise(t, 0.08, { filter: "highpass", f: 1500, gain: 0.25 });
@@ -95,7 +122,11 @@ export const presets = {
   },
   rain(s, t, dur) { for (let i = 0; i < 24; i++) s.noise(t + rnd(0, Math.max(0.6, dur)), 0.01, { filter: "highpass", f: rnd(2500, 5000), gain: rnd(0.08, 0.2) }); },
   wind(s, t, dur) { s.noise(t, Math.max(0.7, dur), { filter: "bandpass", f: 400, f2: 1100, q: 2, gain: 0.14, attack: 0.25 }); },
-  rustle(s, t) { for (let i = 0; i < 7; i++) s.noise(t + i * rnd(0.03, 0.06), 0.05, { f: rnd(1800, 3600), q: 0.8, gain: 0.12 }); },
+  rustle(s, t, dur, i = plain) {
+    // Paper crackles, cloth brushes, leaves whisper, a plastic bag crinkles: the body decides (bodies.js).
+    if (i.obj) return i.obj.rustle(t, Math.max(0.2, Math.min(0.75, dur * 0.6)));
+    for (let k = 0; k < 7; k++) s.noise(t + k * rnd(0.03, 0.06), 0.05, { f: rnd(1800, 3600), q: 0.8, gain: 0.12 });
+  },
   fire(s, t, dur) {
     s.noise(t, Math.max(0.6, dur), { filter: "lowpass", f: 500, gain: 0.12, attack: 0.1 });
     for (let i = 0; i < 10; i++) s.noise(t + rnd(0, Math.max(0.6, dur)), 0.008, { filter: "highpass", f: 3000, gain: rnd(0.15, 0.35) });
@@ -114,14 +145,28 @@ export const presets = {
   sizzle(s, t, dur) { s.noise(t, Math.max(0.6, dur), { filter: "highpass", f: 4000, gain: 0.12, attack: 0.05 }); },
 
   // ---- creatures & toys ----
-  squeak(s, t) { s.tone(t, 950, 0.12, { to: 1900, gain: 0.2 }); s.tone(t + 0.14, 1700, 0.1, { to: 1100, gain: 0.14 }); },
+  squeak(s, t, dur, i = plain) {
+    // A hinge creaks low and rough, a toy or wet glass squeaks high and clean.
+    const next = i.object.seed(), rough = { wood: 1, metal: 1, leather: 1, stone: 1 }[i.object.body], f = (rough ? 420 : 950) * i.object.size ** -0.3 * (0.85 + 0.3 * next());
+    if (rough) {
+      const n = choose(next, [7, 9, 12]), up = choose(next, [1.5, 1.9, 0.7]);
+      for (let k = 0; k < n; k++) s.tone(t + (k / n) ** 0.8 * 0.36, f * up ** (k / n), 0.03, { type: "sawtooth", gain: 0.055 + 0.03 * Math.sin((Math.PI * k) / n), attack: 0.003 });
+      return;
+    }
+    s.tone(t, f, 0.12, { to: f * 2, gain: 0.2 }); s.tone(t + 0.14, f * 1.8, 0.1, { to: f * choose(next, [1.15, 1.5, 2.3]), gain: 0.14 });
+  },
   chirp(s, t) { [0, 0.12, 0.22].forEach((d) => s.tone(t + d, 2600, 0.07, { to: 4100, gain: 0.1 })); },
   meow(s, t) { s.tone(t, 520, 0.45, { to: 820, type: "triangle", gain: 0.16, attack: 0.05 }); },
   woof(s, t) {
     [0, 0.22].forEach((d) => { s.tone(t + d, 210, 0.12, { to: 120, type: "sawtooth", gain: 0.12 }); s.noise(t + d, 0.1, { filter: "bandpass", f: 500, gain: 0.2 }); });
   },
   heartbeat(s, t) { [0, 0.18].forEach((d, i) => s.tone(t + d, 90, 0.16, { to: 50, gain: i ? 0.45 : 0.6 })); },
-  boing(s, t) { s.tone(t, 180, 0.4, { to: 620, type: "triangle", gain: 0.18 }); },
+  boing(s, t, dur, i = plain) {
+    // A spring: how low, how far it bends and how it wobbles out depend on the thing that bounces.
+    const next = i.object.seed(), f = 180 * i.object.size ** -0.45 * (0.8 + 0.4 * next()), bend = choose(next, [2.2, 2.8, 3.5]), wob = choose(next, [2, 3, 4]);
+    s.tone(t, f, 0.3, { to: f * bend, type: "triangle", gain: 0.18 });
+    for (let k = 0; k < wob; k++) s.tone(t + 0.2 + k * 0.075, f * bend * (k % 2 ? 0.82 : 1), 0.08, { to: f * bend * (k % 2 ? 1 : 0.82), type: "triangle", gain: 0.09 * 0.65 ** k });
+  },
   whistle(s, t) { for (let i = 0; i < 6; i++) s.tone(t + i * 0.05, i % 2 ? 2700 : 2950, 0.05, { gain: 0.1 }); },
   // ---- animal calls ----
   hoot(s, t) { [0, 0.34].forEach((d) => s.tone(t + d, 410, 0.26, { to: 360, gain: 0.2, attack: 0.04 })); }, // owl: hoo hoo
@@ -140,18 +185,22 @@ export const presets = {
   neigh(s, t) { for (let i = 0; i < 9; i++) s.tone(t + i * 0.05, 900 - i * 45 + (i % 2) * 120, 0.05, { type: "sawtooth", gain: 0.07, attack: 0.004 }); }, // horse: a falling whinny
   quack(s, t) { [0, 0.22].forEach((d) => { s.tone(t + d, 520, 0.14, { to: 380, type: "sawtooth", gain: 0.09 }); s.noise(t + d, 0.12, { filter: "bandpass", f: 1200, q: 3, gain: 0.12 }); }); },
   // ---- mechanical ----
-  click(s, t) { s.noise(t, 0.018, { f: 3800, q: 2, gain: 0.26, attack: 0.001 }); s.tone(t, 1500, 0.02, { gain: 0.08, attack: 0.001 }); }, // a latch or button
+  click(s, t, dur, i = plain) { // a latch or button
+    for (const b of beats(i, t, [0], 2)) { s.noise(b.t, 0.018, { f: 3800, q: 2, gain: 0.26 * b.g, attack: 0.001, ...at(b) }); s.tone(b.t, 1500, 0.02, { gain: 0.08 * b.g, attack: 0.001, ...at(b) }); }
+  },
   snip(s, t) { // scissor blades meeting: a bright metal slice with a short ring
     s.noise(t, 0.05, { filter: "highpass", f: 4200, gain: 0.2, attack: 0.002 }); s.tone(t + 0.03, 3300, 0.12, { gain: 0.06, attack: 0.002 });
   },
   // ---- food & textures ----
-  chop(s, t) {
-    // Knife through food onto a board: a woody knock with a short bright edge, twice.
-    [0, 0.2].forEach((d, i) => { s.tone(t + d, 210 - i * 20, 0.07, { to: 120, gain: 0.26, attack: 0.002 }); s.noise(t + d, 0.03, { f: 2400, q: 1, gain: 0.14, attack: 0.001 }); });
+  chop(s, t, dur, i = plain) {
+    // Knife through food onto a board: a woody knock with a short bright edge.
+    beats(i, t, [0, 0.2], 3).forEach((b, k) => { s.tone(b.t, 210 - k * 20, 0.07, { to: 120, gain: 0.26 * b.g, attack: 0.002, ...at(b) }); s.noise(b.t, 0.03, { f: 2400, q: 1, gain: 0.14 * b.g, attack: 0.001, ...at(b) }); });
   },
-  clink(s, t) {
-    // Metal or glass tapping: two high, slightly detuned partials that ring short.
-    [0, 0.14].forEach((d) => { s.tone(t + d, 2650, 0.22, { gain: 0.12, attack: 0.002 }); s.tone(t + d, 3920, 0.14, { gain: 0.06, attack: 0.002, detune: 12 }); });
+  clink(s, t, dur, i = plain) {
+    // Metal, glass or china tapping: high partials that ring short, tuned by what it is made of.
+    const [r, d] = { glass: [2.32, 1.5], ceramic: [2.15, 0.6], wood: [2.42, 0.35], stone: [2.9, 0.3] }[i.object.body] ?? [1.48, 1];
+    const f = i.object.body === "wood" || i.object.body === "stone" ? 1300 : 2650;
+    for (const b of beats(i, t, [0, 0.14], 3)) { s.tone(b.t, f, 0.22 * d, { gain: 0.13 * b.g, attack: 0.002, ...at(b) }); s.tone(b.t, f * r, 0.14 * d, { gain: 0.06 * b.g, attack: 0.002, detune: 12, ...at(b) }); }
   },
   rasp(s, t, dur) {
     // Grating: a fast train of rough noise scrapes over the motion.
@@ -162,10 +211,9 @@ export const presets = {
     // Three dry bites: short bright noise bursts, each a little different.
     for (let i = 0; i < 3; i++) s.noise(t + i * rnd(0.07, 0.09), 0.05, { filter: "highpass", f: rnd(1800, 2600), gain: 0.2, attack: 0.002 });
   },
-  crack(s, t) {
-    // A sharp snap with a small low knock, then a smaller second snap.
-    s.noise(t, 0.035, { f: 3200, q: 1.2, gain: 0.3, attack: 0.001 }); s.tone(t, 180, 0.08, { to: 90, gain: 0.18, attack: 0.002 });
-    s.noise(t + 0.11, 0.025, { f: 2600, q: 1.2, gain: 0.16, attack: 0.001 });
+  crack(s, t, dur, i = plain) {
+    // A sharp snap with a small low knock.
+    for (const b of beats(i, t, [0, 0.11], 2)) { s.noise(b.t, 0.035, { f: 3200, q: 1.2, gain: 0.3 * b.g, attack: 0.001, ...at(b) }); s.tone(b.t, 180, 0.08, { to: 90, gain: 0.18 * b.g, attack: 0.002, ...at(b) }); }
   },
   slurp(s, t) {
     // Air pulled through liquid: a rising wet sweep with a wobbling tone under it.
@@ -180,7 +228,16 @@ export const presets = {
   pop(s, t) { s.tone(t, 520, 0.09, { to: 980, gain: 0.3 }); },
   // Silent: the step moves without any sound (for a second flap, a quiet part).
   none() {},
-  swoosh(s, t) { s.noise(t, 0.3, { f: 600, f2: 2200, q: 0.8, gain: 0.12, attack: 0.05 }); },
+  swoosh(s, t, dur, i = plain) {
+    // Air pushed aside: big things low and slow, small ones quick and high; cloth soft, metal thin.
+    const [hz, q] = i.object.mat?.rub ?? [900, 0.8], k = i.object.size ** -0.35, d = Math.max(0.2, Math.min(0.55, 0.3 / k));
+    const f = 640 * k * (hz / 900) ** 0.55;
+    s.noise(t, d, { f, f2: f * 3.4, q: 0.5 + q * 0.4, gain: 0.13, attack: d * 0.3 });
+    s.noise(t + d * 0.3, d * 0.8, { f: f * 3.6, f2: f * 1.7, q: 0.6, gain: 0.05, attack: d * 0.2 });
+  },
 };
+
+// Sounds of the motion, not of the thing itself: its material is heard under them when it lands.
+export const LAYERED = new Set(["swoosh", "boing", "squeak", "squish", "pop", "crunch", "rasp", "sparkle", "water", "steam"]);
 
 export const presetNames = Object.keys(presets);

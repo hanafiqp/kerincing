@@ -10,6 +10,7 @@ const disc = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A
 const SPOKES = `M${HX - 1.2} ${HY - 5.5} H${HX + 1.2} V${HY + 5.5} H${HX - 1.2} Z M${HX - 5.5} ${HY - 1.2} H${HX + 5.5} V${HY + 1.2} H${HX - 5.5} Z`;
 export default {
   name: "safe-box", label: "Safe", group: "Payments", story: "Dial clicks round, handle wheel turns", color: C.base,
+  body: "metal", size: 1.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path d="${FEET}" fill="${C.shade}"/>
   ${solid(BODY, C, 1.5)}

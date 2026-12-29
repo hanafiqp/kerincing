@@ -16,6 +16,7 @@ const buzz = (kind) => {
 };
 export default {
   name: "smartphone", label: "Smartphone", group: "Office & tech", story: "Buzzes, screen lights with a message", color: C.base,
+  body: "plastic", size: 0.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${buzz("svg")}
   <g data-part="phone">${solid(BODY, C)}

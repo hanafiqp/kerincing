@@ -6,6 +6,7 @@ const WING = "M21 25 H30 L23.2 35 A1.6 1.6 0 0 1 21.9 35.7 H19.3 A1 1 0 0 1 18.4
 const COCKPIT = "M36.5 22 H39.2 C40.6 22 41.8 22.9 42.2 24 H36.5 A1 1 0 0 1 36.5 22 Z";
 export default {
   name: "airplane", label: "Airplane", group: "Transport", story: "Noses up, lifts off, touches down", color: C.base,
+  body: "metal", size: 4.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="plane">
     <rect class="dt" x="13" y="28" width="1.8" height="4" fill="${C.shade}"/><circle class="dt" cx="13.9" cy="32.4" r="1.6" fill="#3A3F4B"/>

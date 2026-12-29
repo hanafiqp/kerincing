@@ -6,6 +6,7 @@ const TRUNK = "M37 22 H42.5 C42.8 28 42.8 33 43 36.5 C43.3 39.5 41 41.2 39.3 39.
 const EAR = "M24 15.5 C19 15 16.5 19 17 24 C17.5 29 22 31.5 28 29.5 C30 25 29 18 24 15.5 Z";
 export default {
   name: "elephant", label: "Elephant", group: "Animals", story: "Ear flaps, trunk swings up high", color: C.base,
+  body: "creature", size: 3.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="dt" d="M5.5 26 C3.5 28 3.5 31 4.5 33" fill="none" stroke="${C.shade}" stroke-width="1.8" stroke-linecap="round"/>
   ${solid(BODY, C, 1.4)}

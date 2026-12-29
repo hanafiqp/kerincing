@@ -17,7 +17,8 @@
 // Every verb returns its end time in ms. All points are in the 48x48 grid.
 
 import { spring, ease } from "./easing.js";
-import { presets } from "./sounds.js";
+import { LAYERED, presets } from "./sounds.js";
+import { objectOf, objectSounds, placed } from "./bodies.js";
 
 const silent = new Proxy({}, { get: () => () => {} });
 
@@ -61,49 +62,28 @@ const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 // ---------- sounds ----------
 
-const sfx = {
-  click(s, t, pitch = 1, gain = 1) {
-    s.noise(t, 0.012, { filter: "highpass", f: 3500, gain: 0.33 * gain });
-    s.tone(t, 2300 * pitch, 0.025, { gain: 0.07 * gain });
-  },
-  thud(s, t, gain = 1) {
-    s.tone(t, 135, 0.24, { to: 55, gain: 0.7 * gain });
-    s.noise(t, 0.07, { filter: "lowpass", f: 700, gain: 0.32 * gain });
-  },
-  swish(s, t) {
-    s.noise(t, 0.22, { f: 500, f2: 1300, q: 0.8, gain: 0.05, attack: 0.08 });
-  },
-  rustle(s, t) {
-    [0, 0.045, 0.1].forEach((d, i) => s.noise(t + d, 0.05, { f: 2200 + i * 500, q: 0.8, gain: 0.16 }));
-  },
-  pat(s, t) {
-    s.noise(t, 0.05, { filter: "lowpass", f: 1600, gain: 0.22 });
-  },
-  rip(s, t) {
-    s.noise(t, 0.3, { f: 1200, f2: 3200, q: 0.7, gain: 0.12, attack: 0.02 });
-    for (let i = 0; i < 18; i++) {
-      const d = t + (i / 18) * 0.26 + Math.random() * 0.01;
-      s.noise(d, 0.012 + Math.random() * 0.012, { f: 1800 + Math.random() * 2600, q: 1.5, gain: 0.12 + Math.random() * 0.28 });
-    }
-  },
-  chime(s, t, f, gain = 1) {
-    [[1, 0.28, 1.5, 0], [1, 0.1, 1.2, 7], [2.76, 0.1, 0.9, 0], [5.4, 0.04, 0.4, 0]].forEach(([r, g, d, detune]) =>
-      s.tone(t, f * r, d, { gain: g * gain, attack: 0.002, detune }),
-    );
-  },
-};
+// The sounds of this step's object (bodies.js). runMotion sets them up; a verb run on its own gets a plain one.
+const objSounds = (ctx) => (ctx.obj ??= objectSounds(ctx.sound, objectOf()));
 
-// What opening and closing sound like for each material.
+// Which side the moving edge is on, for something that turns round a hinge.
+const farSide = ([x]) => Math.max(-0.7, Math.min(0.7, (24 - x) / 18));
+
+function rip(s, t) {
+  s.noise(t, 0.3, { f: 1200, f2: 3200, q: 0.7, gain: 0.12, attack: 0.02, pan: -0.5, panTo: 0.5 });
+  for (let i = 0; i < 18; i++) {
+    const k = i / 18, d = t + k * 0.26 + Math.random() * 0.01;
+    s.noise(d, 0.012 + Math.random() * 0.012, { f: 1800 + Math.random() * 2600, q: 1.5, gain: 0.12 + Math.random() * 0.28, pan: k - 0.5 });
+  }
+}
+
+// What opening and closing sound like for each material. `hard` is the object's own body.
 const materials = {
-  hard: { open: sfx.swish, close: (s, t) => sfx.thud(s, t) },
-  soft: { open: (s, t) => s.noise(t, 0.15, { f: 800, q: 0.7, gain: 0.08 }), close: (s, t) => {
-    s.tone(t, 110, 0.18, { to: 60, gain: 0.45 });
-    s.noise(t, 0.06, { filter: "lowpass", f: 400, gain: 0.3 });
-  } },
-  paper: { open: sfx.rustle, close: sfx.pat },
-  leather: { open: (s, t) => sfx.click(s, t, 0.5, 1.2), close: (s, t) => {
-    sfx.pat(s, t);
-    sfx.click(s, t + 0.03, 0.5, 1.2);
+  hard: { open: (o, t, x) => o.rub(t, 0.24, { x0: x, x1: x * 0.4 }), close: (o, t, x) => o.hit(t, { x }) },
+  soft: { open: (o, t, x) => o.rub(t, 0.24, { x0: x, x1: x * 0.4, gain: 0.8 }), close: (o, t, x) => o.hit(t, { x, gain: 0.55 }) },
+  paper: { open: (o, t, x) => o.rustle(t, 0.24, { x0: x, x1: -x * 0.6 }), close: (o, t, x) => o.tap(t, { x, gain: 1.2, pitch: 0.6 }) },
+  leather: { open: (o, t, x) => { o.tap(t, { x, pitch: 0.8 }); o.rub(t, 0.2, { x0: x, x1: x * 0.4 }); }, close: (o, t, x) => {
+    o.hit(t, { x, gain: 0.5 });
+    o.tap(t + 0.03, { x, pitch: 0.8 });
   } },
 };
 
@@ -117,6 +97,7 @@ const open = {
     const hold = Math.max(0, p.hold ?? 180);
     const latches = list(p.latches);
     const pops = list(p.pop);
+    const o = objSounds(ctx), side = farSide(hinge);
     const settle = spring({ stiffness: 300, damping: 13 });
     // Every latch is open, and every snap has popped, before the part moves.
     const t0 = latches.length ? (latches.length - 1) * 70 + 170 : pops.length ? 130 : 0;
@@ -157,15 +138,16 @@ const open = {
       originAt(ctx, sn, "50% 50%");
       timeline(ctx, sn, [[0, "none"], [50, "scale(1.35)", ease.out], [130, "scale(.92)", ease.inOut], [200, "none"],
         [tSlam, "none", ease.out], [tSlam + 40, "scale(.85)", settle.easing], [end, "none"]]);
-      sfx.click(ctx.sound, 0.02, 1.25);
-      sfx.click(ctx.sound, (tSlam + 30) / 1000, 1.1);
+      o.tap(0.02, { pitch: 1.25, x: side });
+      o.tap((tSlam + 30) / 1000, { pitch: 1.1, x: side });
     }
 
     latches.forEach((l, i) => {
       originAt(ctx, l, "50% 0%");
       timeline(ctx, l, [[0, "none"], [i * 70, "none", ease.out], [i * 70 + 110, "scaleY(-.45)"], [tSlam + 40 + i * 35, "scaleY(-.45)", ease.in], [tSlam + 120 + i * 35, "none"], [end, "none"]]);
-      sfx.click(ctx.sound, (i * 70) / 1000, 1 - i * 0.08);
-      sfx.click(ctx.sound, (tSlam + 110 + i * 35) / 1000, 1.05 - i * 0.08);
+      const x = latches.length > 1 ? (i / (latches.length - 1) - 0.5) * 1.1 : 0; // left latch left, right latch right
+      o.tap((i * 70) / 1000, { pitch: 1 - i * 0.08, x });
+      o.tap((tSlam + 110 + i * 35) / 1000, { pitch: 1.05 - i * 0.08, x });
     });
 
     for (const r of list(p.reveal)) {
@@ -185,8 +167,8 @@ const open = {
     }
 
     const m = materials[material] ?? materials.hard;
-    m.open(ctx.sound, t0 / 1000);
-    m.close(ctx.sound, tSlam / 1000);
+    m.open(o, t0 / 1000, side);
+    m.close(o, tSlam / 1000, side);
     return end;
   },
 };
@@ -220,18 +202,16 @@ const press = {
       timeline(ctx, sq, [[0, "none"], [tDown, "none", ease.out], [tDown + 40, "scale(1.03, .95)", up.easing], [end, "none"]]);
     }
 
-    const s = ctx.sound, t = tDown / 1000;
+    const o = objSounds(ctx), t = tDown / 1000, x = hinge ? farSide(hinge) : 0;
     if (material === "stapler") {
-      s.noise(t - 0.03, 0.06, { filter: "lowpass", f: 900, gain: 0.35 });
-      s.tone(t - 0.03, 180, 0.12, { to: 90, gain: 0.55 });
-      s.tone(t, 2600, 0.03, { gain: 0.1 });
-      s.noise(t, 0.01, { filter: "highpass", f: 4000, gain: 0.35 });
+      o.hit(t - 0.03, { x });
+      o.tap(t, { x, pitch: 1.4 });
     } else {
-      sfx.click(s, 0);
-      sfx.click(s, t + 0.11, 1.15, 0.5);
+      // Down on the bottom of the press, up again on the release.
+      o.tap(t, { x });
+      o.tap(hold ? tUp / 1000 + 0.02 : t + 0.11, { x, pitch: 1.18, gain: 0.45 });
     }
-    if (ding) sfx.chime(s, t + 0.1, ding, 0.9);
-    if (hold && material !== "stapler") sfx.click(s, tUp / 1000 + 0.02, 1.1, 0.4);
+    if (ding) o.chime(t + 0.1, ding, { gain: 0.9 });
     return end2;
   },
 };
@@ -269,8 +249,10 @@ const tear = {
         { opacity: 0, transform: `translate(${x}px, ${y}px) rotate(${r}deg)` },
       ], { duration: 520, delay: at + 40 + i * 25, easing: ease.out });
     });
-    sfx.rip(ctx.sound, at / 1000);
-    sfx.pat(ctx.sound, rejoin / 1000 + 0.04);
+    const o = objSounds(ctx);
+    o.cue({ t: at / 1000, dur: 0.3, x0: -0.5, x1: 0.5 });
+    rip(ctx.sound, at / 1000);
+    o.tap(rejoin / 1000 + 0.04, { x: 0.3, pitch: 0.6 });
     return end;
   },
 };
@@ -298,7 +280,9 @@ const ring = {
         pivotAt(ctx, p.lag.part, p.lag.pivot);
         end = Math.max(end, timeline(ctx, p.lag.part, swing(p.lag.amp ?? amp * 1.3, 60, -1)));
       }
-      for (let i = 1; i <= n; i++) strikes.push([(i * half) / 1000 - 0.02, decay ** (i - 1)]);
+      // Heard on the side it swings to, less far each time.
+      const wide = Math.min(0.75, amp / 18);
+      for (let i = 1; i <= n; i++) strikes.push([(i * half) / 1000 - 0.02, decay ** (i - 1), (i % 2 ? 1 : -1) * wide * decay ** ((i - 1) / 2) * (pivot[1] > 24 ? 1 : -1)]);
     } else {
       // rattle: two short bursts, like an old desk phone
       const burst = 380, gap = 160;
@@ -311,7 +295,7 @@ const ring = {
       }
       f.push([2 * burst + gap + 200, "none"]);
       end = timeline(ctx, part, f);
-      strikes.push([0, 1], [(burst + gap) / 1000, 1]);
+      strikes.push([0, 1, -0.25], [(burst + gap) / 1000, 1, 0.25]);
     }
 
     for (const [w, i] of list(p.waves).map((w, i) => [w, i])) {
@@ -324,16 +308,18 @@ const ring = {
       ], { duration: Math.min(end, 900), delay: 60, easing: ease.out });
     }
 
-    for (const [t, g] of strikes) {
-      if (tone === "none") continue; // a silent swing (paper hanger, sign)
-      if (tone === "tick") {
-        sfx.click(s, Math.max(0, t), 0.9 + g * 0.3, 0.5 * g);
-        continue;
-      }
-      if (tone === "phone") {
-        for (let k = 0; k < 12; k++) s.tone(t + k * 0.032, k % 2 ? 1400 : 1150, 0.04, { type: "triangle", gain: 0.09 });
+    const o = objSounds(ctx);
+    for (const [t, g, x] of strikes) {
+      const at = Math.max(0, t);
+      if (tone === "none") {
+        o.cue({ hit: true, t: at, x, gain: g }); // a silent swing (paper hanger, sign); a named sound can still follow it
+      } else if (tone === "tick") {
+        o.tap(at, { pitch: 0.9 + g * 0.3, gain: 0.8 * g, x });
+      } else if (tone === "phone") {
+        o.cue({ hit: true, t: at, x, gain: g });
+        for (let k = 0; k < 12; k++) s.tone(t + k * 0.032, k % 2 ? 1400 : 1150, 0.04, { type: "triangle", gain: 0.09, pan: x });
       } else {
-        sfx.chime(s, Math.max(0, t), pitch, g);
+        o.chime(at, pitch, { gain: g, x });
       }
     }
     return end;
@@ -345,7 +331,7 @@ const spin = {
   partKeys: ["part"],
   run(ctx, p) {
     const { part, pivot, turns = 1, dir = 1, style = "spin", step = 30, steps = 3, duration = 900, sound = "whirr" } = p;
-    const s = ctx.sound;
+    const s = ctx.sound, o = objSounds(ctx);
     pivotAt(ctx, part, pivot);
     if (style === "tick") {
       // Clock hand: jumps one step at a time with a tiny overshoot, then springs home.
@@ -356,7 +342,7 @@ const spin = {
         f.push([t - 200, `rotate(${dir * (i - 1) * step}deg)`, ease.out]);
         f.push([t - 120, `rotate(${dir * (i * step + 4)}deg)`, ease.out]);
         f.push([t, `rotate(${dir * i * step}deg)`]);
-        s.noise((t - 200) / 1000, 0.015, { f: 3800, q: 6, gain: 0.35 });
+        o.tap((t - 200) / 1000, { pitch: i % 2 ? 1.5 : 1.25, gain: 0.8, x: 0.55 * Math.sin((dir * i * step * Math.PI) / 180) }); // tick, tock, round the dial
       }
       const tHome = steps * gap + 150;
       f.push([tHome, `rotate(${dir * steps * step}deg)`, back.easing], [tHome + back.duration, "none"]);
@@ -369,18 +355,25 @@ const spin = {
       [duration, `rotate(${full + dir * 10}deg)`, settle.easing],
       [duration + settle.duration, `rotate(${full}deg)`],
     ]);
+    // The sound goes round with the part: right, back, left, front.
+    const secs = duration / 1000, circle = (d) => 0.65 * Math.sin(2 * Math.PI * turns * dir * Math.min(1, d / secs));
+    const n = Math.max(4, Math.min(16, Math.round(turns * 4)));
+    for (let i = 0; i < n; i++) o.cue({ t: (i / n) * secs, dur: secs / n, x0: circle((i / n) * secs), x1: circle(((i + 1) / n) * secs) });
     if (sound === "whoosh") {
-      s.noise(0, duration / 1000 + 0.2, { f: 300, f2: 900, q: 0.9, gain: 0.14, attack: duration / 2500 });
+      for (let i = 0; i < n; i++) o.rub((i / n) * secs, (secs / n) * 1.5, { gain: 1.1 * Math.sin((Math.PI * (i + 0.7)) / (n + 0.4)), x0: circle((i / n) * secs), x1: circle(((i + 1) / n) * secs), rise: 1.2 });
     } else if (sound === "whirr") {
       let d = 0;
-      for (let i = 0; i < 14 && d < duration / 1000; i++) {
-        s.noise(d, 0.016, { f: 3600, q: 5, gain: 0.4 });
+      for (let i = 0; i < 14 && d < secs; i++) {
+        o.tap(d, { pitch: 1.3, gain: 0.75 - i * 0.025, x: circle(d) });
         d += 0.022 + i * i * 0.0011;
       }
     }
     return end;
   },
 };
+
+// Pitch shift for liquids: a small vessel sounds higher.
+const objectPitch = (ctx) => Math.max(0.7, Math.min(1.5, ctx.object?.pitch ?? 1));
 
 const pour = {
   required: ["part", "pivot"],
@@ -408,12 +401,19 @@ const pour = {
       timeline(ctx, f, [[0, "scaleY(.3)"], [tUp + 100, "scaleY(.3)", ease.inOut], [tHold + 80, "scaleY(1)"], [end, "scaleY(1)"]]);
     }
     const s = ctx.sound;
-    s.noise(tUp / 1000, hold / 1000, { filter: "lowpass", f: 900, gain: 0.12, attack: 0.1 });
+    // At the spout, on the side it tips to. The glugs climb: a filling cup rings higher and higher.
+    const o = objSounds(ctx), x = angle < 0 ? -0.45 : 0.45, small = objectPitch(ctx);
+    o.rub(0, tUp / 1000, { x0: 0, x1: x, gain: 0.5 });
+    o.cue({ t: tUp / 1000, dur: hold / 1000, x0: x, x1: x });
+    s.noise(tUp / 1000, hold / 1000, { filter: "lowpass", f: 700 * small, f2: 1300 * small, gain: 0.12, attack: 0.1, pan: x });
     let seed = 3;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let t = tUp / 1000 + 0.05; t < tHold / 1000; t += 0.04 + rnd() * 0.05) {
-      s.noise(t, 0.03, { f: 500 + rnd() * 700, q: 8, gain: 0.18 });
+      const k = (t - tUp / 1000) / (hold / 1000);
+      s.noise(t, 0.03, { f: (420 + k * 700 + rnd() * 500) * small, q: 8, gain: 0.18, pan: x + (rnd() - 0.5) * 0.3 });
+      if (rnd() > 0.55) s.tone(t, (330 + k * 420 + rnd() * 90) * small, 0.05, { to: (520 + k * 620) * small, gain: 0.07, pan: x });
     }
+    o.tap(tHold / 1000 + 0.16, { gain: 0.7 }); // set down again
     return end;
   },
 };
@@ -423,12 +423,12 @@ const light = {
   partKeys: ["glow", "rays", "sequence", "press"],
   run(ctx, p) {
     const { flicker = false, blink = 0, hold = 700, tone = "ping" } = p;
-    const s = ctx.sound;
+    const s = ctx.sound, o = objSounds(ctx);
     let t0 = 0;
     for (const sw of list(p.press)) {
       // A switch or button that turns the light on.
       timeline(ctx, sw, [[0, "none", ease.in], [70, "translateY(1.2px)", ease.out], [200, "none"]]);
-      sfx.click(s, 0);
+      o.tap(0.03);
       t0 = 90;
     }
     // Light-on curve, shared by glow parts.
@@ -469,13 +469,14 @@ const light = {
       const off = last || p.fill ? allOff : a + 380;
       const r = rest(part);
       timeline(ctx, part, [[0, { opacity: r }], [a, { opacity: r }], [a + 60, { opacity: 1 }], [off, { opacity: 1 }], [off + 120, { opacity: r }]]);
-      if (tone !== "none") s.tone(a / 1000, 880 + i * 220, 0.08, { gain: 0.12 });
+      const x = seq.length > 1 ? (i / (seq.length - 1) - 0.5) * 0.9 : 0; // the beeps walk from left to right
+      if (tone !== "none") s.tone(a / 1000, (880 + i * 220) * (ctx.object?.tune ?? 1), 0.08, { gain: 0.12, pan: x });
       end = Math.max(end, off + 120);
     });
-    if (tone === "ping") sfx.chime(s, t0 / 1000 + 0.04, 2093, 0.5);
-    if (tone === "hum") s.tone(t0 / 1000, 120, hold / 1000 + 0.3, { gain: 0.06, attack: 0.05 });
+    if (tone === "ping") o.chime(t0 / 1000 + 0.04, 2093 * (ctx.object?.tune ?? 1), { gain: 0.5 });
+    if (tone === "hum") s.tone(t0 / 1000, 120 * (ctx.object?.tune ?? 1), hold / 1000 + 0.3, { gain: 0.06, attack: 0.05 });
     if (flicker) on.forEach(([t]) => s.noise(t / 1000, 0.012, { filter: "highpass", f: 3000, gain: 0.12 }));
-    if (!list(p.press).length && tone !== "none" && tone !== "beep") sfx.click(s, 0, 1.1, 0.6);
+    if (!list(p.press).length && tone !== "none" && tone !== "beep") o.tap(0, { pitch: 1.1, gain: 0.6 });
     return end;
   },
 };
@@ -491,23 +492,27 @@ const slide = {
     const pose = `translate(${dx}px, ${dy}px)${grow !== 1 ? ` scale(${grow})` : ""}`;
     if (grow !== 1) originAt(ctx, part, "50% 100%");
     timeline(ctx, part, [[0, "none", ease.out], [tOut, pose], [tBack, pose, back.easing], [end, "none"]]);
-    const s = ctx.sound;
+    // Heard along the way: out to where the part goes, and back.
+    const s = ctx.sound, o = objSounds(ctx), out = tOut / 1000, home = tBack / 1000;
+    const far = Math.max(-0.8, Math.min(0.8, dx / 9)), up = dy < 0 ? 1.7 : 1 / 1.3; // up sounds like rising
+    const travel = (gain, d = out) => { o.rub(0, d, { x1: far, x0: -far * 0.4, rise: up, gain }); o.rub(home, 0.22, { x0: far, x1: 0, rise: 1 / up, gain: gain * 0.8 }); };
     if (material === "drawer") {
-      s.noise(0, tOut / 1000, { filter: "lowpass", f: 500, f2: 900, gain: 0.12, attack: 0.05 });
-      s.tone(tOut / 1000, 150, 0.08, { gain: 0.25 });
-      s.noise(tBack / 1000, 0.2, { filter: "lowpass", f: 900, f2: 500, gain: 0.1, attack: 0.04 });
-      sfx.thud(s, tBack / 1000 + 0.2, 0.5);
+      travel(1.3);
+      o.tap(out, { x: far, pitch: 0.7 });
+      o.hit(home + 0.2, { gain: 0.6 });
     } else if (material === "whoosh") {
-      s.noise(0, tOut / 1000 + 0.05, { filter: "bandpass", f: 700, f2: 1800, q: 0.8, gain: 0.12, attack: 0.04 });
-      s.noise(tBack / 1000, 0.25, { filter: "bandpass", f: 1500, f2: 600, q: 0.8, gain: 0.08, attack: 0.04 });
+      travel(1.7, out + 0.05);
     } else if (material === "none") {
-      // silent: the part moves without a sound of its own
+      // Silent of its own, but a named sound can still follow the part.
+      o.cue({ t: 0, dur: out, x0: -far * 0.4, x1: far });
+      o.cue({ t: home, dur: 0.22, x0: far, x1: 0 });
     } else if (material === "zip") {
-      for (let i = 0; i < 14; i++) s.noise((i / 14) * (tOut / 1000), 0.008, { filter: "highpass", f: 3000, gain: 0.25 });
-      for (let i = 0; i < 14; i++) s.noise(tBack / 1000 + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3200, gain: 0.2 });
+      o.cue({ t: 0, dur: out, x0: -far * 0.4, x1: far });
+      for (let i = 0; i < 14; i++) s.noise((i / 14) * out, 0.008, { filter: "highpass", f: 2700 + i * 70, gain: 0.25, pan: far * (i / 7 - 1) });
+      for (let i = 0; i < 14; i++) s.noise(home + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3600 - i * 60, gain: 0.2, pan: far * (1 - i / 7) });
     } else {
-      sfx.click(s, 0);
-      sfx.click(s, tBack / 1000, 0.9);
+      o.tap(out * 0.8, { x: far });
+      o.tap(home + 0.06, { x: 0, pitch: 0.88 });
     }
     return end;
   },
@@ -533,11 +538,13 @@ const pop = {
       frames.push([t, "none"]);
     }
     const end = timeline(ctx, part, frames);
-    const s = ctx.sound;
+    const s = ctx.sound, o = objSounds(ctx);
     for (let i = 0; i < beats; i++) {
       const at = (i * (up + settle.duration + gap)) / 1000;
-      if (tone === "pop") s.tone(at, 520, 0.09, { to: 980, gain: 0.3 });
-      else if (tone === "beat") sfx.thud(s, at, i ? 0.6 : 0.8);
+      const tune = ctx.object?.tune ?? 1;
+      if (tone === "pop") { s.tone(at, 520 * tune, 0.09, { to: 980 * tune, gain: 0.26 }); o.tap(at + 0.02, { gain: 0.5 }); }
+      else if (tone === "beat") { o.cue({ hit: true, t: at, x: 0, gain: 1 }); s.tone(at, 95, 0.2, { to: 48, gain: i % 2 ? 0.45 : 0.62 }); s.noise(at, 0.06, { filter: "lowpass", f: 420, gain: 0.22 }); }
+      else o.cue({ hit: true, t: at, x: 0, gain: 1 });
     }
     return end;
   },
@@ -546,19 +553,36 @@ const pop = {
 export const verbs = { open, press, tear, ring, spin, pour, light, slide, pop };
 
 // Run every step; `delay` shifts a step's motion and sound together.
-export function runMotion(ctx, motion) {
+// `icon` tells what the object is made of (body, size, group, name); see bodies.js.
+export function runMotion(ctx, motion, icon) {
   let end = 0;
+  const object = objectOf(icon);
   for (const step of motion) {
     const d = step.delay ?? 0;
-    const c = d ? delayed(ctx, d) : ctx;
+    const c = { ...(d ? delayed(ctx, d) : ctx), object };
     if (step.sfx && presets[step.sfx]) {
-      // The object's own sound replaces the verb's default sound.
-      const e = verbs[step.verb].run({ ...c, sound: silent }, step);
-      presets[step.sfx](c.sound, (step.sfxAt ?? 0) / 1000, e / 1000); // sfxAt: land the sound on a moment in the motion
+      // The object's own sound replaces the verb's default sound, but follows its motion:
+      // the verb runs silently and leaves cues (what lands when, what moves where).
+      const cues = [];
+      const e = verbs[step.verb].run({ ...c, sound: silent, obj: objectSounds(silent, object, cues) }, step);
+      const t = (step.sfxAt ?? 0) / 1000; // sfxAt: land the sound on a moment in the motion
+      cues.sort((a, b) => a.t - b.t);
+      const s = placed(c.sound, step.sfx, object, cues, t, e / 1000);
+      // hits: where to land, unless the icon has set the moment itself.
+      presets[step.sfx](s, t, e / 1000, { object, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
+      if (LAYERED.has(step.sfx)) landing(objectSounds(c.sound, object), cues, e / 1000);
       end = Math.max(end, d + e);
-    } else end = Math.max(end, d + verbs[step.verb].run(c, step));
+    } else end = Math.max(end, d + verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step));
   }
   return end;
+}
+
+// The thing's own material under a named sound: a soft touch where it lands.
+function landing(o, cues, len) {
+  const hits = cues.filter((c) => c.hit).sort((a, b) => b.gain - a.gain).slice(0, 2);
+  const last = cues.filter((c) => c.dur).pop();
+  if (hits.length) for (const h of hits) o.tap(h.t, { x: h.x, pitch: 0.7, gain: 0.7 * h.gain });
+  else if (last) o.tap(Math.min(len, last.t + last.dur), { x: last.x1, pitch: 0.7, gain: 0.6 });
 }
 
 function delayed(ctx, d) {

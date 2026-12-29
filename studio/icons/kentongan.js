@@ -12,6 +12,7 @@ const bar = (x1, y1, x2, y2, w = 3.2) => {
 const STICK = [35.5, 21, 44, 29];
 export default {
   name: "kentongan", label: "Kentongan", group: "Indonesia", story: "Stick knocks tok-tok, the drum swings", color: C.base,
+  body: "wood", size: 1.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="drum">
     <path d="M24 4 L21 12 M24 4 L27 12" fill="none" stroke="${C.shade}" stroke-width="1.6" stroke-linecap="round"/>
