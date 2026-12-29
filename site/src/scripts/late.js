@@ -16,14 +16,24 @@ export const getter = ({ tiles, load, came, lost }, missing = new Set()) => asyn
 };
 
 // choose(t) puts an icon in place once it is there. True if it did; false if it could not load,
-// or if another one was chosen while this one was on its way.
+// or if another one was chosen while this one was on its way. stay(t): the choice goes back to t.
 export function chooser({ ready, put, stay }) {
-  let turn = 0;
+  let turn = 0, kept, placed = false; // kept: what to go back to; at first, the icon the page opens with
   return async (t) => {
     const mine = ++turn;
-    try { await ready(t); } catch { if (mine === turn) stay(); return false; }
+    kept ??= t;
+    try { await ready(t); } catch {
+      if (mine === turn) stay(kept);
+      if (mine !== turn || placed || kept === t) return false;
+      // Nothing is on the stage yet: the first icon was overtaken by this one.
+      try { await ready(kept); } catch { return false; }
+      if (mine === turn) { put(kept); placed = true; }
+      return false;
+    }
     if (mine !== turn) return false;
     put(t);
+    kept = t;
+    placed = true;
     return true;
   };
 }

@@ -34,6 +34,17 @@ test("another group that loads does not hide that one is still missing", async (
   const again = s.choose(s.tiles[0]); s.asked[2].ok(); await again;
   assert.equal(s.lost.at(-1), false);
 });
+test("the first icon still gets its place when the one that overtook it fails", async () => {
+  for (const firstComes of ["before", "after"]) {
+    const s = setup(), first = s.choose(s.tiles[0]), second = s.choose(s.tiles[2]);
+    const come = async () => { s.asked.filter((a) => a.group === "a").forEach((a) => a.ok()); assert.equal(await first, false); };
+    if (firstComes === "before") await come();
+    s.asked[1].no(new Error("offline"));
+    if (firstComes === "after") { await new Promise((r) => setTimeout(r)); await come(); }
+    assert.equal(await second, false);
+    assert.deepEqual(s.put, ["a1"], firstComes);
+  }
+});
 test("a group that failed is asked for again, one that came is not", async () => {
   let tries = 0;
   globalThis.fetchGroup = async () => { if (!tries++) throw new Error("offline"); return { default: ["cat"] }; };
