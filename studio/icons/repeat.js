@@ -30,12 +30,12 @@ const arrow = (pts, w, hw, hl) => {
   return [...L, [b[0] + n[0] * hw, b[1] + n[1] * hw], [b[0] + u[0] * hl, b[1] + u[1] * hl], [b[0] - n[0] * hw, b[1] - n[1] * hw], ...R.reverse()];
 };
 // A loop of two arrows: the top one runs right, the bottom one runs back left.
-const TOP = round(arrow([[7, 27.5], [7, 14], [31, 14]], 5.6, 6.2, 7.5), 2.6);
-const BOTTOM = round(arrow([[41, 20.5], [41, 34], [17, 34]], 5.6, 6.2, 7.5), 2.6);
+const TOP = round(arrow([[7.5, 27], [7.5, 14], [30.5, 14]], 6.8, 7, 8), 2.8);
+const BOTTOM = round(arrow([[40.5, 21], [40.5, 34], [17.5, 34]], 6.8, 7, 8), 2.8);
 export default {
-  name: "repeat", label: "Repeat", group: "Media controls", story: "Loop arrows go round once, back to the start", color: C.base,
+  name: "repeat", label: "Repeat", group: "Media controls", story: "Loop arrows circle once around", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-  <g data-part="loop">${solid(TOP, C, 1.4)}${solid(BOTTOM, C, 1.4)}${gloss(12, 12.2, 9)}</g>
+  <g data-part="loop">${solid(TOP, C, 1.4)}${solid(BOTTOM, C, 1.4)}${gloss(12, 11.6, 9)}</g>
 </svg>`,
   glyph: `
   <g data-part="loop"><path d="${TOP}"/><path d="${BOTTOM}"/></g>`,

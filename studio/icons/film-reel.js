@@ -2,14 +2,14 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#6B7CFF", shade: "#4A59D9", light: "#E2E6FF", film: "#FFB020", filmShade: "#D98E00" };
 const disc = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy} Z`;
 const f = (n) => +n.toFixed(2);
-// A projector reel with five round windows; the film runs off its bottom edge to the right.
+// A projector reel with three big round windows; the film runs off its bottom edge to the right.
 const CX = 22, CY = 21, R = 17;
 const REEL = disc(CX, CY, R);
-const HOLES = [0, 1, 2, 3, 4].map((i) => {
-  const a = (-90 + i * 72) * (Math.PI / 180);
-  return [f(CX + 9.6 * Math.cos(a)), f(CY + 9.6 * Math.sin(a))];
+const HOLES = [0, 1, 2].map((i) => {
+  const a = (-90 + i * 120) * (Math.PI / 180);
+  return [f(CX + 9.5 * Math.cos(a)), f(CY + 9.5 * Math.sin(a))];
 });
-const HOLE_R = 3.7;
+const HOLE_R = 4.5;
 const FILM = "M20 31.5 H42 A2 2 0 0 1 44 33.5 V35.5 A2 2 0 0 1 42 37.5 H20 Z";
 export default {
   name: "film-reel", label: "Film reel", group: "Media controls", story: "Reel spins and the film pulls out", color: C.base,
@@ -25,12 +25,12 @@ export default {
   <g data-part="film"><path d="${FILM}"/></g>
   <g data-part="reel"><path class="gap" d="${REEL}"/><path d="${REEL}"/>
     ${HOLES.map(([x, y]) => `<circle class="ko" cx="${x}" cy="${y}" r="${HOLE_R}"/>`).join("")}
-    <circle class="ko" cx="${CX}" cy="${CY}" r="1.8"/></g>`,
+    <circle class="ko dt" cx="${CX}" cy="${CY}" r="1.8"/></g>`,
   line: `
   <g data-part="film"><path class="s ac" d="${FILM}"/></g>
   <g data-part="reel"><path class="s" d="${REEL}"/>
     ${HOLES.map(([x, y]) => `<circle class="s lt" cx="${x}" cy="${y}" r="${HOLE_R}"/>`).join("")}
-    <circle class="dot" cx="${CX}" cy="${CY}" r="1.5"/></g>`,
+    <circle class="dot dt" cx="${CX}" cy="${CY}" r="1.5"/></g>`,
   parts: { film: null, reel: null },
   motion: [
     { verb: "spin", part: "reel", pivot: [CX, CY], turns: 1, dir: -1, duration: 900, sound: "whirr" },

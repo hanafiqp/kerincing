@@ -13,7 +13,7 @@ const round = (pts, r) => pts.map((p, i) => {
 const disc = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy} Z`;
 // Camcorder: a rounded body with a red record lamp, and a lens hood flaring to the right.
 const BODY = "M9 11 H26 A5 5 0 0 1 31 16 V32 A5 5 0 0 1 26 37 H9 A5 5 0 0 1 4 32 V16 A5 5 0 0 1 9 11 Z";
-const HOOD = round([[34, 20.5], [44, 13.5], [44, 34.5], [34, 27.5]], 2.6);
+const HOOD = round([[34, 19.5], [44, 12], [44, 36], [34, 28.5]], 2.8);
 const LAMP = disc(10.5, 17.5, 3);
 export default {
   name: "video-camera", label: "Video camera", group: "Media controls", story: "Record lamp blinks, lens hood zooms", color: C.base,

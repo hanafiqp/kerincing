@@ -14,7 +14,7 @@ const round = (pts, r) => pts.map((p, i) => {
 const TRI = round([[5, 8], [30.5, 24], [5, 40]], 3.4);
 const BAR = "M36.5 8 H38.5 A3.5 3.5 0 0 1 42 11.5 V36.5 A3.5 3.5 0 0 1 38.5 40 H36.5 A3.5 3.5 0 0 1 33 36.5 V11.5 A3.5 3.5 0 0 1 36.5 8 Z";
 export default {
-  name: "skip-forward", label: "Skip forward", group: "Media controls", story: "Triangle dashes into the end bar and knocks it", color: C.base,
+  name: "skip-forward", label: "Skip forward", group: "Media controls", story: "Triangle dashes into the end bar", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="tri">${solid(TRI, C, 1.6)}${gloss(8, 13.5, 5)}</g>
   <g data-part="bar">${solid(BAR, C, 1.6)}</g>

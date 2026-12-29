@@ -2,10 +2,10 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#22C55E", shade: "#15A04A", light: "#DCFCE7" };
 // Classic handset: a chunky C (earpiece cup, curved grip, mouthpiece cup) drawn upright,
 // then turned 45° so the earpiece sits upper left and the cups open to the upper right.
-const K = 0.9, A = -Math.PI / 4;
+const K = 0.97, A = -Math.PI / 4;
 const R = (x, y) => {
   const dx = (x - 23.5) * K, dy = (y - 24) * K;
-  return `${(22.5 + dx * Math.cos(A) - dy * Math.sin(A)).toFixed(2)} ${(25.5 + dx * Math.sin(A) + dy * Math.cos(A)).toFixed(2)}`;
+  return `${(22.5 + dx * Math.cos(A) - dy * Math.sin(A)).toFixed(2)} ${(25 + dx * Math.sin(A) + dy * Math.cos(A)).toFixed(2)}`;
 };
 const r4 = (4 * K).toFixed(2);
 const HANDSET = `M${R(20, 6)} L${R(31, 6)} A${r4} ${r4} 0 0 1 ${R(35, 10)} L${R(35, 12)} A${r4} ${r4} 0 0 1 ${R(31, 16)} L${R(24.5, 16)}
@@ -13,7 +13,7 @@ const HANDSET = `M${R(20, 6)} L${R(31, 6)} A${r4} ${r4} 0 0 1 ${R(35, 10)} L${R(
   A${r4} ${r4} 0 0 1 ${R(35, 36)} L${R(35, 38)} A${r4} ${r4} 0 0 1 ${R(31, 42)} L${R(20, 42)}
   C${R(15, 42)} ${R(12, 37)} ${R(12, 30)} L${R(12, 18)} C${R(12, 11)} ${R(15, 6)} ${R(20, 6)} Z`;
 // Two call waves beyond the cup tips, centred on the handset's opening.
-const W = [26, 21.5];
+const W = [25.5, 22.5];
 const P = (r, a) => `${(W[0] + r * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(W[1] + r * Math.sin((a * Math.PI) / 180)).toFixed(2)}`;
 const arc = (kind, r, part) => {
   const tag = ` data-part="${part}" opacity="0"`;
@@ -21,7 +21,7 @@ const arc = (kind, r, part) => {
   const paint = kind === "svg" ? ` fill="none" stroke="${C.shade}" stroke-width="2.6" stroke-linecap="round"` : "";
   return `<path${tag} d="M${P(r, -78)} A${r} ${r} 0 0 1 ${P(r, -12)}"${paint}/>`;
 };
-const waves = (kind) => arc(kind, 12.5, "w1") + arc(kind, 18, "w2");
+const waves = (kind) => arc(kind, 11.5, "w1") + arc(kind, 16.5, "w2");
 export default {
   name: "phone-call", label: "Phone call", group: "Communication", story: "Handset rattles, call waves ring out", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,7 @@ export default {
   <g data-part="handset"><path class="s" d="${HANDSET}"/></g>`,
   parts: { w1: null, w2: null, handset: null },
   motion: [
-    { verb: "ring", sfx: "phone-ring", part: "handset", pivot: [22.5, 25.5], style: "rattle", amp: 7, tone: "phone" },
+    { verb: "ring", sfx: "phone-ring", part: "handset", pivot: [22.5, 25], style: "rattle", amp: 7, tone: "phone" },
     { verb: "light", sfx: "none", sequence: ["w1", "w2"], fill: true, hold: 420, tone: "none" },
   ],
 };

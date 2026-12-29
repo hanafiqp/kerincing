@@ -6,7 +6,7 @@ const pill = (x, y, w, h = 5) => `M${x + h / 2} ${y} H${x + w - h / 2} A${h / 2}
 const LINE1 = pill(9, 23.5, 30);
 const LINE2 = pill(14, 31.5, 20);
 export default {
-  name: "subtitles", label: "Subtitles", group: "Media controls", story: "Caption lines pop up, one after the other", color: C.base,
+  name: "subtitles", label: "Subtitles", group: "Media controls", story: "Captions pop up, line by line", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(FRAME, C, 1.6)}${gloss(10, 10.4, 12)}
   <path data-part="line1" d="${LINE1}" fill="${C.light}"/>

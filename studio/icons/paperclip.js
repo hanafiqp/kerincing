@@ -43,7 +43,7 @@ export default {
     <rect class="hl" x="8.3" y="19" width="1.6" height="7" rx=".8" fill="#fff" opacity=".5"/></g>
 </svg>`,
   glyph: `
-  <path d="${PAGE}" class="t2"/><path class="ko" d="M14 24 H40 V41 H14 Z"/>
+  <!-- One color: the sheet is left out so the clip's loops stay readable. -->
   <g data-part="clip"><path class="gap" d="${CLIP}"/><path d="${CLIP}"/></g>`,
   line: `
   <path class="s lt" d="${PAGE}"/>
