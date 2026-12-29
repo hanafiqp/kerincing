@@ -52,6 +52,14 @@ test("the usage lines are valid JavaScript for every icon", async () => {
   const { usage } = await import("../src/catalog.js");
   const { check } = await import("./syntax.js");
   for (const name of ["package", "user-check", "bell"]) check(usage(name, "react").split("\n")[0]);
+  // The plain example uses the page's own document, so an icon may not take that name.
+  assert.doesNotMatch(usage("document"), /import document /);
+  for (const { name } of JSON.parse(readFileSync(new URL("../icons.json", import.meta.url)))) assert.match(usage(name), /^import [A-Za-z]\w* from /, name);
+});
+
+test("another name of an icon finds it first", async () => {
+  const { search } = await import("../src/catalog.js");
+  assert.equal(search("pin-off")[0].name, "unpin"); assert.equal(search("radio-on")[0].name, "record-circle");
 });
 
 test("--for adds a component for the framework", () => {
@@ -69,6 +77,16 @@ test("every component passes sound and motion on", () => {
 test("an unknown icon fails and writes nothing", () => {
   assert.throws(() => run("add", "bel", "--dir", "none"), /no icon named "bel"/);
   assert.ok(!readdirSync(dir).includes("none"));
+});
+
+test("everyday names find their icon", async () => {
+  const { find, search } = await import("../src/catalog.js");
+  for (const [typed, name] of Object.entries({ plus: "plus", minus: "minus", x: "x", check: "check", add: "plus", close: "x", delete: "trash-can", remove: "trash-can", trash: "trash-can", settings: "settings-gear", menu: "menu-burger", edit: "pencil-edit", copy: "copy-pages", mail: "envelope", lock: "padlock", loading: "loader-spinner" })) {
+    assert.equal(find(typed)?.name, name, typed);
+    assert.equal(search(typed)[0].name, name, `searching ${typed}`);
+  }
+  assert.match(run("add", "trash", "--dir", "other"), /Added trash-can/);
+  assert.ok(readdirSync(join(dir, "other/icons")).includes("trash-can.js"));
 });
 
 test("search and list", () => {
@@ -89,4 +107,8 @@ test("the MCP server answers", async () => {
   assert.match((await call("get_icon", { name: "bell", source: true })).content[0].text, /export default/);
   assert.equal((await call("get_icon", { name: "nope" })).isError, true);
   await client.close();
+});
+test("names from other icon sets find our icon", async () => {
+  const { find } = await import("../src/catalog.js");
+  for (const [asked, name] of Object.entries({ "circle-plus": "plus-circle", "house-plus": "home-plus", "square-arrow-up": "arrow-up-square", "funnel-x": "filter-x", "image-up": "image-arrow-up", "file-cog": "file-settings", "cart-plus": "cart-add", "rotate-cw": "rotate-right" })) assert.equal(find(asked)?.name, name, asked);
 });

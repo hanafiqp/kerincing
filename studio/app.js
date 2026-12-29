@@ -1,6 +1,7 @@
 import { trigger, reducedMotion, stopAllSounds } from "./player.js";
 import { STYLES, prepare, applyVariant } from "./variants.js";
 import { PACKS, setPack } from "./audio.js";
+import { wordsOf, matches } from "./aliases.js";
 const $ = (id) => document.getElementById(id);
 // One request for every icon when `kerincing serve` bundles them; one module per icon otherwise.
 let iconSource = "bundle";
@@ -102,7 +103,7 @@ $("magnify").checked = state.magnify;
 $("magnify").onchange = (e) => { state.magnify = e.target.checked; if (!state.magnify) clearMag(); save(); };
 
 // ---- groups and tiles ----
-const ORDER = ["Interface", "Users", "Folders", "File actions", "Mail", "Messages", "Alerts & status", "Cloud & servers", "Databases", "Code & git", "Build & deploy", "Browser & web", "Layout", "Form controls", "Cursors & actions", "Chevrons & corners", "Text format", "Access", "Charts", "AI & hardware", "Room", "Front desk", "Housekeeping", "Payments", "Food & drink", "Spa & wellness", "Travel", "Transport", "Weather & nature", "Office & tech", "Leisure", "Celebration", "Arrows & navigation", "Editing & text", "Media controls", "Files & documents", "Communication", "Devices", "Security", "Time", "Maps & places", "Buildings", "Vehicles", "Airport", "Hotel room", "Concierge", "Restaurant & bar", "Food", "Fruits & vegetables", "Kitchen", "Drinks", "Shopping", "Health", "Sports", "Games & toys", "Music", "Animals", "Pets & farm", "Garden", "Home & furniture", "Tools", "Clothing", "Beauty", "Education", "Science & space", "Energy & eco", "Business", "Reactions", "Holidays", "Indonesia", "Weather 2", "Outdoors", "Entertainment", "Family & baby", "Status & controls", "Smart home", "Finance", "Wellness", "Travel 2", "Cleaning"];
+const ORDER = ["Basics", "Basic arrows", "Basic shapes", "Basic circles", "Basic squares", "Basic numbers", "Basic badges", "Basic documents", "Basic places & time", "Basic shopping", "Basic devices", "Basic tools", "Basic messages", "Interface", "Users", "Folders", "File actions", "Mail", "Messages", "Alerts & status", "Cloud & servers", "Databases", "Code & git", "Build & deploy", "Browser & web", "Layout", "Form controls", "Cursors & actions", "Chevrons & corners", "Text format", "Access", "Charts", "AI & hardware", "Room", "Front desk", "Housekeeping", "Payments", "Food & drink", "Spa & wellness", "Travel", "Transport", "Weather & nature", "Office & tech", "Leisure", "Celebration", "Arrows & navigation", "Editing & text", "Media controls", "Files & documents", "Communication", "Devices", "Security", "Time", "Maps & places", "Buildings", "Vehicles", "Airport", "Hotel room", "Concierge", "Restaurant & bar", "Food", "Fruits & vegetables", "Kitchen", "Drinks", "Shopping", "Health", "Sports", "Games & toys", "Music", "Animals", "Pets & farm", "Garden", "Home & furniture", "Tools", "Clothing", "Beauty", "Education", "Science & space", "Energy & eco", "Business", "Reactions", "Holidays", "Indonesia", "Weather 2", "Outdoors", "Entertainment", "Family & baby", "Status & controls", "Smart home", "Finance", "Wellness", "Travel 2", "Cleaning"];
 const groups = [...new Set(icons.map((i) => i.group ?? "Other"))]
   .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 const gridFor = {};
@@ -136,7 +137,7 @@ function applyFilter() {
   for (const b of document.querySelectorAll("#stage .tile")) {
     const i = iconOf.get(b.querySelector("svg"));
     b.hidden = !((state.group === "All" || (i.group ?? "Other") === state.group) &&
-      (!state.q || `${i.label} ${i.name} ${i.story}`.toLowerCase().includes(state.q)));
+      matches(wordsOf(i), state.q));
   }
   for (const sec of document.querySelectorAll("#stage .group")) sec.hidden = !sec.querySelector(".tile:not([hidden])");
   for (const c of $("groups").children) c.setAttribute("aria-pressed", String(c.dataset.g === state.group));

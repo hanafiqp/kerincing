@@ -46,12 +46,12 @@ export async function serve() {
     }
     const parts = [
       `${icon.label} (${icon.group}): ${icon.story}`,
-      `Add it. This copies the icon and its runtime into ./kerincing; use --dir to change the folder:\nnpx kerincing@${version} add ${name}`,
-      `Use it (browser JavaScript, no framework needed):\n${usage(name)}`,
-      `React, Vue or Svelte: add --for react, --for vue or --for svelte to that command, and use the component it writes. For example:\n${usage(name, "react")}`,
+      `Add it. This copies the icon and its runtime into ./kerincing; use --dir to change the folder:\nnpx kerincing@${version} add ${icon.name}`,
+      `Use it (browser JavaScript, no framework needed):\n${usage(icon.name)}`,
+      `React, Vue or Svelte: add --for react, --for vue or --for svelte to that command, and use the component it writes. For example:\n${usage(icon.name, "react")}`,
       `Styles: ${STYLES.join(", ")}. Other options: size (px), color (CSS color), sound and motion (true or false; with both off it is a still picture).`,
     ];
-    if (source) parts.push(`Source of icons/${name}.js:\n${readStudio(`icons/${name}.js`)}`);
+    if (source) parts.push(`Source of icons/${icon.name}.js:\n${readStudio(`icons/${icon.name}.js`)}`);
     return text(parts.join("\n\n"));
   });
 

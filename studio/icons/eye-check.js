@@ -1,0 +1,63 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "eye-check", label: "Eye check", group: "Basic tools", story: "Eye blinks, check lands", color: "#0EA5E9", accent: "#2FC274",
+  body: "creature", size: 0.5,
+  glass: { front: ["mark"], back: ["base"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="base">
+    <g data-part="eye">
+    <path class="sh" d="M5.2 22.4 C10.8 14.6 17 11 24 11 C31 11 37.2 14.6 42.8 22.4 A2.8 2.8 0 0 1 42.8 25.6 C37.2 33.4 31 37 24 37 C17 37 10.8 33.4 5.2 25.6 A2.8 2.8 0 0 1 5.2 22.4 Z" fill="#0B7FB5" transform="translate(0 1.6)"/>
+    <path d="M5.2 22.4 C10.8 14.6 17 11 24 11 C31 11 37.2 14.6 42.8 22.4 A2.8 2.8 0 0 1 42.8 25.6 C37.2 33.4 31 37 24 37 C17 37 10.8 33.4 5.2 25.6 A2.8 2.8 0 0 1 5.2 22.4 Z" fill="#0EA5E9"/>
+    <path d="M8.6 24 C13.4 17.2 18.4 14.2 24 14.2 C29.6 14.2 34.6 17.2 39.4 24 C34.6 30.8 29.6 33.8 24 33.8 C18.4 33.8 13.4 30.8 8.6 24 Z" fill="#E0F4FF"/>
+    <g data-part="iris">
+    <path d="M17.5 24 A6.5 6.5 0 1 0 30.5 24 A6.5 6.5 0 1 0 17.5 24 Z" fill="#0EA5E9"/>
+    <path d="M21 24 A3 3 0 1 0 27 24 A3 3 0 1 0 21 24 Z" fill="#0B3A5C"/>
+    <circle cx="21.8" cy="21.6" r="1.4" fill="#fff" opacity=".8"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="sh" d="M27.3 33.6 A8.7 8.7 0 1 0 44.7 33.6 A8.7 8.7 0 1 0 27.3 33.6 Z" fill="#279562" transform="translate(0 1.1)"/>
+    <path d="M27.3 33.6 A8.7 8.7 0 1 0 44.7 33.6 A8.7 8.7 0 1 0 27.3 33.6 Z" fill="#2FC274"/>
+    <path d="M31.07 34.93 A1.45 1.45 0 0 1 33.13 32.87 L35.73 35.47 A1.45 1.45 0 0 1 33.67 37.53 Z" fill="#fff"/>
+    <path d="M35.77 37.48 A1.45 1.45 0 0 1 33.63 35.52 L38.83 29.82 A1.45 1.45 0 0 1 40.97 31.78 Z" fill="#fff"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="base">
+    <g data-part="eye">
+    <path d="M5.2 22.4 C10.8 14.6 17 11 24 11 C31 11 37.2 14.6 42.8 22.4 A2.8 2.8 0 0 1 42.8 25.6 C37.2 33.4 31 37 24 37 C17 37 10.8 33.4 5.2 25.6 A2.8 2.8 0 0 1 5.2 22.4 Z"/>
+    <path class="ko" d="M8.6 24 C13.4 17.2 18.4 14.2 24 14.2 C29.6 14.2 34.6 17.2 39.4 24 C34.6 30.8 29.6 33.8 24 33.8 C18.4 33.8 13.4 30.8 8.6 24 Z"/>
+    <g data-part="iris">
+    <path d="M17.5 24 A6.5 6.5 0 1 0 30.5 24 A6.5 6.5 0 1 0 17.5 24 Z"/>
+    <circle class="ko" cx="24" cy="24" r="2.6"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="gap" d="M27.3 33.6 A8.7 8.7 0 1 0 44.7 33.6 A8.7 8.7 0 1 0 27.3 33.6 Z"/>
+    <path d="M27.3 33.6 A8.7 8.7 0 1 0 44.7 33.6 A8.7 8.7 0 1 0 27.3 33.6 Z"/>
+    <path class="ko" d="M31.07 34.93 A1.45 1.45 0 0 1 33.13 32.87 L35.73 35.47 A1.45 1.45 0 0 1 33.67 37.53 Z"/>
+    <path class="ko" d="M35.77 37.48 A1.45 1.45 0 0 1 33.63 35.52 L38.83 29.82 A1.45 1.45 0 0 1 40.97 31.78 Z"/>
+    </g>`,
+  line: `
+    <g data-part="base">
+    <g data-part="eye">
+    <path class="s" d="M5.2 22.4 C10.8 14.6 17 11 24 11 C31 11 37.2 14.6 42.8 22.4 A2.8 2.8 0 0 1 42.8 25.6 C37.2 33.4 31 37 24 37 C17 37 10.8 33.4 5.2 25.6 A2.8 2.8 0 0 1 5.2 22.4 Z"/>
+    <path class="s lt" d="M8.6 24 C13.4 17.2 18.4 14.2 24 14.2 C29.6 14.2 34.6 17.2 39.4 24 C34.6 30.8 29.6 33.8 24 33.8 C18.4 33.8 13.4 30.8 8.6 24 Z"/>
+    <g data-part="iris">
+    <path class="s" d="M17.5 24 A6.5 6.5 0 1 0 30.5 24 A6.5 6.5 0 1 0 17.5 24 Z"/>
+    <circle class="dot" cx="24" cy="24" r="2.4"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <circle class="s ac" cx="36" cy="33.6" r="8.7"/>
+    <path d="M32.1 33.9 L34.7 36.5 L39.9 30.8"/>
+    </g>`,
+  parts: { base: null, eye: "base", iris: "eye", mark: null },
+  motion: [
+    { verb: "open", part: "eye", hinge: [24, 24], mode: "fold", fold: 0.2, hold: 30, material: "soft" },
+    { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
+  ],
+};

@@ -1,0 +1,61 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "sort-descending", label: "Sort descending", group: "Basic arrows", story: "Lines line up from long to short", color: "#FF8A3D", accent: "#5B6CFF",
+  body: "ui", size: 0.8,
+  glass: { front: ["arrow"], back: ["row1", "row2", "row3"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="row1">
+    <path class="sh" d="M25.8 5.6 H41.4 A3.2 3.2 0 0 1 44.6 8.8 V10.4 A3.2 3.2 0 0 1 41.4 13.6 H25.8 A3.2 3.2 0 0 1 22.6 10.4 V8.8 A3.2 3.2 0 0 1 25.8 5.6 Z" fill="#4855c9" transform="translate(0 1.6)"/>
+    <path d="M25.8 5.6 H41.4 A3.2 3.2 0 0 1 44.6 8.8 V10.4 A3.2 3.2 0 0 1 41.4 13.6 H25.8 A3.2 3.2 0 0 1 22.6 10.4 V8.8 A3.2 3.2 0 0 1 25.8 5.6 Z" fill="#5B6CFF"/>
+    </g>
+    <g data-part="row2">
+    <path class="sh" d="M25.8 20 H35.4 A3.2 3.2 0 0 1 38.6 23.2 V24.8 A3.2 3.2 0 0 1 35.4 28 H25.8 A3.2 3.2 0 0 1 22.6 24.8 V23.2 A3.2 3.2 0 0 1 25.8 20 Z" fill="#4855c9" transform="translate(0 1.6)"/>
+    <path d="M25.8 20 H35.4 A3.2 3.2 0 0 1 38.6 23.2 V24.8 A3.2 3.2 0 0 1 35.4 28 H25.8 A3.2 3.2 0 0 1 22.6 24.8 V23.2 A3.2 3.2 0 0 1 25.8 20 Z" fill="#5B6CFF"/>
+    </g>
+    <g data-part="row3">
+    <path class="sh" d="M25.8 34.4 H29.4 A3.2 3.2 0 0 1 32.6 37.6 V39.2 A3.2 3.2 0 0 1 29.4 42.4 H25.8 A3.2 3.2 0 0 1 22.6 39.2 V37.6 A3.2 3.2 0 0 1 25.8 34.4 Z" fill="#4855c9" transform="translate(0 1.6)"/>
+    <path d="M25.8 34.4 H29.4 A3.2 3.2 0 0 1 32.6 37.6 V39.2 A3.2 3.2 0 0 1 29.4 42.4 H25.8 A3.2 3.2 0 0 1 22.6 39.2 V37.6 A3.2 3.2 0 0 1 25.8 34.4 Z" fill="#5B6CFF"/>
+    </g>
+    <g data-part="arrow">
+    <path class="sh" d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z" fill="#c16b3a" transform="translate(0 1.6)"/>
+    <path d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z" fill="#FF8A3D"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="row1">
+    <path class="gap" d="M25.8 5.6 H41.4 A3.2 3.2 0 0 1 44.6 8.8 V10.4 A3.2 3.2 0 0 1 41.4 13.6 H25.8 A3.2 3.2 0 0 1 22.6 10.4 V8.8 A3.2 3.2 0 0 1 25.8 5.6 Z"/>
+    <path d="M25.8 5.6 H41.4 A3.2 3.2 0 0 1 44.6 8.8 V10.4 A3.2 3.2 0 0 1 41.4 13.6 H25.8 A3.2 3.2 0 0 1 22.6 10.4 V8.8 A3.2 3.2 0 0 1 25.8 5.6 Z"/>
+    </g>
+    <g data-part="row2">
+    <path class="gap" d="M25.8 20 H35.4 A3.2 3.2 0 0 1 38.6 23.2 V24.8 A3.2 3.2 0 0 1 35.4 28 H25.8 A3.2 3.2 0 0 1 22.6 24.8 V23.2 A3.2 3.2 0 0 1 25.8 20 Z"/>
+    <path d="M25.8 20 H35.4 A3.2 3.2 0 0 1 38.6 23.2 V24.8 A3.2 3.2 0 0 1 35.4 28 H25.8 A3.2 3.2 0 0 1 22.6 24.8 V23.2 A3.2 3.2 0 0 1 25.8 20 Z"/>
+    </g>
+    <g data-part="row3">
+    <path class="gap" d="M25.8 34.4 H29.4 A3.2 3.2 0 0 1 32.6 37.6 V39.2 A3.2 3.2 0 0 1 29.4 42.4 H25.8 A3.2 3.2 0 0 1 22.6 39.2 V37.6 A3.2 3.2 0 0 1 25.8 34.4 Z"/>
+    <path d="M25.8 34.4 H29.4 A3.2 3.2 0 0 1 32.6 37.6 V39.2 A3.2 3.2 0 0 1 29.4 42.4 H25.8 A3.2 3.2 0 0 1 22.6 39.2 V37.6 A3.2 3.2 0 0 1 25.8 34.4 Z"/>
+    </g>
+    <g data-part="arrow">
+    <path class="gap" d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z"/>
+    <path d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z"/>
+    </g>`,
+  line: `
+    <g data-part="row1">
+    <path class="s ac" d="M25.8 5.6 H41.4 A3.2 3.2 0 0 1 44.6 8.8 V10.4 A3.2 3.2 0 0 1 41.4 13.6 H25.8 A3.2 3.2 0 0 1 22.6 10.4 V8.8 A3.2 3.2 0 0 1 25.8 5.6 Z"/>
+    </g>
+    <g data-part="row2">
+    <path class="s ac" d="M25.8 20 H35.4 A3.2 3.2 0 0 1 38.6 23.2 V24.8 A3.2 3.2 0 0 1 35.4 28 H25.8 A3.2 3.2 0 0 1 22.6 24.8 V23.2 A3.2 3.2 0 0 1 25.8 20 Z"/>
+    </g>
+    <g data-part="row3">
+    <path class="s ac" d="M25.8 34.4 H29.4 A3.2 3.2 0 0 1 32.6 37.6 V39.2 A3.2 3.2 0 0 1 29.4 42.4 H25.8 A3.2 3.2 0 0 1 22.6 39.2 V37.6 A3.2 3.2 0 0 1 25.8 34.4 Z"/>
+    </g>
+    <g data-part="arrow">
+    <path class="s" d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z"/>
+    </g>`,
+  parts: { row1: null, row2: null, row3: null, arrow: null },
+  motion: [
+    { verb: "slide", part: "arrow", by: [0, 3], hold: 120, material: "whoosh" },
+    { verb: "slide", part: "row1", by: [2.6, 0], hold: 30, delay: 80, sfx: "typing" },
+    { verb: "slide", part: "row2", by: [2.6, 0], hold: 30, delay: 160, sfx: "none" },
+    { verb: "slide", part: "row3", by: [2.6, 0], hold: 30, delay: 240, sfx: "none" },
+  ],
+};

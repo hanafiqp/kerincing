@@ -17,7 +17,8 @@ export function add(names, dir, { force = false, framework } = {}) {
     }).join("\n"));
   }
   const result = { written: [], unchanged: [], kept: [] };
-  const files = [...RUNTIME, ...new Set(names.map((n) => `icons/${n}.js`))].map((file) => [file, readStudio(file)]);
+  // find() also takes other names: "trash" is copied as trash-can.
+  const files = [...RUNTIME, ...new Set(names.map((n) => `icons/${find(n).name}.js`))].map((file) => [file, readStudio(file)]);
   if (wrapper) files.push([wrapper.file, wrapper.source]);
   for (const [file, source] of files) {
     const path = join(dir, file);

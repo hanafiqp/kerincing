@@ -60,6 +60,7 @@ export const STYLE_CSS = `
   svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
   svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
   svg[data-layer=line][data-variant=fun] .k-v .ac { fill: var(--c2, var(--c)); }
+  svg[data-layer=line][data-variant=fun] .k-v .a2 { fill: var(--c3, var(--c)); }
   svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
   /* Liquid lines (pour streams, drips) in fun take the accent color, so milk or soup does not pour navy. */
   svg[data-layer=line][data-variant=fun] .k-v .liq, svg[data-layer=line][data-variant=fun] .k-v .liq * { stroke: var(--c2, var(--c)); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1) * 1.25); }
@@ -214,6 +215,8 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   svg.style.setProperty("--c", color ?? icon.color);
   // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
   svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
+  // An icon with a badge has two accents: the badge has the first, the thing under it keeps its own.
+  svg.style.setProperty("--c3", color ?? icon.accent2 ?? icon.color);
   // Glow color for fun lit parts: warm yellow unless the icon says otherwise (a blue drop, a white puff).
   if (icon.glowColor) svg.style.setProperty("--k-glow", icon.glowColor);
   else svg.style.removeProperty("--k-glow");
