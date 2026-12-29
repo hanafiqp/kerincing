@@ -40,5 +40,5 @@ export default {
     ${KEPT.map((d) => { const [x, y] = at(d); return `<circle class="s lt" cx="${x}" cy="${y}" r="3.2"/>`; }).join("")}</g>
   <rect class="s" x="9" y="39" width="30" height="5" rx="2.5"/>`,
   parts: { wheel: null },
-  motion: [{ verb: "spin", part: "wheel", pivot: [24, 20], turns: 1, duration: 1800, sound: "none" }],
+  motion: [{ verb: "spin", part: "wheel", pivot: [24, 20], turns: 1, duration: 1800, sound: "none", sfx: "music" }],
 };

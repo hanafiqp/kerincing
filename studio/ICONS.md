@@ -113,7 +113,7 @@ If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"]
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
 `sfxAt: <ms>` starts it later in the step, so it lands on the moment (blades shut, links clink back).
 Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
-`strum` `jingle` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; instruments `brass` `reed` `flute` `bow` `crash` `shaker`; `rattle` (dice, seeds) `motor` (drill, mixer); nature `thunder` `rain` `wind` `rustle` `fire` `water`
+`strum` `jingle` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; on-screen answers `add` `remove` `deny` `alert` `query` `sent` `drop`; instruments `brass` `reed` `flute` `bow` `crash` `shaker`; `rattle` (dice, seeds) `motor` (drill, mixer); nature `thunder` `rain` `wind` `rustle` `fire` `water`
 `bubble` `sizzle` `steam` `ice`; mechanical `click` `snip`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `bleat` (goat) `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 `sfx: "none"` makes a step silent (a second flap, a quiet part). Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
 

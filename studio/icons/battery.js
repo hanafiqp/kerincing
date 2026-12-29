@@ -20,5 +20,5 @@ export default {
   <path class="s" d="${BODY}"/><rect class="s lt" ${WELL}/>
   ${cells(' class="s"')}`,
   parts: { cell1: null, cell2: null, cell3: null },
-  motion: [{ verb: "light", sequence: ["cell1", "cell2", "cell3"], fill: true, hold: 650, tone: "none" }],
+  motion: [{ verb: "light", sequence: ["cell1", "cell2", "cell3"], fill: true, hold: 650, tone: "none", sfx: "boot" }],
 };

@@ -155,7 +155,7 @@ const PASSING = new Set(["engine", "train", "jet", "siren", "horn", "ship-horn",
 // Made of many small things: spread around the listener.
 const AROUND = { rain: 0.9, cheer: 0.9, sparkle: 0.7, wind: 0.5, fire: 0.45, ice: 0.4, bubble: 0.35, water: 0.35, sizzle: 0.3, thunder: 0.3, typing: 0.35 };
 // Shift the pitch by whole musical steps, so tunes stay tunes.
-const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "reed", "flute", "bow"]);
+const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "reed", "flute", "bow", "add", "remove", "query", "alert"]);
 const STEPS = [-5, -3, 0, 2, 4, 7].map((n) => 2 ** (n / 12));
 
 // Wraps a sound output so a preset plays with this object's character, along its motion.

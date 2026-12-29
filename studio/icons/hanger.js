@@ -28,5 +28,5 @@ export default {
     <path d="${HOOK_L}"/><path class="s" d="${FRAME.slice(0, FRAME.indexOf(" M24 20.4"))}"/>
     <g data-part="towel"><path class="s" d="${BACK}"/><path class="s lt" d="${TOWEL}"/></g></g>`,
   parts: { hanger: null, towel: "hanger" },
-  motion: [{ verb: "ring", part: "hanger", pivot: [24, 5], style: "swing", amp: 10, cycles: 3, tone: "none", lag: { part: "towel", pivot: [24, 27], amp: 8 } }],
+  motion: [{ verb: "ring", part: "hanger", pivot: [24, 5], style: "swing", amp: 10, cycles: 3, tone: "none", sfx: "swoosh", lag: { part: "towel", pivot: [24, 27], amp: 8 } }],
 };

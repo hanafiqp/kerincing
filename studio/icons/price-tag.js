@@ -23,5 +23,5 @@ export default {
     <path d="M24 14.3 C22.4 11.5 22.6 8 24 5.5"/><path class="dt" d="M19.5 30.5 H28.5"/></g>
   <circle class="dot" cx="24" cy="4.5" r="1.6"/>`,
   parts: { tag: null },
-  motion: [{ verb: "ring", part: "tag", pivot: [24, 4.5], style: "swing", amp: 14, cycles: 3, tone: "none" }],
+  motion: [{ verb: "ring", part: "tag", pivot: [24, 4.5], style: "swing", amp: 14, cycles: 3, tone: "none", sfx: "rustle" }],
 };

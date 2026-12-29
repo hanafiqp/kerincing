@@ -23,5 +23,5 @@ export default {
   <g data-part="hanger" fill-rule="evenodd"><path class="s" d="${HANGER}"/><path class="s lt" d="${MOON}"/><path class="dt" d="M18 39.3 H30"/></g>
   <circle class="dot" cx="24" cy="10.6" r="2.4"/>`,
   parts: { hanger: null },
-  motion: [{ verb: "ring", part: "hanger", pivot: [24, 8], amp: 14, cycles: 3, tone: "none" }],
+  motion: [{ verb: "ring", part: "hanger", pivot: [24, 8], amp: 14, cycles: 3, tone: "none", sfx: "rattle" }],
 };

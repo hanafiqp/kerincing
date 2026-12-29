@@ -120,6 +120,14 @@ export const presets = {
   },
   sparkle(s, t) { for (let i = 0; i < 5; i++) s.tone(t + i * 0.06, rnd(2400, 4200), 0.18, { gain: 0.06 }); },
   success(s, t, dur, i = plain) { notes(s, t, choose(i.object.seed(), [[784, 1175], [659, 988], [784, 988, 1175], [880, 1319], [587, 784, 1175]]), 0.1, { type: "sine", gain: 0.2, dur: 0.3 }); },
+  // ---- on-screen answers: short, soft and clearly different from each other ----
+  add(s, t) { s.tone(t, 587, 0.12, { gain: 0.2, attack: 0.004 }); s.tone(t + 0.075, 880, 0.26, { gain: 0.2, attack: 0.004 }); s.tone(t + 0.075, 2640, 0.08, { gain: 0.03, attack: 0.002 }); }, // two steps up
+  remove(s, t) { s.tone(t, 784, 0.12, { to: 740, gain: 0.18, attack: 0.004 }); s.tone(t + 0.085, 494, 0.24, { to: 466, gain: 0.2, attack: 0.004 }); }, // two steps down
+  deny(s, t) { [0, 0.13].forEach((d) => s.voiced(t + d, 0.1, { f: [196, 185], formants: [[420, 1.2, 0.9], [1100, 1.6, 0.4], [2600, 2, 0.12]], env: [0, 1, 0.9, 0], gain: 0.24 })); }, // no, no
+  alert(s, t) { [0, 0.17, 0.34].forEach((d, k) => { s.tone(t + d, k % 2 ? 740 : 988, 0.15, { gain: 0.2, attack: 0.005 }); s.tone(t + d, k % 2 ? 2220 : 2964, 0.06, { gain: 0.03, attack: 0.003 }); }); },
+  query(s, t) { s.tone(t, 523, 0.13, { gain: 0.18, attack: 0.008 }); s.tone(t + 0.11, 622, 0.3, { to: 831, gain: 0.19, attack: 0.02 }); }, // the voice goes up: a question
+  sent(s, t) { s.noise(t, 0.3, { f: 700, f2: 3200, q: 2.6, gain: 0.26, attack: 0.1 }); s.tone(t + 0.02, 392, 0.24, { to: 1175, gain: 0.13, attack: 0.03 }); s.tone(t + 0.24, 1568, 0.2, { gain: 0.09, attack: 0.003 }); }, // away it goes
+  drop(s, t) { s.tone(t, 1175, 0.2, { to: 440, gain: 0.12, attack: 0.02 }); s.tone(t + 0.2, 294, 0.18, { to: 247, gain: 0.3, attack: 0.002 }); s.tone(t + 0.2, 880, 0.06, { gain: 0.08, attack: 0.001 }); }, // falls and lands
   // ---- nature ----
   thunder(s, t, dur) {
     s.noise(t, 0.08, { filter: "highpass", f: 1500, gain: 0.25 });
