@@ -66,10 +66,13 @@ The CLI, the MCP server and the icons share one version. The site has none: it d
 1. In `npm/`, run `npm version <patch|minor|major>`. It changes the version only, because this is a subfolder; merge that.
 2. Tag the merged commit: `git tag v0.2.0 && git push origin v0.2.0`. The release workflow tests and publishes it.
 
-Before the first release: choose a license (`license` in `npm/package.json`, plus a LICENSE file), remove
-`"private": true`, run `npm publish` by hand once, then add this repo's `release.yml` as a trusted publisher
-in the package settings on npmjs.com. Then set `published` in `site/src/config.js` to show the install commands.
+The first release: run `npm login` and `npm publish` in `npm/` by hand once, then add this repo's `release.yml` as a trusted publisher
+in the package settings on npmjs.com. Then set `published` in `site/src/config.js` so the landing page drops its "coming soon" label.
 
 ## Not yet
 
 shadcn registry, framework components.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

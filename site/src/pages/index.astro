@@ -1,6 +1,14 @@
 ---
-import { all } from "../../../studio/icons/index.js"; // build time only: the page itself loads just the icons it shows
-import { published } from "../config.js";
+import "@fontsource-variable/fredoka";
+import "../styles/landing.css";
+import { all } from "../../../studio/icons/index.js"; // build time only: the browser loads the full set later, on scroll
+import { published, coffee } from "../config.js";
+
+const letters = [..."kerincing"];
+const ways = [
+  { title: "With npx", text: "Copies the icon and the small runtime it needs into your project. The files are yours to edit.", command: "npx kerincing add bell" },
+  { title: "With your coding agent", text: "An MCP server that lets the agent search the set and add the icon that fits.", command: "claude mcp add kerincing -- npx -y kerincing mcp" },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -8,166 +16,106 @@ import { published } from "../config.js";
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kerincing — icons that move and make a sound</title>
-<meta name="description" content="Kerincing: an icon set where every icon moves and makes a sound. No audio files — every sound is made on the spot.">
+<meta name="description" content="Kerincing: an icon set where every icon moves and makes a sound. No audio files: every sound is made on the spot.">
+<meta name="theme-color" content="#ffc93c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style is:global>
-  :root {
-    --bg: #ffffff; --fg: #16181d; --muted: #737680; --line: #ececf0; --panel: #f3f3f6; --card: #ffffff; --tile: #f3f3f6; --tile-hover: #e9e9ee;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #111216; --fg: #f2f2f4; --muted: #9a9ca6; --line: #24262d; --panel: #1a1c22; --card: #22252c; --tile: #1a1c22; --tile-hover: #23262e; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-  /* ---- top bar ---- */
-  header { display: flex; align-items: center; gap: 10px; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; text-decoration: none; }
-  .brand svg { width: 26px; height: 26px; }
-  nav { margin-left: auto; display: flex; gap: 8px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 9px 16px;
-          background: var(--panel); text-decoration: none; font-weight: 550; font-size: 14px; border: 0; color: var(--fg); cursor: pointer; }
-  .pill:hover { background: var(--tile-hover); }
-  .pill.dark { background: var(--fg); color: var(--bg); }
-  .pill.dark:hover { opacity: .88; }
-
-  /* ---- hero: a dictionary entry ---- */
-  .hero { text-align: center; padding: 56px 0 10px; }
-  .entry { display: inline-flex; align-items: baseline; gap: 14px; flex-wrap: wrap; justify-content: center; }
-  .entry h1 { margin: 0; font-size: clamp(44px, 9vw, 84px); letter-spacing: -0.03em; font-weight: 750; }
-  .entry .say { color: var(--muted); font-size: clamp(16px, 2.6vw, 22px); }
-  .defn { margin: 14px auto 0; max-width: 620px; font-size: clamp(18px, 3vw, 24px); }
-  .defn i { color: var(--muted); font-style: italic; font-size: .8em; margin-right: .5em; }
-  .defn button { all: unset; cursor: pointer; border-bottom: 2px solid var(--line); }
-  .defn button:focus-visible { outline: 2px solid #2f6feb; outline-offset: 3px; border-radius: 4px; }
-  .sub { margin: 18px auto 0; max-width: 560px; color: var(--muted); font-size: 16px; }
-  .sub b { color: var(--fg); font-weight: 600; }
-  .cta { margin-top: 26px; display: flex; gap: 10px; justify-content: center; }
-  .hint { margin-top: 36px; color: var(--muted); font-size: 14px; }
-
-  /* ---- the pond: icons you can press ---- */
-  .pond { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 18px 0 8px; }
-  .drop { border: 0; cursor: pointer; background: var(--tile); border-radius: 22px; width: 76px; height: 76px;
-          display: grid; place-items: center; rotate: var(--r, 0deg); padding: 0;
-          transition: background .15s, scale .15s, rotate .2s; }
-  .drop:hover { background: var(--tile-hover); scale: 1.08; rotate: 0deg; }
-  .drop:active { scale: .95; }
-  .drop svg { width: 40px; height: 40px; }
-  .drop:nth-child(4n)   { --r: 4deg; }
-  .drop:nth-child(4n+1) { --r: -3deg; }
-  .drop:nth-child(4n+2) { --r: 2deg; }
-  .drop:nth-child(4n+3) { --r: -5deg; }
-  .drop:nth-child(n+15) { display: none; }
-  @media (min-width: 700px) { .drop:nth-child(n+15) { display: grid; } }
-
-  /* ---- proof cards ---- */
-  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; padding: 56px 0 0; }
-  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } .cards .wide { grid-column: 1 / -1; } }
-  .cardbox { background: var(--panel); border-radius: 26px; padding: 26px; }
-  .cardbox h2 { margin: 18px 0 6px; font-size: 19px; letter-spacing: -0.01em; }
-  .cardbox p { margin: 0; color: var(--muted); font-size: 15px; }
-  .demo { min-height: 96px; display: flex; align-items: center; justify-content: center; gap: 14px; }
-  .demo.spread { justify-content: space-between; padding: 0 6px; }
-  .chip { border: 0; cursor: pointer; background: var(--card); border-radius: 18px; width: 76px; height: 76px;
-          display: grid; place-items: center; padding: 0; transition: scale .15s; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .chip:hover { scale: 1.07; }
-  .chip:active { scale: .95; }
-  .chip svg { width: 40px; height: 40px; }
-  .lr { color: var(--muted); font-size: 13px; font-weight: 600; }
-  .looksrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .looksrow .chip { width: 64px; height: 64px; border-radius: 16px; }
-  .looksrow .chip svg { width: 34px; height: 34px; }
-  .looksrow figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
-  .looksrow figcaption { font-size: 12px; color: var(--muted); }
-
-  /* Fun icons use navy ink, which vanishes on a dark tile: keep the icon tiles light (same as the studio). */
-  @media (prefers-color-scheme: dark) {
-    .drop, .chip { background: #e6e6ec; --k-ko: #e6e6ec; --k-paper: #e6e6ec; }
-    .drop:hover { background: #dadae2; }
-  }
-
-  /* ---- footer ---- */
-  footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 46px;
-           display: flex; flex-wrap: wrap; gap: 16px; align-items: center; color: var(--muted); font-size: 14px; }
-  footer nav { display: flex; gap: 18px; margin-left: auto; }
-
-  /* Scroll reveal: opt-in, compositor-only (opacity + translate), none under reduced motion. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .reveal { animation: rise both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-      @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-    }
-  }
-
-  .install { margin-top: 14px; }
-  .install pre { margin: 10px 0 18px; padding: 14px 16px; border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; }
-</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<div class="hero">
+  <header class="wrap">
     <a class="brand" href="/"><span id="brandIcon" aria-hidden="true"></span>Kerincing</a>
     <nav>
-      <button class="pill" id="mute" aria-label="Sound is on, press to turn it off">Sound on</button>
-      <a class="pill dark" href="/studio/">Open the studio</a>
+      <a class="link" href="#icons">Icons</a>
+      <a class="link" href="#install">Install</a>
+      <button class="btn small" id="mute" aria-pressed="false">Sound on</button>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="entry">
-      <h1>kerincing</h1>
-      <span class="say">/kə·rin·ching/ · <i>Indonesian</i></span>
+  <main class="stage wrap">
+    <div id="floaters" class="floaters" role="group" aria-label="Icons to press"></div>
+    <h1 class="sr">Kerincing: icons that move and make a sound</h1>
+    <div class="word" role="group" aria-label="Play the name like a xylophone">
+      {letters.map((l, i) => <button class="letter" data-note={i} aria-label={`${l}, note ${i + 1}`}>{l}</button>)}
     </div>
-    <p class="defn"><i>n.</i> the jingle of small bells — here, <button id="heroBell" aria-label="Play the bell">the sound an icon makes</button> when you touch it.</p>
-    <p class="sub">An icon set that <b>moves</b> and <b>makes a sound</b>. <b>{all.length}</b> icons in <b>ten looks</b>, from front desk to food &amp; drink. No audio files: every sound is made the moment it plays.</p>
+    <p class="say">/kə·rin·ching/ <span>Indonesian for the jingle of small bells</span></p>
+    <p class="lead">{all.length} icons that wiggle, bounce and make a noise when you poke them.</p>
     <div class="cta">
-      <a class="pill dark" href="/studio/">Open the studio</a>
-      {published && <a class="pill" href="#install">Install</a>}
+      <button class="btn big coral" id="shake">Shake everything</button>
+      <a class="btn big" href="#icons">Browse the icons</a>
     </div>
-    <p class="hint">Touch one. Click fast if you like — each click cuts the old sound and starts clean.</p>
-  </section>
-
-  <section class="pond reveal" id="pond" aria-label="Try some icons"></section>
-
-  <section class="cards">
-    <div class="cardbox reveal">
-      <div class="demo" id="demoMotion"></div>
-      <h2>A motion for each one</h2>
-      <p>A bell rings, a plane takes off, a suitcase lands with a thud. Springs drive the motion, and the sound starts on the same click.</p>
-    </div>
-    <div class="cardbox reveal">
-      <div class="demo spread" id="demoStereo"></div>
-      <h2>Sound that knows where it sits</h2>
-      <p>Nothing is recorded. Each sound is built from oscillators and noise as it plays, and a stereo panner follows the icon — press the left one, then the right.</p>
-    </div>
-    <div class="cardbox wide reveal">
-      <div class="demo looksrow" id="demoLooks"></div>
-      <h2>Ten looks, one drawing</h2>
-      <p>Outline, solid, duotone, tonal, glass, dots, sticker and more — all built from the same drawing, so the shape never drifts. Every look still moves and rings.</p>
-    </div>
-  </section>
-
-  {published && (
-    <section class="cardbox install reveal" id="install">
-      <h2>Take one home</h2>
-      <p>Copy an icon into your project, with the small runtime it needs:</p>
-      <pre><code>npx kerincing add bell</code></pre>
-      <p>Or let your coding agent pick icons for you:</p>
-      <pre><code>claude mcp add kerincing -- npx -y kerincing mcp</code></pre>
-    </section>
-  )}
-
-  <footer>
-    <span>Kerincing · a pilot — icons that move and make a sound.</span>
-    <nav>
-      <a href="/studio/">Studio</a>
-    </nav>
-  </footer>
+  </main>
 </div>
+
+<section class="beat" id="beat">
+  <div class="wrap">
+    <h2>Make a beat with them</h2>
+    <p>Every sound here is an icon being pressed. Tap the squares, then hit play.</p>
+    <div class="machine" id="machine"></div>
+    <div class="cta left">
+      <button class="btn big yellow" id="play">Play</button>
+      <button class="btn big" id="surprise">Surprise me</button>
+      <button class="btn big" id="clear">Clear</button>
+    </div>
+  </div>
+</section>
+
+<section class="icons" id="icons">
+  <div class="wrap">
+    <h2>Pick your favourite noise</h2>
+    <div class="finder">
+      <label class="sr" for="q">Search icons</label>
+      <input id="q" type="search" placeholder={`Search ${all.length} icons: coffee, cat, guitar…`} autocomplete="off">
+      <div class="groups" id="groups" role="group" aria-label="Groups"></div>
+    </div>
+    <div class="browser">
+      <div>
+        <div class="grid" id="grid" aria-live="polite"><p class="note">Loading the icons…</p></div>
+        <button class="btn" id="more" hidden>Show more</button>
+      </div>
+      <aside class="card pickcard" id="picked" aria-label="Chosen icon" hidden>
+        <button class="bigicon" id="bigIcon"></button>
+        <h3 id="pickName"></h3>
+        <p id="pickStory"></p>
+        <div class="styles" id="styles" role="group" aria-label="Style"></div>
+        <div class="colors" id="colors" role="group" aria-label="Color"></div>
+        <div class="cmd"><code id="pickCmd"></code>{published && <button class="copy" id="pickCopy">Copy</button>}</div>
+        {!published && <p class="note">Coming soon to npm</p>}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>Take them home {!published && <span class="soon">Coming soon to npm</span>}</h2>
+    <p>{published
+      ? "Free and open source, MIT licensed. Pick by hand, or let your coding agent pick for you."
+      : "These commands do not work yet: the package is built and tested, but not on npm. It will be free, under the MIT license."}</p>
+    <div class="ways">
+      {ways.map((w) => (
+        <div class="card">
+          <h3>{w.title}</h3>
+          <p>{w.text}</p>
+          <div class="cmd">
+            <code>{w.command}</code>
+            {published && <button class="copy" data-copy={w.command} aria-label={`Copy: ${w.command}`}>Copy</button>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="footIcon"></span>
+    <p>No audio files were used. Every sound is made the moment you press.</p>
+    <nav>
+      {coffee && <a class="btn yellow" href={coffee}>Buy me a coffee</a>}
+      <a class="link" href="/studio/">Open the studio</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
   import "../scripts/landing.js";
