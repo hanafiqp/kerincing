@@ -17,7 +17,20 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 ```
 
 Styles: fun, solid, outline, duotone, tonal, glass, dots, sticker, alive, color.
-Other options: `color` (a CSS color) and `sound` (`true` or `false`). Motion follows `prefers-reduced-motion`.
+Other option: `color` (a CSS color).
+
+## Without sound or motion
+
+Both are on unless you turn them off. With both off, the icon is a still picture.
+
+```js
+mount(el, coffeeCup, { sound: false });                 // moves, stays quiet
+mount(el, coffeeCup, { motion: false });                // sounds, stays still
+mount(el, coffeeCup, { sound: () => !settings.muted }); // asked on every play, for a mute button
+```
+
+The components take the same: `<Kerincing icon={bell} sound={false} motion={false} />`.
+Visitors who asked their system for less motion never see any.
 
 ## React, Vue, Svelte
 
@@ -40,8 +53,6 @@ One tone for the whole page: crisp (the default), soft, muted, bright, felt, gla
 import { setPack } from "./kerincing/audio.js";
 setPack("soft");
 ```
-
-Every icon has a sound; pass `sound: false` to keep one silent.
 
 ## Updating
 

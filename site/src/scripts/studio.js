@@ -20,7 +20,7 @@ const COLORS = [
 ];
 const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.searchParams.get(k)) ? url.searchParams.get(k) : or);
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => a.localeCompare(b));
-const state = { size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
+const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
 state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (state.group ? i.group === state.group : i.name === "bell")) ?? all[0];
 
 // The icon, style and group live in the address, so a link opens on the same view.
@@ -31,6 +31,9 @@ function remember() {
   else url.searchParams.delete("group");
   history.replaceState(null, "", url);
 }
+
+// How an icon plays here: the switches next to the code, and the mute button of the whole site.
+const playing = { sound: () => state.sound && sound(), motion: () => state.motion };
 
 // ---- the grid ----
 const tiles = [], near = new Set();
@@ -46,11 +49,11 @@ const watch = new IntersectionObserver((entries) => {
     if (!e.isIntersecting) { near.delete(t); continue; }
     near.add(t);
     if (t.svg) { dress(t); continue; }
-    t.svg = mount(t.button, t.icon, { style: state.style, size: state.size, color: state.color, sound }).svg;
+    t.svg = mount(t.button, t.icon, { style: state.style, size: state.size, color: state.color, ...playing }).svg;
     t.svg.style.width = t.svg.style.height = "var(--size)";
     t.version = version;
     t.button.removeAttribute("title"); // the name shows in our own label
-    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3 });
+    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => state });
   }
 }, { rootMargin: "400px" });
 
@@ -156,7 +159,7 @@ const button = (value, text) => {
   b.setAttribute("aria-label", text);
   return b;
 };
-const showPlay = () => { floor.ring(); line.play(seconds); };
+const showPlay = () => { if (state.motion) floor.ring(); if (state.sound) line.play(seconds); };
 $("preview").addEventListener("click", () => { showPlay(); tally(state.icon.name); });
 // How often the chosen icon has been played, by everyone. The number rolls up when it grows.
 const plays = $("plays");
@@ -175,9 +178,6 @@ const playChosen = () => onSound(() => { mounted.play(); showPlay(); });
 async function drawLine() {
   const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
   if (mine !== turn) return;
-  // A few icons have no sound on purpose; the code then says so.
-  const silent = [0, 1].every((c) => buffer.getChannelData(c).every((v) => Math.abs(v) < 1e-4));
-  document.querySelector("#codes .codes").classList.toggle("silent", silent);
   const s = shape(buffer);
   seconds = s.seconds;
   line.set(s);
@@ -185,7 +185,7 @@ async function drawLine() {
 function drawChosen() {
   const { icon, style, color } = state;
   mounted?.destroy();
-  mounted = mount($("preview"), icon, { style, size: 148, color, sound });
+  mounted = mount($("preview"), icon, { style, size: 148, color, ...playing });
   $("preview").removeAttribute("title");
   $("preview").setAttribute("aria-label", `Play ${icon.label}`);
   $("name").textContent = icon.label;
@@ -254,6 +254,16 @@ function spread(from) {
   requestAnimationFrame(go);
 }
 
+// ---- motion and sound, on or off, in the studio and in the code ----
+function flip(key) {
+  state[key] = !state[key];
+  $(key).setAttribute("aria-checked", String(state[key]));
+  $("show").classList.toggle("hushed", !state.sound);
+  document.querySelector("#codes .codes").classList.toggle("silent", !state.sound);
+  fillCode();
+}
+for (const key of ["motion", "sound"]) $(key).addEventListener("click", () => { flip(key); playChosen(); });
+
 // ---- the dock ----
 for (const style of STYLES) {
   const b = button(style, style);
@@ -296,7 +306,7 @@ async function drawTone() {
   $("tone-name").textContent = PACKS[prefs.tone].label;
   $("tone-line").setAttribute("d", linePath(shape(await renderSound(all.find((i) => i.name === "bell"), { seconds: 1.4 }), 96), 48, 24));
 }
-onTone(() => { fillCode(); playChosen(); drawLine(); drawTone(); });
+onTone(() => { if (!state.sound) flip("sound"); fillCode(); playChosen(); drawLine(); drawTone(); });
 
 const trays = [["color-open", "color-pop"], ["tone-open", "tone-pop"]].map((p) => p.map($));
 const open = (which) => {

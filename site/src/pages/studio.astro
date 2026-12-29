@@ -36,7 +36,12 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
     </div>
     <div class="what"><h2 id="name"></h2><p id="story"></p><p class="plays" id="plays" hidden></p></div>
     <button type="button" class="button plain more" id="more" aria-expanded="false" aria-controls="codes">Code</button>
-    <div id="codes"><CodeTabs files /></div>
+    <div id="codes">
+      <div class="switches">
+        <button type="button" role="switch" id="motion" aria-checked="true"><i></i>Motion</button>
+        <button type="button" role="switch" id="sound" aria-checked="true"><i></i>Sound</button>
+      </div>
+      <CodeTabs files /></div>
   </aside>
 
   <div class="dock" id="dock">
