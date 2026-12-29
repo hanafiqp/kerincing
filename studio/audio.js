@@ -57,13 +57,16 @@ function desk(c) {
     return Math.sign(x) * (a < 0.6 ? a : 0.6 + 0.35 * Math.tanh((a - 0.6) / 0.35));
   });
   comp.connect(out).connect(ceiling).connect(c.destination);
+  const scope = c.createAnalyser(); // what is sounding right now, for drawing it
+  scope.fftSize = 2048;
+  ceiling.connect(scope);
 
   const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
   const d = noise.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 
   return {
-    c, input, noise,
+    c, input, noise, scope,
     shape(p) {
       from.frequency.value = p.from;
       low.gain.value = p.low;
@@ -100,6 +103,18 @@ function liveDesk() {
   return live;
 }
 
+// Browsers keep audio off until the visitor clicks, taps or presses a key. Until then a
+// sound would wait and go off late, so ask audioReady() before playing one on hover.
+export const audioReady = () => live?.c.state === "running";
+// Call from a click or key press. Resolves to true once sound can be heard.
+export async function unlockAudio() {
+  const { c } = liveDesk();
+  if (c.state !== "running") await Promise.race([c.resume(), new Promise((r) => setTimeout(r, 400))]);
+  return c.state === "running";
+}
+// The AnalyserNode behind the speakers, or null before the first sound.
+export const scope = () => live?.scope ?? null;
+
 // Play into memory instead of the speakers: play(voice) makes the sounds, and the result is
 // an AudioBuffer (for drawing a waveform, or checking a sound without hearing it).
 // tone: a name from PACKS, or an object shaped like one.
@@ -112,12 +127,20 @@ export function render(play, { tone, pan = 0, seconds = 2, rate = 44100 } = {}) 
 }
 
 const FADE = 0.03;
+const MATERIALS = {
+  metal: [[1, 1, 1], [2.76, 0.42, 0.62], [5.4, 0.2, 0.34], [8.93, 0.08, 0.18]],
+  bell: [[0.5, 0.22, 1.1], [1, 1, 1], [1.19, 0.3, 0.8], [2, 0.34, 0.6], [2.74, 0.16, 0.42], [4.07, 0.07, 0.25]],
+  wood: [[1, 1, 1], [2.57, 0.4, 0.5], [4.95, 0.18, 0.28]],
+  skin: [[1, 1, 1], [1.59, 0.45, 0.6], [2.14, 0.28, 0.45], [2.92, 0.14, 0.3]],
+  string: [[1, 1, 1], [2.003, 0.5, 0.7], [3.01, 0.28, 0.5], [4.02, 0.14, 0.36], [5.04, 0.07, 0.24]],
+};
 
 // Play an AudioBuffer made by render(). Returns a function that stops it.
 export function playBuffer(buffer) {
-  const { c } = liveDesk(), src = c.createBufferSource(), g = c.createGain();
+  const { c, scope } = liveDesk(), src = c.createBufferSource(), g = c.createGain();
   src.buffer = buffer;
   src.connect(g).connect(c.destination);
+  g.connect(scope);
   src.start();
   return () => {
     g.gain.setTargetAtTime(0, c.currentTime, FADE / 3);
@@ -126,7 +149,7 @@ export function playBuffer(buffer) {
 }
 
 export class Voice {
-  constructor(pan = 0, to = liveDesk(), tone = pack) {
+  constructor(pan = 0, to = liveDesk(), tone = pack, volume = 1) {
     const c = to.c;
     this.c = c;
     this.desk = to;
@@ -137,10 +160,18 @@ export class Voice {
     this.t0 = c.currentTime + 0.005;
     this.sources = [];
     this.bus = c.createGain();
+    this.bus.gain.value = volume;
     this.panner = c.createStereoPanner();
     this.panner.pan.value = clamp(pan);
     this.bus.connect(this.panner).connect(to.input);
     this.end = this.t0;
+  }
+
+  // Something struck: a tick of noise, then its partials [ratio, loudness, length], each dying
+  // away on its own. The partials are what tell metal from wood from skin.
+  strike(sec, freq, dur, material, { gain = 0.3, tick = 0.3 } = {}) {
+    if (tick) this.noise(sec, 0.008, { filter: "highpass", f: Math.min(freq * 3, 6000), gain: gain * tick, attack: 0.0005 });
+    for (const [ratio, loud, long] of MATERIALS[material]) this.tone(sec, freq * ratio, dur * long, { gain: gain * loud, attack: 0.001 });
   }
 
   // Time in seconds from the start of this voice.

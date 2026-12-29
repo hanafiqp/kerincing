@@ -9,7 +9,7 @@ import { prepare, applyVariant } from "./variants.js";
 
 // style: a name from STYLES in variants.js. color: overrides the icon's own color.
 // sound: true, false, or a function asked on every play (for a mute button).
-// Returns { svg, play }.
+// Returns { svg, play, destroy }. destroy() empties the element and stops listening to it.
 export function mount(el, icon, { style = "fun", size = 48, color, sound = true } = {}) {
   el.innerHTML = icon.svg;
   const svg = el.querySelector("svg");
@@ -30,13 +30,18 @@ export function mount(el, icon, { style = "fun", size = 48, color, sound = true 
   // Mouse plays on pointerdown, so it feels instant. Touch, pen and keyboard play
   // on click: browsers only let audio start from a tap that completes.
   let lastType = "";
+  const ears = new AbortController(), { signal } = ears;
   el.addEventListener("pointerdown", (e) => {
     lastType = e.pointerType;
     if (e.pointerType === "mouse" && e.button === 0) play();
-  });
+  }, { signal });
   el.addEventListener("click", (e) => {
     if (e.detail === 0 || lastType !== "mouse") play();
     lastType = "";
-  });
-  return { svg, play };
+  }, { signal });
+  const destroy = () => {
+    ears.abort();
+    svg.remove();
+  };
+  return { svg, play, destroy };
 }

@@ -22,7 +22,10 @@ export function stopAllSounds() {
   voices.clear();
 }
 
-export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMotion.matches } = {}) {
+// How many plays may still be sounding.
+export const sounding = () => voices.size;
+
+export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced = reducedMotion.matches } = {}) {
   // Stop what this icon was doing.
   const prev = running.get(svg);
   if (prev) {
@@ -31,7 +34,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
   }
   for (const a of svg.getAnimations({ subtree: true })) a.cancel();
 
-  const voice = sound ? new Voice(pan) : null;
+  const voice = sound ? new Voice(pan, undefined, undefined, volume) : null;
   const anims = [];
   const waiting = []; // animations that start after a step delay
   const ctx = {
