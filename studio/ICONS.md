@@ -99,12 +99,22 @@ Two steps may move the same part: while a step waits for its `delay`, and after 
 | `slide` | `part`, `by` [dx,dy] | `grow` (scale at the end), `hold` ms, `material` drawer\|zip\|switch\|whoosh\|none (whoosh = soft air, for wind, waves, rising suns; none = silent) |
 | `pop` | `part` | `scale` (peak, default 1.25), `beats` (default 1), `gap` ms between beats, `origin` (default "50% 50%", the part's centre), `tone`: "pop" / "beat" / "none". Use for hearts, badges, stickers, bubbles instead of `slide` with `grow`. |
 
-**Object sounds (`sfx`).** The verb's default sound is generic (clicks, thuds, swishes). Give the icon its own voice:
+**What it is made of (`body`, `size`).** Every icon says it, next to `group`: `body: "wood", size: 1.4`. The verb sounds (swish, slam, click, tick)
+and many presets take their sound from it, so a wooden door and a fridge differ although both use `open`.
+Bodies (studio/bodies.js): `wood` `metal` `glass` `ceramic` `plastic` `rubber` `paper` `cloth` `leather` `stone` `plant` `food` `water` `creature` `ui` (things on a screen).
+`size` 1 = held in one hand, 0.4 = a coin, 2.5 = a door or fridge, 3 to 4 = a vehicle. Without them the group decides, which is only a rough guess.
+Left and right come from the motion by themselves: a hinge on the left lands on the right, a swing alternates, vehicles pass by. Named sounds land when the part lands.
+Check with `node tools/sound/audit.mjs --list`: your icons should not share a sound with an icon of another kind.
+
+**Glass style.** The biggest shape of the `glyph` becomes the frosted sheet; smaller shapes lying on it are details; the rest is dark, behind it, and blurred through it.
+If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"], top: ["badge"] }`.
+
+**Object sounds (`sfx`).** When the thing makes a sound of its own (an engine, a call, a tune), give it that:
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
 `sfxAt: <ms>` starts it later in the step, so it lands on the moment (blades shut, links clink back).
 Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
-`strum` `jingle` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; nature `thunder` `rain` `wind` `rustle` `fire` `water`
-`bubble` `sizzle` `steam` `ice`; mechanical `click` `snip`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
+`strum` `jingle` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; instruments `brass` `reed` `flute` `bow` `crash` `shaker`; `rattle` (dice, seeds) `motor` (drill, mixer); nature `thunder` `rain` `wind` `rustle` `fire` `water`
+`bubble` `sizzle` `steam` `ice`; mechanical `click` `snip`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `bleat` (goat) `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 `sfx: "none"` makes a step silent (a second flap, a quiet part). Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
 
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).

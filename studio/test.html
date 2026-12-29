@@ -380,6 +380,41 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("checker catches an unknown sfx preset", unknown.some((e) => e.includes("sfx")), JSON.stringify(unknown));
   }
 
+  // Sound follows the object (bodies.js) and its motion.
+  {
+    const { runMotion } = await import("./verbs.js");
+    const rec = (icon, motion) => {
+      const ev = [];
+      const on = (at) => (...x) => { const p = x[at + 1] ?? {}; ev.push({ t: x[0], f: at === 2 ? x[1] : p.f, pan: p.pan ?? 0, to: p.panTo ?? p.pan ?? 0 }); };
+      runMotion({ part: () => null, anim: () => {}, sound: { tone: on(2), noise: on(1) } }, motion, icon);
+      return ev;
+    };
+    const door = [{ verb: "open", part: "a", hinge: [10, 24] }];
+    const low = (ev) => Math.min(...ev.filter((e) => e.t > 0.4).map((e) => e.f));
+    const wood = rec({ name: "a", body: "wood", size: 1 }, door), glass = rec({ name: "a", body: "glass", size: 1 }, door), bigWood = rec({ name: "a", body: "wood", size: 3 }, door);
+    check("the same motion sounds different in wood and glass", low(glass) > low(wood) * 2, `${low(wood)} vs ${low(glass)}`);
+    check("a big thing sounds lower than a small one", low(bigWood) < low(wood) * 0.8, `${low(bigWood)} vs ${low(wood)}`);
+    check("a lid hinged on the left lands on the right", wood.filter((e) => e.t > 0.4).every((e) => e.pan > 0), "");
+    const car = rec({ name: "car", group: "Vehicles" }, [{ verb: "spin", part: "w", pivot: [14, 34], duration: 1000, sfx: "engine" }]).sort((x, y) => x.t - y.t);
+    check("a vehicle passes from left to right", car[0].pan < -0.5 && car[car.length - 1].to > 0.3, `${car[0].pan} -> ${car[car.length - 1].to}`);
+    const hit = rec({ name: "x", body: "metal" }, [{ verb: "open", part: "a", hinge: [10, 24], sfx: "clink" }]);
+    check("a named sound lands when the part lands", Math.abs(Math.min(...hit.map((e) => e.t)) - 0.54 * 1) < 0.08, Math.min(...hit.map((e) => e.t)));
+  }
+  // Glass: one filter reads depth from the drawing, and blurs what is behind the sheet.
+  {
+    const box = mk(`<svg viewBox="0 0 48 48" width="96" height="96"><g/></svg>`);
+    document.body.append(box);
+    const icon = { name: "g", color: "#2266cc", svg: "<svg></svg>", glyph: `<g data-part="back"><rect x="6" y="6" width="20" height="20"/></g><g data-part="front"><rect x="14" y="14" width="28" height="28"/><circle class="ko" cx="30" cy="30" r="3"/></g>` };
+    const variants = await import("./variants.js");
+    variants.prepare(box);
+    variants.applyVariant(box, "glass", icon, { size: 96 });
+    const cls = [...box.querySelectorAll("rect, circle")].map((e) => e.getAttribute("class"));
+    check("glass: the big front shape is the sheet, the other is behind, details on top", cls[0] === "g-back" && cls[1] === "g-front" && /g-top/.test(cls[2]), cls.join(" | "));
+    variants.applyVariant(box, "solid", icon, { size: 96 });
+    check("leaving glass turns its paint off", !box.hasAttribute("data-glass"), "");
+    box.remove();
+  }
+
   // pop: each beat's sound starts with that beat's swell; bad gap/beats stay safe.
   {
     const run = (p) => {
@@ -391,7 +426,7 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     };
     const r = run({ beats: 2, gap: 200 });
     const starts = r.a.keyframes.map((k, i) => [k, i]).filter(([k, i]) => k.transform === "none" && r.a.keyframes[i + 1]?.transform?.startsWith("scale")).map(([k]) => k.offset * r.a.opts.duration);
-    const tones = r.calls.filter((c) => c[0] === "tone").map((c) => c[1] * 1000);
+    const tones = [...new Set(r.calls.filter((c) => c[0] === "tone").map((c) => c[1] * 1000))]; // start times; a beat may be several tones
     check("pop sounds start with each beat", tones.length === 2 && starts.length === 2 && tones.every((t, i) => Math.abs(t - starts[i]) < 1), `tones ${tones}, beats ${starts}`);
     const neg = run({ beats: 2, gap: -300 });
     check("pop with a negative gap keeps keyframes in order", !neg.threw && ordered(neg.a.keyframes), JSON.stringify(neg.a?.keyframes.map((k) => k.offset)));

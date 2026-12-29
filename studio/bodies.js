@@ -149,11 +149,12 @@ const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "re
 const STEPS = [-5, -3, 0, 2, 4, 7].map((n) => 2 ** (n / 12));
 
 // Wraps a sound output so a preset plays with this object's character, along its motion.
-export function placed(s, name, o, cues, t0, dur) {
+// length: how long the preset itself sounds, so a passing car crosses over while it is heard.
+export function placed(s, name, o, cues, t0, length) {
   const next = o.seed();
   const tune = TUNES.has(name) ? STEPS[Math.floor(next() * STEPS.length)] : o.tune * (o.size ** -0.12);
   const passing = PASSING.has(name), spread = AROUND[name] ?? 0;
-  const len = Math.max(0.6, dur);
+  const len = Math.max(0.3, length);
   const moves = cues.filter((c) => c.dur), hits = cues.filter((c) => c.hit);
   const from = moves[0] && moves[0].x1 < moves[0].x0 ? 1 : -1; // the way the thing itself moves
   const along = (sec) => clamp((sec - t0) / len, 0, 1);

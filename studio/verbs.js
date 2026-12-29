@@ -542,7 +542,7 @@ const pop = {
     for (let i = 0; i < beats; i++) {
       const at = (i * (up + settle.duration + gap)) / 1000;
       const tune = ctx.object?.tune ?? 1;
-      if (tone === "pop") { s.tone(at, 520 * tune, 0.09, { to: 980 * tune, gain: 0.26 }); o.tap(at + 0.02, { gain: 0.5 }); }
+      if (tone === "pop") { s.tone(at, 520 * tune, 0.09, { to: 980 * tune, gain: 0.26 }); o.tap(at, { gain: 0.5 }); }
       else if (tone === "beat") { o.cue({ hit: true, t: at, x: 0, gain: 1 }); s.tone(at, 95, 0.2, { to: 48, gain: i % 2 ? 0.45 : 0.62 }); s.noise(at, 0.06, { filter: "lowpass", f: 420, gain: 0.22 }); }
       else o.cue({ hit: true, t: at, x: 0, gain: 1 });
     }
@@ -567,13 +567,21 @@ export function runMotion(ctx, motion, icon) {
       const e = verbs[step.verb].run({ ...c, sound: silent, obj: objectSounds(silent, object, cues) }, step);
       const t = (step.sfxAt ?? 0) / 1000; // sfxAt: land the sound on a moment in the motion
       cues.sort((a, b) => a.t - b.t);
-      const s = placed(c.sound, step.sfx, object, cues, t, e / 1000);
+      const s = placed(c.sound, step.sfx, object, cues, t, lengthOf(step.sfx, e / 1000));
       // hits: where to land, unless the icon has set the moment itself.
       presets[step.sfx](s, t, e / 1000, { object, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
       if (LAYERED.has(step.sfx)) landing(objectSounds(c.sound, object), cues, e / 1000);
       end = Math.max(end, d + e);
     } else end = Math.max(end, d + verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step));
   }
+  return end;
+}
+
+// How long a preset sounds: run it once without sound.
+function lengthOf(name, dur) {
+  let end = 0;
+  const note = (d) => { end = Math.max(end, d); };
+  presets[name]({ tone: (t, _, d) => note(t + d), noise: (t, d) => note(t + d) }, 0, dur);
   return end;
 }
 
