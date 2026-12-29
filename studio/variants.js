@@ -87,10 +87,12 @@ function ensureDefs() {
       <feComponentTransfer in="src" result="srcA"><feFuncA type="linear" slope=".8"/></feComponentTransfer>
       <feComposite in="si" in2="srcA" operator="arithmetic" k2=".85" k3="1"/>
     </filter>
-    <!-- Soft: blur, then cut the edge sharp again, so every corner comes out rounded. -->
+    <!-- Soft: a rounded outline from the blurred alpha, cut sharp again; the colors are then clipped
+         to it unblurred, so knockouts and gaps inside the glyph stay crisp. -->
     <filter id="k-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/>
-      <feComponentTransfer in="b"><feFuncA type="linear" slope="18" intercept="-7.5"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/>
+      <feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="18" intercept="-7.5"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
     </filter>
     <filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%">
       <feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/>
