@@ -122,7 +122,7 @@ const label = (e) => {
   if (!b || (e.type === "focusin" && !b.matches(":focus-visible"))) return tip.classList.remove("on");
   const r = b.getBoundingClientRect();
   const n = playsOf(tiles[b.dataset.i].icon.name);
-  tip.textContent = b.getAttribute("aria-label") + (n ? ` · ${n.toLocaleString("en")}` : "");
+  tip.textContent = b.getAttribute("aria-label") + (n ? ` · ${words(n).toLowerCase()}` : "");
   tip.style.left = `${r.left + r.width / 2}px`;
   tip.style.top = `${r.bottom}px`;
   tip.classList.add("on");
@@ -158,7 +158,7 @@ const button = (value, text) => {
 };
 const showPlay = () => { floor.ring(); line.play(seconds); };
 $("preview").addEventListener("click", () => { showPlay(); tally(state.icon.name); });
-// How often visitors pressed the chosen icon. The number rolls up when it grows.
+// How many visitors have played the chosen icon. The number rolls up when it grows.
 const plays = $("plays");
 let last = "";
 const showPlays = () => {
