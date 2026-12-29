@@ -20,7 +20,7 @@ export default {
   <g data-part="knight"><path d="${HEAD}"/><g data-part="eye"><circle class="ko" cx="21.5" cy="14.5" r="1.8"/></g>
     <path class="gap" d="${COLLAR}"/><path d="${COLLAR}"/><path class="gap" d="${BASE}"/><path d="${BASE}"/></g>`,
   line: `
-  <g data-part="knight"><path class="s" d="${HEAD}"/><path class="dt" d="${MANE}"/><g data-part="eye"><circle class="dot" cx="21.5" cy="14.5" r="1.4"/></g>
+  <g data-part="knight"><path class="s" d="${HEAD}"/><g data-part="eye"><circle class="dot" cx="21.5" cy="14.5" r="1.4"/></g>
     <path class="s" d="${COLLAR}"/><path class="s" d="${BASE}"/></g>`,
   parts: { knight: null, eye: "knight" },
   // A rigid piece rears on the heel of its base (back right corner), then thuds down; the eye pops wide as it neighs.

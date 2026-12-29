@@ -4,8 +4,8 @@ const C = { base: "#46B35A", shade: "#2F8C42", light: "#DDF5E0", hub: "#FFC83D",
 // a long hood with an exhaust stack, a small front wheel. Wheels roll, the stack puffs smoke.
 const BODY = "M9 11 A2.5 2.5 0 0 1 11.5 8.5 H22.5 A2.5 2.5 0 0 1 25 11 V19 H40.5 A2.5 2.5 0 0 1 43 21.5 V28 A2.5 2.5 0 0 1 40.5 30.5 H11.5 A2.5 2.5 0 0 1 9 28 Z";
 const WINDOW = "M13 13.5 A1.5 1.5 0 0 1 14.5 12 H19.5 A1.5 1.5 0 0 1 21 13.5 V19.5 H13 Z";
-const STACK = "M32.5 19.5 V12.5 A1.5 1.5 0 0 1 35.5 12.5 V19.5 Z";
-const PUFF = "M30.5 7.6 A2.6 2.6 0 0 1 34 4.6 A2.9 2.9 0 0 1 38.8 6.6 A2.2 2.2 0 0 1 38 10.6 H31.8 A1.7 1.7 0 0 1 30.5 7.6 Z";
+const STACK = "M31.8 19.5 V12.5 A1.6 1.6 0 0 1 33.4 10.9 H34.6 A1.6 1.6 0 0 1 36.2 12.5 V19.5 Z";
+const PUFF = "M29.6 6 A2.8 2.8 0 0 1 33.4 2.9 A3.1 3.1 0 0 1 38.7 5 A2.3 2.3 0 0 1 37.8 9.2 H31 A1.8 1.8 0 0 1 29.6 6 Z";
 export default {
   name: "tractor", label: "Tractor", group: "Pets & farm", story: "Engine chugs, wheels roll, stack puffs", color: C.base, accent: C.hub, glowColor: "#ffffff",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -33,9 +33,9 @@ export default {
   <path data-part="puff" class="lit" d="${PUFF}" opacity="0"/>
   <g data-part="wheelB"><circle class="s lt" cx="15" cy="33" r="10"/><circle class="s ac" cx="15" cy="33" r="5"/>
     <path d="M15 24.5 V27"/></g>
-  <g data-part="wheelF"><circle class="s lt" cx="37" cy="37" r="6"/><circle class="dot" cx="37" cy="37" r="1.4"/>
-    <path d="M37 32.5 V33.8"/></g>`,
+  <g data-part="wheelF"><circle class="s lt" cx="37" cy="37" r="6"/><circle class="s ac" cx="37" cy="37" r="2.6"/></g>`,
   parts: { puff: null, wheelB: null, wheelF: null },
+  face: { x: 33, y: 24, s: 0.8 },
   motion: [
     { verb: "spin", sfx: "engine", part: "wheelB", pivot: [15, 33], turns: 1, duration: 1100, sound: "none" },
     { verb: "spin", part: "wheelF", pivot: [37, 37], turns: 2, duration: 1100, sound: "none" },
