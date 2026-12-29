@@ -1,12 +1,14 @@
 // Drawings come late, or not at all. This keeps things in order then; it does not touch the page.
 
 // ready(t) waits for the drawing of a tile's icon, and gives its whole group theirs.
-// came(tiles): these just got a drawing. lost(yes): whether the last try failed.
-export const getter = ({ tiles, load, came, lost }) => async (t) => {
+// came(tiles): these just got a drawing. lost(yes): whether a group is still missing.
+export const getter = ({ tiles, load, came, lost }, missing = new Set()) => async (t) => {
   if (t.icon.svg) return t.icon;
+  const { group } = t.icon;
   let own;
-  try { own = new Map((await load(t.icon.group)).map((i) => [i.name, i])); } catch (e) { lost(true); throw e; }
-  lost(false);
+  try { own = new Map((await load(group)).map((i) => [i.name, i])); } catch (e) { missing.add(group); lost(true); throw e; }
+  missing.delete(group);
+  lost(missing.size > 0);
   const fresh = tiles.filter((x) => !x.icon.svg && own.has(x.icon.name));
   for (const x of fresh) x.icon = own.get(x.icon.name);
   came(fresh);

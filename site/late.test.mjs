@@ -26,6 +26,14 @@ test("a failed group leaves the old choice, and works on the next try for all it
   s.asked[1].ok(); assert.equal(await again, true);
   assert.deepEqual([s.put, s.lost, s.came], [["a1"], [true, false], ["a1", "a2"]]);
 });
+test("another group that loads does not hide that one is still missing", async () => {
+  const s = setup(), a = s.choose(s.tiles[0]);
+  s.asked[0].no(new Error("offline")); await a;
+  const b = s.choose(s.tiles[2]); s.asked[1].ok(); await b;
+  assert.equal(s.lost.at(-1), true);
+  const again = s.choose(s.tiles[0]); s.asked[2].ok(); await again;
+  assert.equal(s.lost.at(-1), false);
+});
 test("a group that failed is asked for again, one that came is not", async () => {
   let tries = 0;
   globalThis.fetchGroup = async () => { if (!tries++) throw new Error("offline"); return { default: ["cat"] }; };
