@@ -128,9 +128,9 @@ function mark(kind, x, y, k, on, C, base) {
   return out;
 }
 // A stroke across the whole icon: switched off.
-function slash(C) {
-  const a = [7, 6, 41, 42], d = cap(...a, 4.6);
-  return { word: "off", parts: {}, svg: `<g data-part="mark">${solid(d, C, 1.1)}</g>`, glyph: `<g data-part="mark"><path class="gap" d="${d}"/><path d="${d}"/></g>`, line: `<g data-part="mark"><path class="s ac" d="${d}"/></g>`, steps: [{ verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove" }] };
+function slash(C, mirrored) {
+  const a = mirrored ? [41, 6, 7, 42] : [7, 6, 41, 42], d = cap(...a, 4.6);
+  return { word: "off", parts: {}, svg: `<g data-part="mark">${solid(d, C, 1.1)}</g>`, glyph: `<g data-part="mark"><path class="gap" d="${d}"/><path d="${d}"/></g>`, line: `<g data-part="mark"><path class="s ac" d="${d}"/></g>`, steps: [{ verb: "pop", part: "mark", scale: 1.1, origin: mirrored ? "100% 0%" : "0% 0%", sfx: "remove" }] };
 }
 
 // ---------- bases ----------
@@ -176,6 +176,24 @@ const BASES = {
     draw: (C) => ({ svg: `<g data-part="shield">${solid(SHIELD, C, 1.8)}`, glyph: `<g data-part="shield"><path d="${SHIELD}"/>`, line: `<g data-part="shield"><path class="s" d="${SHIELD}"/>`, close: "</g>", parts: { shield: null }, steps: [{ verb: "press", part: "shield", depth: 2, sfx: "clink" }], back: [], inside: "shield" }) },
   lock: { color: "#F43F5E", body: "metal", size: 0.7, label: "Lock", at: [24, 32], k: 1.4, on: "face", noun: "Shackle springs",
     draw: (C) => { const G = { base: "#C3CCD8", shade: "#8C99AA", light: "#fff" }; return { svg: `<g data-part="bow">${solid(SHACKLE, G, 1.4)}</g><g data-part="lock">${solid(LOCK, C, 1.8)}`, glyph: `<g data-part="bow"><path d="${SHACKLE}"/></g><g data-part="lock"><path class="gap" d="${LOCK}"/><path d="${LOCK}"/>`, line: `<g data-part="bow"><path class="s lt" d="${SHACKLE}"/></g><g data-part="lock"><path class="s" d="${LOCK}"/>`, close: "</g>", parts: { bow: null, lock: null }, steps: [{ verb: "slide", part: "bow", by: [0, -3.6], hold: 260, material: "switch" }], back: ["bow"], inside: "lock" }; } },
+  square: { color: "#5B7CFF", body: "ui", size: 1.2, label: "Square", at: [24, 24], k: 2, on: "face", noun: "Button swells",
+    draw: (C) => ({ svg: `<g data-part="face1">${solid(box(5, 4.6, 38, 38, 8), C, 1.8)}`, glyph: `<g data-part="face1"><path d="${box(4.6, 4.6, 38.8, 38.8, 8)}"/>`, line: `<g data-part="face1"><path class="s" d="${box(5, 5, 38, 38, 8)}"/>`, close: "</g>", parts: { face1: null }, steps: [{ verb: "press", part: "face1", depth: 2 }], back: [], inside: "face1" }) },
+  calendar: { color: "#FF6B5E", body: "paper", size: 0.8, label: "Calendar", at: [35.8, 34.6], on: "disc", noun: "Page flips",
+    draw: (C) => { const B = box(4.6, 7, 36, 35, 5), S = box(8.4, 18.6, 28.4, 19.6, 3), pins = [box(11.4, 3, 4.6, 9, 2.3), box(29.2, 3, 4.6, 9, 2.3)], l = layer("board", C, { main: B }), q = layer("pins", { ...C, base: C.shade }, { main: pins, soft: 0 }); return { svg: `${l.svg}<g data-part="page"><path d="${S}" fill="#fff"/><path d="${cap(13.4, 25, 28, 25, 3)}" fill="${C.light}"/></g>${q.svg}`, glyph: `${l.glyph}<g data-part="page"><path class="ko" d="${S}"/><path class="dt" d="${cap(13.4, 25, 28, 25, 3.4)}"/></g>${q.glyph}`, line: `${l.line}<g data-part="page"><path class="s lt" d="${S}"/><path d="M13.6 25 H27"/></g>${q.line}`, parts: { board: null, page: null, pins: null }, steps: [{ verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" }], back: ["board", "pins"] }; } },
+  cart: { color: "#2F80ED", body: "metal", size: 1.6, label: "Cart", at: [35.4, 14.4], on: "disc", noun: "Cart rolls",
+    draw: (C) => { const K = "M2.6 7.4 A2.6 2.6 0 0 1 5.2 4.8 H8.6 A4 4 0 0 1 12.4 7.6 L13.4 11 H38 A3.4 3.4 0 0 1 41.3 15.2 L38.4 27 A5 5 0 0 1 33.5 30.8 H18 A5 5 0 0 1 13.2 27.2 L8.4 10 H5.2 A2.6 2.6 0 0 1 2.6 7.4 Z", wheels = [disc(18.4, 38.8, 4.4), disc(33, 38.8, 4.4)], l = layer("", C, { main: [K, ...wheels] }); return { svg: `<g data-part="cart">${l.svg}</g>`, glyph: `<g data-part="cart">${l.glyph}</g>`, line: `<g data-part="cart">${l.line}</g>`, parts: { cart: null }, steps: [{ verb: "slide", part: "cart", by: [4, 0], hold: 60, sfx: "rattle" }], back: ["cart"] }; } },
+  heart: { color: "#FF4D7D", body: "creature", size: 0.6, label: "Heart", at: [35.8, 34.4], on: "disc", noun: "Heart beats",
+    draw: (C) => ({ ...layer("heart", C, { main: heart(24, 26, 2.72) }), parts: { heart: null }, steps: [{ verb: "pop", part: "heart", scale: 1.12, tone: "beat", beats: 2, gap: 190 }], back: ["heart"] }) },
+  star: { color: "#FFB931", body: "glass", size: 0.6, label: "Star", at: [35.8, 35], on: "disc", noun: "Star twinkles",
+    draw: (C) => ({ ...layer("star", C, { main: star(24, 25.6, 22.4) }), parts: { star: null }, steps: [{ verb: "ring", part: "star", pivot: [24, 25.6], amp: 10, cycles: 2, tone: "none", sfx: "sparkle" }], back: ["star"] }) },
+  image: { color: "#3F9BFF", body: "paper", size: 0.9, label: "Image", at: [35.8, 34.4], on: "disc", noun: "Sun hops",
+    draw: (C) => { const F = box(4, 6, 37, 32, 6), H = "M8.8 30.8 L15.4 21.8 Q17 20 18.8 21.6 L23.4 26 L27 22.2 Q28.6 20.6 30.2 22.2 L36 28.6 V30 A2.8 2.8 0 0 1 33.2 32.8 H10.8 Q7.6 32.8 8.8 30.8 Z", S = disc(13.4, 14.4, 3.4); const l = layer("frame", C, { main: F, lt: [H] }); return { svg: `${l.svg}<g data-part="sun"><path d="${S}" fill="#FFE08A"/></g>`, glyph: `${l.glyph}<g data-part="sun"><path class="ko" d="${S}"/></g>`, line: `${l.line}<g data-part="sun"><path class="s lt" d="${S}"/></g>`, parts: { frame: null, sun: null }, steps: [{ verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter" }], back: ["frame", "sun"] }; } },
+  mic: { color: "#6E7BFF", body: "metal", size: 0.8, label: "Mic", at: [35, 34], on: "disc", noun: "Mic drops",
+    draw: (C) => { const H = box(15.6, 3.4, 16.8, 26, 8.4), Y0 = "M9.4 20.4 A2.3 2.3 0 0 1 14 20.4 V22 A10 10 0 0 0 34 22 V20.4 A2.3 2.3 0 0 1 38.6 20.4 V22 A14.6 14.6 0 0 1 26.3 36.4 V40 H31 A2.3 2.3 0 0 1 31 44.6 H17 A2.3 2.3 0 0 1 17 40 H21.7 V36.4 A14.6 14.6 0 0 1 9.4 22 Z"; return { ...stack(layer("stand", C, { main: Y0 }), layer("head", C, { main: H })), parts: { stand: null, head: null }, steps: [{ verb: "press", part: "head", depth: 2, sfx: "click" }], back: ["stand", "head"] }; } },
+  video: { color: "#6366F1", body: "plastic", size: 0.9, label: "Video", at: [35, 34], on: "disc", noun: "Camera shuts",
+    draw: (C) => ({ ...stack(layer("lens", C, { main: "M30 21.6 L40.4 14.4 Q44 12.2 44 16.4 V31.6 Q44 35.8 40.4 33.6 L30 26.4 Z" }), layer("body", C, { main: box(3.6, 10, 29.4, 28, 6) })), parts: { lens: null, body: null }, steps: [{ verb: "slide", part: "lens", by: [-3, 0], hold: 80, material: "switch" }], back: ["lens", "body"] }) },
+  phone: { leaning: true, color: "#22C55E", body: "plastic", size: 0.7, label: "Phone", at: [35.6, 13], on: "disc", noun: "Handset rattles",
+    draw: (C) => ({ ...layer("handset", C, { main: "M11.2 4.6 H15.4 A4 4 0 0 1 19.2 7.5 L21 14 A4 4 0 0 1 19.8 18 L16.6 20.8 A26 26 0 0 0 27.2 31.4 L30 28.2 A4 4 0 0 1 34 27 L40.5 28.8 A4 4 0 0 1 43.4 32.6 V36.8 A6.6 6.6 0 0 1 36.4 43.4 C19 42.2 5.8 29 4.6 11.6 A6.6 6.6 0 0 1 11.2 4.6 Z" }), parts: { handset: null }, steps: [{ verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" }], back: ["handset"] }) },
   circle: { color: "#4C8DFF", body: "ui", size: 1, label: "Circle", at: [24, 24], k: 2.1, on: "face", noun: "Button presses",
     draw: (C) => ({ svg: `<g data-part="face1">${solid(disc(24, 23.4, 19.6), C, 1.8)}`, glyph: `<g data-part="face1"><path d="${disc(24, 24, 20)}"/>`, line: `<g data-part="face1"><circle class="s" cx="24" cy="24" r="19.4"/>`, close: "</g>", parts: { face1: null }, steps: [{ verb: "pop", part: "face1", scale: 1.06, tone: "none" }], back: [], inside: "face1" }) },
 };
@@ -186,8 +204,8 @@ export const icons = {};
 function add(name, group, base, kind, over = {}) {
   const B = { ...BASES[base], ...over }, C = shades(B.color), off = kind === "off", face = B.on === "face" && !off;
   const d = B.draw(C, off || over.center, face || !kind || over.center, over.units);
-  const accent = off ? (B.color === "#F43F5E" ? "#FFC83D" : "#FF5263") : kind ? over.accent ?? pickColor(kind, B.color) : undefined;
-  const m = off ? slash(shades(accent)) : kind ? mark(kind, ...B.at, (B.k ?? 1) * (face && LINES[kind] && base !== "file" ? 1.2 : 1), B.on, shades(accent), d.onLight ? { base: C.base, light: "#ffffff", shade: C.shade } : C) : null;
+  const accent = off ? (apart("#FF5263", B.color) > 28 ? "#FF5263" : "#FFC83D") : kind ? over.accent ?? pickColor(kind, B.color) : undefined;
+  const m = off ? slash(shades(accent), B.leaning) : kind ? mark(kind, ...B.at, (B.k ?? 1) * (face && LINES[kind] && base !== "file" ? 1.2 : 1), B.on, shades(accent), d.onLight ? { base: C.base, light: "#ffffff", shade: C.shade } : C) : null;
   const inside = d.inside && !off, put = (l) => d[l] + (inside ? (m?.[l] ?? "") + d.close : (d.close ?? "") + (m?.[l] ?? ""));
   const parts = { ...d.parts, ...(m && { mark: inside ? d.inside : null, ...m.parts }) };
   const hit = d.steps.map((s) => ({ ...s })), then = (m?.steps ?? []).map((s) => ({ ...s, delay: (s.delay ?? 0) + 150 }));
@@ -198,7 +216,7 @@ function add(name, group, base, kind, over = {}) {
     svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${put("svg")}</svg>`, glyph: put("glyph"), line: put("line"), parts,
     ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside] } }), motion: [...hit, ...then] };
 }
-const family = (group, base, kinds, over) => { for (const k of kinds.split(" ")) add(`${base}-${k}`, group, base, KIND[k] ?? k, over); };
+const family = (group, base, kinds, over) => { for (const k of kinds.split(" ")) add(base === "square" ? `${k}-square` : `${base}-${k}`, group, base, KIND[k] ?? k, over); };
 
 family("Users", "user", "check x plus minus search settings lock star heart clock edit off");
 family("Folders", "folder", "plus minus check x search lock heart star settings sync download upload code user clock");
@@ -216,12 +234,24 @@ add("database", "Databases", "database", null, { noun: "Top disc lifts and lands
 family("Databases", "database", "plus minus check x search lock settings sync download warning star");
 add("browser-window", "Browser & web", "browser", null, { noun: "Window clicks into place" });
 family("Browser & web", "browser", "plus x check search lock code settings");
+family("Basics", "square", "plus");
+family("Basics", "square", "minus", { color: "#FF8F4A" });
+family("Basics", "square", "x", { color: "#FF5263" });
+family("Time", "calendar", "x minus clock star heart user");
+family("Shopping", "cart", "check x minus");
+family("Interface", "heart", "plus minus off");
+family("Interface", "star", "plus minus off");
+family("Interface", "image", "plus x off");
+family("Media controls", "mic", "off");
+family("Media controls", "video", "off");
+family("Communication", "phone", "plus x off");
 family("Access", "lock", "check x");
 family("Access", "lock", "clock user", { k: 1.18 });
 family("Access", "shield", "check x plus warning off");
 family("Access", "shield", "lock user search", { k: 1.5 });
 
-await import("./special.mjs").then((m) => m.default({ icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, HEAD, BODY, BUBBLE, SHIELD }));
+const kit = { icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
+for (const f of ["./special.mjs", "./basics.mjs"]) (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");

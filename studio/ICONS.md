@@ -127,3 +127,6 @@ Fix anything it lists, anything that floats, folds the wrong way, or turns to mu
 
 In a browser, if you want to click: `http://127.0.0.1:5177/studio/review.html?only=<name1>,<name2>` (filmstrip + checker),
 `...&mode=styles` and `...?mode=sizes&only=...`. `tools/ink/run.sh fun 32 <names>` measures ink there (limit 45%).
+
+**Other names.** People type `trash`, `close` or `settings`. If an icon has a common other name, add it in `studio/aliases.js`; search and `kerincing add` then find it.
+The plain signs (plus, minus, x, check) are drawn in `tools/family/basics.mjs`.

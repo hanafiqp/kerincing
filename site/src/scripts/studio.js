@@ -5,6 +5,7 @@ import { trigger, renderSound } from "../../../studio/player.js";
 import { PACKS, Voice } from "../../../studio/audio.js";
 import { STYLES, applyVariant } from "../../../studio/variants.js";
 import { all } from "../../../studio/icons/index.js";
+import { wordsOf, matches } from "../../../studio/aliases.js";
 import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
 import { codesFor } from "./codes.js";
 import { Line, linePath, shape } from "./line.js";
@@ -18,7 +19,7 @@ const COLORS = [
   ["ink", "Ink", "#1b2340"], ["red", "Red", "#e5484d"], ["orange", "Orange", "#f76b15"], ["green", "Green", "#1f9d55"], ["blue", "Blue", "#2f6feb"], ["purple", "Purple", "#8e4ec6"], ["pink", "Pink", "#d6409f"],
 ];
 const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.searchParams.get(k)) ? url.searchParams.get(k) : or);
-const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => a.localeCompare(b));
+const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => (b === "Basics") - (a === "Basics") || a.localeCompare(b));
 const state = { size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
 state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (state.group ? i.group === state.group : i.name === "bell")) ?? all[0];
 
@@ -65,7 +66,7 @@ const sections = groups.map((group) => {
     button.dataset.i = tiles.length;
     button.setAttribute("aria-label", icon.label);
     grid.append(button);
-    const t = { icon, button, words: `${icon.name} ${icon.label} ${icon.group} ${icon.story}`.toLowerCase() };
+    const t = { icon, button, words: wordsOf(icon) };
     button.addEventListener("click", () => choose(t));
     tiles.push(t);
     watch.observe(button);
@@ -77,12 +78,12 @@ const sections = groups.map((group) => {
 $("boot").remove();
 
 function filter() {
-  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const typed = $("q").value;
   let any = false;
   for (const s of sections) {
     let shown = 0;
     for (const t of s.own) {
-      const ok = (!state.group || s.group === state.group) && words.every((w) => t.words.includes(w));
+      const ok = (!state.group || s.group === state.group) && matches(t.words, typed);
       t.button.hidden = !ok;
       if (ok) shown++;
     }
