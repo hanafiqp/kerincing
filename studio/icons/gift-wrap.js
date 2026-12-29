@@ -4,7 +4,7 @@ const C = { base: "#E64980", shade: "#B82A5E", light: "#FFE3EE", bow: "#FFC233",
 // The sheet unrolls downward, the roll's end turns, the bow pops.
 const ROLL = "M9 5.5 H40 A4.5 4.5 0 0 1 40 14.5 H9 A4.5 4.5 0 0 1 9 5.5 Z";
 const CAP = "M9 5.5 A4.5 4.5 0 1 1 9 14.5 A4.5 4.5 0 1 1 9 5.5 Z";
-const SHEET = "M12 11 H40 V33 L36.5 31.5 L33 33 L29.5 31.5 L26 33 L22.5 31.5 L19 33 L15.5 31.5 L12 33 Z";
+const SHEET = "M12 7 H40 V33 L36.5 31.5 L33 33 L29.5 31.5 L26 33 L22.5 31.5 L19 33 L15.5 31.5 L12 33 Z";
 const BOW = "M26 25.5 L20.5 22 A1.8 1.8 0 0 0 18 23.6 V29.4 A1.8 1.8 0 0 0 20.5 31 L26 27.5 L31.5 31 A1.8 1.8 0 0 0 34 29.4 V23.6 A1.8 1.8 0 0 0 31.5 22 Z";
 const stripes = [17, 23, 29, 35].map((x) => `<path class="dt" d="M${x} 15 l-3 6 h2.2 l3 -6 Z M${x} 23 l-3 6 h2.2 l3 -6 Z" fill="${C.light}" opacity=".55"/>`).join("");
 export default {

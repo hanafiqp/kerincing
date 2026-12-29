@@ -27,7 +27,7 @@ const DROPS = [[13.5, 29.5], [24, 32.5], [34.5, 29.5]].map(([x, y]) => drop(x, y
 const COLS = [9, 18.75, 29.25, 39];
 const dash = (x, y1, y2) => `<rect x="${x - 1}" y="${y1}" width="2" height="${y2 - y1}" rx="1"/>`;
 export default {
-  name: "rain-cloud", label: "Rain cloud", group: "Weather & nature", story: "Cloud shivers, rain pours down", color: C.base,
+  name: "rain-cloud", label: "Rain cloud", group: "Weather & nature", story: "Cloud shivers, rain pours down", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path data-part="rain" d="${COLS.map((x) => `M${x} 28.5 V44`).join(" ")}" fill="none" stroke="${C.base}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 3" opacity="0"/>
   <g data-part="cloud">${solid(CLOUD, { base: C.cloud, shade: C.cloudShade }, 1.6)}
@@ -40,7 +40,7 @@ export default {
   <g data-part="cloud"><path d="${CLOUD}"/></g>
   <path class="gap" d="${DROPS}"/><path d="${DROPS}"/>`,
   line: `
-  <g data-part="rain" opacity="0"><path d="${COLS.map((x) => `M${x} 28.5 V30.5 M${x} 34 V36 M${x} 39.5 V41.5`).join(" ")}"/></g>
+  <g data-part="rain" class="liq" opacity="0"><path d="${COLS.map((x) => `M${x} 28.5 V30.5 M${x} 34 V36 M${x} 39.5 V41.5`).join(" ")}"/></g>
   <g data-part="cloud"><path class="s lt" d="${CLOUD}"/></g>
   <path class="s" d="${DROPS}"/>`,
   parts: { rain: null, cloud: null },

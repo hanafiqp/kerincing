@@ -264,6 +264,16 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("fun fills an ac shape with the accent color", fill(leaf) === "rgb(0, 170, 0)" && fill(body) === "rgb(255, 0, 0)", `body ${fill(body)}, leaf ${fill(leaf)}`);
     applyVariant(svg, "fun", icon, { size: 48, color: "#2f6feb" });
     check("with a look color, ac follows the look", fill(leaf) !== "rgb(0, 170, 0)", fill(leaf));
+    const liqIcon = { ...icon, line: icon.line + `<path class="liq" d="M30 24V40"/>` };
+    const host2 = document.createElement("div");
+    host2.innerHTML = liqIcon.svg;
+    document.body.append(host2);
+    const svg2 = host2.querySelector("svg");
+    prepare(svg2);
+    applyVariant(svg2, "fun", liqIcon, { size: 48 });
+    const liq = svg2.querySelector(".k-v .liq");
+    check("fun paints a liq line (pour stream) in the accent color, not navy", !!liq && getComputedStyle(liq).stroke === "rgb(0, 170, 0)", liq ? getComputedStyle(liq).stroke : "no liq");
+    host2.remove();
     const noAccent = { ...icon, accent: undefined };
     applyVariant(svg, "fun", noAccent, { size: 48 });
     check("without an accent, ac falls back to the icon color", fill(svg.querySelectorAll(".k-v path")[1]) === "rgb(255, 0, 0)", fill(svg.querySelectorAll(".k-v path")[1]));

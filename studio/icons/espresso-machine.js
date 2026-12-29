@@ -8,7 +8,7 @@ const HEAD = "M17 18 H31 V21.5 A2 2 0 0 1 29 23.5 H19 A2 2 0 0 1 17 21.5 Z";
 const CUP = "M17.5 30 H30.5 V34 A4 4 0 0 1 26.5 38 H21.5 A4 4 0 0 1 17.5 34 Z";
 const COFFEE = "M17.5 33 H30.5 V34 A4 4 0 0 1 26.5 38 H21.5 A4 4 0 0 1 17.5 34 Z";
 export default {
-  name: "espresso-machine", label: "Espresso machine", group: "Hotel room", story: "Button pressed, espresso pours into the cup", color: C.base,
+  name: "espresso-machine", label: "Espresso machine", group: "Hotel room", story: "Button pressed, espresso pours into the cup", color: C.base, accent: "#9a6440",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path d="${BAY}" fill="${C.metal}"/>
   <rect class="dt" x="12" y="36" width="24" height="2" fill="${C.metalShade}"/>
@@ -37,7 +37,7 @@ export default {
   <circle class="s lt" cx="15.5" cy="12" r="3.6"/>
   <g data-part="button"><circle class="s lt" cx="32.5" cy="12" r="3.2"/><circle data-part="glow" class="lit" cx="32.5" cy="12" r="2.2" opacity="0"/></g>
   <g data-part="head"><path class="s lt" d="${HEAD}"/></g>
-  <path data-part="stream" d="M24 24.5 V29" opacity="0"/>
+  <path data-part="stream" class="liq" d="M24 24.5 V29" opacity="0"/>
   <path class="s lt" d="${CUP}"/>
   <path data-part="coffee" class="s" d="${COFFEE}"/>`,
   parts: { button: null, glow: "button", head: null, stream: null, coffee: null },

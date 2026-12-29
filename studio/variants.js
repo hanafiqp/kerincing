@@ -63,6 +63,8 @@ function ensureDefs() {
     svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
     svg[data-layer=line][data-variant=fun] .k-v .ac { fill: var(--c2, var(--c)); }
     svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
+    /* Liquid lines (pour streams, drips) in fun take the accent color, so milk or soup does not pour navy. */
+    svg[data-layer=line][data-variant=fun] .k-v .liq, svg[data-layer=line][data-variant=fun] .k-v .liq * { stroke: var(--c2, var(--c)); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1) * 1.25); }
     /* Lit parts glow warm in fun; navy made a light turning on read as switching off. */
     svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-glow, #ffd65c); }
     svg[data-layer=line][data-variant=duotone] .k-v .s { fill: color-mix(in srgb, var(--c) 26%, var(--k-paper, #fff)); }

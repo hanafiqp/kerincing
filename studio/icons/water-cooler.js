@@ -12,7 +12,7 @@ const CUP = "M19 31.5 H29 L27.8 39.5 H20.2 Z";
 const WATER = "M19.5 35 H28.5 L27.8 39.5 H20.2 Z";
 const BUBBLES = [[20, 13.5, 2], [27, 9, 1.6]];
 export default {
-  name: "water-cooler", label: "Water cooler", group: "Drinks", story: "Tap pressed, cup fills, bottle glugs", color: C.base,
+  name: "water-cooler", label: "Water cooler", group: "Drinks", story: "Tap pressed, cup fills, bottle glugs", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect ${NECK} fill="${C.shade}"/>
   ${solid(BOTTLE, C, 1.4)}
@@ -39,7 +39,7 @@ export default {
   <path class="s" d="${BOTTLE}"/>
   <g data-part="bubbles" opacity="0">${BUBBLES.map(([x, y]) => `<circle class="s lt" cx="${x}" cy="${y}" r="1.8"/>`).join("")}</g>
   <path class="s lt" d="${CAB}"/>
-  <path data-part="stream" d="M24 30 V34.5" opacity="0"/>
+  <path data-part="stream" class="liq" d="M24 30 V34.5" opacity="0"/>
   <path class="s lt" d="${CUP}"/>
   <path data-part="water" class="s" d="${WATER}"/>
   <g data-part="tap"><g data-part="lever"><rect class="s" ${LEVER}/></g></g>`,

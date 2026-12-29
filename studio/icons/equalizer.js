@@ -2,8 +2,8 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#10B981", shade: "#0B8A61", light: "#D1FAE9" };
 // Four fat level bars standing on one baseline; each bounces from its foot like a music level meter.
 const FOOT = 42;
-const BARS = [["bar1", 4.5, 20], ["bar2", 15, 8], ["bar3", 25.5, 25], ["bar4", 36, 14]];
-const W = 7.5;
+const W = 7.75;
+const BARS = [["bar1", 4, 19], ["bar2", 14.75, 7], ["bar3", 25.5, 24], ["bar4", 36.25, 13]];
 // Round top (a half circle), small rounded corners at the foot.
 const D = Object.fromEntries(BARS.map(([n, x, top]) => [n, `M${x} ${top + W / 2} A${W / 2} ${W / 2} 0 0 1 ${x + W} ${top + W / 2} V${FOOT - 2} A2 2 0 0 1 ${x + W - 2} ${FOOT} H${x + 2} A2 2 0 0 1 ${x} ${FOOT - 2} Z`]));
 // How far each bar stretches (scaleY from its foot) as the beat hits.

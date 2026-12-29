@@ -13,7 +13,7 @@ const JETS = [[23.5, 21.5], [27.8, 27], [32, 32.5], [36.2, 38]];
 const drops = JETS.flatMap(([x1, x2]) => [[0, 0.17], [0.38, 0.55], [0.76, 0.93]]
   .map(([a, b]) => cap(x1 + (x2 - x1) * a, 23.5 + 18.5 * a, x1 + (x2 - x1) * b, 23.5 + 18.5 * b, 2.2))).join("");
 export default {
-  name: "shower", label: "Shower", group: "Room", story: "Valve turns, water rains down", color: C.base,
+  name: "shower", label: "Shower", group: "Room", story: "Valve turns, water rains down", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="water" opacity="0" fill="none" stroke="${C.water}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3">
     ${jet(23.5, 21.5)}${jet(27.8, 27)}${jet(32, 32.5)}${jet(36.2, 38)}</g>
@@ -32,7 +32,7 @@ export default {
   <g data-part="handle"><circle class="gap" cx="9.75" cy="28" r="3.2"/><rect x="9.75" y="26.5" width="7.5" height="3" rx="1.5"/>
     <circle cx="9.75" cy="28" r="3.2"/><circle class="ko" cx="9.75" cy="28" r="1.1"/></g>`,
   line: `
-  <g data-part="water" opacity="0" stroke-dasharray="4 3">${JETS.map(([a, b]) => `<path d="M${a} 23.5 L${b} 42"/>`).join("")}</g>
+  <g data-part="water" class="liq" opacity="0" stroke-dasharray="4 3">${JETS.map(([a, b]) => `<path d="M${a} 23.5 L${b} 42"/>`).join("")}</g>
   <path class="s" d="M6.75 40.5 V11.5 A5.75 5.75 0 0 1 12.5 5.75 H28.5 A3.5 3.5 0 0 1 32 9.25 V13 H27.5 V12.75 A1 1 0 0 0 26.5 11.75 H13.75 A1 1 0 0 0 12.75 12.75 V40.5 A3 3 0 0 1 6.75 40.5 Z"/>
   <path class="s" d="${HEAD}"/>
   <g data-part="handle"><path d="M12 28 H17"/><circle class="s lt" cx="9.75" cy="28" r="3.4"/></g>`,

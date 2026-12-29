@@ -16,7 +16,7 @@ const WISPS = [[33, 32.5, 6, 1.6], [39, 32.5, 6.5, 1.8]];
 // Where the cup's lip ends up once the ladle tips 30 degrees round the rim.
 const STREAM = [37.8, 28.6, 38.3, 33];
 export default {
-  name: "sauna-bucket", label: "Sauna bucket", group: "Spa & wellness", story: "Ladle tips water on stones, steam rises", color: C.base,
+  name: "sauna-bucket", label: "Sauna bucket", group: "Spa & wellness", story: "Ladle tips water on stones, steam rises", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="steam" opacity="0"><g data-part="puffs" fill="none" stroke="${C.steam}" stroke-width="2.4" stroke-linecap="round">
     ${WISPS.map(([x, y, h, a]) => `<path d="${wispL(x, y, h, a)}"/>`).join("")}</g></g>
@@ -40,7 +40,7 @@ export default {
   line: `
   <g data-part="steam" opacity="0"><g data-part="puffs">${WISPS.map(([x, y, h, a]) => `<path d="${wispL(x, y, h, a)}"/>`).join("")}</g></g>
   <path class="s" d="${STONE_B}"/><path class="s" d="${STONE_T}"/>
-  <path data-part="stream" d="M${STREAM[0]} ${STREAM[1]} L${STREAM[2]} ${STREAM[3]}" stroke-dasharray="2 2.2" opacity="0"/>
+  <path data-part="stream" class="liq" d="M${STREAM[0]} ${STREAM[1]} L${STREAM[2]} ${STREAM[3]}" stroke-dasharray="2 2.2" opacity="0"/>
   <path class="s" d="${BUCKET}"/>
   <path d="M6 28.3 H26 M7.1 37.3 H24.9"/>
   <g data-part="ladle"><path d="M10 15 L27.5 21.4"/><path class="s" d="${BOWL}"/></g>`,

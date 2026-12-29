@@ -10,7 +10,7 @@ const BOWL_L = "M30 22 H44 V27 A7 7 0 0 1 30 27 Z";
 const WINE_L = "M30 27 H44 A7 7 0 0 1 30 27 Z";
 const G = { base: C.glass, shade: C.glassShade };
 export default {
-  name: "wine-bottle", label: "Wine bottle", group: "Food & drink", story: "Bottle lifts and tips, glass fills red", color: C.base,
+  name: "wine-bottle", label: "Wine bottle", group: "Food & drink", story: "Bottle lifts and tips, glass fills red", color: C.base, accent: "#c0304a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect x="35.5" y="32" width="3" height="8" fill="${C.glassShade}"/>
   ${solid("M32.5 39.5 H41.5 A1.25 1.25 0 0 1 41.5 42 H32.5 A1.25 1.25 0 0 1 32.5 39.5 Z", G, 1)}
@@ -39,7 +39,7 @@ export default {
   <path d="M37 34 V41.5 M31.5 41.5 H42.5"/>
   <path class="s lt" d="${BOWL_L}"/>
   <path data-part="wine" class="s" d="${WINE_L}"/>
-  <path data-part="stream" d="M37 19.8 V28.5" opacity="0"/>
+  <path data-part="stream" class="liq" d="M37 19.8 V28.5" opacity="0"/>
   <g data-part="bottle">
     <path class="s" d="${BOTTLE_L}"/></g>`,
   parts: { wine: null, stream: null, bottle: null },

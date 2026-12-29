@@ -7,7 +7,7 @@ const PLATE = "M8 29.5 H40 A3 3 0 0 1 40 35.5 H8 A3 3 0 0 1 8 29.5 Z";
 const BULB = "M24 17 A3.5 3.5 0 0 1 27.5 20.5 V24.5 A3.5 3.5 0 0 1 20.5 24.5 V20.5 A3.5 3.5 0 0 1 24 17 Z";
 const SPRAY = "M12 37.5 L9 42.5 M24 38 V44 M36 37.5 L39 42.5";
 export default {
-  name: "sprinkler", label: "Sprinkler", group: "Hotel room", story: "Bulb glows, water sprays down", color: C.base,
+  name: "sprinkler", label: "Sprinkler", group: "Hotel room", story: "Bulb glows, water sprays down", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BODY, C, 1.2)}
   <rect class="dt" x="19" y="5" width="10" height="1.4" fill="${C.shade}"/><rect class="dt" x="15" y="14.6" width="18" height="1.4" fill="${C.shade}"/>
@@ -31,7 +31,7 @@ export default {
   <path class="s lt" d="${BULB}"/>
   <g data-part="glow" opacity="0"><path class="lit" d="${BULB}"/></g>
   <path class="s" d="${PLATE}"/>
-  <g data-part="head"><path data-part="spray" d="${SPRAY}" opacity="0"/></g>`,
+  <g data-part="head"><path data-part="spray" class="liq" d="${SPRAY}" opacity="0"/></g>`,
   parts: { glow: null, head: null, spray: "head" },
   motion: [
     { verb: "light", glow: "glow", flicker: true, hold: 900, tone: "none" },

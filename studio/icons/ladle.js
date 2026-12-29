@@ -5,7 +5,7 @@ const BOWL = "M6 34 H26 A10 10 0 0 1 6 34 Z";
 const SOUP = "M6 34 A10 2.6 0 1 0 26 34 A10 2.6 0 1 0 6 34 Z";
 const HANDLE = "M21.8 31.85 L34.8 6.85 A2.5 2.5 0 0 1 39.2 9.15 L26.2 34.15 Z";
 export default {
-  name: "ladle", label: "Ladle", group: "Kitchen", story: "Ladle tips, soup pours out", color: C.base,
+  name: "ladle", label: "Ladle", group: "Kitchen", story: "Ladle tips, soup pours out", color: C.base, accent: "#eaa33c",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect data-part="stream" x="4.7" y="38.5" width="2.6" height="6.5" rx="1.3" fill="${C.soup}" opacity="0"/>
   <g data-part="ladle">
@@ -22,7 +22,7 @@ export default {
     <path d="${HANDLE}"/><circle class="ko dt" cx="37" cy="8" r="1.2"/>
     <path class="gap" d="${BOWL}"/><path d="${BOWL}"/><path class="ko" d="${SOUP}"/></g>`,
   line: `
-  <path data-part="stream" d="M6 38.5 V44.5" opacity="0"/>
+  <path data-part="stream" class="liq" d="M6 38.5 V44.5" opacity="0"/>
   <g data-part="ladle">
     <path class="s" d="${HANDLE}"/>
     <path class="s" d="${BOWL}"/><path class="s lt" d="${SOUP}"/></g>`,

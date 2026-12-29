@@ -11,7 +11,7 @@ const BODY_L = "M8.5 31 H23.5 C27 29 28.5 25.5 28 22 C27.5 16 23 12.5 16 12.5 C9
 const SPOUT_L = "M23 20 L30 13.2 A2.6 2.6 0 0 1 34.2 16.3 L27.5 27 Z";
 const LID_L = "M10.5 13.5 C10.5 10.5 12.3 9.4 14.6 9.1 A2.2 2.2 0 1 1 17.4 9.1 C19.7 9.4 21.5 10.5 21.5 13.5 Z";
 export default {
-  name: "teapot", label: "Teapot", group: "Food & drink", story: "Pot tilts, tea pours, glass fills", color: C.base,
+  name: "teapot", label: "Teapot", group: "Food & drink", story: "Pot tilts, tea pours, glass fills", color: C.base, accent: "#cf7d3e",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(GLASS, { base: C.glass, shade: C.glassShade }, 1.2)}
   <path data-part="tea" d="${TEA}" fill="${C.tea}"/>
@@ -39,7 +39,7 @@ export default {
   line: `
   <path class="s lt" d="${GLASS}"/>
   <path data-part="tea" class="s" d="${TEA}"/>
-  <path data-part="stream" d="M38.2 28.6 V36.5" opacity="0"/>
+  <path data-part="stream" class="liq" d="M38.2 28.6 V36.5" opacity="0"/>
   <g data-part="pot">
     <path d="M5.5 18 C1 18 1 27.5 5.5 27.5"/>
     <path class="s" d="${SPOUT_L}"/>

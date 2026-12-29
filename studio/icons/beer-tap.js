@@ -9,7 +9,7 @@ const TRAY = "M5 40 H43 A2 2 0 0 1 43 44 H5 A2 2 0 0 1 5 40 Z";
 const GLASS = "M21.5 26 H34.5 L33.2 38.2 A2 2 0 0 1 31.2 40 H24.8 A2 2 0 0 1 22.8 38.2 Z";
 const BEER = "M22.2 30.5 H33.8 L33.2 38.2 A2 2 0 0 1 31.2 40 H24.8 A2 2 0 0 1 22.8 38.2 Z";
 export default {
-  name: "beer-tap", label: "Beer tap", group: "Restaurant & bar", story: "Handle pulls, beer fills the glass", color: C.base,
+  name: "beer-tap", label: "Beer tap", group: "Restaurant & bar", story: "Handle pulls, beer fills the glass", color: C.base, accent: "#f2b33d",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(TRAY, C, 1.4)}
   ${solid(TOWER, C, 0)}
@@ -34,7 +34,7 @@ export default {
   <path class="s" d="${TOWER}"/>
   <path class="s lt" d="${GLASS}"/>
   <path data-part="beer" class="s" d="${BEER}"/>
-  <path data-part="stream" d="M28 23.5 V31" opacity="0"/>
+  <path data-part="stream" class="liq" d="M28 23.5 V31" opacity="0"/>
   <path class="s" d="${ARM}"/>
   <g data-part="handle"><path class="s" d="${HANDLE}"/></g>`,
   parts: { beer: null, stream: null, handle: null },

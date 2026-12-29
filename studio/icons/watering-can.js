@@ -8,7 +8,7 @@ const ROSE = "M32.1 15.3 L32.8 10.5 L40 15.9 L35.7 17.9 Z";
 const bar = (x1, y1, x2, y2, w = 2.2) => { const L = Math.hypot(x2 - x1, y2 - y1), r = w / 2, nx = (-(y2 - y1) / L) * r, ny = ((x2 - x1) / L) * r, f = (v) => +v.toFixed(2);
   return `<path d="M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z"/>`; };
 export default {
-  name: "watering-can", label: "Watering can", group: "Leisure", story: "Can tips forward, water sprinkles down", color: C.base,
+  name: "watering-can", label: "Watering can", group: "Leisure", story: "Can tips forward, water sprinkles down", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path data-part="stream" d="M38.5 26 L37.5 41 M41.5 28 V42 M44.5 30 L45.5 41" fill="none" stroke="${C.water}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.6 2.8" opacity="0"/>
   <g data-part="can">
@@ -28,7 +28,7 @@ export default {
     <path d="${ROSE}"/>
     <path d="${BODY}"/><rect class="ko dt" x="4" y="27.5" width="20" height="2"/></g>`,
   line: `
-  <g data-part="stream" opacity="0"><path d="M38.5 26 L38.2 29 M38 32 L37.8 35 M37.7 38 L37.5 41 M41.5 28 V31 M41.5 34 V37 M41.5 40 V42 M44.5 30 L44.8 33 M45 36 L45.3 39"/></g>
+  <g data-part="stream" class="liq" opacity="0"><path d="M38.5 26 L38.2 29 M38 32 L37.8 35 M37.7 38 L37.5 41 M41.5 28 V31 M41.5 34 V37 M41.5 40 V42 M44.5 30 L44.8 33 M45 36 L45.3 39"/></g>
   <g data-part="can">
     <path d="M9.5 20 C9.5 9.5 18.5 9.5 18.5 20"/>
     <path d="M22 31.5 L34 16"/>

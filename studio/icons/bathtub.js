@@ -7,7 +7,7 @@ const TAP = "M7.5 21 V10 A5 5 0 0 1 12.5 5 H15 A4 4 0 0 1 19 9 V11 H16 V9.5 A1.5
 const CROSS = "M7.7 11 H10.3 V13.7 H13 V16.3 H10.3 V19 H7.7 V16.3 H5 V13.7 H7.7 Z";
 const FOAM = "M22 22.5 C22 19.5 24 17.5 26.5 18 C27.5 15 31.5 14 33.5 16.5 C35.5 14.5 39.5 15.5 39.5 18.5 C42 18.5 43 20.5 42.5 22.5 Z";
 export default {
-  name: "bathtub", label: "Bathtub", group: "Room", story: "Tap turns, water pours, bubbles rise", color: C.base,
+  name: "bathtub", label: "Bathtub", group: "Room", story: "Tap turns, water pours, bubbles rise", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect x="11" y="33" width="5" height="8" rx="2" fill="${C.chromeShade}"/><rect x="32" y="33" width="5" height="8" rx="2" fill="${C.chromeShade}"/>
   <rect data-part="water" x="16" y="11.5" width="3" height="10" rx="1.5" fill="${C.water}" opacity="0"/>
@@ -27,7 +27,7 @@ export default {
   <g data-part="handle"><path class="gap" d="${CROSS}"/><path d="${CROSS}"/></g>`,
   line: `
   <rect class="s" x="11" y="33" width="5" height="8" rx="2.5"/><rect class="s" x="32" y="33" width="5" height="8" rx="2.5"/>
-  <path data-part="water" d="M17.5 13 V20" opacity="0"/>
+  <path data-part="water" class="liq" d="M17.5 13 V20" opacity="0"/>
   <path data-part="foam" class="s lt" d="${FOAM}"/>
   <path class="s" d="${TUB}"/>
   <path d="M9 21 V10 A3.5 3.5 0 0 1 12.5 6.5 H14.5 A3 3 0 0 1 17.5 9.5 V11"/>

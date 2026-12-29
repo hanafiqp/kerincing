@@ -30,5 +30,5 @@ export default {
   <path d="M23 19.5 H33 M23 28.5 H30"/>
   ${ROWS.map((y, i) => `<g data-part="tick${i + 1}" opacity="0"><path class="s ac" d="${box(y)}"/></g>`).join("")}`,
   parts: { tick1: null, tick2: null, tick3: null },
-  motion: [{ verb: "light", sequence: ["tick1", "tick2", "tick3"], fill: true, hold: 500, tone: "none" }],
+  motion: [{ verb: "light", sfx: "rasp", sequence: ["tick1", "tick2", "tick3"], fill: true, hold: 500, tone: "none" }],
 };

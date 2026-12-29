@@ -9,7 +9,7 @@ const LEVER = "M11.5 18 V14.1 A1.6 1.6 0 0 1 13.1 12.5 H26.4 A1.6 1.6 0 0 1 28 1
 // (no thin gap under it), so fun has less navy ink.
 const BODY_L = "M9 38.5 V20 A2 2 0 0 1 11 18 H33 A5.5 5.5 0 0 1 38.5 23.5 V28 A1 1 0 0 1 37.5 29 H33.5 A1 1 0 0 1 32.5 28 V26.5 A1.5 1.5 0 0 0 31 25 H20 V38.5 Z";
 export default {
-  name: "faucet", label: "Faucet", group: "Room", story: "Lever lifts, water pours out", color: C.base,
+  name: "faucet", label: "Faucet", group: "Room", story: "Lever lifts, water pours out", color: C.base, accent: "#4fb3ee",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(DECK, { base: C.deck, shade: C.deckShade }, 1)}
   <rect data-part="water" x="34" y="29.5" width="3" height="11.5" rx="1.5" fill="${C.water}" opacity="0"/>
@@ -23,7 +23,7 @@ export default {
   <g data-part="lever"><path class="gap" d="${LEVER}"/><path d="${LEVER}"/></g>`,
   line: `
   <rect class="s" x="4" y="38.5" width="40" height="6" rx="3"/>
-  <path data-part="water" d="M35.5 31 V39.5" opacity="0"/>
+  <path data-part="water" class="liq" d="M35.5 31 V39.5" opacity="0"/>
   <path class="s" d="${BODY_L}"/>
   <path data-part="lever" class="s" d="M11.5 18 V13 A2.5 2.5 0 0 1 14 10.5 H26.5 A2.5 2.5 0 0 1 29 13 V14.5 A3.5 3.5 0 0 1 25.5 18 Z"/>`,
   parts: { water: null, lever: null },
