@@ -16,7 +16,7 @@ const pill = (x, y, w, h) => { const r = h / 2; return `M${x + r} ${y} H${x + w 
 const BARS = [["bar1", 24], ["bar2", 18], ["bar3", 12]].map(([n, w], i) => [n, pill(5, 7 + i * 13.3, w, 7.4)]);
 const ARROW = round([[37, 41.5], [29.5, 29], [33, 29], [33, 6.5], [41, 6.5], [41, 29], [44.5, 29]], 2.4);
 export default {
-  name: "sort", label: "Sort", group: "Arrows & navigation", story: "Arrow drops, bars tick into order", color: C.base, accent: C.arrow,
+  name: "sort", label: "Sort", group: "Arrows & navigation", story: "Arrow drops, bars pop in turn", color: C.base, accent: C.arrow,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${BARS.map(([n, d]) => `<g data-part="${n}">${solid(d, C, 1.4)}</g>`).join("")}
   <g data-part="arrow">${solid(ARROW, { base: C.arrow, shade: C.arrowShade }, 1.4)}</g>

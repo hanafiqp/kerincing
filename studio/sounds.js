@@ -110,6 +110,22 @@ export const presets = {
   heartbeat(s, t) { [0, 0.18].forEach((d, i) => s.tone(t + d, 90, 0.16, { to: 50, gain: i ? 0.45 : 0.6 })); },
   boing(s, t) { s.tone(t, 180, 0.4, { to: 620, type: "triangle", gain: 0.18 }); },
   whistle(s, t) { for (let i = 0; i < 6; i++) s.tone(t + i * 0.05, i % 2 ? 2700 : 2950, 0.05, { gain: 0.1 }); },
+  // ---- animal calls ----
+  hoot(s, t) { [0, 0.34].forEach((d) => s.tone(t + d, 410, 0.26, { to: 360, gain: 0.2, attack: 0.04 })); }, // owl: hoo hoo
+  buzz(s, t, dur) { s.tone(t, 220, Math.max(0.4, dur * 0.8), { type: "sawtooth", gain: 0.06, attack: 0.03, detune: 18 }); s.tone(t, 223, Math.max(0.4, dur * 0.8), { type: "square", gain: 0.03, attack: 0.03 }); },
+  roar(s, t) {
+    // Lion: a rough low swell that rises and falls.
+    s.tone(t, 110, 0.7, { to: 80, type: "sawtooth", gain: 0.14, attack: 0.12, detune: 25 });
+    s.noise(t, 0.7, { filter: "lowpass", f: 600, f2: 250, gain: 0.22, attack: 0.12 });
+  },
+  trumpet(s, t) { s.tone(t, 440, 0.5, { to: 700, type: "sawtooth", gain: 0.1, attack: 0.03 }); s.tone(t, 445, 0.5, { to: 710, type: "square", gain: 0.05, attack: 0.03 }); }, // elephant
+  croak(s, t) { [0, 0.26].forEach((d) => { for (let i = 0; i < 5; i++) s.tone(t + d + i * 0.03, 150, 0.025, { type: "square", gain: 0.12, attack: 0.002 }); }); }, // frog: ribbit ribbit
+  moo(s, t) { s.tone(t, 160, 0.8, { to: 120, type: "sawtooth", gain: 0.1, attack: 0.12 }); s.noise(t, 0.8, { filter: "lowpass", f: 500, gain: 0.08, attack: 0.12 }); },
+  baa(s, t) { for (let i = 0; i < 8; i++) s.tone(t + i * 0.055, i % 2 ? 470 : 500, 0.055, { type: "sawtooth", gain: 0.08, attack: 0.004 }); }, // sheep: a bleating vibrato
+  oink(s, t) { [0, 0.2].forEach((d) => { s.tone(t + d, 330, 0.12, { to: 240, type: "square", gain: 0.07 }); s.noise(t + d, 0.12, { filter: "bandpass", f: 700, q: 2, gain: 0.14 }); }); },
+  cluck(s, t) { [0, 0.12, 0.24, 0.5].forEach((d, i) => s.tone(t + d, i === 3 ? 900 : 700, i === 3 ? 0.2 : 0.06, { to: i === 3 ? 600 : 500, type: "square", gain: 0.07, attack: 0.003 })); },
+  neigh(s, t) { for (let i = 0; i < 9; i++) s.tone(t + i * 0.05, 900 - i * 45 + (i % 2) * 120, 0.05, { type: "sawtooth", gain: 0.07, attack: 0.004 }); }, // horse: a falling whinny
+  quack(s, t) { [0, 0.22].forEach((d) => { s.tone(t + d, 520, 0.14, { to: 380, type: "sawtooth", gain: 0.09 }); s.noise(t + d, 0.12, { filter: "bandpass", f: 1200, q: 3, gain: 0.12 }); }); },
   // ---- food & textures ----
   chop(s, t) {
     // Knife through food onto a board: a woody knock with a short bright edge, twice.

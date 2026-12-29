@@ -199,6 +199,21 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     }
   }
 
+  // A delayed step that is the only motion on its part holds its first frame through the delay
+  // (review of 77a4098: espresso-machine coffee showed full, then snapped to 30%).
+  {
+    const { trigger } = await import("./player.js");
+    const host = document.createElement("div");
+    host.innerHTML = `<svg viewBox="0 0 48 48" width="96" height="96"><g data-part="g" opacity="0"><circle cx="24" cy="24" r="6"/></g><g data-part="p"><rect x="4" y="4" width="8" height="8"/></g></svg>`;
+    document.body.append(host);
+    const svg = host.querySelector("svg");
+    trigger(svg, { name: "t", parts: { g: null, p: null }, motion: [{ verb: "light", glow: "g", rays: "p", tone: "none", delay: 600 }] }, { sound: false, reduced: false });
+    for (const a of svg.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 300; }
+    const op = +getComputedStyle(svg.querySelector('[data-part="p"]')).opacity;
+    check("a delayed step alone on its part holds its first frame during the delay", op < 0.05, `opacity ${op}`);
+    host.remove();
+  }
+
   // Every animation of every icon ends where its part rests, so nothing has to be held after it ends.
   {
     const { trigger } = await import("./player.js");
@@ -273,6 +288,7 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     const sounds = await import("./sounds.js").catch(() => ({}));
     const presets = sounds.presets ?? {};
     check("food and texture presets exist (crunch, crack, slurp, squish, chop, clink, rasp)", ["crunch", "crack", "slurp", "squish", "chop", "clink", "rasp"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
+    check("animal call presets exist", ["hoot", "buzz", "roar", "trumpet", "croak", "moo", "baa", "oink", "cluck", "neigh", "quack"].every((n) => typeof presets[n] === "function"), "");
     check("sound presets exist (engine, music, beep, squeak, thunder)", ["engine", "music", "beep", "squeak", "thunder"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
     const calls = [];
     const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };

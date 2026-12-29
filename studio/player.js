@@ -32,18 +32,21 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
 
   const voice = sound ? new Voice(pan) : null;
   const anims = [];
+  const waiting = []; // animations that start after a step delay
   const ctx = {
     part: (name) => svg.querySelector(`[data-part="${name}"]`),
     // Animate a part. delay/duration in ms.
-    // Fill: the first frame is held only through the verb's own delay (a stagger inside
-    // one step), never through a step's `delay` (stepDelay) and never after the end.
-    // Every motion ends at rest (test: "every animation ends at its part's rest"), and
-    // holding would freeze a part that another step on the same part is still moving.
+    // Fill: never held after the end (every motion ends at rest; test: "every animation
+    // ends at its part's rest"). The first frame is held through the delay, except a
+    // step's own `delay` (stepDelay) on a part another step also moves: holding there
+    // would freeze the part while the other step moves it (decided after all steps run).
     anim(name, keyframes, opts = {}) {
       const el = typeof name === "string" ? ctx.part(name) : name;
       if (!el || reduced) return;
       const { stepDelay = 0, ...o } = opts;
-      anims.push(el.animate(keyframes, { fill: (o.delay ?? 0) - stepDelay > 0 ? "backwards" : "none", ...o }));
+      const a = el.animate(keyframes, { fill: (o.delay ?? 0) > 0 ? "backwards" : "none", ...o });
+      if (stepDelay > 0 && !("fill" in o)) waiting.push({ a, el, own: (o.delay ?? 0) - stepDelay });
+      anims.push(a);
     },
     sound: voice ?? silent,
   };
@@ -72,6 +75,10 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
   // Verb icons describe motion as data; hero icons have their own play().
   if (icon.motion) runMotion(ctx, icon.motion);
   else icon.play(ctx);
+  for (const w of waiting) {
+    const shared = anims.some((a) => a !== w.a && a.effect.target === w.el);
+    if (shared && w.own <= 0) w.a.effect.updateTiming({ fill: "none" });
+  }
 
   // When all are done, drop the fills so parts are back at their markup state.
   Promise.all(anims.map((a) => a.finished))

@@ -29,7 +29,7 @@ export default {
   <g data-part="bottle"><path class="s lt" d="${NOZZLE}"/><path class="s" d="${BOTTLE}"/><rect class="s lt dt" ${LABEL}/></g>`,
   parts: { bottle: null, dropFall: null, drop: "dropFall" },
   motion: [
-    { verb: "pop", part: "bottle", scale: 0.9, tone: "none" },
+    { verb: "pop", sfx: "squish", part: "bottle", scale: 0.9, tone: "none" },
     { verb: "light", sfx: "water", glow: "drop", hold: 220, tone: "none", delay: 100 },
     { verb: "slide", part: "dropFall", by: [0, 4.5], hold: 420, material: "none", delay: 160 },
   ],

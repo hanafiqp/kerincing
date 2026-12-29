@@ -45,6 +45,6 @@ export default {
   parts: { up: null, down: null },
   motion: [
     { verb: "slide", part: "up", by: [0, -3], hold: 260, material: "switch" },
-    { verb: "slide", part: "down", by: [0, 3], hold: 260, material: "none" },
+    { verb: "slide", part: "down", by: [0, 3], hold: 260, material: "switch", sfx: "none" },
   ],
 };
