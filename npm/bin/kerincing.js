@@ -38,7 +38,7 @@ async function main() {
       const { add } = await import("../src/add.js");
       const r = add(rest, values.dir, { force: values.force, framework: values.for });
       console.log(`Added ${rest.join(", ")} to ${values.dir} (${r.written.length} files written, ${r.unchanged.length} already there)`);
-      if (r.kept.length) console.log(`Kept your version of:\n  ${r.kept.join("\n  ")}\nUse --force to overwrite.`);
+      if (r.kept.length) console.log(`Kept these files, which differ from kerincing ${version} (you changed them, or they came with an older version):\n  ${r.kept.join("\n  ")}\nUse --force to replace them.`);
       return console.log(`\n${usage(rest[0], values.for)}`);
     }
     case "search": {

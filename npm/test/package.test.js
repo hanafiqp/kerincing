@@ -41,7 +41,7 @@ test("add keeps a file you changed, unless forced", () => {
   run("add", "bell", "--dir", "keep");
   const f = join(dir, "keep/icons/bell.js");
   appendFileSync(f, "// mine\n");
-  assert.match(run("add", "bell", "--dir", "keep"), /Kept your version/);
+  assert.match(run("add", "bell", "--dir", "keep"), /Kept these files/);
   assert.match(readFileSync(f, "utf8"), /\/\/ mine/);
   run("add", "bell", "--dir", "keep", "--force");
   assert.doesNotMatch(readFileSync(f, "utf8"), /\/\/ mine/);
