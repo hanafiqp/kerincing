@@ -41,10 +41,18 @@ test("add keeps a file you changed, unless forced", () => {
   run("add", "bell", "--dir", "keep");
   const f = join(dir, "keep/icons/bell.js");
   appendFileSync(f, "// mine\n");
-  assert.match(run("add", "bell", "--dir", "keep"), /Kept your version/);
+  assert.match(run("add", "bell", "--dir", "keep"), /Kept these files/);
   assert.match(readFileSync(f, "utf8"), /\/\/ mine/);
   run("add", "bell", "--dir", "keep", "--force");
   assert.doesNotMatch(readFileSync(f, "utf8"), /\/\/ mine/);
+});
+
+test("--for adds a component for the framework", () => {
+  for (const [name, file] of [["react", "Kerincing.jsx"], ["vue", "Kerincing.vue"], ["svelte", "Kerincing.svelte"]]) {
+    assert.match(run("add", "bell", "--dir", name, "--for", name), new RegExp(file));
+    assert.match(readFileSync(join(dir, name, file), "utf8"), /destroy/);
+  }
+  assert.throws(() => run("add", "bell", "--for", "ember"), /--for takes one of/);
 });
 
 test("an unknown icon fails and writes nothing", () => {

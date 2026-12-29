@@ -34,9 +34,21 @@ export function search(query = "", { group, limit = Infinity } = {}) {
 
 const ident = (name) => name.replace(/-(.)/g, (_, c) => c.toUpperCase());
 
-export function usage(name, dir = "./kerincing") {
-  const id = ident(name);
-  return `import ${id} from "${dir}/icons/${name}.js";
+export function usage(name, framework, dir = "./kerincing") {
+  const id = ident(name), icon = `import ${id} from "${dir}/icons/${name}.js";`;
+  if (framework === "react") return `${icon}
+import { Kerincing } from "${dir}/Kerincing.jsx";
+
+<Kerincing icon={${id}} look="fun" size={48} />`;
+  if (framework === "vue") return `${icon}
+import Kerincing from "${dir}/Kerincing.vue";
+
+<Kerincing :icon="${id}" look="fun" :size="48" />`;
+  if (framework === "svelte") return `${icon}
+import Kerincing from "${dir}/Kerincing.svelte";
+
+<Kerincing icon={${id}} look="fun" size={48} />`;
+  return `${icon}
 import { mount } from "${dir}/mount.js";
 
 // The element should be a <button>, so the icon also plays from the keyboard.

@@ -62,13 +62,17 @@ const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 // ---------- sounds ----------
 
 const sfx = {
+  // A latch: it catches, then settles a moment later.
   click(s, t, pitch = 1, gain = 1) {
-    s.noise(t, 0.012, { filter: "highpass", f: 3500, gain: 0.33 * gain });
-    s.tone(t, 2300 * pitch, 0.025, { gain: 0.07 * gain });
+    s.noise(t, 0.01, { filter: "highpass", f: 3500, gain: 0.28 * gain, attack: 0.0005 });
+    s.strike(t, 1450 * pitch, 0.045, "wood", { gain: 0.12 * gain, tick: 0 });
+    s.noise(t + 0.024, 0.008, { filter: "bandpass", f: 2400 * pitch, q: 1.5, gain: 0.12 * gain, attack: 0.0005 });
   },
+  // Something heavy landing: the drop in pitch is the weight, the knock is the surface.
   thud(s, t, gain = 1) {
-    s.tone(t, 135, 0.24, { to: 55, gain: 0.7 * gain });
-    s.noise(t, 0.07, { filter: "lowpass", f: 700, gain: 0.32 * gain });
+    s.tone(t, 135, 0.22, { to: 52, gain: 0.62 * gain, attack: 0.002 });
+    s.strike(t, 188, 0.13, "skin", { gain: 0.2 * gain, tick: 0 });
+    s.noise(t, 0.06, { filter: "lowpass", f: 750, gain: 0.3 * gain });
   },
   swish(s, t) {
     s.noise(t, 0.22, { f: 500, f2: 1300, q: 0.8, gain: 0.05, attack: 0.08 });
@@ -87,9 +91,8 @@ const sfx = {
     }
   },
   chime(s, t, f, gain = 1) {
-    [[1, 0.28, 1.5, 0], [1, 0.1, 1.2, 7], [2.76, 0.1, 0.9, 0], [5.4, 0.04, 0.4, 0]].forEach(([r, g, d, detune]) =>
-      s.tone(t, f * r, d, { gain: g * gain, attack: 0.002, detune }),
-    );
+    s.strike(t, f, 1.5, "bell", { gain: 0.26 * gain, tick: 0.35 });
+    s.tone(t, f, 1.2, { gain: 0.08 * gain, attack: 0.002, detune: 7 }); // beats slowly against the first
   },
 };
 

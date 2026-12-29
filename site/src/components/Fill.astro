@@ -1,0 +1,6 @@
+---
+// Puts the marks left in highlighted code (see code.js) into elements of their own, so a page can change them.
+import { first } from "../code.js";
+const html = await Astro.slots.render("default");
+---
+<Fragment set:html={html.replace(/Kx(\w+?)xK/g, (_, k) => `<span data-k="${k}">${first[k]}</span>`)} />

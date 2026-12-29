@@ -69,6 +69,19 @@ export const presets = {
   "phone-ring"(s, t) {
     for (let i = 0; i < 10; i++) s.tone(t + i * 0.04, i % 2 ? 1300 : 1000, 0.04, { gain: 0.12 });
   },
+  jingle(s, t) {
+    // Many small bells shaken together: a crowd of short, high rings that thins out.
+    // Each hit is one bell; the pitches do not line up, which is what makes it a jingle.
+    const bells = [2710, 3080, 3390, 3720, 4180, 4650];
+    for (const [t0, n, loud] of [[0, 9, 1], [0.21, 8, 0.8], [0.43, 6, 0.5]]) {
+      for (let i = 0; i < n; i++) {
+        const f = bells[Math.floor(rnd(0, bells.length))] * rnd(0.985, 1.015), at = t + t0 + (i / n) ** 1.4 * 0.17, g = loud * rnd(0.5, 1) * (1 - i / (n * 1.6));
+        s.tone(at, f, rnd(0.16, 0.34), { gain: 0.15 * g, attack: 0.001 });
+        s.tone(at, f * 1.53, 0.1, { gain: 0.06 * g, attack: 0.001 });
+      }
+      s.noise(t + t0, 0.12, { filter: "highpass", f: 6500, gain: 0.05 * loud, attack: 0.004 });
+    }
+  },
   coin(s, t) {
     s.tone(t, 1900, 0.12, { gain: 0.16 }); s.tone(t + 0.08, 2850, 0.45, { gain: 0.16 });
   },

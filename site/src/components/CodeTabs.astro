@@ -1,0 +1,23 @@
+---
+import { Code } from "astro:components";
+import { marked, targets } from "../code.js";
+import Fill from "./Fill.astro";
+import Copy from "./Copy.astro";
+const { files = false } = Astro.props;
+---
+<div class="codes" data-codes>
+  <div class="tabs" role="tablist" aria-label="Platform">
+    <span class="slide" aria-hidden="true"></span>
+    {targets.map((t, i) => <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`code-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i ? -1 : 0}>{t.label}</button>)}
+  </div>
+  {targets.map((t, i) => (
+    <div class="sheet" role="tabpanel" id={`code-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i > 0}>
+      <p class="gets"><b class="rings">{t.gets}</b><b class="quiet">{t.files ? "Picture only" : "Moves, no sound"}</b>{t.files && <span class="quiet"> This icon is silent, so leave out the lines about sound.</span>}{t.files && <> No motion here yet: the moving parts need a browser. {t.files}</>}</p>
+      {t.files && (files
+        ? <div class="files"><button type="button" class="button plain" data-save="svg">Color picture (.svg)</button><button type="button" class="button plain" data-save="wav">Sound (.wav)</button></div>
+        : <a class="button plain" href="/studio/?icon=bell">Get the files in the studio</a>)}
+      {t.add && <div class="run"><code><Fill>{marked(t.add)}</Fill></code><Copy /></div>}
+      <div class="listing"><Fill><Code code={marked(t.code)} lang={t.lang} theme="github-dark-default" /></Fill><Copy /><canvas aria-hidden="true"></canvas></div>
+    </div>
+  ))}
+</div>
