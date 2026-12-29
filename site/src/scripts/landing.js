@@ -78,3 +78,16 @@ mute.onclick = () => {
   mute.textContent = soundOn ? "Sound on" : "Sound off";
   mute.setAttribute("aria-label", soundOn ? "Sound is on, press to turn it off" : "Sound is off, press to turn it on");
 };
+
+// Copy buttons next to the install commands.
+for (const b of document.querySelectorAll("[data-copy]")) {
+  b.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      b.textContent = "Copied";
+    } catch {
+      b.textContent = "Select it";
+    }
+    setTimeout(() => (b.textContent = "Copy"), 1500);
+  };
+}

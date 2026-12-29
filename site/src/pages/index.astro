@@ -1,6 +1,11 @@
 ---
 import { all } from "../../../studio/icons/index.js"; // build time only: the page itself loads just the icons it shows
 import { published } from "../config.js";
+
+const ways = [
+  { title: "With npx", text: "Copies the icon and the small runtime it needs into your project. The files are yours to edit.", command: "npx kerincing add bell" },
+  { title: "With your coding agent", text: "An MCP server that lets the agent search the set and add the icon that fits.", command: "claude mcp add kerincing -- npx -y kerincing mcp" },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -103,8 +108,20 @@ import { published } from "../config.js";
     }
   }
 
-  .install { margin-top: 14px; }
-  .install pre { margin: 10px 0 18px; padding: 14px 16px; border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; }
+  /* ---- install: npx and MCP ---- */
+  .install { padding: 56px 0 0; scroll-margin-top: 0; }
+  .installhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .installhead h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  .install p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .soon { background: #ffc23d; color: #16181d; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+  .ways { display: grid; gap: 14px; margin-top: 20px; }
+  @media (min-width: 760px) { .ways { grid-template-columns: 1fr 1fr; } }
+  .ways .cardbox { display: flex; flex-direction: column; min-width: 0; }
+  .ways h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .cmd { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 14px 16px; border-radius: 14px; background: var(--card); }
+  .ways p { margin-bottom: 18px; }
+  .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .copy { border: 0; border-radius: 99px; padding: 6px 12px; background: var(--panel); color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -126,12 +143,34 @@ import { published } from "../config.js";
     <p class="sub">An icon set that <b>moves</b> and <b>makes a sound</b>. <b>{all.length}</b> icons in <b>ten looks</b>, from front desk to food &amp; drink. No audio files: every sound is made the moment it plays.</p>
     <div class="cta">
       <a class="pill dark" href="/studio/">Open the studio</a>
-      {published && <a class="pill" href="#install">Install</a>}
+      <a class="pill" href="#install">{published ? "Install" : "npx & MCP: coming soon"}</a>
     </div>
     <p class="hint">Touch one. Click fast if you like — each click cuts the old sound and starts clean.</p>
   </section>
 
   <section class="pond reveal" id="pond" aria-label="Try some icons"></section>
+
+  <section class="install" id="install">
+    <div class="installhead">
+      <h2>Use them in your project</h2>
+      {!published && <span class="soon">Coming soon to npm</span>}
+    </div>
+    <p>{published
+      ? "Pick by hand, or let your coding agent pick for you."
+      : "These commands do not work yet: the package is built and tested, but not on npm. Until then, try every icon in the studio."}</p>
+    <div class="ways">
+      {ways.map((w) => (
+        <div class="cardbox">
+          <h3>{w.title}</h3>
+          <p>{w.text}</p>
+          <div class="cmd">
+            <code>{w.command}</code>
+            {published && <button class="copy" data-copy={w.command} aria-label={`Copy: ${w.command}`}>Copy</button>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
 
   <section class="cards">
     <div class="cardbox reveal">
@@ -151,19 +190,10 @@ import { published } from "../config.js";
     </div>
   </section>
 
-  {published && (
-    <section class="cardbox install reveal" id="install">
-      <h2>Take one home</h2>
-      <p>Copy an icon into your project, with the small runtime it needs:</p>
-      <pre><code>npx kerincing add bell</code></pre>
-      <p>Or let your coding agent pick icons for you:</p>
-      <pre><code>claude mcp add kerincing -- npx -y kerincing mcp</code></pre>
-    </section>
-  )}
-
   <footer>
     <span>Kerincing · a pilot — icons that move and make a sound.</span>
     <nav>
+      <a href="#install">Install</a>
       <a href="/studio/">Studio</a>
     </nav>
   </footer>

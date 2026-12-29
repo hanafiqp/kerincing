@@ -68,7 +68,7 @@ The CLI, the MCP server and the icons share one version. The site has none: it d
 
 Before the first release: choose a license (`license` in `npm/package.json`, plus a LICENSE file), remove
 `"private": true`, run `npm publish` by hand once, then add this repo's `release.yml` as a trusted publisher
-in the package settings on npmjs.com. Then set `published` in `site/src/config.js` to show the install commands.
+in the package settings on npmjs.com. Then set `published` in `site/src/config.js` so the landing page drops its "coming soon" label.
 
 ## Not yet
 
