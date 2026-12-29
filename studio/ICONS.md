@@ -14,7 +14,7 @@ const C = { base: "#E3A469", shade: "#B9783F", light: "#F7D9B3" };   // 1 hue + 
 export default {
   name: "gift-box",            // = file name, lower-case words joined by "-"
   label: "Gift box",           // shown under the tile
-  group: "Room",               // one of: Interface, Room, Front desk, Housekeeping, Payments, Food & drink, Spa & wellness, Travel, Transport, Weather & nature, Office & tech, Leisure, Celebration
+  group: "Room",               // one of the groups in app.js ORDER; new groups come from studio/plan/manifest.json
   story: "Lid lifts, a heart pops out",   // the motion as a 3-7 word story
   color: C.base,               // main color; outline/duotone/tonal use it
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"> ... </svg>`,
@@ -54,6 +54,10 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
   - Style "fun" (the default, cartoon look) is drawn from this layer: `s` shapes are filled with the icon color, outlined in navy ink.
     Mark light inner shapes (clock face, screen, page, paper, label, window) `class="s lt"`: they fill cream instead.
     Pick icon colors that stay bright under a navy outline (no near-black bodies).
+    **Ink budget:** from a distance a fun icon must read as its color, not as navy. Every outline and open line is navy,
+    so many small shapes or many detail lines turn the icon dark. Keep navy at or below 45% of painted pixels at 32px:
+    `tools/ink/run.sh fun 32 <name1>,<name2>` prints the share per icon. To get under budget: merge small pieces into one
+    bigger shape, drop detail lines (rays, spokes, sparks: 3 at most, short), and let color fill do the work.
 - `class="dt"` works in every layer: hidden at 24px and under.
 
 ## Parts and attachment (the checker enforces this)
@@ -94,3 +98,4 @@ Pick the verb that tells the story. If none fits well, combine two (e.g. `press`
 
 Open `http://127.0.0.1:5177/studio/review.html?only=<name1>,<name2>` (filmstrip + checker),
 `...&mode=styles` (all 8 styles) and `...?mode=sizes&only=...` (16/24/32px). Fix anything the checker lists, anything that floats, folds the wrong way, or turns to mush at 24px.
+Then run `tools/ink/run.sh fun 32 <names>` (from the repo root) and fix any icon over 45%.

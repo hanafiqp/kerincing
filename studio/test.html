@@ -168,6 +168,25 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("pop end covers its last frame", !!a && end >= (a.opts.delay ?? 0) + a.opts.duration - 0.5, `end ${end}`);
   }
 
+  // pop: each beat's sound starts with that beat's swell; bad gap/beats stay safe.
+  {
+    const run = (p) => {
+      const anims = [], calls = [];
+      const ctx = { part: () => ({ style: {} }), anim: (name, keyframes, opts) => anims.push({ name, keyframes, opts }), sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };
+      let threw = null;
+      try { verbs.pop.run(ctx, { verb: "pop", part: "x", ...p }); } catch (e) { threw = e; }
+      return { a: anims[0], calls, threw };
+    };
+    const r = run({ beats: 2, gap: 200 });
+    const starts = r.a.keyframes.map((k, i) => [k, i]).filter(([k, i]) => k.transform === "none" && r.a.keyframes[i + 1]?.transform?.startsWith("scale")).map(([k]) => k.offset * r.a.opts.duration);
+    const tones = r.calls.filter((c) => c[0] === "tone").map((c) => c[1] * 1000);
+    check("pop sounds start with each beat", tones.length === 2 && starts.length === 2 && tones.every((t, i) => Math.abs(t - starts[i]) < 1), `tones ${tones}, beats ${starts}`);
+    const neg = run({ beats: 2, gap: -300 });
+    check("pop with a negative gap keeps keyframes in order", !neg.threw && ordered(neg.a.keyframes), JSON.stringify(neg.a?.keyframes.map((k) => k.offset)));
+    const zero = run({ beats: 0 });
+    check("pop with beats 0 still pops once", !zero.threw && zero.a.keyframes.some((k) => k.transform?.startsWith("scale")));
+  }
+
   // slide materials "none" is silent and "whoosh" is a soft air sound, not a drawer thud.
   {
     const soundOf = (material) => {

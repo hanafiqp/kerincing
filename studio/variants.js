@@ -58,7 +58,7 @@ function ensureDefs() {
     svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
     svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
     /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
-    svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * 1.25); }
+    svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1)); }
     svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
     svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
     svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }

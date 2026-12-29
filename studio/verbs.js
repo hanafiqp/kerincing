@@ -510,7 +510,8 @@ const pop = {
   required: ["part"],
   partKeys: ["part"],
   run(ctx, p) {
-    const { part, scale = 1.25, beats = 1, gap = 180, tone = "pop" } = p;
+    const { part, scale = 1.25, tone = "pop" } = p;
+    const beats = Math.max(1, Math.round(+p.beats || 1)), gap = Math.max(0, +p.gap || (p.gap === 0 ? 0 : 180));
     originAt(ctx, part, p.origin ?? "50% 50%");
     const up = 110, settle = spring({ stiffness: 420, damping: 13 });
     const frames = [[0, "none", ease.out]];

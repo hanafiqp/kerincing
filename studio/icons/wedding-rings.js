@@ -4,7 +4,7 @@ const C = { base: "#FFB547", shade: "#D98A12", light: "#FFEFC8", gem: "#CDEFFF",
 const band = (cx, cy, R, r) =>
   `M${cx - R} ${cy} A${R} ${R} 0 1 0 ${cx + R} ${cy} A${R} ${R} 0 1 0 ${cx - R} ${cy} Z ` +
   `M${cx - r} ${cy} A${r} ${r} 0 1 1 ${cx + r} ${cy} A${r} ${r} 0 1 1 ${cx - r} ${cy} Z`;
-const RING_L = band(17, 30, 12, 8.6), RING_R = band(31, 30, 12, 8.6);
+const RING_L = band(17, 30.5, 12.5, 7.6), RING_R = band(31, 30.5, 12.5, 7.6);
 // The diamond sits in a small setting on top of the right ring.
 const SETTING = `x="28.5" y="15.5" width="5" height="4" rx="1.4"`;
 const GEM = "M27 13 L29 10 H33 L35 13 L31 18 Z";
@@ -26,7 +26,7 @@ export default {
     <path d="${GEM}" fill="${C.gem}"/>
     <path class="dt" d="M27 13 H35 M29 10 L31 18 L33 10" fill="none" stroke="${C.gemShade}" stroke-width="1.6" stroke-linejoin="round"/>
     <path data-part="gemGlow" d="${GEM}" fill="#fff" opacity="0"/>
-    <path class="hl" d="M7.5 26 A10 10 0 0 1 11.5 20.5 M21.5 26 A10 10 0 0 1 25.5 20.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></g>
+    <path class="hl" d="M7.2 27 A10 10 0 0 1 11.2 21.2 M21.2 27 A10 10 0 0 1 25.2 21.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></g>
 </svg>`,
   glyph: `
   <g data-part="glints" opacity="0">${GLINTS.map(([a, b, c, d]) => bar(a, b, c, d)).join("")}</g>

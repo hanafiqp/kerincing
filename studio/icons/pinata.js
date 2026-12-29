@@ -21,7 +21,7 @@ const STREAM = `${rib(R1)} ${rib(R2)}`;
 // A filled bar with round ends (the glyph layer has no strokes).
 const bar = (x1, y1, x2, y2, w = 2.2) => { const L = Math.hypot(x2 - x1, y2 - y1), r = w / 2, nx = (-(y2 - y1) / L) * r, ny = ((x2 - x1) / L) * r;
   return `<path d="M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z"/>`; };
-// Whack lines where the stick hits (left), and candy that drops out below.
+// Whack lines where the stick hits (left; it swings away to the right), and candy that drops out below.
 const WHACK = [[4.5, 27, 7.5, 28.5], [4, 32.5, 7.2, 32.5], [4.5, 38, 7.5, 36.5]];
 const CANDY = [[14.5, 43.5], [33.5, 43.5]];
 const candy = ([x, y], paint = "", cls = "") => `<circle${cls} cx="${x}" cy="${y}" r="1.9"${paint}/>`;
@@ -58,6 +58,7 @@ export default {
   parts: { whack: null, candy: null, pinata: null },
   motion: [
     { verb: "light", glow: "candy", rays: "whack", hold: 700, tone: "none" },
-    { verb: "ring", part: "pinata", pivot: [24, 4], style: "swing", amp: 14, cycles: 3, tone: "tick" },
+    { verb: "ring", part: "pinata", pivot: [24, 4], style: "swing", amp: -14, cycles: 3, tone: "tick" },
+    { verb: "slide", part: "candy", by: [0, 3], material: "switch", hold: 500, delay: 80 },
   ],
 };
