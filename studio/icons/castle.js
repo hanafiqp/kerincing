@@ -42,8 +42,8 @@ export default {
   <g data-part="doorR"><path class="s ac" d="${DOOR_R}"/></g>`,
   parts: { flag: null, doorL: null, doorR: null },
   motion: [
-    { verb: "open", part: "doorL", hinge: [19, 36], mode: "fold", fold: 0.2, hold: 500, material: "hard", sfx: "squeak" },
-    { verb: "open", part: "doorR", hinge: [29, 36], mode: "fold", fold: 0.2, hold: 500, material: "hard", sfx: "none" },
+    { verb: "open", part: "doorL", hinge: [19, 36], mode: "fold", axis: "x", fold: 0.2, hold: 500, material: "hard", sfx: "squeak" },
+    { verb: "open", part: "doorR", hinge: [29, 36], mode: "fold", axis: "x", fold: 0.2, hold: 500, material: "hard", sfx: "none" },
     { verb: "ring", part: "flag", pivot: [24.5, 9], style: "rattle", amp: 10, cycles: 4, tone: "none" },
   ],
 };

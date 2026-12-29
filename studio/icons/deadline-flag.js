@@ -10,7 +10,7 @@ const KNOB = disc(12.5, 5.5, 2.6);
 const BASE = "M8 38.5 H17 A3 3 0 0 1 20 41.5 V43.5 H5 V41.5 A3 3 0 0 1 8 38.5 Z";
 const FACE = disc(27, 17, 6.2);
 export default {
-  name: "deadline-flag", label: "Deadline flag", group: "Time", story: "Flag snaps in the wind, clock beeps: time's up", color: C.base, accent: POLE.base,
+  name: "deadline-flag", label: "Deadline flag", group: "Time", story: "Flag snaps, clock beeps: time's up", color: C.base, accent: POLE.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect ${STAFF} fill="${POLE.shade}"/>
   <path d="${KNOB}" fill="${POLE.base}"/>

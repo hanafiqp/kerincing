@@ -29,7 +29,7 @@ export default {
   <g data-part="badge"><path class="s" d="${BADGE}"/><path d="M35 31 V39 M31 35 H39"/></g>`,
   parts: { badge: null },
   motion: [
-    { verb: "spin", part: "badge", pivot: [35, 35], turns: 0.25, duration: 380, sound: "none" },
-    { verb: "pop", part: "badge", scale: 1.35, tone: "pop", delay: 380 },
+    { verb: "spin", part: "badge", pivot: [35, 35], turns: 1, duration: 520, sound: "none" },
+    { verb: "pop", part: "badge", scale: 1.35, tone: "pop", delay: 620 },
   ],
 };

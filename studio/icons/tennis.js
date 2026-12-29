@@ -32,6 +32,6 @@ export default {
   parts: { racket: null, ball: null },
   motion: [
     { verb: "ring", sfx: "swoosh", part: "racket", pivot: [24, 44], style: "swing", amp: 22, cycles: 1, tone: "none" },
-    { verb: "slide", sfx: "pop", part: "ball", by: [6, -9], hold: 120, material: "none", delay: 150 },
+    { verb: "slide", sfx: "pop", part: "ball", by: [2, -10], hold: 120, material: "none", delay: 150 },
   ],
 };

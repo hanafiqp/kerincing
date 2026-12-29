@@ -19,7 +19,7 @@ export default {
   <g data-part="pin"><path class="s" d="${PIN}"/><circle class="s lt" cx="24" cy="18" r="5"/></g>`,
   parts: { spot: null, pin: null },
   motion: [
-    { verb: "slide", part: "pin", by: [0, -7], hold: 90, material: "none", sfx: "boing" },
+    { verb: "slide", part: "pin", by: [0, -5], hold: 90, material: "none", sfx: "boing" },
     { verb: "pop", part: "spot", scale: 1.3, delay: 520, tone: "none" },
   ],
 };

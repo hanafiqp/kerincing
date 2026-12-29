@@ -8,6 +8,9 @@ const TOP = "M17 4 H31 A1.5 1.5 0 0 1 32.5 5.5 V14 H15.5 V5.5 A1.5 1.5 0 0 1 17 
 const BOT = "M15.5 34 H32.5 V42.5 A1.5 1.5 0 0 1 31 44 H17 A1.5 1.5 0 0 1 15.5 42.5 Z";
 const CASE = disc(24, 24, 13.5);
 const FACE = disc(24, 24, 10);
+// Line layer glow: a lit ring round the dial (inner edge wound the other way), so the hands stay on cream
+// in every style; a full lit disc would swallow the hands in outline and duotone.
+const GLOW_RING = `${FACE} M17.2 24 A6.8 6.8 0 1 1 30.8 24 A6.8 6.8 0 1 1 17.2 24 Z`;
 const CROWN = `x="36.5" y="21.2" width="4.5" height="5.6" rx="1.6"`;
 export default {
   name: "wristwatch", label: "Wristwatch", group: "Time", story: "Crown press lights the face, beep", color: C.base, accent: STRAP.base,
@@ -33,7 +36,7 @@ export default {
   <path class="s ac" d="${TOP}"/><path class="s ac" d="${BOT}"/>
   <g data-part="crown"><rect class="s" ${CROWN}/></g>
   <path class="s" d="${CASE}"/><path class="s lt" d="${FACE}"/>
-  <path data-part="glow" class="s lit" d="${FACE}" opacity="0"/>
+  <path data-part="glow" class="s lit" d="${GLOW_RING}" opacity="0"/>
   <path d="M24 24 V17.5 M24 24 L28 26.3"/><circle class="dot" cx="24" cy="24" r="2"/>`,
   parts: { crown: null, glow: null },
   motion: [{ verb: "light", glow: "glow", press: "crown", hold: 650, sfx: "beep" }],

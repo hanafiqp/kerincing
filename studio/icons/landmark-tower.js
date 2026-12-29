@@ -36,5 +36,5 @@ export default {
   <path class="s" d="${BOWL}"/>
   <path class="s lt" d="${BASE}"/>`,
   parts: { rays: null, glow: null },
-  motion: [{ verb: "light", glow: "glow", rays: "rays", flicker: true, hold: 600, tone: "none", sfx: "sparkle" }],
+  motion: [{ verb: "light", glow: "glow", rays: "rays", flicker: true, hold: 600, tone: "none", sfx: "fire" }],
 };
