@@ -32,3 +32,7 @@ Other clients:
 ```
 
 Tools: `search_icons`, `list_groups`, `get_icon`.
+
+## License
+
+MIT
