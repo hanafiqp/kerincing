@@ -1,40 +1,44 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#2EB8C9", shade: "#1D8E9C", light: "#DDF6F9", flame: "#FFB020", flameShade: "#E08A00", glow: "#FFE27A" };
-// A national monument tower (after Jakarta's Monas): a wide base, a bowl-shaped platform,
-// a tall tapered obelisk, a small cap and a golden flame on top.
-const BASE = "M8 38 A2 2 0 0 1 10 36 H38 A2 2 0 0 1 40 38 V41.5 A1.5 1.5 0 0 1 38.5 43 H9.5 A1.5 1.5 0 0 1 8 41.5 Z";
-const BOWL = "M9 29 H39 A1 1 0 0 1 39.8 30.6 L34.5 36 H13.5 L8.2 30.6 A1 1 0 0 1 9 29 Z";
-const SHAFT = "M20 29 L21.6 14 H26.4 L28 29 Z";
-const CAP = "M18.5 12 H29.5 A1.5 1.5 0 0 1 29.5 15 H18.5 A1.5 1.5 0 0 1 18.5 12 Z";
-const FLAME = "M24 3.5 C27 6 28.5 8.5 27 11 A3.4 3.4 0 0 1 21 11 C19.8 8.5 21.5 6.5 24 3.5 Z";
-const GLOW = "M24 5.5 C26 7.5 26.8 9 26 10.6 A2.2 2.2 0 0 1 22 10.6 C21.4 9 22.4 7.4 24 5.5 Z";
+const C = { base: "#2EB8C9", shade: "#1D8E9C", light: "#FFF4DD", roof: "#1D8E9C", bell: "#FFC23D", bellShade: "#DB9A12", hand: "#1D5C66" };
+// A town clock tower: one square shaft with a pointed roof, an open belfry with a bell under the roof,
+// and a big clock face below it. The minute hand ticks on, then the bell swings and tolls.
+const ROOF = "M22.7 4.4 A1.6 1.6 0 0 1 25.3 4.4 L35.3 13.5 A1 1 0 0 1 34.7 15 H13.3 A1 1 0 0 1 12.7 13.5 Z";
+const BODY = "M15 15 H33 V41.5 A1.5 1.5 0 0 1 31.5 43 H16.5 A1.5 1.5 0 0 1 15 41.5 Z";
+const ARCH = "M19 25.5 V22 A5 5 0 0 1 29 22 V25.5 Z";
+const BELL = "M21.5 23.2 V21.8 A2.5 2.5 0 0 1 26.5 21.8 V23.2 L27.3 24 A.6 .6 0 0 1 26.9 25 H21.1 A.6 .6 0 0 1 20.7 24 Z";
+const FACE = "M17.5 35 A6.5 6.5 0 1 0 30.5 35 A6.5 6.5 0 1 0 17.5 35 Z";
 export default {
-  name: "landmark-tower", label: "Landmark tower", group: "Maps & places", story: "Golden flame on top flickers and glows", color: C.base, accent: C.flame,
+  name: "landmark-tower", label: "Clock tower", group: "Maps & places", story: "Minute hand ticks, the bell tolls", color: C.base, accent: C.bell,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-  <g data-part="rays" opacity="0" fill="none" stroke="${C.flame}" stroke-width="2.2" stroke-linecap="round">
-    <path d="M17.5 6 L14 4.5"/><path d="M30.5 6 L34 4.5"/></g>
-  ${solid(SHAFT, C, 0)}
-  <path class="dt" d="M22.6 18 H25.4 M22.2 23 H25.8" stroke="${C.shade}" stroke-width="1.4"/>
-  <path d="${FLAME}" fill="${C.flame}"/>
-  <path data-part="glow" d="${GLOW}" fill="${C.glow}" opacity="0"/>
-  ${solid(CAP, C, 1)}
-  ${solid(BOWL, C, 1.2)}
-  ${solid(BASE, { base: C.light, shade: C.shade }, 1.2)}
-  ${gloss(12, 30.5, 10)}
+  ${solid(BODY, C, 1.4)}
+  <path d="${ARCH}" fill="${C.light}"/>
+  <g data-part="bell"><path d="${BELL}" fill="${C.bell}"/><rect class="dt" x="21.2" y="23" width="5.6" height="1.2" rx=".6" fill="${C.bellShade}"/></g>
+  ${solid(ROOF, { base: C.roof, shade: C.hand }, 1)}
+  <path d="${FACE}" fill="${C.light}"/>
+  <g class="dt" fill="${C.shade}"><circle cx="24" cy="30" r=".8"/><circle cx="29" cy="35" r=".8"/><circle cx="24" cy="40" r=".8"/><circle cx="19" cy="35" r=".8"/></g>
+  <rect x="23.2" y="34.2" width="4.3" height="1.6" rx=".8" fill="${C.hand}"/>
+  <g data-part="minute"><rect x="23.2" y="30.2" width="1.6" height="5.6" rx=".8" fill="${C.hand}"/></g>
+  <circle cx="24" cy="35" r="1.3" fill="${C.hand}"/>
+  ${gloss(17, 17, 2)}
 </svg>`,
   glyph: `
-  <g data-part="rays" opacity="0"><rect x="13.6" y="4.2" width="4.5" height="2.2" rx="1.1" transform="rotate(22 15.8 5.3)"/><rect x="29.9" y="4.2" width="4.5" height="2.2" rx="1.1" transform="rotate(-22 32.2 5.3)"/></g>
-  <path d="${SHAFT}"/><path d="${FLAME}"/><path data-part="glow" class="lit" d="${GLOW}" opacity="0"/>
-  <path class="gap" d="${CAP}"/><path d="${CAP}"/>
-  <path class="gap" d="${BOWL}"/><path d="${BOWL}"/>
-  <path class="gap" d="${BASE}"/><path class="t2" d="${BASE}"/>`,
+  <path d="${BODY}"/>
+  <path class="ko" d="${ARCH}"/>
+  <g data-part="bell"><path d="${BELL}"/></g>
+  <path class="gap" d="${ROOF}"/><path d="${ROOF}"/>
+  <path class="ko" d="${FACE}"/>
+  <rect x="23" y="34" width="5" height="2" rx="1"/>
+  <g data-part="minute"><rect x="23" y="29.8" width="2" height="6.2" rx="1"/></g>`,
   line: `
-  <g data-part="rays" opacity="0"><path d="M17.5 6 L14 4.5 M30.5 6 L34 4.5"/></g>
-  <path class="s" d="${SHAFT}"/>
-  <path class="s ac" d="${FLAME}"/><path data-part="glow" class="lit" d="${GLOW}" opacity="0"/>
-  <path class="s" d="${CAP}"/>
-  <path class="s" d="${BOWL}"/>
-  <path class="s lt" d="${BASE}"/>`,
-  parts: { rays: null, glow: null },
-  motion: [{ verb: "light", glow: "glow", rays: "rays", flicker: true, hold: 600, tone: "none", sfx: "fire" }],
+  <path class="s" d="${BODY}"/>
+  <g data-part="bell"><path class="s ac" d="${BELL}"/></g>
+  <path class="s" d="${ROOF}"/>
+  <path class="s lt" d="${FACE}"/>
+  <path d="M24 35 H27"/>
+  <g data-part="minute"><path d="M24 35 V30.5"/></g>`,
+  parts: { bell: null, minute: null },
+  motion: [
+    { verb: "spin", part: "minute", pivot: [24, 35], style: "tick", step: 30, steps: 3 },
+    { verb: "ring", part: "bell", pivot: [24, 18.5], style: "swing", amp: 22, cycles: 3, tone: "bell", pitch: 660, delay: 800 },
+  ],
 };
