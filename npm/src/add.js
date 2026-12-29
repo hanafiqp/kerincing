@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { find, readStudio, search } from "./catalog.js";
-import { RUNTIME } from "./files.js";
+import { RUNTIME, samplesOf } from "./files.js";
 import { WRAPPERS } from "./wrappers.js";
 
 // Copies icons and their runtime into dir. A file you changed is kept unless force is set.
@@ -18,7 +18,8 @@ export function add(names, dir, { force = false, framework } = {}) {
   }
   const result = { written: [], unchanged: [], kept: [] };
   // find() also takes other names: "trash" is copied as trash-can.
-  const files = [...RUNTIME, ...new Set(names.map((n) => `icons/${find(n).name}.js`))].map((file) => [file, readStudio(file)]);
+  const asked = [...new Set(names.map((n) => `icons/${find(n).name}.js`))];
+  const files = [...new Set([...RUNTIME, ...asked, ...asked.flatMap((f) => samplesOf(readStudio(f)))])].map((file) => [file, readStudio(file)]);
   if (wrapper) files.push([wrapper.file, wrapper.source]);
   for (const [file, source] of files) {
     const path = join(dir, file);

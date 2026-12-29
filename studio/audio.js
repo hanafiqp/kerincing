@@ -1,10 +1,11 @@
-// Studio audio: synthesized sounds with clean re-triggering.
+// Studio audio: sounds made as they play, with clean re-triggering.
 //
 // Every play gets its own Voice (a gain bus). Playing the same icon again
 // fades the old voice out in ~30 ms and stops its sources, so rapid clicks
 // never stack up into a long tail. A compressor on the master keeps many
 // icons at once from clipping.
 
+import { unpack } from "./sample.js";
 import { throat } from "./throat.js";
 
 // Tones: the same motions, voiced differently. A tone shapes each sound as it is made
@@ -285,9 +286,28 @@ export class Voice {
   //   vib, am    [times per second, depth 0..1] wobble of pitch, of loudness
   //   rough      0..1 growl. breath: 0..1 air through the same resonances. sub: level of an octave below
   // With `mouth` it is a living voice instead, with its own settings: see throat.js.
+  // With `sample` it is a recording (sample.js); of the rest only gain and place count then.
   voiced(sec, dur, spec = {}) {
-    if (spec.mouth) this._throat(sec, dur, spec);
+    if (spec.sample) this._recorded(sec, spec);
+    else if (spec.mouth) this._throat(sec, dur, spec);
     else this._reed(sec, dur, spec);
+  }
+
+  _recorded(sec, { sample, gain = 0.3, pan, panTo }) {
+    const { c, pack } = this, t = this.at(sec), src = c.createBufferSource(), g = c.createGain();
+    let x = unpack(sample);
+    // The arcade tone: few steps in time and in loudness, like an old game.
+    if (pack.type === "square") x = x.map((_, k) => Math.round(x[k - (k % 5)] * 9) / 9);
+    src.buffer = c.createBuffer(1, x.length, sample.rate);
+    src.buffer.copyToChannel(x, 0);
+    // Pitch, throat and pace all move together in a recording, so it gets half of a tone's shift.
+    const speed = Math.sqrt(pack.pitch) * 2 ** (this.drift / 1200), dur = x.length / sample.rate / speed;
+    src.playbackRate.value = speed;
+    g.gain.value = gain * pack.gain;
+    src.connect(g);
+    this._side(g, t, dur, pan, panTo);
+    src.start(t);
+    this._track(src, t + dur);
   }
 
   _throat(sec, dur, { gain = 0.3, pan, panTo, ...spec }) {

@@ -10,6 +10,7 @@ const from = at("../../studio/"), to = at("../studio/");
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to + "icons", { recursive: true });
 for (const f of RUNTIME) cpSync(from + f, to + f);
+cpSync(from + "samples", to + "samples", { recursive: true });
 
 const catalog = [];
 for (const f of readdirSync(from + "icons").sort()) {

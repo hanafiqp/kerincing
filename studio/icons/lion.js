@@ -1,4 +1,5 @@
 import { solid, gloss } from "./kit.js";
+import { lionRoar } from "../samples/lion.js";
 const C = { base: "#F28A2E", shade: "#CC6614", light: "#FFF1D6", face: "#FFC94D", faceShade: "#E0A21E", dark: "#5A2A1E" };
 // Lion head seen from the front: a big scalloped mane, a round face with ears, a pale muzzle; the mouth opens to roar.
 const MANE = (() => {
@@ -14,7 +15,7 @@ const MUZZLE = "M17.5 30 A6.5 4.5 0 0 1 30.5 30 A6.5 4.5 0 0 1 17.5 30 Z";
 const NOSE = "M21.4 26.4 H26.6 Q27 26.5 26.7 27 L24.5 29.6 Q24 30.1 23.5 29.6 L21.3 27 Q21 26.5 21.4 26.4 Z";
 const MOUTH = "M20.5 32.5 A3.5 2.6 0 0 1 27.5 32.5 A3.5 2.6 0 0 1 20.5 32.5 Z";
 export default {
-  name: "lion", label: "Lion", group: "Animals", body: "creature", size: 3.4, story: "Mane puffs out, mouth opens to roar", color: C.base, accent: C.face,
+  name: "lion", label: "Lion", group: "Animals", body: "creature", size: 3.4, sample: lionRoar, story: "Mane puffs out, mouth opens to roar", color: C.base, accent: C.face,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="mane">${solid(MANE, C, 1.4)}</g>
   <path d="${EARS}" fill="${C.face}"/>
@@ -43,7 +44,7 @@ export default {
   parts: { mane: null, mouth: null },
   face: { x: 24, y: 22, s: 1.4 },
   motion: [
-    { verb: "pop", sfx: "roar", part: "mane", scale: 1.12, tone: "beat" },
-    { verb: "light", glow: "mouth", hold: 350, tone: "none", sfx: "none" },
+    { verb: "pop", sfx: "roar", part: "mane", scale: 1.12, beats: 2, gap: 0, tone: "beat" },
+    { verb: "light", glow: "mouth", hold: 1300, tone: "none", sfx: "none" },
   ],
 };
