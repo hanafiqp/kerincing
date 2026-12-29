@@ -152,6 +152,14 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("light fill keeps the first part lit until the last goes off", Math.abs(offAt("c1") - offAt("c3")) < 1, `c1 off ${offAt("c1").toFixed(0)}, c3 off ${offAt("c3").toFixed(0)}`);
   }
 
+  // light with tone "none" is silent, sequences included (Communication agent report).
+  {
+    const calls = [];
+    const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push(m) }) };
+    verbs.light.run(ctx, { verb: "light", sequence: ["a", "b", "c"], tone: "none" });
+    check("light sequence with tone none makes no sound", calls.length === 0, calls.join(","));
+  }
+
   // pop scales a part from its own centre, once per beat, and returns to rest.
   {
     const els = {}, anims = [];

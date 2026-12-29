@@ -469,7 +469,7 @@ const light = {
       const off = last || p.fill ? allOff : a + 380;
       const r = rest(part);
       timeline(ctx, part, [[0, { opacity: r }], [a, { opacity: r }], [a + 60, { opacity: 1 }], [off, { opacity: 1 }], [off + 120, { opacity: r }]]);
-      s.tone(a / 1000, 880 + i * 220, 0.08, { gain: 0.12 });
+      if (tone !== "none") s.tone(a / 1000, 880 + i * 220, 0.08, { gain: 0.12 });
       end = Math.max(end, off + 120);
     });
     if (tone === "ping") sfx.chime(s, t0 / 1000 + 0.04, 2093, 0.5);
