@@ -9,9 +9,10 @@ What is where, how to run it, and how to release it. To use the icons, see the [
 | `site/` | The public site (Astro, on Vercel) and its functions |
 | `npm/` | The npm package: CLI and MCP server |
 | `tools/draw`, `tools/sound` | Tests and audits for drawings and sounds |
-| `cmd/`, `internal/`, `icons/`, `web/` | The first pilot: a Go tool that makes 8 styles from one source drawing (see [STYLE.md](STYLE.md)). `kerincing index` still writes `studio/icons/index.js` |
+| `cmd/kerincing/` | A small Go tool: `index` writes `studio/icons/index.js`, `serve` opens the local studio |
 
 After adding or removing an icon by hand, run `go run ./cmd/kerincing index`. Needs Go 1.26+.
+To draw and review icons, run `go run ./cmd/kerincing serve` and open http://127.0.0.1:5177/studio/.
 
 The README pictures are in `.github/media/`.
 
