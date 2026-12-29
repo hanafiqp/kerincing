@@ -245,13 +245,13 @@ export const presets = {
   howl(s, t) { // wolf: climbs, holds, sinks
     s.voiced(t, 1.5, { tube: 20, f: [270, 440, 590, 610, 600, 560, 450, 330], mouth: [[380, 560, 640, 640, 630, 600, 500, 400], [900, 1000, 1100, 1100, 1080, 1000, 900, 800]], env: [0, 0.6, 0.9, 1, 0.95, 0.75, 0.4, 0], breath: 0.1, tight: 0.35, vib: [5, 0.012], gain: 0.3 });
   },
-  roar(s, t, dur, i = plain) { // lion: a wide-open throat that swells, breaks up and sinks
+  roar(s, t, dur, i = plain) { // lion: "rawr", the jaw drops wide and shuts again. Folds that rattle this low sound like an engine, so they stay smooth and the air is loud
     const k = bySize(i, 3.4, 0.15);
-    s.voiced(t, 1.45, { tube: 38 / k, f: [105, 165, 200, 195, 170, 130, 95, 75].map((f) => f * k), mouth: [[260, 400, 560, 550, 480, 390, 300, 250], [700, 900, 1080, 1050, 950, 820, 700, 640]], env: [0, 0.55, 1, 0.95, 0.8, 0.5, 0.22, 0], breath: 0.4, rough: 0.6, split: 0.6, tight: 0.85, gain: 0.33 });
+    s.voiced(t, 1, { tube: 19 / k, f: [190, 270, 345, 350, 320, 260, 190].map((f) => f * k), mouth: [[380, 620, 920, 930, 780, 540, 380], [980, 1150, 1400, 1380, 1180, 920, 820]], env: [0, 0.75, 1, 0.97, 0.8, 0.42, 0], breath: 0.4, rough: 0.1, split: 0.12, tight: 0.5, gain: 0.34 });
   },
-  growl(s, t, dur, i = plain) { // a warning, teeth shown: low, slow rattle
+  growl(s, t, dur, i = plain) { // bear: a shorter, lower "hrrm" through a half-open mouth
     const k = bySize(i, 4, 0.18);
-    s.voiced(t, 0.95, { tube: 30 / k, f: [84, 96, 100, 92, 78].map((f) => f * k), mouth: [[330, 400, 430, 390, 320], [900, 1050, 1100, 1000, 880]], env: [0, 0.8, 1, 0.8, 0], breath: 0.45, rough: 0.65, split: 0.5, tight: 0.8, am: [23, 0.4], gain: 0.31 });
+    s.voiced(t, 0.8, { tube: 24 / k, f: [150, 195, 215, 190, 140].map((f) => f * k), mouth: [[340, 480, 580, 480, 340], [900, 1050, 1150, 1000, 860]], env: [0, 0.85, 1, 0.75, 0], breath: 0.5, rough: 0.14, split: 0.12, tight: 0.5, gain: 0.34 });
   },
   arr(s, t) { // a pirate
     s.voiced(t, 0.75, { tube: 17.5, f: [120, 150, 142, 125, 108, 95], mouth: [[650, 780, 760, 620, 520, 460], [1150, 1200, 1250, 1350, 1400, 1380]], env: [0, 1, 0.95, 0.85, 0.5, 0], breath: 0.15, rough: 0.3, split: 0.3, tight: 0.7, gain: 0.36 });
