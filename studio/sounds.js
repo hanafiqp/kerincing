@@ -126,6 +126,11 @@ export const presets = {
   cluck(s, t) { [0, 0.12, 0.24, 0.5].forEach((d, i) => s.tone(t + d, i === 3 ? 900 : 700, i === 3 ? 0.2 : 0.06, { to: i === 3 ? 600 : 500, type: "square", gain: 0.07, attack: 0.003 })); },
   neigh(s, t) { for (let i = 0; i < 9; i++) s.tone(t + i * 0.05, 900 - i * 45 + (i % 2) * 120, 0.05, { type: "sawtooth", gain: 0.07, attack: 0.004 }); }, // horse: a falling whinny
   quack(s, t) { [0, 0.22].forEach((d) => { s.tone(t + d, 520, 0.14, { to: 380, type: "sawtooth", gain: 0.09 }); s.noise(t + d, 0.12, { filter: "bandpass", f: 1200, q: 3, gain: 0.12 }); }); },
+  // ---- mechanical ----
+  click(s, t) { s.noise(t, 0.018, { f: 3800, q: 2, gain: 0.26, attack: 0.001 }); s.tone(t, 1500, 0.02, { gain: 0.08, attack: 0.001 }); }, // a latch or button
+  snip(s, t) { // scissor blades meeting: a bright metal slice with a short ring
+    s.noise(t, 0.05, { filter: "highpass", f: 4200, gain: 0.2, attack: 0.002 }); s.tone(t + 0.03, 3300, 0.12, { gain: 0.06, attack: 0.002 });
+  },
   // ---- food & textures ----
   chop(s, t) {
     // Knife through food onto a board: a woody knock with a short bright edge, twice.

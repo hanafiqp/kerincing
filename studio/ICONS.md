@@ -101,9 +101,10 @@ Two steps may move the same part: while a step waits for its `delay`, and after 
 
 **Object sounds (`sfx`).** The verb's default sound is generic (clicks, thuds, swishes). Give the icon its own voice:
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
+`sfxAt: <ms>` starts it later in the step, so it lands on the moment (blades shut, links clink back).
 Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
 `strum` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; nature `thunder` `rain` `wind` `rustle` `fire` `water`
-`bubble` `sizzle` `steam` `ice`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
+`bubble` `sizzle` `steam` `ice`; mechanical `click` `snip`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 `sfx: "none"` makes a step silent (a second flap, a quiet part). Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
 
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).

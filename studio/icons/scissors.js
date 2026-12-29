@@ -46,6 +46,6 @@ export default {
     // The blades open quietly; the snip lands when they meet (open: 240 ms out + 160 hold + 120 to shut).
     { verb: "open", part: "pieceA", hinge: S, angle: -15, hold: 160, sfx: "none" },
     { verb: "open", part: "pieceB", hinge: S, angle: 15, hold: 160, sfx: "none" },
-    { verb: "pop", part: "screw", scale: 1.3, delay: 500, tone: "none", sfx: "crack" },
+    { verb: "pop", part: "screw", scale: 1.3, delay: 500, tone: "none", sfx: "snip" },
   ],
 };

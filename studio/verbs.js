@@ -554,7 +554,7 @@ export function runMotion(ctx, motion) {
     if (step.sfx && presets[step.sfx]) {
       // The object's own sound replaces the verb's default sound.
       const e = verbs[step.verb].run({ ...c, sound: silent }, step);
-      presets[step.sfx](c.sound, 0, e / 1000);
+      presets[step.sfx](c.sound, (step.sfxAt ?? 0) / 1000, e / 1000); // sfxAt: land the sound on a moment in the motion
       end = Math.max(end, d + e);
     } else end = Math.max(end, d + verbs[step.verb].run(c, step));
   }
@@ -633,6 +633,7 @@ export function checkIcon(icon, svg) {
     if (step.delay != null && !(typeof step.delay === "number" && step.delay >= 0)) errs.push(`${step.verb}.delay must be a number >= 0`);
     if (step.by != null && !(Array.isArray(step.by) && step.by.length === 2 && step.by.every((c) => typeof c === "number"))) errs.push(`${step.verb}.by must be [dx, dy]`);
     if (step.flop != null && !(typeof step.flop === "number" && step.flop > 0 && step.flop <= 0.5)) errs.push(`${step.verb}.flop must be a number in (0, 0.5]`);
+    if (step.sfxAt != null && !(typeof step.sfxAt === "number" && step.sfxAt >= 0)) errs.push(`${step.verb}.sfxAt must be a number >= 0 (ms into the step)`);
     if (step.sfx != null && !presets[step.sfx]) errs.push(`${step.verb}.sfx: unknown sound "${step.sfx}" (see sounds.js)`);
     if (step.verb === "light" && !list(step.glow).length && !list(step.sequence).length) errs.push("light: needs glow or sequence");
   }
