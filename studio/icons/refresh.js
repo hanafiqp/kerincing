@@ -13,12 +13,13 @@ const round = (pts, r) => pts.map((p, i) => {
   return `${i ? "L" : "M"}${f(p1[0])} ${f(p1[1])} Q${f(p[0])} ${f(p[1])} ${f(p2[0])} ${f(p2[1])}`;
 }).join(" ") + " Z";
 // One curved arrow: a band (r 11..16) running clockwise from a0 to a1, with a head at a1.
-const arrow = (a0, a1) => {
+// Line layer uses a wider band (r 10..16.5), so fun shows more pink and less navy.
+const arrow = (a0, a1, ri = 11, ro = 16, hi = 7.5, ho = 19.5) => {
   const pts = [];
-  for (let a = a0; a < a1; a += 10) pts.push(at(16, a));
-  pts.push(at(16, a1), at(19.5, a1), at(13.5, a1 + 24), at(7.5, a1), at(11, a1));
-  for (let a = a1 - 10; a > a0; a -= 10) pts.push(at(11, a));
-  pts.push(at(11, a0));
+  for (let a = a0; a < a1; a += 10) pts.push(at(ro, a));
+  pts.push(at(ro, a1), at(ho, a1), at((ri + ro) / 2, a1 + 24), at(hi, a1), at(ri, a1));
+  for (let a = a1 - 10; a > a0; a -= 10) pts.push(at(ri, a));
+  pts.push(at(ri, a0));
   return round(pts, 1.8);
 };
 const ARROWS = `${arrow(-165, -40)} ${arrow(15, 140)}`;
@@ -31,7 +32,7 @@ export default {
   glyph: `
   <g data-part="arrows"><path d="${ARROWS}"/></g>`,
   line: `
-  <g data-part="arrows"><path class="s" d="${arrow(-165, -40)}"/><path class="s" d="${arrow(15, 140)}"/></g>`,
+  <g data-part="arrows"><path class="s" d="${arrow(-165, -40, 10, 16.5, 6.5, 20)}"/><path class="s" d="${arrow(15, 140, 10, 16.5, 6.5, 20)}"/></g>`,
   parts: { arrows: null },
   motion: [{ verb: "spin", part: "arrows", pivot: [CX, CY], turns: 1, duration: 950, sound: "whoosh" }],
 };

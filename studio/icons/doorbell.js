@@ -3,6 +3,9 @@ const C = { base: "#56697D", shade: "#3D4D5E", light: "#E3E9EF", glow: "#FFC94D"
 // Wall plate with a name tag and one big round button; sound rings out on both sides.
 const PLATE = "M19 4 H29 A6 6 0 0 1 35 10 V38 A6 6 0 0 1 29 44 H19 A6 6 0 0 1 13 38 V10 A6 6 0 0 1 19 4 Z";
 const BELL = "M24 24.5 C21.8 24.5 21 26 21 28 V30 H27 V28 C27 26 26.2 24.5 24 24.5 Z";
+// Line layer (fun): a wider plate and no name tag. The slate body color has dark anti-aliased edges,
+// so this icon needs fewer outlines than most to read as its color.
+const PLATE_L = "M18 4 H30 A7 7 0 0 1 37 11 V37 A7 7 0 0 1 30 44 H18 A7 7 0 0 1 11 37 V11 A7 7 0 0 1 18 4 Z";
 export default {
   name: "doorbell", label: "Doorbell", group: "Leisure", story: "Button pressed, it lights and dings", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -29,8 +32,7 @@ export default {
     <g data-part="btnGlow" opacity="0"><circle class="lit" cx="24" cy="28" r="6"/><path d="${BELL}"/></g></g>`,
   line: `
   <g data-part="waves" opacity="0"><path d="M9.5 23.5 A8 8 0 0 0 9.5 32.5 M5.5 22 A9 9 0 0 0 5.5 34 M38.5 23.5 A8 8 0 0 1 38.5 32.5 M42.5 22 A9 9 0 0 1 42.5 34"/></g>
-  <path class="s" d="${PLATE}"/>
-  <rect class="s lt" x="18" y="9" width="12" height="5" rx="1.5"/>
+  <path class="s" d="${PLATE_L}"/>
   <g data-part="button">
     <circle class="s lt" cx="24" cy="28" r="7.5"/>
     <circle data-part="btnGlow" class="lit" cx="24" cy="28" r="6" opacity="0"/>

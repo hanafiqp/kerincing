@@ -5,7 +5,12 @@ const PLATE = "M8 38.5 H40 A2.5 2.5 0 0 1 40 43.5 H8 A2.5 2.5 0 0 1 8 38.5 Z";
 const CAKE = "M12 22 H36 A3 3 0 0 1 39 25 V39 H9 V25 A3 3 0 0 1 12 22 Z";
 // Frosting covers the top and drips down in six round drops.
 const FROST = "M9 25 A3 3 0 0 1 12 22 H36 A3 3 0 0 1 39 25 V27" + " a2.5 2.5 0 0 1 -5 0".repeat(6) + " Z";
+// Line layer: three big drips instead of six, less outline ink in fun.
+const FROST_L = "M9 25 A3 3 0 0 1 12 22 H36 A3 3 0 0 1 39 25 V27" + " a5 4 0 0 1 -10 0".repeat(3) + " Z";
 const XS = [14.5, 24, 33.5];
+// Line layer: no separate plate (the cake stands taller instead) and candles reach up into their flames.
+const CAKE_L = "M12 22 H36 A3 3 0 0 1 39 25 V40.5 A2.5 2.5 0 0 1 36.5 43 H11.5 A2.5 2.5 0 0 1 9 40.5 V25 A3 3 0 0 1 12 22 Z";
+const candleL = (cx) => `x="${cx - 2.2}" y="11.5" width="4.4" height="12" rx="1.2"`;
 const candle = (cx) => `x="${cx - 2.2}" y="15.5" width="4.4" height="8" rx="1.2"`;
 const flame = (cx, s = 1) => {
   const t = 9.5 - 5 * s, w = 3 * s;
@@ -41,12 +46,11 @@ export default {
   <circle class="ko dt" cx="15" cy="33.5" r="1.4"/><circle class="ko dt" cx="24" cy="35" r="1.4"/><circle class="ko dt" cx="33" cy="33.5" r="1.4"/>`,
   line: `
   <g data-part="rays" opacity="0"><path d="${RAYS.map(([a, b, c, d]) => `M${a} ${b} L${c} ${d}`).join(" ")}"/></g>
-  ${XS.map((x) => `<rect class="s" ${candle(x)}/><path class="s lt" d="${flame(x)}"/>`).join("")}
+  ${XS.map((x) => `<rect class="s" ${candleL(x)}/><path class="s lt" d="${flame(x)}"/>`).join("")}
   <g data-part="flames" opacity="0">${XS.map((x) => `<path class="lit" d="${flame(x, 0.55)}"/>`).join("")}</g>
-  <path class="s" d="${PLATE}"/>
-  <path class="s" d="${CAKE}"/>
-  <path class="s lt" d="${FROST}"/>
+  <path class="s" d="${CAKE_L}"/>
+  <path class="s lt" d="${FROST_L}"/>
 `,
   parts: { rays: null, flames: null },
-  motion: [{ verb: "light", glow: "flames", rays: "rays", flicker: true, hold: 800, tone: "none" }],
+  motion: [{ verb: "light", sfx: "music", glow: "flames", rays: "rays", flicker: true, hold: 800, tone: "none" }],
 };

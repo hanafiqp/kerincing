@@ -15,6 +15,8 @@ const SMALL = ring(35.5, 35.5, 6, -60, 6.8); // second firework, up at rest
 const POP = ring(38.3, 9, 3, 90, 4.5);       // pops in last: three big sparks
 // Twinkles between the balls; they spread out as the core flashes.
 const TWINKLE = ring(BX, BY, 4, 0, 14);
+// A star outline: n points of radius R, inner corners at radius r, first point at angle a0.
+const star = (cx, cy, R, r, n, a0) => "M" + Array.from({ length: 2 * n }, (_, i) => at(cx, cy, i % 2 ? r : R, a0 + (i * 180) / n).join(" ")).join(" L") + " Z";
 const dots = (list, r, attrs = "") => list.map(([x, y]) => `<circle${attrs} cx="${x}" cy="${y}" r="${r}"/>`).join("");
 const lines = (list) => list.map(([a, b, c, d]) => `M${a} ${b} L${c} ${d}`).join(" ");
 export default {
@@ -36,11 +38,13 @@ export default {
   <g data-part="twinkle" opacity="0">${dots(TWINKLE, 1.3)}</g>
   <g class="dt">${dots(SMALL, 1.7)}<circle cx="35.5" cy="35.5" r="1.7"/></g>
   <g data-part="pop" opacity="0">${dots(POP, 2)}</g>`,
+  // Fun is drawn from this layer: eight thin streaks and balls came out as a navy tangle, so the burst is one
+  // chunky star with a cream heart, and the second firework a small star.
   line: `
-  <g data-part="burst"><path d="${lines(SPOKES)}"/>${dots(BALLS, 2.5, ' class="s"')}<circle class="dot" cx="${BX}" cy="${BY}" r="1"/>
-    <g data-part="core" opacity="0"><circle class="lit" cx="${BX}" cy="${BY}" r="2.2"/></g></g>
+  <g data-part="burst"><path class="s" d="${star(BX, BY, 15, 8.5, 8, 22.5)}"/><circle class="s lt" cx="${BX}" cy="${BY}" r="3.6"/>
+    <g data-part="core" opacity="0"><circle class="lit" cx="${BX}" cy="${BY}" r="2.6"/></g></g>
   <g data-part="twinkle" opacity="0">${dots(TWINKLE, 1, ' class="dot"')}</g>
-  ${dots(SMALL, 1, ' class="dot dt"')}<circle class="dot dt" cx="35.5" cy="35.5" r="1"/>
+  <path class="s" d="${star(36, 36, 7.5, 4.2, 6, -90)}"/>
   <g data-part="pop" opacity="0">${dots(POP, 2, ' class="s"')}</g>`,
   parts: { burst: null, core: "burst", twinkle: null, pop: null },
   motion: [

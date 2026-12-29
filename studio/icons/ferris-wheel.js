@@ -30,12 +30,15 @@ export default {
     ${KEPT.map((d) => { const [x, y] = at(d); return `<circle class="gap" cx="${x}" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/>`; }).join("")}
     ${SMALL.map((d) => { const [x, y] = at(d); return `<g class="dt"><circle class="gap" cx="${x}" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/></g>`; }).join("")}</g>
   <rect x="6" y="40" width="36" height="3.4" rx="1.7"/>`,
+  // Fun is drawn from this layer: the wheel is a filled disc with three spokes out to the cabins, so it reads blue, not navy.
   line: `
-  <path d="M13.5 41 L24 20 L34.5 41"/>
+  <path d="M14 39.5 L24 20 L34 39.5"/>
   <g data-part="wheel">
-    <circle cx="${CX}" cy="${CY}" r="${R}"/><circle class="dot" cx="${CX}" cy="${CY}" r="1"/>
+    <circle class="s" cx="${CX}" cy="${CY}" r="${R + 1}"/>
+    <path d="${KEPT.map((d) => { const r = (v) => +v.toFixed(2), a = (d * Math.PI) / 180; return `M${CX} ${CY} L${r(CX + 10.8 * Math.cos(a))} ${r(CY + 10.8 * Math.sin(a))}`; }).join(" ")}"/>
+    <circle class="dot" cx="${CX}" cy="${CY}" r="1"/>
     ${KEPT.map((d) => { const [x, y] = at(d); return `<circle class="s lt" cx="${x}" cy="${y}" r="3.2"/>`; }).join("")}</g>
-  <rect class="s" x="6" y="40" width="36" height="4" rx="2"/>`,
+  <rect class="s" x="9" y="39" width="30" height="5" rx="2.5"/>`,
   parts: { wheel: null },
   motion: [{ verb: "spin", part: "wheel", pivot: [24, 20], turns: 1, duration: 1800, sound: "none" }],
 };

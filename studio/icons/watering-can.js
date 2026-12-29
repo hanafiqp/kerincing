@@ -33,7 +33,7 @@ export default {
     <path d="M9.5 20 C9.5 9.5 18.5 9.5 18.5 20"/>
     <path d="M22 31.5 L34 16"/>
     <path class="s" d="${ROSE}"/>
-    <path class="s" d="${BODY}"/><path class="dt" d="M7 28.5 H21"/></g>`,
+    <path class="s" d="${BODY}"/></g>`,
   parts: { stream: null, can: null },
-  motion: [{ verb: "pour", part: "can", pivot: [16, 30], angle: 24, hold: 800, stream: "stream" }],
+  motion: [{ verb: "pour", sfx: "water", part: "can", pivot: [16, 30], angle: 24, hold: 800, stream: "stream" }],
 };

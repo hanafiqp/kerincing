@@ -36,11 +36,10 @@ export default {
   line: `
   <path class="s" d="${BODY_R}"/>
   <rect class="s lt" x="7" y="11" width="26" height="9" rx="3"/>
-  <path class="dt" d="M16 11 V20 M25 11 V20"/>
   <rect class="s lt" x="36.5" y="11" width="4.5" height="21" rx="2"/>
-  <g data-part="door"><rect class="s" x="36.5" y="11" width="4.5" height="21" rx="2"/><path class="dt" d="M38.75 14 V19"/></g>
-  <g data-part="wheelB"><circle class="s" cx="12" cy="35" r="3.5"/><circle class="dot" cx="12" cy="35" r="1"/></g>
-  <g data-part="wheelF"><circle class="s" cx="27" cy="35" r="3.5"/><circle class="dot" cx="27" cy="35" r="1"/></g>`,
+  <g data-part="door"><rect class="s" x="36.5" y="11" width="4.5" height="21" rx="2"/></g>
+  <g data-part="wheelB"><circle class="s" cx="12" cy="35" r="3.5"/></g>
+  <g data-part="wheelF"><circle class="s" cx="27" cy="35" r="3.5"/></g>`,
   parts: { door: null, wheelB: null, wheelF: null },
   motion: [
     { verb: "spin", sfx: "engine", part: "wheelB", pivot: [12, 35], turns: 1, duration: 700, sound: "whoosh" },

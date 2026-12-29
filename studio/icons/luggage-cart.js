@@ -7,10 +7,16 @@ const DECK = "M7.5 32 H40.5 A2.5 2.5 0 0 1 43 34.5 A2.5 2.5 0 0 1 40.5 37 H7.5 A
 const BIG = "M16 16 H22 A3 3 0 0 1 25 19 V32 H13 V19 A3 3 0 0 1 16 16 Z";
 const SMALL = "M30.5 22 H33 A2.5 2.5 0 0 1 35.5 24.5 V32 H28 V24.5 A2.5 2.5 0 0 1 30.5 22 Z";
 const HANDLE_L = "M16.5 16 V14.5 A1.5 1.5 0 0 1 18 13 H20 A1.5 1.5 0 0 1 21.5 14.5 V16";
+// Line layer (fun): bigger bags stand in front of the rail posts and a thick deck hides the wheel tops,
+// so color outweighs the rail and wheel ink.
+const BIG_L = "M10.5 15 H22.5 A3 3 0 0 1 25.5 18 V32 H7.5 V18 A3 3 0 0 1 10.5 15 Z";
+const SMALL_L = "M25.5 19.5 H38 A2.5 2.5 0 0 1 40.5 22 V32 H25.5 Z"; // leans on the big bag: one shared edge
+const HANDLE_LL = "M30.5 19.5 V18 A1.5 1.5 0 0 1 32 16.5 H34 A1.5 1.5 0 0 1 35.5 18 V19.5";
+const DECK_L = "M8.5 31 H39.5 A3.5 3.5 0 0 1 39.5 38 H8.5 A3.5 3.5 0 0 1 8.5 31 Z";
 const wheel = (part, cx, kind) => {
   if (kind === "svg") return `<g data-part="${part}"><circle cx="${cx}" cy="41" r="4" fill="${C.tyre}"/><circle class="dt" cx="${cx}" cy="41" r="1.6" fill="${C.light}"/><rect class="dt" x="${cx - 0.8}" y="37.6" width="1.6" height="2.4" rx=".8" fill="${C.light}"/></g>`;
   if (kind === "glyph") return `<g data-part="${part}"><circle class="gap" cx="${cx}" cy="41" r="4"/><circle cx="${cx}" cy="41" r="4"/><circle class="ko" cx="${cx}" cy="39.4" r="1.3"/></g>`;
-  return `<g data-part="${part}"><circle class="s" cx="${cx}" cy="41" r="4"/><circle class="dot" cx="${cx}" cy="39.7" r="1"/></g>`;
+  return `<g data-part="${part}"><circle class="s" cx="${cx}" cy="41" r="4"/><circle class="dot" cx="${cx}" cy="42.4" r="1"/></g>`;
 };
 export default {
   name: "luggage-cart", label: "Luggage cart", group: "Housekeeping", story: "Wheels roll, bags jiggle along", color: C.base,
@@ -35,9 +41,9 @@ export default {
   <path class="gap" d="${DECK}"/><path d="${DECK}"/>`,
   line: `
   <path d="${RAIL_L}"/>
-  <g data-part="bags"><path d="${HANDLE_L}"/><path class="s" d="${BIG}"/><path class="s" d="${SMALL}"/><path class="dt" d="M15.5 24 H22.5"/></g>
+  <g data-part="bags"><path d="${HANDLE_LL}"/><path class="s" d="${BIG_L}"/><path class="s" d="${SMALL_L}"/></g>
   ${wheel("wheelB", 12, "line")}${wheel("wheelF", 36, "line")}
-  <path class="s" d="${DECK}"/>`,
+  <path class="s" d="${DECK_L}"/>`,
   parts: { bags: null, wheelB: null, wheelF: null },
   motion: [
     { verb: "spin", sfx: "engine", part: "wheelB", pivot: [12, 41], turns: 2, duration: 1000, sound: "whoosh" },

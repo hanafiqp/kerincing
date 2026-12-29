@@ -16,7 +16,7 @@ Repo: `/Users/hanafiqp/.tuntas/workspaces/personal/kerincing` (branch `pilot`; d
 - Each icon has `svg` (full color), `glyph` and `line` layers with the same `data-part` names.
 - The motion tells the object's story. Use the verbs in ICONS.md: open, press (`hold`), tear, ring (`tone: none|tick`),
   spin, pour, light (`fill`), slide (`material: drawer|zip|switch|whoosh|none`), pop (scale from centre, `beats`).
-- Every icon needs a sound that fits the object: set `sfx` (see "Object sounds" in ICONS.md) unless the verb's default already fits. Vehicles rev, devices beep, animals make their call, music icons play notes.
+- Every icon needs a sound that fits the object: set `sfx` (see "Object sounds" in ICONS.md) unless the verb's default already fits. Vehicles rev, devices beep, animals make their call, music icons play notes. `sfx: "none"` silences a step.
 - Fun style is the default look: bright body color, cream (`s lt`) inner shapes, navy outline. Keep navy ink ≤ 45% at 32px.
 - Write only your own icon files. Do not edit `verbs.js`, `variants.js`, `app.js`, `ICONS.md`, `index.html` or other groups' icons.
 - After writing files run `go run ./cmd/kerincing index` from the repo root, so the review pages see them.

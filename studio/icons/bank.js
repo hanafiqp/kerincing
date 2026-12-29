@@ -20,11 +20,12 @@ export default {
   <path d="${STEP}"/><path d="${ROOF}"/>
   <g data-part="coin"><path class="ko" d="${disc(3.6)}"/><path d="${disc(2)}"/></g>
   <g data-part="coinBack" opacity="0"><path class="ko" d="${disc(3.6)}"/></g>`,
+  // Fun is drawn from this layer: the columns are one colored block with cream gaps, tucked under roof and step.
   line: `
-  ${COLS.map((x) => col(x, ' class="s"')).join("")}
+  <rect class="s" x="8.5" y="18" width="31" height="22"/><rect class="s lt" x="15.5" y="19" width="5" height="20"/><rect class="s lt" x="27.5" y="19" width="5" height="20"/>
   <path class="s" d="${STEP}"/><path class="s" d="${ROOF}"/>
   <g data-part="coin"><path class="s lt" d="${disc(3.4)}"/></g>
   <g data-part="coinBack" opacity="0"><path class="s lt" d="${disc(3.4)}"/><circle class="dot" cx="24" cy="12.5" r="1"/></g>`,
   parts: { coin: null, coinBack: null },
-  motion: [{ verb: "open", part: "coin", hinge: [24, 12.5], mode: "fold", axis: "x", fold: -1, back: "coinBack", hold: 420, material: "hard" }],
+  motion: [{ verb: "open", sfx: "coin", part: "coin", hinge: [24, 12.5], mode: "fold", axis: "x", fold: -1, back: "coinBack", hold: 420, material: "hard" }],
 };

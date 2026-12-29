@@ -48,13 +48,13 @@ export default {
     <path class="gap" d="${DOME(33.5)}"/><rect class="gap" x="8" y="32" width="32" height="4" rx="2"/>
     <path d="${DOME(33.5)}"/><rect x="8" y="32" width="32" height="4" rx="2"/>
     <path class="ko dt" d="M14.3 27.6 A10.4 10.4 0 0 1 19.5 20.7 A1.2 1.2 0 0 1 20.5 22.5 A8 8 0 0 0 16.7 27.6 A1.2 1.2 0 0 1 14.3 27.6 Z"/></g>`,
+  // Fun is drawn from this layer: dome and rim share one outline, so the bell reads gold, not navy.
   line: `
   <g data-part="waveL" ${box("100% 50%")} opacity="0"><path d="M9 17 A9 9 0 0 0 5.5 24.5"/><path d="M5.5 12 A14 14 0 0 0 1.8 21.5"/></g>
   <g data-part="waveR" ${box("0% 50%")} opacity="0"><path d="M39 17 A9 9 0 0 1 42.5 24.5"/><path d="M42.5 12 A14 14 0 0 1 46.2 21.5"/></g>
-  <g data-part="plate" ${box("50% 100%")}><rect class="s" x="6" y="36" width="36" height="4.5" rx="2.25"/></g>
-  <g data-part="button" ${box("50% 100%")}><path d="M24 15.5 V20"/><rect class="s" x="17.5" y="11" width="13" height="4.5" rx="2.25"/></g>
-  <g data-part="dome" ${box("50% 100%")}><path class="s" d="${DOME(33.5)}"/><rect class="s" x="8" y="32" width="32" height="4" rx="2"/>
-    <path d="M15.5 27.5 A9 9 0 0 1 19.6 22"/></g>`,
+  <g data-part="plate" ${box("50% 100%")}><rect class="s" x="5.5" y="36" width="37" height="5.5" rx="2.75"/></g>
+  <g data-part="button" ${box("50% 100%")}><path d="M24 15.5 V20"/><rect class="s" x="17" y="10.5" width="14" height="5" rx="2.5"/></g>
+  <g data-part="dome" ${box("50% 100%")}><path class="s" d="M10.1 32 A14 14 0 0 1 37.9 32 H38 A2 2 0 0 1 38 36 H10 A2 2 0 0 1 10 32 Z"/></g>`,
 
   play({ anim, sound }) {
     const up = spring({ stiffness: 420, damping: 14 });

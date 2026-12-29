@@ -25,8 +25,8 @@ export default {
       <path class="gap" d="${TOWEL}"/><path d="${TOWEL}"/><rect class="ko dt" x="18" y="33.5" width="12" height="1.8"/></g></g>`,
   line: `
   <g data-part="hanger">
-    <path d="${HOOK_L}"/><path class="s" d="${FRAME}" fill-rule="evenodd"/>
-    <g data-part="towel"><path class="s" d="${BACK}"/><path class="s lt" d="${TOWEL}"/><path class="dt" d="M20.5 34.5 H27.5"/></g></g>`,
+    <path d="${HOOK_L}"/><path class="s" d="${FRAME.slice(0, FRAME.indexOf(" M24 20.4"))}"/>
+    <g data-part="towel"><path class="s" d="${BACK}"/><path class="s lt" d="${TOWEL}"/></g></g>`,
   parts: { hanger: null, towel: "hanger" },
   motion: [{ verb: "ring", part: "hanger", pivot: [24, 5], style: "swing", amp: 10, cycles: 3, tone: "none", lag: { part: "towel", pivot: [24, 27], amp: 8 } }],
 };

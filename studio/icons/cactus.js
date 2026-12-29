@@ -26,7 +26,7 @@ export default {
     <path data-part="bloom" class="t2" d="${BLOOM}"/></g>
   <path class="gap" d="${POT}"/><path d="${POT}"/><path class="gap" d="${RIM}"/><path d="${RIM}"/>`,
   line: `
-  <g data-part="cactus"><path class="s" d="${ARM_L}"/><path class="s" d="${ARM_R}"/><path class="s" d="${BODY}"/><path class="dt" d="${SPINES}"/>
+  <g data-part="cactus"><path class="s" d="${ARM_L}"/><path class="s" d="${ARM_R}"/><path class="s" d="${BODY}"/>
     <path data-part="bloom" class="s lt" d="${BLOOM}"/></g>
   <path class="s lt" d="${POT}"/><path class="s lt" d="${RIM}"/>`,
   parts: { cactus: null, bloom: "cactus" },

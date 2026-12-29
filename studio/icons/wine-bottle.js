@@ -4,6 +4,10 @@ const BOTTLE = "M11 12 H15 V19 C15 22 19 23 19 27.5 V40 A2 2 0 0 1 17 42 H9 A2 2
 // Wine glass: the wine is the round bottom of the bowl, so its level line sits 4 below the rim.
 const BOWL = "M31 23 H43 V27 A6 6 0 0 1 31 27 Z";
 const WINE = "M31 27 H43 A6 6 0 0 1 31 27 Z";
+// Line layer (fun): a fatter bottle with the foil in its outline and no label, a bigger glass, its foot as one line.
+const BOTTLE_L = "M10 10.5 H16 V18 C16 21.5 20.5 22.5 20.5 27.5 V40 A2.5 2.5 0 0 1 18 42.5 H8 A2.5 2.5 0 0 1 5.5 40 V27.5 C5.5 22.5 10 21.5 10 18 Z";
+const BOWL_L = "M30 22 H44 V27 A7 7 0 0 1 30 27 Z";
+const WINE_L = "M30 27 H44 A7 7 0 0 1 30 27 Z";
 const G = { base: C.glass, shade: C.glassShade };
 export default {
   name: "wine-bottle", label: "Wine bottle", group: "Food & drink", story: "Bottle lifts and tips, glass fills red", color: C.base,
@@ -32,15 +36,12 @@ export default {
     <rect class="ko" x="9" y="30" width="8" height="7.5" rx="1.5"/>
     <rect class="dt" x="10.8" y="32.8" width="4.4" height="1.8" rx=".9"/></g>`,
   line: `
-  <path d="M37 33.5 V39.5"/>
-  <rect class="s" x="31.5" y="39" width="11" height="3.8" rx="1.9"/>
-  <path class="s lt" d="${BOWL}"/>
-  <path data-part="wine" class="s" d="${WINE}"/>
+  <path d="M37 34 V41.5 M31.5 41.5 H42.5"/>
+  <path class="s lt" d="${BOWL_L}"/>
+  <path data-part="wine" class="s" d="${WINE_L}"/>
   <path data-part="stream" d="M37 19.8 V28.5" opacity="0"/>
   <g data-part="bottle">
-    <path class="s" d="${BOTTLE}"/>
-    <rect class="s" x="11" y="10.5" width="4" height="5"/>
-    <rect class="s lt" x="10" y="30" width="6" height="7" rx="1.5"/></g>`,
+    <path class="s" d="${BOTTLE_L}"/></g>`,
   parts: { wine: null, stream: null, bottle: null },
   motion: [{ verb: "pour", part: "bottle", pivot: [22.5, 25], angle: 100, hold: 800, stream: "stream", fill: "wine" }],
 };

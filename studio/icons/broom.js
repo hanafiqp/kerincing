@@ -26,8 +26,8 @@ export default {
   line: `
   ${puff("dustL", 6.5, "line")}${puff("dustR", 41.5, "line")}
   <g data-part="broom">
-    <path d="M24 5 V23"/><path class="s" d="${BRISTLES}"/><path class="dt" d="M20.5 32.5 L18.5 40 M27.5 32.5 L29.5 40"/>
+    <path d="M24 5 V23"/><path class="s" d="${BRISTLES}"/>
     <path class="s" d="${BAND}"/></g>`,
   parts: { dustL: null, dustR: null, broom: null },
-  motion: [{ verb: "ring", part: "broom", pivot: [24, 4], style: "swing", amp: 9, cycles: 3, tone: "none", waves: ["dustL", "dustR"] }],
+  motion: [{ verb: "ring", sfx: "rustle", part: "broom", pivot: [24, 4], style: "swing", amp: 9, cycles: 3, tone: "none", waves: ["dustL", "dustR"] }],
 };

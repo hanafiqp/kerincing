@@ -38,9 +38,9 @@ export default {
   <g data-part="cart">
     ${wheel("wheelB", 18, "line")}${wheel("wheelF", 36, "line")}
     <path d="${HANDLE_L}"/>
-    <path class="s" d="${CAB}"/><path class="s lt" d="${TOP}"/><path class="s lt" d="${LOW}"/>
-    <path class="s" d="${TOWEL1}"/><path class="s dt" d="${TOWEL2}"/>
-    <path class="s" d="${BAG}"/><path class="dt" d="M5 16.5 H16"/></g>`,
+    <path class="s" d="${CAB}"/><path class="s lt" d="${TOP}"/>
+    <path class="s" d="${TOWEL1}"/>
+    <path class="s" d="${BAG}"/></g>`,
   parts: { cart: null, wheelB: "cart", wheelF: "cart" },
   motion: [
     { verb: "slide", part: "cart", by: [3, 0], hold: 220, material: "drawer" },

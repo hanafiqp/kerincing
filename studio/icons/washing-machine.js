@@ -32,9 +32,9 @@ export default {
   line: `
   <g data-part="machine">
     <path class="s" d="${BODY}"/><path d="M6 13.5 H42"/>
-    <circle class="s" cx="35" cy="8.6" r="2"/><path class="dt" d="M18 8.6 H25"/>
-    <circle class="dot" cx="12" cy="8.6" r="1"/><circle data-part="lamp" class="lit" cx="12" cy="8.6" r="2.4" opacity="0"/>
-    <path class="s" d="${disc(12)}"/><path class="s lt" d="${disc(8.6)}"/>
+    <circle class="s" cx="35" cy="8.6" r="2"/>
+    <circle data-part="lamp" class="lit" cx="12" cy="8.6" r="2.4" opacity="0"/>
+    <path class="s lt" d="${disc(11)}"/>
     <g data-part="drum"><path d="M17.5 30.5 C20 34.5 27 35 30 32"/><path d="M30.5 26.5 C28 22.5 21 22 18 25"/></g></g>`,
   parts: { machine: null, lamp: "machine", drum: "machine" },
   motion: [

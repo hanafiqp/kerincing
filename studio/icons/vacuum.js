@@ -31,10 +31,10 @@ export default {
   <circle class="gap" cx="10" cy="38" r="4.5"/><circle cx="10" cy="38" r="4.5"/><circle class="ko" cx="10" cy="38" r="1.6"/>`,
   line: `
   <path d="${HOSE_L}"/>
-  <g data-part="wand"><path d="M31 16 L36.5 37"/><path class="s" d="${NOZZLE}"/><circle class="s" cx="31" cy="16" r="2.4"/></g>
+  <g data-part="wand"><path d="M31 16 L36.5 37"/><path class="s" d="${NOZZLE}"/></g>
   <path class="s" d="${BODY}"/>
-  <circle class="dot" cx="16" cy="29" r="1"/><circle data-part="lamp" class="lit" cx="16" cy="29" r="2.4" opacity="0"/>
-  <circle class="s" cx="10" cy="38" r="4.2"/><circle class="dot" cx="10" cy="38" r="1"/>`,
+  <circle data-part="lamp" class="lit" cx="16" cy="29" r="2.4" opacity="0"/>
+  <circle class="s" cx="10" cy="38" r="4.2"/>`,
   parts: { wand: null, lamp: null },
   motion: [
     { verb: "light", glow: "lamp", hold: 1100, tone: "hum" },

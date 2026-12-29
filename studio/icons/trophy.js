@@ -12,6 +12,9 @@ const STAR = star(24, 14.5, 5);
 // Handles: one curve each side, as a stroke (svg, line) or a filled band (glyph).
 const HL = [[13.5, 9.5], [10.5, 9.5], [6.5, 9.5], [6.5, 13.5], [6.5, 17.5], [10, 20], [15, 20.5]];
 const HR = HL.map(([x, y]) => [48 - x, y]);
+// Line layer: smaller handle loops (less open line ink in fun).
+const HL_L = [[13.5, 9.5], [11, 9.5], [8.5, 9.5], [8.5, 13], [8.5, 16.5], [11, 18.5], [14.5, 19]];
+const HR_L = HL_L.map(([x, y]) => [48 - x, y]);
 const curve = (s) => `M${s[0].join(" ")} C${s[1].join(" ")} ${s[2].join(" ")} ${s[3].join(" ")} C${s[4].join(" ")} ${s[5].join(" ")} ${s[6].join(" ")}`;
 const band = (s, w = 3) => {
   const pts = [];
@@ -55,11 +58,11 @@ export default {
   <rect data-part="shine" class="lit" ${SHINE} opacity="0"/>`,
   line: `
   <g data-part="sparkles" opacity="0">${SPARKS.map((d) => `<path class="s lt" d="${d}"/>`).join("")}</g>
-  <path d="${curve(HL)}"/><path d="${curve(HR)}"/>
+  <path d="${curve(HL_L)}"/><path d="${curve(HR_L)}"/>
   <path class="s" d="${STEM}"/>
-  <path class="s" d="${BASE}"/><rect class="s lt" ${PLAQUE}/>
-  <path class="s" d="${CUP}"/><path class="s lt" d="${STAR}"/>
+  <path class="s" d="${BASE}"/>
+  <path class="s" d="${CUP}"/>
   <rect data-part="shine" class="lit" ${SHINE} opacity="0"/>`,
   parts: { sparkles: null, shine: null },
-  motion: [{ verb: "light", glow: "shine", rays: "sparkles", hold: 700, tone: "ping" }],
+  motion: [{ verb: "light", sfx: "sparkle", glow: "shine", rays: "sparkles", hold: 700, tone: "ping" }],
 };

@@ -5,6 +5,8 @@ const C = { base: "#9C2B4E", shade: "#74203A", light: "#F2C9D6", key: "#E8B83A",
 const KEY = "M22.5 22.79 A5.5 5.5 0 1 1 25.5 22.79 V34 H29 V37 H25.5 V40 H28 V43 H24 A1.5 1.5 0 0 1 22.5 41.5 Z M22 17.5 A2 2 0 1 0 26 17.5 A2 2 0 1 0 22 17.5 Z";
 const FOB = "M24 11 C27 11 30.5 16 30.5 22 V38 A6 6 0 0 1 24.5 44 H23.5 A6 6 0 0 1 17.5 38 V22 C17.5 16 21 11 24 11 Z M22.2 15.5 A1.8 1.8 0 1 0 25.8 15.5 A1.8 1.8 0 1 0 22.2 15.5 Z";
 const RING = "M20 8 A4 4 0 1 0 28 8 A4 4 0 1 0 20 8 Z M21.8 8 A2.2 2.2 0 1 1 26.2 8 A2.2 2.2 0 1 1 21.8 8 Z";
+// Line layer (fun): the key bow is solid and the fob a bit wider, so color outweighs outline.
+const FOB_L = "M24 10.5 C28 10.5 32 16 32 22 V38 A6 6 0 0 1 26 44 H22 A6 6 0 0 1 16 38 V22 C16 16 20 10.5 24 10.5 Z";
 export default {
   name: "room-key", label: "Room key", group: "Room", story: "Key and fob swing on the hook, clink", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -27,8 +29,8 @@ export default {
   <circle class="gap" cx="24" cy="4.6" r="1.9"/><circle cx="24" cy="4.6" r="1.9"/>`,
   line: `
   <g data-part="keyset" fill-rule="evenodd">
-    <g transform="rotate(28 24 8)"><path class="s lt" d="${KEY}"/></g>
-    <g data-part="fob"><g transform="rotate(-22 24 8)"><path class="s" d="${FOB}"/><rect class="s lt" x="20.5" y="26" width="7" height="10" rx="2.5"/></g></g>
+    <g transform="rotate(28 24 8)"><path class="s lt" d="${KEY.slice(0, KEY.indexOf(" M22 17.5"))}"/></g>
+    <g data-part="fob"><g transform="rotate(-22 24 8)"><path class="s" d="${FOB_L}"/><rect class="s lt" x="20.5" y="26" width="7" height="10" rx="2.5"/></g></g>
     <circle cx="24" cy="8" r="3.1"/></g>
   <circle class="dot" cx="24" cy="4.6" r="1.6"/>`,
   parts: { keyset: null, fob: "keyset" },

@@ -12,6 +12,15 @@ const FRONDS = [
 ];
 const NUTS = "M22.2 18.3 A2.5 2.5 0 1 0 27.2 18.3 A2.5 2.5 0 1 0 22.2 18.3 Z M26.8 18.8 A2.5 2.5 0 1 0 31.8 18.8 A2.5 2.5 0 1 0 26.8 18.8 Z";
 const RINGS = "M19.4 34 L23.8 34.6 M20.6 27.5 L24.8 28.4 M22.4 21.5 L26.4 22.6";
+// Line layer (fun): fatter trunk, leaves and sand, no trunk rings, so color outweighs outline.
+const TRUNK_L = "M16 41 C18 31 20 22 24 15 L30 16.5 C26.5 23 25 32 24.5 41 Z";
+const SAND_L = "M5 44 A19 10 0 0 1 43 44 Z";
+const FRONDS_L = [
+  "M27 14 Q15 0 3 15 Q15 18 27 14 Z",
+  "M27 14 Q20 -1 9 4 Q20 15 27 14 Z",
+  "M27 14 Q34 -1 44 4 Q35 15 27 14 Z",
+  "M27 14 Q40 1 45 16 Q37 18 27 14 Z",
+];
 export default {
   name: "palm-tree", label: "Palm tree", group: "Weather & nature", story: "Palm sways, fronds swish behind", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -30,9 +39,9 @@ export default {
     <g data-part="fronds">${FRONDS.map((d) => `<path class="gap" d="${d}"/><path d="${d}"/>`).join("")}<path class="gap" d="${NUTS}"/><path class="t2" d="${NUTS}"/></g></g>
   <path class="gap" d="${SAND}"/><path d="${SAND}"/>`,
   line: `
-  <g data-part="tree"><path class="s lt" d="${TRUNK}"/><path class="dt" d="${RINGS}"/>
-    <g data-part="fronds">${FRONDS.map((d) => `<path class="s" d="${d}"/>`).join("")}<path class="s lt" d="${NUTS}"/></g></g>
-  <path class="s lt" d="${SAND}"/>`,
+  <g data-part="tree"><path class="s lt" d="${TRUNK_L}"/>
+    <g data-part="fronds">${FRONDS_L.map((d) => `<path class="s" d="${d}"/>`).join("")}<circle class="s lt" cx="27" cy="17" r="3.2"/></g></g>
+  <path class="s lt" d="${SAND_L}"/>`,
   parts: { tree: null, fronds: "tree" },
   motion: [{ verb: "ring", sfx: "rustle", part: "tree", pivot: [21, 41], amp: 4, cycles: 3, tone: "none", lag: { part: "fronds", pivot: [27, 14], amp: 9 } }],
 };

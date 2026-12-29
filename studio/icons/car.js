@@ -9,6 +9,8 @@ const wheel = (part, cx) => `<g data-part="${part}">
     <rect class="dt" x="${cx - 3}" y="33.2" width="6" height="1.6" rx=".8" fill="${C.light}"/></g>`;
 // Taller window for the glyph/line layers, so it stays open under a thick ink line.
 const WINDOW_L = "M17.2 21.5 L19.8 16.3 A1.5 1.5 0 0 1 21.1 15.5 H29.6 A1.5 1.5 0 0 1 30.8 16.1 L34.3 21.5 Z";
+// Line layer (fun): no wheel arches; the tyres sit over a straight sill, which saves two arch outlines.
+const BODY_L = "M4 26 A4 4 0 0 1 8 22 H10.5 L15 14 A3.5 3.5 0 0 1 18 12.5 H30 A3.5 3.5 0 0 1 32.8 13.9 L38 21.5 L41 22.3 A4 4 0 0 1 44 26.2 V32 A3 3 0 0 1 41 35 H7 A3 3 0 0 1 4 32 Z";
 export default {
   name: "car", label: "Car", group: "Transport", story: "Wheels roll, headlight flashes on", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -29,11 +31,11 @@ export default {
   <g data-part="wheelB"><circle cx="14" cy="34" r="4.5"/><circle class="ko" cx="14" cy="34" r="1.6"/><rect class="ko dt" x="13.3" y="29.5" width="1.4" height="2.4"/></g>
   <g data-part="wheelF"><circle cx="34" cy="34" r="4.5"/><circle class="ko" cx="34" cy="34" r="1.6"/><rect class="ko dt" x="33.3" y="29.5" width="1.4" height="2.4"/></g>`,
   line: `
-  <path class="s" d="${BODY}"/><path class="s lt" d="${WINDOW_L}"/><path class="dt" d="M25.9 16 V21"/>
+  <path class="s" d="${BODY_L}"/><path class="s lt" d="${WINDOW_L}"/>
   <circle class="dot" cx="40.5" cy="26" r="1"/>
   <circle data-part="lamp" class="lit" cx="40.5" cy="26" r="2.2" opacity="0"/>
-  <g data-part="wheelB"><circle class="s" cx="14" cy="34" r="4"/><circle class="dot" cx="14" cy="34" r="1"/><path class="dt" d="M14 30 V32"/></g>
-  <g data-part="wheelF"><circle class="s" cx="34" cy="34" r="4"/><circle class="dot" cx="34" cy="34" r="1"/><path class="dt" d="M34 30 V32"/></g>`,
+  <g data-part="wheelB"><circle class="s lt" cx="14" cy="34" r="5"/><path d="M14 31 V32.5"/></g>
+  <g data-part="wheelF"><circle class="s lt" cx="34" cy="34" r="5"/><path d="M34 31 V32.5"/></g>`,
   parts: { lamp: null, wheelB: null, wheelF: null },
   motion: [
     { verb: "spin", sfx: "engine", part: "wheelB", pivot: [14, 34], turns: 2, duration: 1000, sound: "whoosh" },

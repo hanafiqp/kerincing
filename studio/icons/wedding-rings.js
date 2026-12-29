@@ -5,6 +5,9 @@ const band = (cx, cy, R, r) =>
   `M${cx - R} ${cy} A${R} ${R} 0 1 0 ${cx + R} ${cy} A${R} ${R} 0 1 0 ${cx - R} ${cy} Z ` +
   `M${cx - r} ${cy} A${r} ${r} 0 1 1 ${cx + r} ${cy} A${r} ${r} 0 1 1 ${cx - r} ${cy} Z`;
 const RING_L = band(17, 30.5, 12.5, 7.6), RING_R = band(31, 30.5, 12.5, 7.6);
+// Line layer: thicker bands (smaller holes) and the diamond sits straight on the band (no setting), less navy in fun.
+const RING_L_L = band(17, 30.5, 12.5, 6.8), RING_R_L = band(31, 30.5, 12.5, 6.8);
+const GEM_L = "M26.5 13 L28.7 9.5 H33.3 L35.5 13 L31 19 Z";
 // The diamond sits in a small setting on top of the right ring.
 const SETTING = `x="28.5" y="15.5" width="5" height="4" rx="1.4"`;
 const GEM = "M27 13 L29 10 H33 L35 13 L31 18 Z";
@@ -39,10 +42,9 @@ export default {
   line: `
   <g data-part="glints" opacity="0"><path d="${GLINTS.map(([a, b, c, d]) => `M${a} ${b} L${c} ${d}`).join(" ")}"/></g>
   <g data-part="rings">
-    <path class="s" d="${RING_L}"/>
-    <path class="s" d="${RING_R}"/>
-    <rect class="s" ${SETTING}/>
-    <path class="s lt" d="${GEM}"/><path class="dt" d="M27.5 13 H34.5"/>
+    <path class="s" d="${RING_L_L}"/>
+    <path class="s" d="${RING_R_L}"/>
+    <path class="s lt" d="${GEM_L}"/>
     <path data-part="gemGlow" class="lit" d="M29.6 12.8 L30.3 11.8 H31.7 L32.4 12.8 L31 14.6 Z" opacity="0"/></g>`,
   parts: { glints: null, rings: null, gemGlow: "rings" },
   motion: [

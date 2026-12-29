@@ -28,15 +28,15 @@ export default {
       ${TUBES.map(([x, y2]) => `<rect class="dt" x="${x + 0.7}" y="14" width="1.6" height="3.5"/><rect x="${x}" y="17" width="3" height="${y2 - 17}" rx="1.5"/>`).join("")}
       <path d="${SAIL}"/></g>
     <path d="${CAP}"/></g>`,
+  // Fun is drawn from this layer: three wider tubes tucked under a deeper cap and a bigger sail,
+  // so the chime reads blue, not navy (thin tubes and strings were mostly outline).
   line: `
-  <circle cx="24" cy="4.5" r="2"/>
+  <path d="M24 4 V8.5"/>
   <g data-part="chime">
-    <path d="M24 6.5 V8"/>
     <g data-part="tubes">
-      <path class="dt" d="M24 14 V36.5"/>
-      ${TUBES.map(([x, y2]) => `<path class="dt" d="M${x + 1.5} 14 V17"/><rect class="s" x="${x - 0.5}" y="17" width="4" height="${y2 - 17}" rx="2"/>`).join("")}
-      <path class="s" d="${SAIL}"/></g>
-    <path class="s" d="${CAP}"/></g>`,
+      ${[[10, 33], [20.5, 28.5], [31, 37]].map(([x, y2]) => `<rect class="s" x="${x}" y="13" width="7" height="${y2 - 13}" rx="2.5"/>`).join("")}
+      <path d="M24 28.5 V32"/><path class="s" d="M24 31.5 C29 33.5 30 38.5 24 43.5 C18 38.5 19 33.5 24 31.5 Z"/></g>
+    <rect class="s" x="8" y="8" width="32" height="7" rx="3.5"/></g>`,
   parts: { chime: null, tubes: "chime" },
   motion: [{ verb: "ring", part: "chime", pivot: [24, 4.5], amp: 7, cycles: 3, pitch: 1568, lag: { part: "tubes", pivot: [24, 14], amp: 14 } }],
 };

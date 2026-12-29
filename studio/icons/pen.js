@@ -30,13 +30,12 @@ export default {
     <path d="M20.5 8 A3.5 3.5 0 0 1 27.5 8 V37.5 H20.5 Z"/>
     <rect class="ko" x="20.5" y="28.4" width="7" height="1.6"/>
     <rect class="gap" x="27" y="7" width="3" height="13" rx="1.5"/><rect x="27" y="7" width="3" height="13" rx="1.5"/></g></g>`,
+  // Fun is drawn from this layer: a wider barrel, a cream nib and no clip keep the pen purple, not navy.
   line: `
   <path data-part="ink" d="${INK_LINE}" opacity="0"/>
   <g data-part="pen"><g transform="rotate(45 24 24)">
-    <rect class="s" x="22" y="1.5" width="4" height="5" rx="1.5"/>
-    <path class="s" d="M20.8 37 H27.2 L25 44.5 H23 Z"/>
-    <path class="s" d="M20.5 8 A3.5 3.5 0 0 1 27.5 8 V37.5 H20.5 Z"/><path class="dt" d="M21 29.2 H27"/>
-    <rect class="s" x="27" y="7" width="3" height="13" rx="1.5"/></g></g>`,
+    <path class="s lt" d="M20 36 H28 L25.3 44.5 H22.7 Z"/>
+    <path class="s" d="M19 9 A5 5 0 0 1 29 9 V36.5 H19 Z"/></g></g>`,
   parts: { ink: null, pen: null },
   motion: [
     { verb: "slide", part: "pen", by: [10, 0], hold: 380, material: "zip" },

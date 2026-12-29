@@ -33,8 +33,8 @@ export default {
   <path d="M35.5 14 H39 A2.5 2.5 0 0 1 41.5 16.5 V24 A2.5 2.5 0 0 1 39 26.5 H34"/>
   <path class="s lt" d="${JAR}"/>
   <path class="s" d="${MIX}"/>
-  <g data-part="blades"><path d="M18.5 24.5 L29.5 29.5 M18.5 29.5 L29.5 24.5"/><circle class="dot" cx="24" cy="27" r="1"/></g>
-  <path class="s" d="${LIDP}"/>
+  <g data-part="blades"><path d="M19.5 25 L28.5 29 M19.5 29 L28.5 25"/></g>
+  <path class="s" d="M12 5 H36 A2 2 0 0 1 38 7 V10.5 H10 V7 A2 2 0 0 1 12 5 Z"/>
   <path class="s" d="${BASE}"/>
   <circle data-part="button" class="s lt" cx="24" cy="38.8" r="2.2"/>`,
   parts: { blades: null, button: null },

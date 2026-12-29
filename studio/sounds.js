@@ -36,6 +36,17 @@ export const presets = {
   siren(s, t) {
     for (let i = 0; i < 4; i++) s.tone(t + i * 0.22, i % 2 ? 960 : 720, 0.22, { type: "triangle", gain: 0.16, attack: 0.02 });
   },
+  "ship-horn"(s, t) {
+    s.tone(t, 98, 0.9, { type: "sawtooth", gain: 0.12, attack: 0.08 }); s.tone(t, 147, 0.9, { type: "sawtooth", gain: 0.07, attack: 0.08 });
+  },
+  rotor(s, t, dur) {
+    for (let i = 0, n = Math.round(Math.max(0.7, dur) / 0.07); i < n; i++) s.noise(t + i * 0.07, 0.045, { filter: "lowpass", f: 600, gain: 0.3, attack: 0.005 });
+  },
+  "tram-bell"(s, t) { [0, 0.2].forEach((d) => { s.tone(t + d, 1250, 0.5, { gain: 0.15 }); s.tone(t + d, 3450, 0.2, { gain: 0.04 }); }); },
+  skate(s, t, dur) {
+    s.noise(t, Math.max(0.5, dur * 0.7), { filter: "lowpass", f: 350, gain: 0.18, attack: 0.03 });
+    s.noise(t + Math.max(0.5, dur * 0.7), 0.04, { filter: "bandpass", f: 900, gain: 0.35 });
+  },
   jet(s, t, dur) {
     s.noise(t, Math.max(0.6, dur), { filter: "lowpass", f: 300, f2: 2400, q: 0.7, gain: 0.2, attack: 0.15 });
   },
@@ -81,6 +92,12 @@ export const presets = {
     for (let i = 0; i < 4; i++) s.tone(t + 0.1 + i * 0.07, rnd(500, 900), 0.06, { to: rnd(1200, 1800), gain: 0.08 });
   },
   bubble(s, t) { for (let i = 0; i < 4; i++) s.tone(t + i * 0.09, 400 + i * 150, 0.07, { to: 900 + i * 200, gain: 0.12 }); },
+  steam(s, t, dur) { s.noise(t, Math.max(0.5, dur * 0.8), { filter: "highpass", f: 2500, f2: 5000, gain: 0.14, attack: 0.04 }); },
+  ice(s, t, dur) { for (let i = 0, n = Math.max(6, Math.round(dur / 0.07)); i < n; i++) s.tone(t + i * rnd(0.05, 0.09), rnd(2500, 4200), 0.03, { gain: rnd(0.05, 0.1) }); },
+  cheer(s, t, dur) {
+    s.noise(t, Math.max(0.9, dur), { filter: "bandpass", f: 1100, q: 0.6, gain: 0.2, attack: 0.15 });
+    for (let i = 0; i < 14; i++) s.noise(t + rnd(0, Math.max(0.9, dur)), 0.02, { filter: "bandpass", f: rnd(1500, 3000), gain: rnd(0.1, 0.25) });
+  },
   sizzle(s, t, dur) { s.noise(t, Math.max(0.6, dur), { filter: "highpass", f: 4000, gain: 0.12, attack: 0.05 }); },
 
   // ---- creatures & toys ----
@@ -94,6 +111,8 @@ export const presets = {
   boing(s, t) { s.tone(t, 180, 0.4, { to: 620, type: "triangle", gain: 0.18 }); },
   whistle(s, t) { for (let i = 0; i < 6; i++) s.tone(t + i * 0.05, i % 2 ? 2700 : 2950, 0.05, { gain: 0.1 }); },
   pop(s, t) { s.tone(t, 520, 0.09, { to: 980, gain: 0.3 }); },
+  // Silent: the step moves without any sound (for a second flap, a quiet part).
+  none() {},
   swoosh(s, t) { s.noise(t, 0.3, { f: 600, f2: 2200, q: 0.8, gain: 0.12, attack: 0.05 }); },
 };
 

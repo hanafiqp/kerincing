@@ -52,8 +52,8 @@ export default {
   line: `
   <g data-part="confetti" opacity="0">${BITS_A.map((b) => (b[0] === "c" ? `<circle class="dot" cx="${b[1]}" cy="${b[2]}" r="1.7"/>` : bit(b, "", ' class="s"'))).join("")}</g>
   <g data-part="burst" opacity="0">${BITS_B.map((b) => (b[0] === "c" ? `<circle class="dot" cx="${b[1]}" cy="${b[2]}" r="1.7"/>` : bit(b, "", ' class="s"'))).join("")}</g>
-  <g data-part="popper"><path d="${curve(S1)}"/><path d="${curve(S2)}"/>
-    <path class="s" d="${CONE}"/><path class="dt" d="M12 31.5 L18.5 38"/>
+  <g data-part="popper"><path d="${curve(S1.slice(0, 4))}"/><path d="${curve(S2.slice(0, 4))}"/>
+    <path class="s" d="${CONE}"/>
     <ellipse class="s lt" ${RIM}/></g>`,
   parts: { confetti: null, burst: null, popper: null },
   motion: [

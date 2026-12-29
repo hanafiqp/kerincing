@@ -11,6 +11,9 @@ const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
   `M${x - w} ${y} C${x - a - w} ${y - h / 3} ${x + a - w} ${y - h * 0.53} ${x - w} ${y - h} A${w} ${w} 0 0 1 ${x + w} ${y - h} ` +
   `C${x + a + w} ${y - h * 0.53} ${x - a + w} ${y - h / 3} ${x + w} ${y} A${w} ${w} 0 0 1 ${x - w} ${y} Z`;
 const BOTTOM_L = "M15.8 28 H32.2 L34.5 40 A2 2 0 0 1 32.5 42.5 H15.5 A2 2 0 0 1 13.5 40 Z";
+// Line layer (fun): the knob is part of the lid outline, and jug, waist and base share one outline.
+const LID_L = "M13 9 H22.4 A2.2 2.2 0 1 1 25.6 9 H35 A1.5 1.5 0 0 1 35 12 H13 A1.5 1.5 0 0 1 13 9 Z";
+const POT_L = "M13 11.5 H35 L31 25 H30 V28 H32.2 L34.5 40 A2 2 0 0 1 32.5 42.5 H15.5 A2 2 0 0 1 13.5 40 L15.8 28 H18 V25 H17 Z";
 export default {
   name: "coffee-pot", label: "Coffee pot", group: "Food & drink", story: "Lid flips up, coffee steam rises", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -37,12 +40,9 @@ export default {
   line: `
   <g data-part="steam"><path d="${wispL(21.5, 20, 6.5, 1.5)}"/><path d="${wispL(26.5, 20, 6.5, 1.5)}"/></g>
   <path d="${HANDLE}"/>
-  <rect class="s" x="18" y="24" width="12" height="4.5"/>
-  <path class="s" d="${BOTTOM_L}"/>
-  <path class="dt" d="M16.5 34 H31.5"/>
   <path class="s" d="${SPOUT}"/>
-  <path class="s" d="${TOP}"/>
-  <g data-part="lid"><path class="s" d="${LID}"/><circle class="s" cx="24" cy="7" r="2"/></g>`,
+  <path class="s" d="${POT_L}"/>
+  <g data-part="lid"><path class="s" d="${LID_L}"/></g>`,
   parts: { steam: null, lid: null },
-  motion: [{ verb: "open", part: "lid", hinge: [13, 10.5], angle: -22, hold: 520, reveal: "steam", revealBy: -9, material: "hard" }],
+  motion: [{ verb: "open", sfx: "bubble", part: "lid", hinge: [13, 10.5], angle: -22, hold: 520, reveal: "steam", revealBy: -9, material: "hard" }],
 };

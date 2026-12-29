@@ -9,6 +9,9 @@ const PILLOW = "M13 19.5 H17.5 A3.5 3.5 0 0 1 21 23 V23.5 A3 3 0 0 1 18 26.5 H12
 // The blanket: the part that stays (foot end) and the flap (head end) that folds over the hinge line x=28.
 const LOWER = "M28 23 H36 A3 3 0 0 1 39 26 V34.5 H28 Z";
 const FLAP = "M22 23 H28 V34.5 H19 V26 A3 3 0 0 1 22 23 Z";
+// Line layer (fun): headboard, rail and footboard are one frame outline, a little thicker, so color outweighs ink.
+const FRAME_L = "M7 9 A3 3 0 0 1 10 12 V32 H38 V24 A3 3 0 0 1 44 24 V41 A1.5 1.5 0 0 1 42.5 42.5 H39.5 A1.5 1.5 0 0 1 38 41 V38 H10 V41 A1.5 1.5 0 0 1 8.5 42.5 H5.5 A1.5 1.5 0 0 1 4 41 V12 A3 3 0 0 1 7 9 Z";
+const MATTRESS_L = "M12 26 H36 A2 2 0 0 1 38 28 V33.5 H10 V28 A2 2 0 0 1 12 26 Z";
 export default {
   name: "bed", label: "Bed", group: "Housekeeping", story: "Blanket turns down, bed is ready", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -31,8 +34,7 @@ export default {
   <g data-part="flap"><path class="gap" d="${FLAP}"/><path d="${FLAP}"/></g>
   <g data-part="flapBack" opacity="0"><path class="gap" d="${FLAP}"/><path class="t2" d="${FLAP}"/></g>`,
   line: `
-  <path class="s" d="${RAIL}"/><path class="s lt" d="${MATTRESS}"/><path class="s lt" d="${PILLOW}"/>
-  <path class="s" d="${HEAD}"/><path class="s" d="${FOOT}"/>
+  <path class="s" d="${FRAME_L}"/><path class="s lt" d="${MATTRESS_L}"/><path class="s lt" d="${PILLOW}"/>
   <path class="s" d="${LOWER}"/>
   <g data-part="flap"><path class="s" d="${FLAP}"/></g>
   <g data-part="flapBack" opacity="0"><path class="s lt" d="${FLAP}"/></g>`,

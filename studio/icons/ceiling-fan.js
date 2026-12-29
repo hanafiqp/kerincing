@@ -10,6 +10,11 @@ const blade = (a) => {
   const p = at(a);
   return `M${p(22, 18)} L${p(20, 8)} A4 4 0 0 1 ${p(28, 8)} L${p(26, 18)} Z`;
 };
+// Line layer: wider blades and one cream hub (no ring inside a ring), less navy in fun.
+const bladeL = (a) => {
+  const p = at(a);
+  return `M${p(21.5, 18)} L${p(19, 8)} A5 5 0 0 1 ${p(29, 8)} L${p(26.5, 18)} Z`;
+};
 const rib = (a) => {
   const p = at(a);
   return `<path class="dt" d="M${p(24, 16)} L${p(24, 8)}" stroke="${C.light}" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>`;
@@ -27,8 +32,8 @@ export default {
   <g data-part="blades">${ANGLES.map((a) => `<path d="${blade(a)}"/>`).join("")}</g>
   <circle cx="24" cy="24" r="6.5"/><circle class="ko" cx="24" cy="24" r="3.5"/>`,
   line: `
-  <g data-part="blades">${ANGLES.map((a) => `<path class="s" d="${blade(a)}"/>`).join("")}</g>
-  <circle class="s" cx="24" cy="24" r="6.5"/><circle class="s lt" cx="24" cy="24" r="3"/>`,
+  <g data-part="blades">${ANGLES.map((a) => `<path class="s" d="${bladeL(a)}"/>`).join("")}</g>
+  <circle class="s lt" cx="24" cy="24" r="6.5"/>`,
   parts: { blades: null },
   motion: [{ verb: "spin", part: "blades", pivot: [24, 24], turns: 2, dir: 1, duration: 1500, sound: "whoosh" }],
 };

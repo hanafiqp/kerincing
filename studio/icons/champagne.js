@@ -4,6 +4,10 @@ const BOTTLE = "M21 13 H27 V19.5 C27 22.5 33 23.5 33 28.5 V41 A3 3 0 0 1 30 44 H
 const FOIL = `x="20" y="11.5" width="8" height="7" rx="2"`;
 const LABEL = `x="17.5" y="29.5" width="13" height="8.5" rx="2.2"`;
 const CORK = "M21 12.5 V8 A3 3 0 0 1 24 5 A3 3 0 0 1 27 8 V12.5 Z";
+// Line layer: the neck is as wide as the foil and the label wraps round the bottle, so each adds only
+// its top and bottom edges, not a second outline (less navy in fun).
+const BOTTLE_L = "M20 13 H28 V19.5 C28 22.5 33 23.5 33 28.5 V41 A3 3 0 0 1 30 44 H18 A3 3 0 0 1 15 41 V28.5 C15 23.5 20 22.5 20 19.5 Z";
+const FOIL_L = "M22 11.5 H26 A2 2 0 0 1 28 13.5 V18.5 H20 V13.5 A2 2 0 0 1 22 11.5 Z";
 // A filled bar with round ends (the glyph layer has no strokes).
 const bar = (x1, y1, x2, y2, w = 2.2) => { const L = Math.hypot(x2 - x1, y2 - y1), r = w / 2, nx = (-(y2 - y1) / L) * r, ny = ((x2 - x1) / L) * r, f = (v) => +v.toFixed(2);
   return `<path d="M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z"/>`; };
@@ -34,9 +38,9 @@ export default {
   <g data-part="spray" opacity="0"><path d="${SPRAY.map(([a, b, c, d]) => `M${a} ${b} L${c} ${d}`).join(" ")}"/></g>
   <g data-part="fizz" opacity="0">${BUBBLES.map(([x, y]) => `<circle class="s lt" cx="${x}" cy="${y}" r="1.8"/>`).join("")}</g>
   <g data-part="cork"><path class="s lt" d="${CORK}"/></g>
-  <path class="s" d="${BOTTLE}"/>
-  <rect class="s" ${FOIL}/>
-  <rect class="s lt" ${LABEL}/><path class="dt" d="M21 33.8 H27"/>`,
+  <path class="s" d="${BOTTLE_L}"/>
+  <path class="s lt" d="${FOIL_L}"/>
+  <path class="s lt" d="M15 29.5 H33 V38 H15 Z"/>`,
   parts: { spray: null, fizz: null, cork: null },
   motion: [
     { verb: "slide", part: "cork", by: [0, -4], material: "switch", hold: 420 },

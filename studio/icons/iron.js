@@ -4,6 +4,9 @@ const C = { base: "#3BA4F5", shade: "#1F7FCB", light: "#D3ECFF", sole: "#E6ECF3"
 const BODY = "M5 33 C6.5 25 13 21 22 21 H39 A4 4 0 0 1 43 25 V33 Z";
 const SOLE = "M4.5 33 H43 V35 A2.5 2.5 0 0 1 40.5 37.5 H7 A2.5 2.5 0 0 1 4.5 35 Z";
 const HANDLE = "M17 21.5 C17 14 21 10 27 10 H39 A4 4 0 0 1 43 14 V21.5 Z M22.5 21.5 C22.5 17.6 24.6 15.2 28 15.2 H37.8 V21.5 Z";
+// Line layer (fun): a taller body and a thicker handle loop (smaller hole), so color outweighs outline.
+const HANDLE_LN = "M17 19.5 C17 12 21 8 27 8 H39 A4 4 0 0 1 43 12 V19.5 Z M24.5 19.5 C24.5 16.8 26 15 29 15 H37 V19.5 Z";
+const BODY_LN = "M4.5 33 C6 24 12.5 19 22 19 H39 A4 4 0 0 1 43 23 V33 Z";
 // Steam wisps rising from the vents at the nose.
 const wispL = (x, y, h = 7, a = 1.8) => `M${x} ${y} C${x - a} ${y - h / 3} ${x + a} ${y - h * 0.55} ${x} ${y - h}`;
 const wispG = (x, y, h = 7, a = 1.8, w = 1.2) =>
@@ -35,13 +38,12 @@ export default {
   line: `
   <g data-part="iron">
     <g data-part="steam" opacity="0"><path d="${wispL(8, 21)}"/><path d="${wispL(12.8, 18.5)}"/></g>
-    <path class="s" d="${HANDLE}" fill-rule="evenodd"/>
-    <path class="s lt" d="${SOLE}"/><path class="s" d="${BODY}"/>
-    <circle class="dot" cx="31" cy="27.5" r="1"/><circle data-part="lamp" class="lit" cx="31" cy="27.5" r="2.4" opacity="0"/>
-    <path class="dt" d="M36 27.5 H40"/></g>`,
+    <path class="s" d="${HANDLE_LN}" fill-rule="evenodd"/>
+    <path class="s lt" d="${SOLE}"/><path class="s" d="${BODY_LN}"/>
+    <circle class="dot" cx="31" cy="27.5" r="1"/><circle data-part="lamp" class="lit" cx="31" cy="27.5" r="2.4" opacity="0"/></g>`,
   parts: { iron: null, steam: "iron", lamp: "iron" },
   motion: [
     { verb: "slide", part: "iron", by: [-4, 0], hold: 380, material: "drawer" },
-    { verb: "light", glow: "lamp", rays: "steam", hold: 450, tone: "none", delay: 200 },
+    { verb: "light", sfx: "sizzle", glow: "lamp", rays: "steam", hold: 450, tone: "none", delay: 200 },
   ],
 };
