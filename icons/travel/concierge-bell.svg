@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-     data-category="travel" data-color="#D99A0B" data-motion="press" data-pivot="12 20" data-sound="chime" data-face="12 12.8 1 hide">
-  <g id="base"><path d="M4 16 A8 8 0 0 1 20 16 Z"/></g>
-  <g id="detail"><path d="M7.7 13.5 A5 5 0 0 1 9.5 11.7"/></g>
-  <g id="frame"><path d="M12 8 V6 M10 5 H14 M3 19 H21"/></g>
-</svg>
