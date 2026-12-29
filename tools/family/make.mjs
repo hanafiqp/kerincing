@@ -237,8 +237,14 @@ family("Access", "shield", "lock user search", { k: 1.5 });
 
 // The color a sign has on a button of its own. Yellow is deeper there, so a cream sign still shows.
 const colorOf = (kind) => { const c = (STROKES[kind]?.col ?? LINES[kind]?.col ?? SHAPES[kind])[0]; return c === "#FFC83D" ? "#FFAE1F" : c; };
-const kit = { add, family, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs"]) (await import(f)).default(kit);
+// A free drawing: parts are [name, path or paths, its own color if it has one].
+function draw(name, group, story, color, size, parts, motion, { body = "ui", accent, glass } = {}) {
+  if (icons[name]) throw new Error(`${name} is written twice`);
+  const drawn = parts.map(([part, d, c]) => { const l = layer(part, shades(c ?? color), { main: d }); return c && accent ? { ...l, line: l.line.replaceAll('class="s"', 'class="s ac"') } : l; }), all = stack(...drawn), back = parts.filter((p) => p[2]).map((p) => p[0]), front = parts.filter((p) => !p[2]).map((p) => p[0]);
+  icons[name] = { name, label: say(name), group, story, color, accent, body, size, svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${all.svg}</svg>`, glyph: all.glyph, line: all.line, parts: Object.fromEntries(parts.map((p) => [p[0], null])), ...(glass ?? (back.length && front.length) ? { glass: glass ?? { front, back } } : {}), motion };
+}
+const kit = { add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs"]) (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");

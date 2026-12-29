@@ -33,8 +33,10 @@ export const poly = (pts, r = 4) => pts.map((p, i) => {
   const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(p[2] ?? r, la / 2, lb / 2);
   return `${i ? "L" : "M"}${n(p[0] + ((a[0] - p[0]) * k) / la)} ${n(p[1] + ((a[1] - p[1]) * k) / la)} Q${n(p[0])} ${n(p[1])} ${n(p[0] + ((b[0] - p[0]) * k) / lb)} ${n(p[1] + ((b[1] - p[1]) * k) / lb)}`;
 }).join(" ") + " Z";
-// A line w thick through the points, as a polygon. Ends get radius `end`, bends `bend`.
+// A line w thick through the points, as a polygon. Ends get radius `end`, bends `bend`. A line that ends where it starts becomes a ring.
 export const thick = (pts, w, end = w * 0.36, bend = 1.2) => {
+  const z = pts.at(-1), closed = pts.length > 3 && Math.hypot(z[0] - pts[0][0], z[1] - pts[0][1]) < 0.01;
+  if (closed) { const p = pts.slice(0, -1), N = p.length, side = (k) => p.map(([x, y], i) => { const a = p[(i + N - 1) % N], b = p[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [x - ((b[1] - a[1]) / l) * k, y + ((b[0] - a[0]) / l) * k]; }); return `${poly(side(w / 2), 9)} ${poly(side(-w / 2).reverse(), 9)}`; }
   const L = [], R = [], unit = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / l, (v[0] - u[0]) / l]; };
   pts.forEach((p, i) => {
     const a = pts[i - 1], b = pts[i + 1], u = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : u, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(...m), d = [m[0] / l, m[1] / l], k = w / 2 / (d[0] * u[0] + d[1] * u[1]), r = a && b ? bend : end;
@@ -56,3 +58,57 @@ export const place = (d, cx, cy, k, x, y) => d.replace(/([MLHVACQZ])([^A-Z]*)/g,
 });
 // A seal: a disc with k soft bumps round the edge.
 export const seal = (x, y, R, k, dip = 0.1) => { let d = ""; for (let i = 0; i <= k; i++) { const [p, q] = polar(x, y, R * (1 - dip), (360 / k) * i - 90), r = n(((R * Math.PI) / k) * 0.98); d += i ? ` A${r} ${r} 0 0 1 ${n(p)} ${n(q)}` : `M${n(p)} ${n(q)}`; } return d + " Z"; };
+
+// ---- one outline from shapes that overlap ----
+// Path data to closed loops of points.
+const loops = (d) => {
+  const out = []; let p = [0, 0], pts = [];
+  const to = (q) => { if (!pts.length || Math.hypot(q[0] - pts.at(-1)[0], q[1] - pts.at(-1)[1]) > 0.01) pts.push(q); p = q; }, end = () => { while (pts.length > 1 && Math.hypot(pts[0][0] - pts.at(-1)[0], pts[0][1] - pts.at(-1)[1]) < 0.02) pts.pop(); if (pts.length > 2) out.push(pts); pts = []; };
+  for (const [, c, raw] of d.matchAll(/([MLHVACQZ])([^A-Z]*)/g)) {
+    const v = raw.trim().split(/[\s,]+/).filter(Boolean).map(Number), a = p;
+    if (c === "Z") { end(); continue; }
+    if (c === "M") { end(); to(v.slice(0, 2)); for (let i = 2; i < v.length; i += 2) to([v[i], v[i + 1]]); }
+    if (c === "L") for (let i = 0; i < v.length; i += 2) to([v[i], v[i + 1]]);
+    if (c === "H") to([v[0], a[1]]); if (c === "V") to([a[0], v[0]]);
+    if (c === "Q") { const s = Math.max(3, Math.ceil(Math.hypot(v[2] - a[0], v[3] - a[1]) / 0.9)); for (let i = 1; i <= s; i++) { const t = i / s, u = 1 - t; to([0, 1].map((k) => u * u * a[k] + 2 * u * t * v[k] + t * t * v[k + 2])); } }
+    if (c === "C") for (let i = 1; i <= 16; i++) { const t = i / 16, u = 1 - t; to([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * v[k] + 3 * u * t * t * v[k + 2] + t ** 3 * v[k + 4])); }
+    if (c === "A") {
+      const [r0, , , big, sweep, x, y] = v, dx = x - a[0], dy = y - a[1], l = Math.hypot(dx, dy), r = Math.max(r0, l / 2), h = Math.sqrt(Math.max(0, r * r - (l * l) / 4)) * (big === sweep ? -1 : 1), cx = (a[0] + x) / 2 - (h * dy) / l, cy = (a[1] + y) / 2 + (h * dx) / l, s0 = Math.atan2(a[1] - cy, a[0] - cx); let s1 = Math.atan2(y - cy, x - cx);
+      if (sweep && s1 < s0) s1 += 2 * Math.PI; if (!sweep && s1 > s0) s1 -= 2 * Math.PI;
+      const k = Math.max(2, Math.ceil(Math.abs(s1 - s0) / 0.2)); for (let i = 1; i <= k; i++) { const t = s0 + ((s1 - s0) * i) / k; to(i === k ? [x, y] : [cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+    }
+  }
+  end(); return out;
+};
+export const union = (...ds) => {
+  // Each shape turns the same way round, so a hole in one never cuts another. A nudge keeps edges from lying exactly on each other.
+  const all = ds.flat().map((d, i) => loops(d).map((l) => l.map(([x, y]) => [x + i * 0.0013, y + i * 0.0017]))), edges = all.flatMap((ls, s) => ls.flatMap((l) => l.map((p, i) => [p, l[(i + 1) % l.length], s])));
+  const wind = (ls, x, y) => { let w = 0; for (const l of ls) for (let i = 0; i < l.length; i++) { const [a, b] = l[i], [c, d] = l[(i + 1) % l.length]; if (b > y !== d > y && x < a + ((y - b) * (c - a)) / (d - b)) w += d > b ? 1 : -1; } return w; }, inside = (x, y) => all.some((ls) => wind(ls, x, y) !== 0);
+  const kept = [];
+  for (const [p, q] of edges) {
+    const cut = [0, 1], dx = q[0] - p[0], dy = q[1] - p[1];
+    for (const [a, b] of edges) { const ex = b[0] - a[0], ey = b[1] - a[1], D = dx * ey - dy * ex; if (Math.abs(D) < 1e-9) continue; const t = ((a[0] - p[0]) * ey - (a[1] - p[1]) * ex) / D, u = ((a[0] - p[0]) * dy - (a[1] - p[1]) * dx) / D; if (t > 1e-6 && t < 1 - 1e-6 && u > -1e-6 && u < 1 + 1e-6) cut.push(t); }
+    cut.sort((a, b) => a - b);
+    for (let i = 1; i < cut.length; i++) {
+      const s = cut[i - 1], e = cut[i]; if (e - s < 1e-7) continue;
+      const m = (s + e) / 2, l = Math.hypot(dx, dy), nx = (-dy / l) * 1e-4, ny = (dx / l) * 1e-4, x = p[0] + dx * m, y = p[1] + dy * m, L = inside(x + nx, y + ny), R = inside(x - nx, y - ny);
+      if (L !== R) { const A = [p[0] + dx * s, p[1] + dy * s], B = [p[0] + dx * e, p[1] + dy * e]; kept.push(L ? [A, B] : [B, A]); }
+    }
+  }
+  let d = "";
+  while (kept.length) {
+    const [first] = kept.splice(0, 1), loop = [first[0]]; let at = first[1];
+    for (;;) { let best = -1, near = 0.02; kept.forEach(([a], i) => { const g = Math.hypot(a[0] - at[0], a[1] - at[1]); if (g < near) { near = g; best = i; } }); if (best < 0) break; loop.push(at); at = kept.splice(best, 1)[0][1]; }
+    if (Math.hypot(at[0] - loop[0][0], at[1] - loop[0][1]) > 0.05) throw new Error("union: an outline did not close");
+    // Drop crumbs and points on a straight line, then run smooth curves through gentle bends and keep real corners.
+    let pts = loop.filter((p, i) => { const q = loop[(i + 1) % loop.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.12; });
+    pts = pts.filter((p, i) => { const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length]; return Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.012; });
+    if (pts.length < 3) continue;
+    const turnAt = (i) => { const a = pts[(i + pts.length - 1) % pts.length], p = pts[i], b = pts[(i + 1) % pts.length]; let t = Math.atan2(b[1] - p[1], b[0] - p[0]) - Math.atan2(p[1] - a[1], p[0] - a[0]); while (t > Math.PI) t -= 2 * Math.PI; while (t < -Math.PI) t += 2 * Math.PI; return Math.abs(t); };
+    for (let i = 1; i < pts.length - 1; i++) if (turnAt(i) < 0.24 && Math.hypot(pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]) < 4 && turnAt(i - 1) < 0.5 && turnAt(i + 1) < 0.5) pts.splice(i, 1); // fewer points on gentle bends
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], N = pts.length; let path = `M${mid(pts[N - 1], pts[0]).map(n).join(" ")}`;
+    pts.forEach((p, i) => { const m = mid(p, pts[(i + 1) % N]).map(n).join(" "); path += turnAt(i) > 0.6 ? ` L${p.map(n).join(" ")} L${m}` : ` Q${p.map(n).join(" ")} ${m}`; });
+    d += `${d ? " " : ""}${path} Z`;
+  }
+  return d;
+};

@@ -30,6 +30,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2 },
-    { part: "mark", verb: "slide", by: [4, 0], hold: 70, sfx: "click", delay: 150 },
+    { part: "mark", verb: "slide", by: [4, 0], hold: 70, sfx: "beep", delay: 150 },
   ],
 };

@@ -24,15 +24,15 @@ for (const [name, deg, col] of [["up", 0, G], ["right", 90, S], ["down", 180, O]
   mark(`chevrons-${name}`, col, "chevrons skip twice", (badge) => ({ ...slide(deg, 4, 2.6)(badge), beats: 2, sfx: "swoosh" }), { s: TWO.map(at) });
 }
 mark("play", G, "play pops", pop({ sfx: "chirp" }), { f: [poly([[-2.7, -4.4], [4.7, 0], [-2.7, 4.4]], 1.1)] });
-mark("pause", O, "bars press in", press({ sfx: "click" }), { f: [box(-3.6, -3.9, 2.7, 7.8, 0.9), box(0.9, -3.9, 2.7, 7.8, 0.9)] });
-mark("stop", R, "block thuds", press({ sfx: "chop" }), { f: [box(-3.4, -3.4, 6.8, 6.8, 1.4)] });
+mark("pause", O, "bars press in", press({ beats: 2, sfx: "pop" }), { f: [box(-3.6, -3.9, 2.7, 7.8, 0.9), box(0.9, -3.9, 2.7, 7.8, 0.9)] });
+mark("stop", R, "block thuds", press({ sfx: "crunch" }), { f: [box(-3.4, -3.4, 6.8, 6.8, 1.4)] });
 mark("record", R, "dot pulses", pop({ beats: 2, gap: 200, sfx: "beep" }), { f: [disc(0, 0, 3.3)] });
-mark("percent", V, "percent tilts", sway({ sfx: "coin" }), { s: [[[-3, 3.6], [3, -3.6]]], dots: [[-2.7, -2.4, 1.5], [2.7, 2.4, 1.5]] });
+mark("percent", V, "percent tilts", sway({ sfx: "bubble" }), { s: [[[-3, 3.6], [3, -3.6]]], dots: [[-2.7, -2.4, 1.5], [2.7, 2.4, 1.5]] });
 mark("dollar", G, "dollar chimes", pop({ sfx: "coin" }), { s: [[...bow(0, -1.85, 1.9, -24, -270, 10), ...bow(0, 1.9, 1.95, -90, 156, 10).slice(1)], [[0, -5], [0, -4]], [[0, 4], [0, 5]]], w: 0.84 });
 mark("euro", S, "euro spins", turnOnce({ sfx: "jingle" }), { s: [bow(0.9, 0, 3.7, -52, -308, 16), [[-4.3, -1.2], [0.7, -1.2]], [[-4.3, 1.2], [0.1, 1.2]]], w: 0.72 });
 mark("pound", P, "pound chimes", sway({ amp: 10, sfx: "coin" }), { s: [[...bow(0.7, -1.9, 2.2, -15, -180, 8), [-1.5, 1.5], [-2.7, 3.9], [3, 3.9]], [[-3.1, 0.7], [1.3, 0.7]]], w: 0.8 });
 mark("divide", V, "dots hop", (badge) => ({ ...slide(0, 3, 2)(badge), sfx: "chirp" }), { s: [[[-3.9, 0], [3.9, 0]]], dots: [[0, -3.3, 1.1], [0, 3.3, 1.1]] });
-mark("equal", T, "bars line up", slide(90, 4, 3, { sfx: "click" }), { s: [[[-3.6, -1.8], [3.6, -1.8]], [[-3.6, 1.8], [3.6, 1.8]]] });
+mark("equal", T, "bars line up", slide(90, 4, 3, { sfx: "beep" }), { s: [[[-3.6, -1.8], [3.6, -1.8]], [[-3.6, 1.8], [3.6, 1.8]]] });
 mark("slash", P, "slash cuts", sway({ sfx: "snip" }), { s: [[[-2.6, 4], [2.6, -4]]] });
 mark("asterisk", P, "star twirls", turnOnce({ sfx: "sparkle" }), { s: [0, 60, 120].map((a) => o([[0, -4], [0, 4]], a)) });
 mark("hash", O, "hash wiggles", sway({ style: "rattle", amp: 9, cycles: 3, sfx: "typing" }), { s: [[[-1.1, -4], [-2.1, 4]], [[2.1, -4], [1.1, 4]], [[-4, -1.6], [4, -1.6]], [[-4.2, 1.6], [3.8, 1.6]]], w: 0.74 });
@@ -40,14 +40,14 @@ mark("more", B, "dots bounce", (badge) => ({ ...slide(0, 3.6, 2.4)(badge), beats
 mark("menu", B, "lines slide", slide(90, 4, 3, { sfx: "swoosh" }), { s: [[[-3.7, -3], [3.7, -3]], [[-3.7, 0], [3.7, 0]], [[-3.7, 3], [3.7, 3]]], w: 0.82 });
 mark("power", G, "power hums on", press({ sfx: "boot" }), { s: [bow(0, 0.5, 3.6, -48, 228, 18), [[0, -4.4], [0, -0.6]]] });
 mark("bookmark", R, "ribbon drops", slide(180, 4, 3, { material: "drawer" }), { f: [poly([[-3.1, -4.4], [3.1, -4.4], [3.1, 4.6, 0.7], [0, 2.1, 0.4], [-3.1, 4.6, 0.7]], 1)] });
-mark("key", O, "key turns", sway({ amp: 24, cycles: 1, material: "switch", sfx: "clink" }), { s: [bow(-2, 2, 2, 0, 360, 20), [[-0.5, 0.5], [3.8, -3.8]], [[2.2, -2.2], [3.9, -0.5]]], w: 0.84 });
+mark("key", O, "key turns", sway({ amp: 24, cycles: 1, sfx: "jingle" }), { s: [bow(-2, 2, 2, 0, 360, 20), [[-0.5, 0.5], [3.8, -3.8]], [[2.2, -2.2], [3.9, -0.5]]], w: 0.84 });
 mark("terminal", G, "cursor types", slide(90, 3.4, 2.4, { sfx: "typing" }), { s: [[[-3.7, -2.9], [-0.8, 0], [-3.7, 2.9]], [[0.7, 3], [3.9, 3]]] });
 const TRAY = [[-4, 1.9], [-4, 4.1], [4, 4.1], [4, 1.9]];
 mark("get", G, "arrow lands in the tray", slide(180, 3, 2, { sfx: "drop" }), { s: [[[0, -4.4], [0, 1.4]], [[-2.7, -1], [0, 1.6], [2.7, -1]], TRAY], w: 0.9 });
 mark("put", B, "arrow leaves the tray", slide(0, 3, 2, { sfx: "sent" }), { s: [[[0, 1.6], [0, -4.2]], [[-2.7, -1.8], [0, -4.4], [2.7, -1.8]], TRAY], w: 0.9 });
 mark("share", S, "share spreads", pop({ sfx: "sent" }), { s: [[[2.9, -3], [-2.9, 0], [2.9, 3]]], dots: [[2.9, -3, 1.55], [-2.9, 0, 1.55], [2.9, 3, 1.55]], w: 0.6 });
 const U = [[0.9, -1.9], [2.3, -1.9], ...bow(2.4, 0, 1.9, -80, 80, 8), [2.3, 1.9], [0.9, 1.9]];
-mark("link", G, "links pull tight", pop({ sfx: "clink" }), { s: [U, flip(U), [[-1.6, 0], [1.6, 0]]].map((p) => o(p, -45)), w: 0.76 });
+mark("link", G, "links pull tight", pop({ beats: 2, gap: 130, sfx: "clink" }), { s: [U, flip(U), [[-1.6, 0], [1.6, 0]]].map((p) => o(p, -45)), w: 0.76 });
 mark("type", V, "letter types in", press({ sfx: "typing" }), { s: [[[-3.4, -2.2], [-3.4, -3.6], [3.4, -3.6], [3.4, -2.2]], [[0, -3.6], [0, 3.8]]], w: 0.92 });
 mark("sort", T, "arrows swap", slide(0, 3.4, 2.4, { material: "zip" }), { s: [[[-2.3, 3.6], [-2.3, -3.6]], [[-4.2, -1.8], [-2.3, -3.7], [-0.4, -1.8]], [[2.3, -3.6], [2.3, 3.6]], [[4.2, 1.8], [2.3, 3.7], [0.4, 1.8]]], w: 0.76 });
 mark("move", V, "arrows reach out", pop({ sfx: "swoosh" }), { s: [[[0, -4.4], [0, 4.4]], [[-4.4, 0], [4.4, 0]], ...[0, 90, 180, 270].map((a) => o([[-1.5, -3.1], [0, -4.6], [1.5, -3.1]], a))], w: 0.68 });
@@ -72,6 +72,6 @@ mark("bolt", Y, "bolt zaps", pop({ sfx: "buzz" }), {}); // drawn by make.mjs
 const NOTES = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319], digit = (d, s, w = 0.9) => mark(String(d), [B, S, T, G, Y, O, R, P, V, "#7A6BFF"][d], "number chimes", sway({ amp: 11, cycles: 1, tone: "bell", pitch: NOTES[d] }), { s, w });
 const SIX = [[[1.5, -3.8], [-0.4, -2.6], [-1.8, -0.6], [-2.2, 1.3], ...bow(0, 1.5, 2.2, 176, -170, 16)]];
 digit(0, [oval(0, 0, 2.3, 3.8)]); digit(1, [[[-1.7, -2.4], [0.5, -3.8], [0.5, 3.8]]], 1);
-digit(2, [[...bow(0, -1.6, 2.2, -165, 35, 10), [-2.2, 3.7], [2.5, 3.7]]]); digit(3, [[...bow(-0.2, -1.8, 1.95, -150, 85, 10), ...bow(-0.2, 1.75, 2.1, -85, 150, 10)]]);
-digit(4, [[[1.3, 3.9], [1.3, -3.7], [-2.6, 1.7], [3, 1.7]]]); digit(5, [[[2.1, -3.7], [-1.5, -3.7], [-1.8, -0.5], ...bow(-0.1, 1.4, 2.3, -115, 145, 12)]]);
+digit(2, [[...bow(0, -1.6, 2.2, -165, 35, 10), [-2.2, 3.7]], [[-2.2, 3.7], [2.5, 3.7]]]); digit(3, [[...bow(-0.2, -1.8, 1.95, -150, 90, 10), [-0.9, 0.1]], [[-0.9, -0.3], ...bow(-0.2, 1.75, 2.1, -90, 150, 10)]]);
+digit(4, [[[1.3, 3.9], [1.3, -3.6]], [[1.3, -3.6], [-2.6, 1.7]], [[-2.6, 1.7], [3, 1.7]]]); digit(5, [[[2.1, -3.7], [-1.5, -3.7], [-1.8, -0.5], ...bow(-0.1, 1.4, 2.3, -115, 145, 12)]]);
 digit(6, SIX); digit(7, [[[-2.4, -3.7], [2.5, -3.7], [-0.7, 3.8]]]); digit(8, [oval(0, -1.95, 1.75, 1.8), oval(0, 1.85, 2.1, 2)], 0.8); digit(9, SIX.map(flip));

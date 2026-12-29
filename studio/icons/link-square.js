@@ -32,6 +32,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2 },
-    { part: "mark", verb: "pop", scale: 1.2, sfx: "clink", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.2, beats: 2, gap: 130, sfx: "clink", delay: 150 },
   ],
 };
