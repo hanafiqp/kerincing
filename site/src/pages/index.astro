@@ -20,7 +20,7 @@ const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One s
     <div class="hangers" aria-hidden="true">{wheel.slice(0, 26).map((name) => <span class="hung" data-icon={name} set:html={icons[name].svg} />)}</div>
     <h1 aria-label="Icons that move and jingle">{["Icons that", "move and jingle"].map((line, n) => <span aria-hidden="true">{n ? <> </> : null}{line.split(" ").map((w, i) => <>{i ? " " : ""}<b>{[...w].map((c) => <i>{c}</i>)}</b></>)}</span>)}</h1>
     <div class="pitch">
-      <p>{all.length} icons that move when you touch them, almost all with a sound. Ten styles, seven tones, free to use.</p>
+      <p>{all.length} icons that move and make a sound when you touch them. Ten styles, seven tones, free to use.</p>
       <div class="go">
         <button type="button" class="button" id="wake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" fill="currentColor" /><path d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /></svg><span>Turn the sound on</span></button>
         <a class="button plain" href="/studio/">Open the studio</a>
