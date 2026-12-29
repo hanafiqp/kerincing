@@ -35,5 +35,5 @@ export default {
   <g data-part="sac"><path class="s lt" d="${SAC}"/></g>`,
   parts: { sac: null },
   face: { x: 24, y: 13.5, s: 3.6 },
-  motion: [{ verb: "pop", part: "sac", scale: 1.6, beats: 2, gap: 140, tone: "pop" }],
+  motion: [{ verb: "pop", sfx: "croak", part: "sac", scale: 1.6, beats: 2, gap: 140, tone: "pop" }],
 };

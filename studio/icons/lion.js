@@ -43,7 +43,7 @@ export default {
   parts: { mane: null, mouth: null },
   face: { x: 24, y: 22, s: 1.4 },
   motion: [
-    { verb: "pop", part: "mane", scale: 1.12, tone: "beat" },
+    { verb: "pop", sfx: "roar", part: "mane", scale: 1.12, tone: "beat" },
     { verb: "light", glow: "mouth", hold: 350, tone: "none", sfx: "none" },
   ],
 };

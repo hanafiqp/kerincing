@@ -31,6 +31,6 @@ export default {
   face: { x: 35.5, y: 18, s: 0.6 },
   motion: [
     { verb: "ring", part: "ear", pivot: [27, 17], style: "swing", amp: 10, cycles: 2, tone: "none", sfx: "none" },
-    { verb: "open", sfx: "swoosh", part: "trunk", hinge: [39.5, 23], mode: "fold", fold: -0.6, hold: 380, material: "soft", delay: 120 },
+    { verb: "open", sfx: "trumpet", part: "trunk", hinge: [39.5, 23], mode: "fold", fold: -0.6, hold: 380, material: "soft", delay: 120 },
   ],
 };

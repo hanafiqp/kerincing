@@ -35,7 +35,7 @@ export default {
   parts: { bee: null, wings: "bee" },
   face: { part: "bee", x: 38.5, y: 25.5, s: 0.6 },
   motion: [
-    { verb: "ring", sfx: "rotor", part: "wings", pivot: [25, 20], style: "rattle", amp: 16 },
+    { verb: "ring", sfx: "buzz", part: "wings", pivot: [25, 20], style: "rattle", amp: 16 },
     { verb: "ring", part: "bee", pivot: [24, 28], style: "swing", amp: 5, cycles: 2, tone: "none", sfx: "none" },
   ],
 };

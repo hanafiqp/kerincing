@@ -33,6 +33,6 @@ export default {
   parts: { owl: null },
   face: { part: "owl", x: 24, y: 20.5, s: 2.8 },
   motion: [
-    { verb: "pop", part: "owl", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%", tone: "beat" },
+    { verb: "pop", sfx: "hoot", part: "owl", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%", tone: "beat" },
   ],
 };
