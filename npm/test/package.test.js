@@ -51,6 +51,14 @@ test("the usage lines are valid JavaScript for every icon", async () => {
   const { usage } = await import("../src/catalog.js");
   const { check } = await import("./syntax.js");
   for (const name of ["package", "user-check", "bell"]) check(usage(name, "react").split("\n")[0]);
+  // The plain example uses the page's own document, so an icon may not take that name.
+  assert.doesNotMatch(usage("document"), /import document /);
+  for (const { name } of JSON.parse(readFileSync(new URL("../icons.json", import.meta.url)))) assert.match(usage(name), /^import [A-Za-z]\w* from /, name);
+});
+
+test("another name of an icon finds it first", async () => {
+  const { search } = await import("../src/catalog.js");
+  assert.equal(search("pin-off")[0].name, "unpin"); assert.equal(search("radio-on")[0].name, "record-circle");
 });
 
 test("--for adds a component for the framework", () => {

@@ -22,7 +22,7 @@ const print = (icon) => {
   const ev = [];
   const sound = {
     tone: (t, f, d, p = {}) => ev.push({ t, f, d, g: p.gain ?? 0.4, k: "t" + (p.type ?? ""), a: p.pan ?? 0, b: p.panTo ?? p.pan ?? 0 }),
-    voiced: (t, d, p = {}) => { const l = [p.f ?? 200].flat(); l.forEach((f, i) => ev.push({ t: t + (d * i) / l.length, f, d: d / l.length, g: p.gain ?? 0.3, k: "v" + Math.round([p.formants?.[0]?.[0] ?? 600].flat()[0] / 200), a: p.pan ?? 0, b: p.panTo ?? p.pan ?? 0 })); },
+    voiced: (t, d, p = {}) => { const l = [p.f ?? 200].flat(); l.forEach((f, i) => ev.push({ t: t + (d * i) / l.length, f, d: d / l.length, g: p.gain ?? 0.3, k: "v" + Math.round([p.mouth?.[0] ?? p.formants?.[0]?.[0] ?? 600].flat()[0] / 200), a: p.pan ?? 0, b: p.panTo ?? p.pan ?? 0 })); },
     noise: (t, d, p = {}) => ev.push({ t, f: p.f ?? 1000, d, g: p.gain ?? 0.3, k: "n" + (p.filter ?? ""), a: p.pan ?? 0, b: p.panTo ?? p.pan ?? 0 }),
   };
   const ctx = { part: () => null, anim() {}, sound };

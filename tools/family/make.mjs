@@ -2,10 +2,11 @@
 // A base (a person, a folder) and a mark (a check, a clock) are each drawn once here, so a family stays
 // in step. The files it writes are ordinary icons that stand on their own.
 // usage: node tools/family/make.mjs [name1,name2]     change a drawing here, not in the written file
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { solid } from "../../studio/icons/kit.js";
 import { n, disc, box, cap, polar, arc, band, shift, puff, gear, star, heart, person, thick, place } from "./shape.mjs";
 import { STROKES } from "./marks.mjs";
+import { maker } from "./thing.mjs";
 
 // ---------- marks ----------
 // lines: [x1, y1, x2, y2] around 0,0, about 8 units across. col: colors to try, the first that is not close to the base.
@@ -184,9 +185,11 @@ const KIND = { settings: "gear" }, WORD = { check: "check lands", x: "x shakes n
 const said = (kind) => { const w = WORD[kind] ?? STROKES[kind]?.says; if (!w) throw new Error(`mark ${kind} has no words for the story`); return w; };
 const say = (name) => { const w = name.replaceAll("-", " "); return w[0].toUpperCase() + w.slice(1); };
 
-export const icons = {};
+// Every icon goes in here once.
+export const icons = new Proxy({}, { set: (all, name, icon) => { if (name in all) throw new Error(`${name} is written twice`); all[name] = icon; return true; } });
+// Never write over an icon that was drawn by hand.
+const mine = (name) => { const f = new URL(`../../studio/icons/${name}.js`, import.meta.url); return !existsSync(f) || readFileSync(f, "utf8").startsWith("// Written by tools/family"); };
 function add(name, group, base, kind, over = {}) {
-  if (icons[name]) throw new Error(`${name} is written twice`);
   const B = { ...BASES[base], ...over }, C = shades(B.color), off = kind === "off", face = B.on === "face" && !off;
   const d = B.draw(C, off || over.center, face || !kind || over.center, over.units);
   const accent = off ? (apart("#FF5263", B.color) > 28 ? "#FF5263" : "#FFC83D") : kind ? over.accent ?? pickColor(kind, B.color) : undefined;
@@ -239,12 +242,31 @@ family("Access", "shield", "lock user search", { k: 1.5 });
 const colorOf = (kind) => { const c = (STROKES[kind]?.col ?? LINES[kind]?.col ?? SHAPES[kind])[0]; return c === "#FFC83D" ? "#FFAE1F" : c; };
 // A free drawing: parts are [name, path or paths, its own color if it has one].
 function draw(name, group, story, color, size, parts, motion, { body = "ui", accent, glass } = {}) {
-  if (icons[name]) throw new Error(`${name} is written twice`);
   const drawn = parts.map(([part, d, c]) => { const l = layer(part, shades(c ?? color), { main: d }); return c && accent ? { ...l, line: l.line.replaceAll('class="s"', 'class="s ac"') } : l; }), all = stack(...drawn), back = parts.filter((p) => p[2]).map((p) => p[0]), front = parts.filter((p) => !p[2]).map((p) => p[0]);
   icons[name] = { name, label: say(name), group, story, color, accent, body, size, svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${all.svg}</svg>`, glyph: all.glyph, line: all.line, parts: Object.fromEntries(parts.map((p) => [p[0], null])), ...(glass ?? (back.length && front.length) ? { glass: glass ?? { front, back } } : {}), motion };
 }
-const kit = { add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs"]) await (await import(f)).default(kit);
+// Which part sits in which, read from the drawing (an icon with its own play() lists no parts).
+const nesting = (i) => { const out = {}; for (const s of [i.svg, i.glyph, i.line]) { const open = []; for (const [, end, tag, attrs, shut] of s.matchAll(/<(\/?)([\w-]+)([^>]*?)(\/?)>/g)) { if (end) { open.pop(); continue; } const p = attrs.match(/data-part="([^"]+)"/)?.[1]; if (p) out[p] ??= open.findLast(Boolean) ?? null; if (!shut) open.push(p); } } return out; };
+// An icon of this run, or one drawn by hand. Never the file of an earlier run: it may be out of date.
+const known = async (name) => {
+  if (icons[name]) return icons[name];
+  if (mine(name)) throw new Error(`${name} is a base before it is drawn: put its family file first`);
+  return (await import(`../../studio/icons/${name}.js`)).default;
+};
+// A base from an icon that exists. step: the one short move it makes under its mark.
+const from = async (icon, base) => {
+  const i = await known(icon), inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
+  const wrap = (s) => `<g data-part="base">${taken.reduce((t, p) => t.replaceAll(`data-part="${p}"`, `data-part="${p}0"`), s.replace(/<svg[^>]*>|<\/svg>|<!--.*?-->/g, "").replace(/\s*\n\s*/g, ""))}</g>`;
+  const parts = { base: null, ...Object.fromEntries(own.map((p) => [name(p), i.parts?.[p] ?? inside[p] ? name(i.parts?.[p] ?? inside[p]) : "base"])) };
+  return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"] }) };
+};
+// A base we draw here: parts is a list of [name, what layer() takes, the part it sits in].
+const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C) => { const ls = parts(C); return { ...stack(...ls.map(([p, l]) => (l.svg ? l : layer(p, C, l)))), parts: Object.fromEntries(ls.map(([p, , up]) => [p, up ?? null])), steps: [base.step].flat(), back: ls.filter(([, , up]) => !up).map(([p]) => p) }; } });
+// The thing itself, without a mark.
+const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
+const things = maker({ icons, layer, stack, shades, say });
+const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");
@@ -265,11 +287,15 @@ ${i.motion.map((m) => `    ${obj(m)},`).join("\n")}
 };
 `;
 };
-// Never write over an icon that was drawn by hand.
-const mine = (name) => { const f = new URL(`../../studio/icons/${name}.js`, import.meta.url); return !existsSync(f) || readFileSync(f, "utf8").startsWith("// Written by tools/family"); };
 const taken = Object.keys(icons).filter((name) => !mine(name));
 if (taken.length) throw new Error(`drawn by hand, will not write over: ${taken.join(", ")}`);
 const only = process.argv[2]?.split(",");
+const lost = only?.filter((name) => !icons[name]) ?? [];
+if (lost.length) throw new Error(`no such icon in these families: ${lost.join(", ")}`);
 let count = 0;
 for (const i of Object.values(icons)) if (!only || only.includes(i.name)) { writeFileSync(new URL(`../../studio/icons/${i.name}.js`, import.meta.url), file(i)); count++; }
+// A full run also takes away the files of icons that were renamed or dropped here.
+const gone = [];
+if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) { gone.push(name); unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); } }
 console.log(`${count} icons written`);
+if (gone.length) console.log(`taken away: ${gone.join(", ")}\nnow run: go run ./cmd/kerincing index`);

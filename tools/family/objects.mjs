@@ -2,21 +2,11 @@
 // Most reuse the drawing of the icon we already have (bookmark-plus is `bookmark` with a badge), so the pair looks alike.
 import { disc, box, poly, thick, cap, union } from "./shape.mjs";
 
-export default async ({ add, draw, icons, BASES, layer, stack, shades, solid }) => {
-  // Which part sits in which, read from the drawing (an icon with its own play() lists no parts).
-  const nesting = (i) => { const out = {}; for (const s of [i.svg, i.glyph, i.line]) { const open = []; for (const [, end, tag, attrs, shut] of s.matchAll(/<(\/?)([\w-]+)([^>]*?)(\/?)>/g)) { if (end) { open.pop(); continue; } const p = attrs.match(/data-part="([^"]+)"/)?.[1]; if (p) out[p] ??= open.findLast(Boolean) ?? null; if (!shut) open.push(p); } } return out; };
-  // A base from an icon that exists. step: the one short move it makes under its mark.
-  const from = async (icon, base) => {
-    const i = (await import(`../../studio/icons/${icon}.js`)).default, inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
-    const wrap = (s) => `<g data-part="base">${taken.reduce((t, p) => t.replaceAll(`data-part="${p}"`, `data-part="${p}0"`), s.replace(/<svg[^>]*>|<\/svg>|<!--.*?-->/g, "").replace(/\s*\n\s*/g, ""))}</g>`;
-    const parts = { base: null, ...Object.fromEntries(own.map((p) => [name(p), i.parts?.[p] ?? inside[p] ? name(i.parts?.[p] ?? inside[p]) : "base"])) };
-    return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"] }) };
-  };
+export default async ({ add, draw, icons, BASES, layer, stack, shades, solid, own, bare, from }) => {
   const swing = (sfx, amp = 7, more = {}) => ({ verb: "ring", pivot: [24, 24], amp, cycles: 1, tone: "none", sfx, ...more }), move = (by, more) => ({ verb: "slide", by, hold: 50, ...more }), push = (more = {}) => ({ verb: "press", depth: 1.6, ...more });
   const set = (group, key, base, kinds, over = {}) => { BASES[key] = base; for (const k of kinds.split(" ").filter(Boolean)) add(`${key}-${{ up: "arrow-up", down: "arrow-down" }[k] ?? k}`, group, key, { settings: "gear" }[k] ?? k, over[k]); };
 
   // ---------- drawings of our own ----------
-  const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C) => { const ls = parts(C); return { ...stack(...ls.map(([p, l]) => (l.svg ? l : layer(p, C, l)))), parts: Object.fromEntries(ls.map(([p, , up]) => [p, up ?? null])), steps: [base.step].flat(), back: ls.filter(([, , up]) => !up).map(([p]) => p) }; } });
   const D = "Basic documents", L = "Basic places & time", H = "Basic shopping", E = "Basic devices", T = "Basic tools", X = "Basic messages";
   const book = own({ color: "#7C5CFF", body: "paper", size: 1.1, label: "Book", noun: "Cover lifts", step: { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper" } }, () => [["pages", { main: "M12 31 H41 V42.4 A1.6 1.6 0 0 1 39.4 44 H12 A6.5 6.5 0 0 1 12 31 Z", lt: [box(11, 35, 29, 5, 2.4)] }], ["cover", { main: "M12 4 H37 A4 4 0 0 1 41 8 V32 A2.6 2.6 0 0 1 38.4 34.6 H12.4 C9.4 34.6 7.4 35.8 6 38 V10 A6 6 0 0 1 12 4 Z", lt: [box(14, 11.4, 19, 8.6, 2.6)] }]]);
   const note = own({ color: "#FFBE2E", body: "paper", size: 0.5, label: "Sticky note", noun: "Note peels up", step: { verb: "open", part: "note", hinge: [24, 5], mode: "fold", fold: 0.86, hold: 60, material: "paper" } }, (C) => [["note", { main: "M10.4 5 H37.6 A5.4 5.4 0 0 1 43 10.4 V37.6 A5.4 5.4 0 0 1 37.6 43 H18.6 L5 29.4 V10.4 A5.4 5.4 0 0 1 10.4 5 Z", lt: ["M5 29.4 H14.2 A4.4 4.4 0 0 1 18.6 33.8 V43 Z"], ko: [cap(13.4, 14.6, 34.6, 14.6, 3.2), cap(13.4, 21.6, 28, 21.6, 3.2)].map((d) => `<path class="ko" d="${d}"/>`).join(""), dt: `<path d="M13.4 14.6 H34.6 M13.4 21.6 H28"/>`, detail: [cap(13.4, 14.6, 34.6, 14.6, 3), cap(13.4, 21.6, 28, 21.6, 3)].map((d) => `<path d="${d}" fill="${C.shade}"/>`).join("") }]]);
@@ -30,7 +20,6 @@ export default async ({ add, draw, icons, BASES, layer, stack, shades, solid }) 
   const SQUARE = "M10.6 4.6 H37.4 A6.6 6.6 0 0 1 44 11.2 V28.4 A6.6 6.6 0 0 1 37.4 35 H23.4 L15 42.6 A1.7 1.7 0 0 1 12.2 41.3 V35 H10.6 A6.6 6.6 0 0 1 4 28.4 V11.2 A6.6 6.6 0 0 1 10.6 4.6 Z";
   const bubble = { color: "#16B8A6", body: "ui", size: 1.1, label: "Message square", at: [24, 19.8], k: 1.62, on: "face", noun: "Bubble swells", under: "bubble", draw: (C) => ({ svg: `<g data-part="bubble">${solid(SQUARE, C, 1.8)}`, glyph: `<g data-part="bubble"><path d="${SQUARE}"/>`, line: `<g data-part="bubble"><path class="s" d="${SQUARE}"/>`, close: "</g>", parts: { bubble: null }, steps: [{ verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" }], back: [], inside: "bubble" }) };
 
-  const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
 
   // ---------- documents ----------
   set(D, "book", book, "plus minus x check search lock heart bookmark up down"); bare("book", null, D, "Cover lifts and falls shut");

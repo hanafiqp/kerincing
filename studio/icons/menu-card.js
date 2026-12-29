@@ -8,7 +8,7 @@ const PLATE = `x="16" y="11" width="18" height="9" rx="2.2"`;
 // Dish lines on the inside page: one dish per line, price at the end.
 const dish = (y, w) => `<rect class="dt" x="16" y="${y}" width="${w}" height="2" rx="1" fill="${P.ink}"/><rect class="dt" x="30" y="${y}" width="4" height="2" rx="1" fill="${C.base}"/>`;
 export default {
-  name: "menu-card", label: "Menu", group: "Restaurant & bar", story: "Cover swings open to the dishes", color: C.base,
+  name: "menu-card", label: "Menu card", group: "Restaurant & bar", story: "Cover swings open to the dishes", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(CARD, C, 1.4)}
   <path d="${PAGE}" fill="${P.base}"/>
