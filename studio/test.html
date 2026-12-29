@@ -262,15 +262,8 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
   // Soft corners must not blur the colors inside a glyph: a knockout (hole painted in the
   // background color) kept a blurry edge in solid/tonal/glass/sticker (user report, Room group).
   {
-    const { applyVariant, prepare } = await import("./variants.js");
-    const host = document.createElement("div");
-    host.innerHTML = `<svg viewBox="0 0 48 48"><rect width="48" height="48"/></svg>`;
-    document.body.append(host);
-    const s0 = host.querySelector("svg");
-    prepare(s0);
-    applyVariant(s0, "solid", { name: "t", color: "#ff0000", svg: "", glyph: `<rect x="4" y="4" width="40" height="40"/>`, line: `<rect class="s" x="4" y="4" width="40" height="40"/>` }, { size: 48 });
-    const soft = document.getElementById("k-soft").outerHTML;
-    host.remove();
+    const { softMarkup } = await import("./variants.js"), { edgeSlope } = await import("./glass.js");
+    const soft = softMarkup("k-soft", edgeSlope(192, 1)); // the test draws at 192px
     const svgText = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192"><defs>${soft}</defs>
       <g filter="url(#k-soft)"><rect x="4" y="4" width="40" height="40" fill="#ff0000"/><rect x="14" y="14" width="20" height="20" fill="#ffffff"/></g></svg>`;
     const img = new Image();

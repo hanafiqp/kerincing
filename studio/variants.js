@@ -25,55 +25,58 @@
 // dt, so what is left is the silhouette plus the details that carry meaning. The icon's parts and motion are untouched:
 // the drawing is wrapped in <g class="k-v">, and the style is applied to it.
 
-import { GLASS_CSS, glassFilter, sortGlass } from "./glass.js";
+import { GLASS_CSS, cutAt, edgeSlope, glassFilter, sortGlass } from "./glass.js";
 
 const NS = "http://www.w3.org/2000/svg";
 export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
 const layerFor = (style) => (style === "color" ? "svg" : style === "outline" || style === "duotone" || style === "fun" ? "line" : "glyph");
+
+// Every style as CSS. Also read by tools/draw, which draws icons without a browser.
+export const STYLE_CSS = `
+  svg[data-variant=outline] .sh, svg[data-variant=outline] .hl,
+  svg[data-variant=duotone] .sh, svg[data-variant=duotone] .hl,
+  svg[data-small] .dt, svg[data-small] .hl { display: none; }
+  svg[data-missing] { opacity: .28; filter: grayscale(1); }
+  svg[data-variant=outline] .k-v [fill]:not([fill=none]) { fill: var(--k-paper, #fff); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
+  svg[data-variant=outline] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
+  svg[data-variant=duotone] .k-v [fill]:not([fill=none]) { fill: color-mix(in srgb, var(--c) 28%, var(--k-paper, #fff)); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
+  svg[data-variant=duotone] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
+  svg[data-variant=outline] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
+
+  /* Hand-drawn layers. Paint comes from here, never from the drawing. */
+  svg[data-layer=glyph] .k-v *:not(.k-face *) { fill: var(--c); stroke: none; }
+  svg[data-layer=glyph] .k-v .ko { fill: var(--k-ko, #fff); }
+  /* Tonal: light body, details in the full color (knockouts and t2 shapes). */
+  svg[data-layer=glyph][data-variant=tonal] .k-v * { fill: color-mix(in srgb, var(--c) 40%, #fff); }
+  svg[data-layer=glyph][data-variant=tonal] .k-v .ko, svg[data-layer=glyph][data-variant=tonal] .k-v .t2,
+  svg[data-layer=glyph][data-variant=tonal] .k-v .t2 * { fill: var(--c); }
+  svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
+  /* Detail dots are sized from the line weight, so they stay small and even across icons. */
+  svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
+  svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
+  svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
+  /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
+  svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1)); }
+  svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
+  svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
+  svg[data-layer=line][data-variant=fun] .k-v .ac { fill: var(--c2, var(--c)); }
+  svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
+  /* Liquid lines (pour streams, drips) in fun take the accent color, so milk or soup does not pour navy. */
+  svg[data-layer=line][data-variant=fun] .k-v .liq, svg[data-layer=line][data-variant=fun] .k-v .liq * { stroke: var(--c2, var(--c)); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1) * 1.25); }
+  /* Lit parts glow warm in fun; navy made a light turning on read as switching off. */
+  svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-glow, #ffd65c); }
+  svg[data-layer=line][data-variant=duotone] .k-v .s { fill: color-mix(in srgb, var(--c) 26%, var(--k-paper, #fff)); }
+  svg[data-layer] .k-v g { fill: none; stroke: none; }
+  svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }
+  svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
+  ` + GLASS_CSS;
 
 let ready = false;
 function ensureDefs() {
   if (ready) return;
   ready = true;
   const css = document.createElement("style");
-  css.textContent = `
-    svg[data-variant=outline] .sh, svg[data-variant=outline] .hl,
-    svg[data-variant=duotone] .sh, svg[data-variant=duotone] .hl,
-    svg[data-small] .dt, svg[data-small] .hl { display: none; }
-    svg[data-missing] { opacity: .28; filter: grayscale(1); }
-    svg[data-variant=outline] .k-v [fill]:not([fill=none]) { fill: var(--k-paper, #fff); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
-    svg[data-variant=outline] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
-    svg[data-variant=duotone] .k-v [fill]:not([fill=none]) { fill: color-mix(in srgb, var(--c) 28%, var(--k-paper, #fff)); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
-    svg[data-variant=duotone] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
-    svg[data-variant=outline] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
-
-    /* Hand-drawn layers. Paint comes from here, never from the drawing. */
-    svg[data-layer=glyph] .k-v *:not(.k-face *) { fill: var(--c); stroke: none; }
-    svg[data-layer=glyph] .k-v .ko { fill: var(--k-ko, #fff); }
-    /* Tonal: light body, details in the full color (knockouts and t2 shapes). */
-    svg[data-layer=glyph][data-variant=tonal] .k-v * { fill: color-mix(in srgb, var(--c) 40%, #fff); }
-    svg[data-layer=glyph][data-variant=tonal] .k-v .ko, svg[data-layer=glyph][data-variant=tonal] .k-v .t2,
-    svg[data-layer=glyph][data-variant=tonal] .k-v .t2 * { fill: var(--c); }
-    svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
-    /* Detail dots are sized from the line weight, so they stay small and even across icons. */
-    svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
-    svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
-    svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
-    /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
-    svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1)); }
-    svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
-    svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
-    svg[data-layer=line][data-variant=fun] .k-v .ac { fill: var(--c2, var(--c)); }
-    svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
-    /* Liquid lines (pour streams, drips) in fun take the accent color, so milk or soup does not pour navy. */
-    svg[data-layer=line][data-variant=fun] .k-v .liq, svg[data-layer=line][data-variant=fun] .k-v .liq * { stroke: var(--c2, var(--c)); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1) * 1.25); }
-    /* Lit parts glow warm in fun; navy made a light turning on read as switching off. */
-    svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-glow, #ffd65c); }
-    svg[data-layer=line][data-variant=duotone] .k-v .s { fill: color-mix(in srgb, var(--c) 26%, var(--k-paper, #fff)); }
-    svg[data-layer] .k-v g { fill: none; stroke: none; }
-    svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }
-    svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
-  ` + GLASS_CSS;
+  css.textContent = STYLE_CSS;
   document.head.append(css);
   const defs = document.createElementNS(NS, "svg");
   defs.id = "k-defs";
@@ -88,15 +91,6 @@ function ensureDefs() {
       <feColorMatrix in="SourceGraphic" type="saturate" values="1.15" result="src"/>
       <feComponentTransfer in="src" result="srcA"><feFuncA type="linear" slope=".8"/></feComponentTransfer>
       <feComposite in="si" in2="srcA" operator="arithmetic" k2=".85" k3="1"/>
-    </filter>
-    <!-- Soft: blur, then cut the edge sharp again, so every corner comes out rounded (inside corners
-         fill in, outside corners trim off). The unblurred colors, clipped to that outline, go on top,
-         so knockouts and gaps inside the glyph stay crisp. -->
-    <filter id="k-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/>
-      <feComponentTransfer in="b" result="round"><feFuncA type="linear" slope="18" intercept="-7.5"/></feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="round" operator="in" result="crisp"/>
-      <feMerge><feMergeNode in="round"/><feMergeNode in="crisp"/></feMerge>
     </filter>
     <filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%">
       <feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/>
@@ -128,6 +122,20 @@ function tonalFilter(color) {
     <feFuncR type="table" tableValues="${dark[0]} ${light[0]}"/><feFuncG type="table" tableValues="${dark[1]} ${light[1]}"/>
     <feFuncB type="table" tableValues="${dark[2]} ${light[2]}"/></feComponentTransfer>`;
   document.getElementById("k-defs").append(f);
+  return id;
+}
+
+// Soft: blur, then cut the edge sharp again, so every corner comes out rounded (inside corners
+// fill in, outside corners trim off). The unblurred colors, clipped to that outline, go on top,
+// so knockouts and gaps inside the glyph stay crisp.
+export const softMarkup = (id, slope) => `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/>
+  <feComponentTransfer in="b" result="round"><feFuncA type="linear" slope="${slope}" intercept="${cutAt(slope)}"/></feComponentTransfer>
+  <feComposite in="SourceGraphic" in2="round" operator="in" result="crisp"/>
+  <feMerge><feMergeNode in="round"/><feMergeNode in="crisp"/></feMerge></filter>`;
+function softFilter(slope) {
+  const id = `k-soft-${String(slope).replace(".", "_")}`;
+  if (!document.getElementById(id)) document.getElementById("k-defs").insertAdjacentHTML("beforeend", softMarkup(id, slope));
   return id;
 }
 
@@ -177,11 +185,12 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   // Hand-drawn glyphs get tonal from CSS; the filter is only for icons still drawn in color alone.
   if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(color ?? icon.color)})`;
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
-  const soft = svg.dataset.layer === "glyph" ? "url(#k-soft) " : "";
+  const edge = edgeSlope(px, globalThis.devicePixelRatio);
+  const soft = svg.dataset.layer === "glyph" ? `url(#${softFilter(edge)}) ` : "";
   if (soft) w.style.filter = soft;
   svg.toggleAttribute("data-glass", style === "glass" && !!soft);
   // The old gloss is only for icons that have no glyph yet.
-  if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hexOf(color ?? icon.color), sortGlass(w, icon))})` : "url(#k-glass)";
+  if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hexOf(color ?? icon.color), sortGlass(w, icon), edge)})` : "url(#k-glass)";
   if (style === "fun") w.style.filter = "url(#k-fun)";
   if (style === "sticker") w.style.filter = soft + "url(#k-sticker)";
   if (style === "dots") w.setAttribute("mask", "url(#k-dots)");

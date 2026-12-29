@@ -10,8 +10,6 @@
 // the rest is behind. An icon can overrule that per part:  glass: { front: ["lid"], back: ["body"] }
 // An icon that is one single shape gets a shifted copy of itself behind the glass.
 
-const NS = "http://www.w3.org/2000/svg";
-
 export const GLASS_CSS = `
   svg[data-glass] .k-v * { mix-blend-mode: screen; stroke: none; }
   svg[data-glass] .k-v .gap { display: none; }
@@ -25,19 +23,28 @@ const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const mix = (c, to, k) => `rgb(${c.map((v, i) => Math.round(v + (to[i] - v) * k)).join(",")})`;
 const WHITE = [255, 255, 255], INK = [16, 18, 34];
 
-// One filter per color, and one more for single shapes (`solo`).
-export function glassFilter(defs, color, solo) {
-  const id = `k-glass-${color.replace("#", "")}${solo ? "-solo" : ""}`;
-  if (document.getElementById(id)) return id;
+// The rounding filters blur the shape and cut its edge sharp again. The cut must fade over about one
+// screen pixel: steeper turns a small icon into stairs, flatter leaves a big one blurry.
+// px: size the icon is shown at. dpr: screen pixels per CSS pixel. In steps, so icons share filters.
+export function edgeSlope(px, dpr) {
+  const want = 2.2 * ((px || 48) / 48) * (dpr || 1);
+  return [2.5, 3.5, 5, 7, 10, 14].find((s) => want <= s * 1.2) ?? 18;
+}
+export const cutAt = (slope) => +(0.5 - 0.444 * slope).toFixed(3); // the edge stays where it is, however steep
+
+// One filter per color and edge, and one more for single shapes (`solo`).
+export function glassFilter(defs, color, solo, slope) {
+  const id = `k-glass-${color.replace("#", "")}${solo ? "-solo" : ""}-${String(slope).replace(".", "_")}`;
+  if (!document.getElementById(id)) defs.insertAdjacentHTML("beforeend", glassMarkup(id, color, solo, slope));
+  return id;
+}
+export function glassMarkup(id, color, solo, slope) {
   const c = hex(color);
   const pick = (ch) => `0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${["1 0 0", "0 1 0", "0 0 1"][ch]} 0 0`;
   // Rounds the corners the way the soft filter does for the other glyph styles.
-  const round = (from, to) => `<feGaussianBlur in="${from}" stdDeviation=".8"/><feComponentTransfer result="${to}"><feFuncA type="linear" slope="9" intercept="-3.6"/></feComponentTransfer>`;
+  const round = (from, to) => `<feGaussianBlur in="${from}" stdDeviation=".8"/><feComponentTransfer result="${to}"><feFuncA type="linear" slope="${slope}" intercept="${cutAt(slope)}"/></feComponentTransfer>`;
   const fill = (col, mask, out, op = 1) => `<feFlood flood-color="${col}" flood-opacity="${op}"/><feComposite in2="${mask}" operator="in" result="${out}"/>`;
-  const f = document.createElementNS(NS, "filter");
-  f.id = id;
-  for (const [k, v] of Object.entries({ x: -14, y: -14, width: 76, height: 76, filterUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" })) f.setAttribute(k, v);
-  f.innerHTML = `
+  return `<filter id="${id}" x="-14" y="-14" width="76" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
     <feFlood flood-color="#000" result="black"/>
     <feMerge result="flat"><feMergeNode in="black"/><feMergeNode in="SourceGraphic"/></feMerge>
     <feColorMatrix in="flat" values="${pick(1)}" result="f0"/>${round("f0", "front")}
@@ -66,9 +73,7 @@ export function glassFilter(defs, color, solo) {
     <feComposite in="back" in2="front" operator="out" result="bare"/>
     <feComposite in="top" in2="bare" operator="out" result="onGlass"/>${fill(mix(c, INK, 0.58), "onGlass", "detail")}
     <feComposite in="top" in2="bare" operator="in" result="onDark"/>${fill(mix(c, WHITE, 0.82), "onDark", "detailLight")}
-    <feMerge><feMergeNode in="behind"/><feMergeNode in="sheet"/><feMergeNode in="sheen"/><feMergeNode in="frost"/><feMergeNode in="rim"/><feMergeNode in="rimTop"/><feMergeNode in="detail"/><feMergeNode in="detailLight"/></feMerge>`;
-  defs.append(f);
-  return id;
+    <feMerge><feMergeNode in="behind"/><feMergeNode in="sheet"/><feMergeNode in="sheen"/><feMergeNode in="frost"/><feMergeNode in="rim"/><feMergeNode in="rimTop"/><feMergeNode in="detail"/><feMergeNode in="detailLight"/></feMerge></filter>`;
 }
 
 // Sort the glyph's shapes into glass, behind and details. Returns true if it is one single shape.
