@@ -35,7 +35,7 @@ export default {
   <g data-part="lid"><path class="s" d="${LID}"/><circle class="s" cx="24" cy="14.8" r="2"/></g>`,
   parts: { steam: null, puffs: "steam", lid: null },
   motion: [
-    { verb: "ring", part: "lid", pivot: [24, 21.5], style: "rattle", amp: 8, tone: "phone" },
+    { verb: "ring", sfx: "bubble", part: "lid", pivot: [24, 21.5], style: "rattle", amp: 8, tone: "phone" },
     { verb: "light", glow: "steam", rays: "puffs", hold: 800, tone: "none", delay: 120 },
   ],
 };

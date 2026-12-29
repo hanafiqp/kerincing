@@ -33,5 +33,5 @@ export default {
     <path d="M37 22.8 H39.5"/>
     <path class="s" d="${WING}"/></g>`,
   parts: { plane: null },
-  motion: [{ verb: "open", part: "plane", hinge: [14, 29], angle: -12, lift: [2, -7], hold: 500, material: "soft" }],
+  motion: [{ verb: "open", sfx: "jet", part: "plane", hinge: [14, 29], angle: -12, lift: [2, -7], hold: 500, material: "soft" }],
 };

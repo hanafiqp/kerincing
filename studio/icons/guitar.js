@@ -49,5 +49,5 @@ export default {
     <path d="M24 30.2 V35.5"/><rect class="s" ${BRIDGE}/>
     <circle class="dot dt" cx="21.4" cy="4.2" r="1"/><circle class="dot dt" cx="26.6" cy="4.2" r="1"/></g></g>`,
   parts: { waveL: null, waveR: null, guitar: null },
-  motion: [{ verb: "ring", part: "guitar", pivot: [21, 30], style: "rattle", amp: 2.5, waves: ["waveL", "waveR"], tone: "bell", pitch: 330 }],
+  motion: [{ verb: "ring", sfx: "strum", part: "guitar", pivot: [21, 30], style: "rattle", amp: 2.5, waves: ["waveL", "waveR"], tone: "bell", pitch: 330 }],
 };

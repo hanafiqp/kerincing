@@ -31,7 +31,7 @@ export default {
   <g data-part="drawer"><rect class="s" x="10" y="32" width="28" height="8" rx="3"/><path d="M21 36 H27"/></g>`,
   parts: { key: null, drawer: null },
   motion: [
-    { verb: "press", part: "key", depth: 1.5, ding: 1568 },
+    { verb: "press", sfx: "coin", part: "key", depth: 1.5, ding: 1568 },
     { verb: "slide", part: "drawer", by: [0, 4], grow: 1.1, hold: 520, delay: 120, material: "drawer" },
   ],
 };

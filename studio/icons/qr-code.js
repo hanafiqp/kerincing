@@ -29,7 +29,7 @@ export default {
   <g data-part="beam"><rect data-part="beamGlow" class="lit" x="8" y="10.5" width="32" height="2.4" rx="1.2" opacity="0"/></g>`,
   parts: { f1: null, f2: null, f3: null, beam: null, beamGlow: "beam" },
   motion: [
-    { verb: "light", glow: "beamGlow", hold: 230, tone: "none" },
+    { verb: "light", sfx: "beep", glow: "beamGlow", hold: 230, tone: "none" },
     { verb: "slide", part: "beam", by: [0, 26], hold: 420, material: "zip" },
     { verb: "light", glow: ["f1", "f2", "f3"], hold: 420, tone: "ping", delay: 820 },
   ],

@@ -35,7 +35,7 @@ export default {
   <path class="dt" d="M11 26.5 H23"/>`,
   parts: { nozzle: null, screen: null },
   motion: [
-    { verb: "slide", part: "nozzle", by: [0, -5], hold: 750, material: "drawer" },
+    { verb: "slide", sfx: "engine", part: "nozzle", by: [0, -5], hold: 750, material: "drawer" },
     { verb: "light", glow: "screen", hold: 450, tone: "hum", delay: 300 },
   ],
 };

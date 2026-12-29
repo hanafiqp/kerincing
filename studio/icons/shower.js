@@ -38,5 +38,5 @@ export default {
   <path class="s" d="${HEAD}"/>
   <g data-part="handle"><path d="M12 28 H17"/><circle class="s lt" cx="9.75" cy="28" r="3.4"/></g>`,
   parts: { water: null, handle: null },
-  motion: [{ verb: "pour", part: "handle", pivot: [9.75, 28], angle: -50, hold: 900, stream: "water" }],
+  motion: [{ verb: "pour", sfx: "water", part: "handle", pivot: [9.75, 28], angle: -50, hold: 900, stream: "water" }],
 };

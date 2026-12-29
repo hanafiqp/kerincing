@@ -39,7 +39,7 @@ export default {
     <g data-part="glow" opacity="0"><rect class="s" ${BUBBLE}/><path class="dt" d="M19 23 H27"/></g></g>`,
   parts: { waveL: null, waveR: null, phone: null, glow: "phone" },
   motion: [
-    { verb: "ring", part: "phone", pivot: [24, 24], style: "rattle", amp: 5, waves: ["waveL", "waveR"], tone: "bell", pitch: 1760 },
+    { verb: "ring", sfx: "beep", part: "phone", pivot: [24, 24], style: "rattle", amp: 5, waves: ["waveL", "waveR"], tone: "bell", pitch: 1760 },
     { verb: "light", glow: "glow", hold: 900, tone: "none" },
   ],
 };

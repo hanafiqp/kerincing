@@ -27,5 +27,5 @@ export default {
   <g data-part="crest"><path class="s" d="${CREST}"/></g>
   <path class="s lt" d="${SEA}"/><path class="dt" d="M10 36 H18 M26 37 H34"/>`,
   parts: { crest: null },
-  motion: [{ verb: "slide", part: "crest", by: [4, 0], hold: 260, material: "whoosh" }],
+  motion: [{ verb: "slide", sfx: "water", part: "crest", by: [4, 0], hold: 260, material: "whoosh" }],
 };

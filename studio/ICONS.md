@@ -92,6 +92,13 @@ All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several 
 | `slide` | `part`, `by` [dx,dy] | `grow` (scale at the end), `hold` ms, `material` drawer\|zip\|switch\|whoosh\|none (whoosh = soft air, for wind, waves, rising suns; none = silent) |
 | `pop` | `part` | `scale` (peak, default 1.25), `beats` (default 1), `gap` ms between beats, `origin` (default "50% 50%", the part's centre), `tone`: "pop" / "beat" / "none". Use for hearts, badges, stickers, bubbles instead of `slide` with `grow`. |
 
+**Object sounds (`sfx`).** The verb's default sound is generic (clicks, thuds, swishes). Give the icon its own voice:
+add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
+Presets (studio/sounds.js): vehicles `engine` `horn` `bike-bell` `train` `siren` `jet`; devices & media `beep` `boot` `music`
+`strum` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; nature `thunder` `rain` `wind` `rustle` `fire` `water`
+`bubble` `sizzle`; creatures & toys `squeak` `chirp` `meow` `woof` `heartbeat` `boing` `whistle` `pop` `swoosh`.
+Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
+
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).
 
 ## Check your work

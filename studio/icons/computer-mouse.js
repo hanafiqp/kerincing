@@ -26,7 +26,7 @@ export default {
   <rect data-part="wheel" class="s lt" ${WHEEL}/>`,
   parts: { left: null, leftGlow: "left", wheel: null },
   motion: [
-    { verb: "press", part: "left", depth: 1.2, glow: "leftGlow" },
+    { verb: "press", sfx: "typing", part: "left", depth: 1.2, glow: "leftGlow" },
     { verb: "slide", part: "wheel", by: [0, 1.5], hold: 120, material: "switch", delay: 420 },
   ],
 };

@@ -43,5 +43,5 @@ export default {
   <circle data-part="lampL" class="lit" cx="11.5" cy="26" r="2.6" opacity="0"/>
   <circle data-part="lampR" class="lit" cx="36.5" cy="26" r="2.6" opacity="0"/>`,
   parts: { signGlow: null, lampL: null, lampR: null },
-  motion: [{ verb: "light", glow: ["signGlow", "lampL", "lampR"], blink: 2, hold: 500, tone: "ping" }],
+  motion: [{ verb: "light", sfx: "horn", glow: ["signGlow", "lampL", "lampR"], blink: 2, hold: 500, tone: "ping" }],
 };

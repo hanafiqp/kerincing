@@ -44,5 +44,5 @@ export default {
   <g data-part="cloud"><path class="s lt" d="${CLOUD}"/></g>
   <path class="s" d="${DROPS}"/>`,
   parts: { rain: null, cloud: null },
-  motion: [{ verb: "pour", part: "cloud", pivot: [24, 26], angle: -4, hold: 800, stream: "rain" }],
+  motion: [{ verb: "pour", sfx: "rain", part: "cloud", pivot: [24, 26], angle: -4, hold: 800, stream: "rain" }],
 };

@@ -11,11 +11,15 @@
 //   slide  a part slides out along a line and back (drawers, zips, switches)
 //   pop    a part swells from its centre and springs back, per beat (hearts, badges)
 //
-// Any step can take `delay` (ms) to start later, so steps can follow each other.
+// Any step can take `delay` (ms) to start later, so steps can follow each other,
+// and `sfx` (a preset in sounds.js) to play the object's own sound instead of the verb's.
 //
 // Every verb returns its end time in ms. All points are in the 48x48 grid.
 
 import { spring, ease } from "./easing.js";
+import { presets } from "./sounds.js";
+
+const silent = new Proxy({}, { get: () => () => {} });
 
 // ---------- helpers ----------
 
@@ -541,7 +545,13 @@ export function runMotion(ctx, motion) {
   let end = 0;
   for (const step of motion) {
     const d = step.delay ?? 0;
-    end = Math.max(end, d + verbs[step.verb].run(d ? delayed(ctx, d) : ctx, step));
+    const c = d ? delayed(ctx, d) : ctx;
+    if (step.sfx && presets[step.sfx]) {
+      // The object's own sound replaces the verb's default sound.
+      const e = verbs[step.verb].run({ ...c, sound: silent }, step);
+      presets[step.sfx](c.sound, 0, e / 1000);
+      end = Math.max(end, d + e);
+    } else end = Math.max(end, d + verbs[step.verb].run(c, step));
   }
   return end;
 }
@@ -618,6 +628,7 @@ export function checkIcon(icon, svg) {
     if (step.delay != null && !(typeof step.delay === "number" && step.delay >= 0)) errs.push(`${step.verb}.delay must be a number >= 0`);
     if (step.by != null && !(Array.isArray(step.by) && step.by.length === 2 && step.by.every((c) => typeof c === "number"))) errs.push(`${step.verb}.by must be [dx, dy]`);
     if (step.flop != null && !(typeof step.flop === "number" && step.flop > 0 && step.flop <= 0.5)) errs.push(`${step.verb}.flop must be a number in (0, 0.5]`);
+    if (step.sfx != null && !presets[step.sfx]) errs.push(`${step.verb}.sfx: unknown sound "${step.sfx}" (see sounds.js)`);
     if (step.verb === "light" && !list(step.glow).length && !list(step.sequence).length) errs.push("light: needs glow or sequence");
   }
   return errs;

@@ -168,6 +168,24 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("pop end covers its last frame", !!a && end >= (a.opts.delay ?? 0) + a.opts.duration - 0.5, `end ${end}`);
   }
 
+  // sfx presets: an object's own sound replaces the verb's default sound.
+  {
+    const { runMotion } = await import("./verbs.js");
+    const sounds = await import("./sounds.js").catch(() => ({}));
+    const presets = sounds.presets ?? {};
+    check("sound presets exist (engine, music, beep, squeak, thunder)", ["engine", "music", "beep", "squeak", "thunder"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
+    const calls = [];
+    const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };
+    let threw = null, endMs = 0;
+    try { endMs = runMotion(ctx, [{ verb: "slide", part: "car", by: [4, 0], material: "drawer", sfx: "engine" }]); } catch (e) { threw = e; }
+    const engineOnly = (() => { const c2 = []; presets.engine?.(new Proxy({}, { get: (_, m) => (...a) => c2.push([m, ...a]) }), 0, endMs / 1000); return c2.length; })();
+    check("sfx replaces the verb's own sound", !threw && calls.length > 0 && calls.length === engineOnly, threw?.message ?? `${calls.length} calls, engine alone ${engineOnly}`);
+    const bad = Object.entries(presets).filter(([n, f]) => { const c3 = []; try { f(new Proxy({}, { get: (_, m) => (...a) => c3.push(a) }), 0, 0.8); } catch { return true; } return c3.length === 0 || c3.some((a) => !(a[0] >= 0)); }).map(([n]) => n);
+    check("every preset makes sound at times >= 0 and does not throw", Object.keys(presets).length > 0 && bad.length === 0, bad.join(","));
+    const unknown = checkIcon({ group: "x", motion: [{ verb: "slide", part: "body", by: [1, 0], sfx: "kazoo-xyz" }], parts: { body: null } }, mk(`<svg viewBox="0 0 48 48"><g data-part="body"/></svg>`));
+    check("checker catches an unknown sfx preset", unknown.some((e) => e.includes("sfx")), JSON.stringify(unknown));
+  }
+
   // pop: each beat's sound starts with that beat's swell; bad gap/beats stay safe.
   {
     const run = (p) => {

@@ -35,5 +35,5 @@ export default {
   <g data-part="phones"><path class="s" d="${BAND}"/><path class="s" d="${CUP(10)}"/><path class="s" d="${CUP(28)}"/>
     <circle class="dot dt" cx="15" cy="34.5" r="1.2"/><circle class="dot dt" cx="33" cy="34.5" r="1.2"/></g>`,
   parts: { waveL: null, waveR: null, phones: null },
-  motion: [{ verb: "ring", part: "phones", pivot: [24, 7], style: "swing", amp: 6, cycles: 3, waves: ["waveL", "waveR"], pitch: 659 }],
+  motion: [{ verb: "ring", sfx: "music", part: "phones", pivot: [24, 7], style: "swing", amp: 6, cycles: 3, waves: ["waveL", "waveR"], pitch: 659 }],
 };

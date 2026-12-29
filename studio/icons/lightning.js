@@ -47,7 +47,7 @@ export default {
   <g data-part="cloud"><path class="s lt" d="${CLOUD}"/></g>`,
   parts: { sparks: null, cloud: null },
   motion: [
-    { verb: "ring", part: "cloud", pivot: [24, 23], style: "rattle", amp: 2.5, tone: "none" },
+    { verb: "ring", sfx: "thunder", part: "cloud", pivot: [24, 23], style: "rattle", amp: 2.5, tone: "none" },
     { verb: "light", glow: "sparks", flicker: true, hold: 500, tone: "none", delay: 60 },
   ],
 };

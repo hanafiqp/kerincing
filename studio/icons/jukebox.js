@@ -31,7 +31,7 @@ export default {
   <rect class="s" x="14" y="33" width="20" height="6.5" rx="3"/><path class="dt" d="M17.5 36.25 H30.5"/>`,
   parts: { windowGlow: null, record: null },
   motion: [
-    { verb: "spin", part: "record", pivot: [24, 21], turns: 2, duration: 1400, sound: "none" },
+    { verb: "spin", sfx: "music", part: "record", pivot: [24, 21], turns: 2, duration: 1400, sound: "none" },
     { verb: "light", glow: "windowGlow", hold: 1000, tone: "hum" },
   ],
 };

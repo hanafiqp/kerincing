@@ -28,7 +28,7 @@ export default {
   <g data-part="soap"><path class="s" d="${BAR}"/><path class="s lt" d="${TOP}"/><path class="dt" d="M18 29 H30"/></g>`,
   parts: { bubble: null, foam: null, bubbles: "foam", soap: null },
   motion: [
-    { verb: "ring", part: "soap", pivot: [24, 38], style: "rattle", amp: 4, tone: "none" },
+    { verb: "ring", sfx: "bubble", part: "soap", pivot: [24, 38], style: "rattle", amp: 4, tone: "none" },
     { verb: "pop", part: "bubble", scale: 1.2, tone: "pop", delay: 60 },
     { verb: "light", glow: "foam", rays: "bubbles", hold: 600, tone: "none", delay: 120 },
   ],

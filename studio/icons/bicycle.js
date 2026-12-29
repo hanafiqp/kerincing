@@ -36,7 +36,7 @@ export default {
   <g data-part="crank"><circle class="s" cx="23" cy="31" r="3"/><path d="M24.7 33.4 L26 35.2"/></g>`,
   parts: { wheelB: null, wheelF: null, crank: null },
   motion: [
-    { verb: "spin", part: "crank", pivot: [23, 31], turns: 1, duration: 1000, sound: "whirr" },
+    { verb: "spin", sfx: "bike-bell", part: "crank", pivot: [23, 31], turns: 1, duration: 1000, sound: "whirr" },
     { verb: "spin", part: "wheelB", pivot: [12.5, 31], turns: 2, duration: 1000, sound: "none" },
     { verb: "spin", part: "wheelF", pivot: [35.5, 31], turns: 2, duration: 1000, sound: "none" },
   ],

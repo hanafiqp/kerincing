@@ -25,7 +25,7 @@ export default {
   <path class="dt" d="M17 23 H31 M17 27 H31"/>`,
   parts: { card: null, ok: null },
   motion: [
-    { verb: "slide", part: "card", by: [0, -5], hold: 700, material: "switch" },
+    { verb: "slide", sfx: "success", part: "card", by: [0, -5], hold: 700, material: "switch" },
     { verb: "light", glow: "ok", delay: 110, hold: 520, tone: "ping" },
   ],
 };

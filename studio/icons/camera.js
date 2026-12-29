@@ -39,7 +39,7 @@ export default {
   <rect data-part="flashGlow" class="lit" x="36" y="16.5" width="5" height="4" rx="2" opacity="0"/>`,
   parts: { rays: null, shutter: null, flashGlow: null },
   motion: [
-    { verb: "press", part: "shutter", depth: 1.6 },
+    { verb: "press", sfx: "shutter", part: "shutter", depth: 1.6 },
     { verb: "light", glow: "flashGlow", rays: "rays", hold: 260, tone: "none", delay: 70 },
   ],
 };

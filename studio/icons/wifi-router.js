@@ -28,5 +28,5 @@ export default {
   ${signal("line")}
   <path class="s" d="${BOX}"/><circle class="dot dt" cx="30" cy="33.5" r="1.1"/><circle class="dot dt" cx="35" cy="33.5" r="1.1"/>`,
   parts: { sig1: null, sig2: null, sig3: null },
-  motion: [{ verb: "light", sequence: ["sig1", "sig2", "sig3"], fill: true, hold: 700, tone: "none" }],
+  motion: [{ verb: "light", sfx: "beep", sequence: ["sig1", "sig2", "sig3"], fill: true, hold: 700, tone: "none" }],
 };

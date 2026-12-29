@@ -46,5 +46,5 @@ export default {
     <g ${BELL_L}><path class="s" d="${DOME}"/></g><g ${BELL_R}><path class="s" d="${DOME}"/></g>
     <path class="s" d="${BODY}"/><path class="s lt" d="${FACE}"/><path d="M24 19.5 V25.5 H28.5"/></g></g>`,
   parts: { waveL: null, waveR: null, clock: null },
-  motion: [{ verb: "ring", part: "clock", pivot: [24, 44], style: "rattle", amp: 6, waves: ["waveL", "waveR"], tone: "phone" }],
+  motion: [{ verb: "ring", sfx: "phone-ring", part: "clock", pivot: [24, 44], style: "rattle", amp: 6, waves: ["waveL", "waveR"], tone: "phone" }],
 };

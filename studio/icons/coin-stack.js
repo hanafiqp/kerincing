@@ -24,7 +24,7 @@ export default {
   <g data-part="coin"><path class="s" d="${band(12, 9.5)}"/><ellipse class="s lt" cx="24" cy="9.5" rx="12" ry="3.5"/></g>`,
   parts: { stack: null, coin: null },
   motion: [
-    { verb: "slide", part: "coin", by: [0, -5], hold: 160, material: "switch" },
+    { verb: "slide", sfx: "coin", part: "coin", by: [0, -5], hold: 160, material: "switch" },
     { verb: "press", part: "stack", depth: 0.8, delay: 250, ding: 2349 },
   ],
 };

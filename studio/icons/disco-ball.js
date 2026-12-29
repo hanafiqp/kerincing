@@ -45,7 +45,7 @@ export default {
     ${TILES.map(([n, x, y]) => `<rect data-part="${n}" class="s lt" ${tile(x, y)} opacity="0"/>`).join("")}</g>`,
   parts: { sparkles: null, ball: null, fL: "ball", fC: "ball", fR: "ball" },
   motion: [
-    { verb: "ring", part: "ball", pivot: [24, 4], style: "swing", amp: 5, cycles: 2, tone: "none" },
+    { verb: "ring", sfx: "music", part: "ball", pivot: [24, 4], style: "swing", amp: 5, cycles: 2, tone: "none" },
     { verb: "light", sequence: ["fL", "fC", "fR"], rays: "sparkles", hold: 350, tone: "ping" },
   ],
 };

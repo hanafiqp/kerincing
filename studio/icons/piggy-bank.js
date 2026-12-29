@@ -38,5 +38,5 @@ export default {
     <path d="M17 18 H23"/>
     <circle class="dot" cx="33.5" cy="23" r="1.4"/></g>`,
   parts: { coin: null, pig: null },
-  motion: [{ verb: "press", part: "coin", depth: 8.5, hold: 450, squash: "pig" }],
+  motion: [{ verb: "press", sfx: "coin", part: "coin", depth: 8.5, hold: 450, squash: "pig" }],
 };

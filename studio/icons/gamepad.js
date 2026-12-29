@@ -28,5 +28,5 @@ export default {
   <circle class="s lt" cx="29" cy="20" r="2.6"/>
   <g data-part="btnA"><circle class="s lt" cx="35.5" cy="25.5" r="2.6"/><circle data-part="btnAGlow" class="lit" cx="35.5" cy="25.5" r="1.6" opacity="0"/></g>`,
   parts: { btnA: null, btnAGlow: "btnA" },
-  motion: [{ verb: "press", part: "btnA", depth: 0.9, glow: "btnAGlow", ding: 1568 }],
+  motion: [{ verb: "press", sfx: "boot", part: "btnA", depth: 0.9, glow: "btnAGlow", ding: 1568 }],
 };

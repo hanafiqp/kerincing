@@ -17,6 +17,6 @@ export default {
   <g data-part="beat"><g data-part="pump"><path class="s" d="${HEART}"/><path class="s lt dt" d="${SHINE}"/></g></g>`,
   parts: { beat: null, pump: "beat" },
   motion: [
-    { verb: "pop", part: "beat", scale: 1.16, beats: 2, gap: 120, tone: "beat" },
+    { verb: "pop", sfx: "heartbeat", part: "beat", scale: 1.16, beats: 2, gap: 120, tone: "beat" },
   ],
 };

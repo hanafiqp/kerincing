@@ -28,5 +28,5 @@ export default {
     <g data-part="head"><path class="s" d="${HEAD}"/><path class="s" d="${BEAK}"/><circle class="dot" cx="31.5" cy="14.5" r="1"/></g></g>`,
   parts: { duck: null, head: "duck" },
   face: { part: "head", x: 30, y: 16, s: 0.6 },
-  motion: [{ verb: "ring", part: "duck", pivot: [24, 41.5], amp: 8, cycles: 3, tone: "bell", pitch: 1760, lag: { part: "head", pivot: [29, 24.5], amp: 10 } }],
+  motion: [{ verb: "ring", sfx: "squeak", part: "duck", pivot: [24, 41.5], amp: 8, cycles: 3, tone: "bell", pitch: 1760, lag: { part: "head", pivot: [29, 24.5], amp: 10 } }],
 };

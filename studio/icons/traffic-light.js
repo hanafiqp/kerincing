@@ -20,5 +20,5 @@ export default {
   <path class="s" d="${HOUSING}"/>
   ${LAMPS.map(([n, cy]) => `<circle class="s lt" cx="24" cy="${cy}" r="4.5"/><circle data-part="${n}" class="lit" cx="24" cy="${cy}" r="2.6" opacity="0"/>`).join("")}`,
   parts: { red: null, amber: null, green: null },
-  motion: [{ verb: "light", sequence: ["red", "amber", "green"], hold: 600, tone: "none" }],
+  motion: [{ verb: "light", sfx: "beep", sequence: ["red", "amber", "green"], hold: 600, tone: "none" }],
 };

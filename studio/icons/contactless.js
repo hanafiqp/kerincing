@@ -27,7 +27,7 @@ export default {
   <g data-part="card"><path class="s" d="${CARD}"/><rect class="s lt" ${CHIP}/><path class="dt" d="M10 31 H19"/></g>`,
   parts: { wave1: null, wave2: null, wave3: null, card: null },
   motion: [
-    { verb: "slide", part: "card", by: [2, 0], hold: 80, material: "switch" },
+    { verb: "slide", sfx: "success", part: "card", by: [2, 0], hold: 80, material: "switch" },
     { verb: "light", sequence: ["wave1", "wave2", "wave3"], fill: true, hold: 360, tone: "ping", delay: 120 },
   ],
 };

@@ -31,5 +31,5 @@ export default {
   <g data-part="screenOn" opacity="0"><path d="M12 14 H22 M12 20 H29"/></g>
   <g data-part="power"><path d="M34.5 30.8 H37.5"/><rect data-part="led" class="lit" ${BTN} opacity="0"/></g>`,
   parts: { screenOn: null, power: null, led: "power" },
-  motion: [{ verb: "light", press: "power", glow: ["screenOn", "led"], flicker: true, hold: 800, tone: "ping" }],
+  motion: [{ verb: "light", sfx: "boot", press: "power", glow: ["screenOn", "led"], flicker: true, hold: 800, tone: "ping" }],
 };

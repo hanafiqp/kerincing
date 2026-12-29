@@ -27,7 +27,7 @@ export default {
   <g data-part="lid"><path class="s" d="${LID}"/><path class="dt" d="M9 20.5 H37"/></g>`,
   parts: { body: null, tune: null, lid: null },
   motion: [
-    { verb: "open", part: "lid", hinge: [5, 24], angle: -24, lift: [0, -1], hold: 950, material: "hard" },
+    { verb: "open", sfx: "music", part: "lid", hinge: [5, 24], angle: -24, lift: [0, -1], hold: 950, material: "hard" },
     { verb: "ring", part: "tune", pivot: [22, 22], amp: 14, cycles: 2, pitch: 1760, delay: 300 },
   ],
 };

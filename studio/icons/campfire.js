@@ -31,7 +31,7 @@ export default {
   <rect class="s lt" ${log(-12)}/><rect class="s lt" ${log(12)}/>`,
   parts: { rays: null, flame: null, core: "flame" },
   motion: [
-    { verb: "light", glow: "core", rays: "rays", flicker: true, hold: 800, tone: "none" },
+    { verb: "light", sfx: "fire", glow: "core", rays: "rays", flicker: true, hold: 800, tone: "none" },
     { verb: "ring", part: "flame", pivot: [24, 37], style: "rattle", amp: 3, tone: "none" },
   ],
 };

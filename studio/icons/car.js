@@ -36,7 +36,7 @@ export default {
   <g data-part="wheelF"><circle class="s" cx="34" cy="34" r="4"/><circle class="dot" cx="34" cy="34" r="1"/><path class="dt" d="M34 30 V32"/></g>`,
   parts: { lamp: null, wheelB: null, wheelF: null },
   motion: [
-    { verb: "spin", part: "wheelB", pivot: [14, 34], turns: 2, duration: 1000, sound: "whoosh" },
+    { verb: "spin", sfx: "engine", part: "wheelB", pivot: [14, 34], turns: 2, duration: 1000, sound: "whoosh" },
     { verb: "spin", part: "wheelF", pivot: [34, 34], turns: 2, duration: 1000, sound: "none" },
     { verb: "light", glow: "lamp", blink: 1, hold: 300, tone: "none", delay: 250 },
   ],

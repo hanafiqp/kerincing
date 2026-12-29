@@ -30,5 +30,5 @@ export default {
   <path class="dt" d="M15 23.5 H25.5 M15 29.5 H25.5 M15 35.5 H25.5"/>
   <rect data-part="eq" class="s lt" ${EQ}/>`,
   parts: { screenGlow: null, eq: null },
-  motion: [{ verb: "press", part: "eq", depth: 1, glow: "screenGlow" }],
+  motion: [{ verb: "press", sfx: "beep", part: "eq", depth: 1, glow: "screenGlow" }],
 };

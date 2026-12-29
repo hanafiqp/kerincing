@@ -36,7 +36,7 @@ export default {
   <path class="dt" d="M15 24 H33"/>`,
   parts: { cash: null, screenOn: null },
   motion: [
-    { verb: "light", glow: "screenOn", hold: 900, tone: "ping" },
+    { verb: "light", sfx: "coin", glow: "screenOn", hold: 900, tone: "ping" },
     { verb: "slide", part: "cash", by: [0, 11], hold: 650, material: "drawer", delay: 200 },
   ],
 };

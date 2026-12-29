@@ -26,5 +26,5 @@ export default {
   <g data-part="deck"><path class="s" d="${DECK_R}"/><path class="dt" d="M20 31 H28"/></g>
   <g data-part="shell" opacity="0"><path class="s" d="${SCREEN}"/><circle class="dot" cx="24" cy="20" r="2"/></g>`,
   parts: { screen: null, glare: "screen", deck: null, shell: null },
-  motion: [{ verb: "open", part: "screen", hinge: [24, 31], mode: "fold", fold: -0.24, back: "shell", hold: 180, flash: "glare", material: "hard" }],
+  motion: [{ verb: "open", sfx: "boot", part: "screen", hinge: [24, 31], mode: "fold", fold: -0.24, back: "shell", hold: 180, flash: "glare", material: "hard" }],
 };

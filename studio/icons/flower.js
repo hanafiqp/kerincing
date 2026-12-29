@@ -25,5 +25,5 @@ export default {
   <g data-part="plant"><path d="M24 27 V43.5"/><path class="s" d="${LEAVES}"/>
     <g data-part="head"><path class="s" d="${HEAD}"/><path class="s lt" d="${EYE}"/></g></g>`,
   parts: { plant: null, head: "plant" },
-  motion: [{ verb: "ring", part: "plant", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "head", pivot: [24, 26], amp: 11 } }],
+  motion: [{ verb: "ring", sfx: "rustle", part: "plant", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "head", pivot: [24, 26], amp: 11 } }],
 };

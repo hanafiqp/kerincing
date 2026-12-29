@@ -46,7 +46,7 @@ export default {
   <g data-part="ladle"><path d="M10 15 L27.5 21.4"/><path class="s" d="${BOWL}"/></g>`,
   parts: { steam: null, puffs: "steam", stream: null, ladle: null },
   motion: [
-    { verb: "pour", part: "ladle", pivot: [25.5, 22], angle: 30, hold: 480, stream: "stream" },
+    { verb: "pour", sfx: "sizzle", part: "ladle", pivot: [25.5, 22], angle: 30, hold: 480, stream: "stream" },
     { verb: "light", glow: "steam", rays: "puffs", hold: 600, tone: "none", delay: 620 },
   ],
 };

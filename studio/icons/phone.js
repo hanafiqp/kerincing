@@ -29,5 +29,5 @@ export default {
   <path class="s" d="${BODY}"/><circle class="s lt" cx="24" cy="32" r="5.6"/><circle class="dot" cx="24" cy="32" r="1.8"/>
   <g data-part="handset"><path class="s" d="${HANDSET}" transform="translate(0 -1.5)"/></g>`,
   parts: { waveL: null, waveR: null, handset: null },
-  motion: [{ verb: "ring", part: "handset", pivot: [24, 19], style: "rattle", amp: 7, waves: ["waveL", "waveR"], tone: "phone" }],
+  motion: [{ verb: "ring", sfx: "phone-ring", part: "handset", pivot: [24, 19], style: "rattle", amp: 7, waves: ["waveL", "waveR"], tone: "phone" }],
 };

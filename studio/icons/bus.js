@@ -43,7 +43,7 @@ export default {
   <g data-part="wheelF"><circle class="s" cx="27" cy="35" r="3.5"/><circle class="dot" cx="27" cy="35" r="1"/></g>`,
   parts: { door: null, wheelB: null, wheelF: null },
   motion: [
-    { verb: "spin", part: "wheelB", pivot: [12, 35], turns: 1, duration: 700, sound: "whoosh" },
+    { verb: "spin", sfx: "engine", part: "wheelB", pivot: [12, 35], turns: 1, duration: 700, sound: "whoosh" },
     { verb: "spin", part: "wheelF", pivot: [27, 35], turns: 1, duration: 700, sound: "none" },
     { verb: "open", part: "door", hinge: [41, 22], mode: "fold", axis: "x", fold: 0.2, hold: 500, material: "hard", delay: 850 },
   ],

@@ -27,5 +27,5 @@ export default {
   <g data-part="screenOn" opacity="0"><path d="M12 25 C15 22 18 22 21 24 C25 21.5 30 21.5 35 24.5"/><circle class="dot" cx="32" cy="15.5" r="2"/></g>
   <circle data-part="power" class="dot" cx="24" cy="34" r="1.7"/>`,
   parts: { screenOn: null, power: null },
-  motion: [{ verb: "light", glow: "screenOn", press: "power", hold: 900, tone: "hum" }],
+  motion: [{ verb: "light", sfx: "boot", glow: "screenOn", press: "power", hold: 900, tone: "hum" }],
 };

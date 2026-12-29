@@ -44,7 +44,7 @@ export default {
   <g data-part="pop" opacity="0">${dots(POP, 2, ' class="s"')}</g>`,
   parts: { burst: null, core: "burst", twinkle: null, pop: null },
   motion: [
-    { verb: "pop", part: "burst", scale: 1.12, tone: "beat" },
+    { verb: "pop", sfx: "thunder", part: "burst", scale: 1.12, tone: "beat" },
     { verb: "light", glow: "core", rays: "twinkle", flicker: true, hold: 600, tone: "ping" },
     { verb: "light", sequence: ["pop"], hold: 500, tone: "none", delay: 260 },
   ],

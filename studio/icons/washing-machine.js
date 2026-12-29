@@ -38,7 +38,7 @@ export default {
     <g data-part="drum"><path d="M17.5 30.5 C20 34.5 27 35 30 32"/><path d="M30.5 26.5 C28 22.5 21 22 18 25"/></g></g>`,
   parts: { machine: null, lamp: "machine", drum: "machine" },
   motion: [
-    { verb: "light", glow: "lamp", hold: 1100, tone: "hum" },
+    { verb: "light", sfx: "water", glow: "lamp", hold: 1100, tone: "hum" },
     { verb: "spin", part: "drum", pivot: [CX, CY], turns: 3, duration: 1300, sound: "whirr", delay: 120 },
     { verb: "ring", part: "machine", pivot: [24, 44], style: "rattle", amp: 2.5, tone: "none", delay: 250 },
   ],

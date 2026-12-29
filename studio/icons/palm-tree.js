@@ -34,5 +34,5 @@ export default {
     <g data-part="fronds">${FRONDS.map((d) => `<path class="s" d="${d}"/>`).join("")}<path class="s lt" d="${NUTS}"/></g></g>
   <path class="s lt" d="${SAND}"/>`,
   parts: { tree: null, fronds: "tree" },
-  motion: [{ verb: "ring", part: "tree", pivot: [21, 41], amp: 4, cycles: 3, tone: "none", lag: { part: "fronds", pivot: [27, 14], amp: 9 } }],
+  motion: [{ verb: "ring", sfx: "rustle", part: "tree", pivot: [21, 41], amp: 4, cycles: 3, tone: "none", lag: { part: "fronds", pivot: [27, 14], amp: 9 } }],
 };

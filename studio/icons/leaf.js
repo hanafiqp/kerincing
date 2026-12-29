@@ -22,5 +22,5 @@ export default {
   line: `
   <g data-part="leaf"><path d="M12.5 35.5 L6.5 41.5"/><path class="s" d="${LEAF}"/><path d="${RIB}"/><path class="dt" d="${VEINS}"/></g>`,
   parts: { leaf: null },
-  motion: [{ verb: "ring", part: "leaf", pivot: [6.5, 41.5], amp: 12, cycles: 3, tone: "none" }],
+  motion: [{ verb: "ring", sfx: "rustle", part: "leaf", pivot: [6.5, 41.5], amp: 12, cycles: 3, tone: "none" }],
 };
