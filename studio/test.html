@@ -273,6 +273,16 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     let mixed = 0;
     for (let x = 30; x < 162; x++) { const [r, gg, b] = [row[x * 4], row[x * 4 + 1], row[x * 4 + 2]]; if (r > 200 && gg > 30 && gg < 225 && b > 30 && b < 225) mixed++; }
     check("soft corners keep a knockout edge sharp (no blur band)", mixed <= 4, `${mixed} blended px across 2 edges at 4x`);
+    // ...and still round inside corners (review: the elbow of an L stayed a sharp 90 degrees).
+    const lText = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192"><defs>${soft}</defs>
+      <g filter="url(#k-soft)"><path d="M4 4h10v30h30v10H4z" fill="#ff0000"/></g></svg>`;
+    const li = new Image();
+    li.src = URL.createObjectURL(new Blob([lText], { type: "image/svg+xml" }));
+    await li.decode();
+    g.clearRect(0, 0, 192, 192);
+    g.drawImage(li, 0, 0);
+    const a = g.getImageData(58, 134, 1, 1).data[3]; // (14.5, 33.5): just outside the inner corner
+    check("soft corners still round an inside corner", a > 128, `alpha ${a}`);
   }
 
   // Fun accent: shapes marked `ac` fill with the icon's accent color (leaves, stems), and with the look color when a look is set.
