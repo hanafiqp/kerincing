@@ -1,0 +1,42 @@
+{
+  "name": "kerincing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Icons that move and make a sound: copy them into your project, or let your coding agent pick them over MCP.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "kerincing": "bin/kerincing.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "studio",
+    "icons.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanafiqp/kerincing.git",
+    "directory": "npm"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "animated-icons",
+    "sound",
+    "mcp",
+    "mcp-server"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node --test test/*.test.js",
+    "prepack": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

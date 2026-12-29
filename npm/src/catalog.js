@@ -1,0 +1,44 @@
+import { readFileSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+export const version = JSON.parse(readFileSync(new URL("package.json", root), "utf8")).version;
+export const icons = JSON.parse(readFileSync(new URL("icons.json", root), "utf8"));
+export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
+
+export const find = (name) => icons.find((i) => i.name === name);
+export const readStudio = (file) => readFileSync(new URL(`studio/${file}`, root), "utf8");
+
+export function groups() {
+  const count = new Map();
+  for (const i of icons) count.set(i.group, (count.get(i.group) ?? 0) + 1);
+  return [...count].map(([group, n]) => ({ group, icons: n })).sort((a, b) => a.group.localeCompare(b.group));
+}
+
+// Every word must match somewhere; matches in the name count most.
+export function search(query = "", { group, limit = Infinity } = {}) {
+  const words = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
+  const hits = [];
+  for (const i of icons) {
+    if (group && i.group.toLowerCase() !== group.toLowerCase()) continue;
+    const name = i.name.split("-"), label = i.label.toLowerCase(), rest = `${i.group} ${i.story}`.toLowerCase();
+    let score = 0;
+    const all = words.every((w) => {
+      const s = name.includes(w) ? 8 : i.name.includes(w) ? 4 : label.includes(w) ? 3 : rest.includes(w) ? 1 : 0;
+      score += s;
+      return s > 0;
+    });
+    if (all) hits.push([score - name.length / 10, i]);
+  }
+  return hits.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name)).slice(0, limit).map((h) => h[1]);
+}
+
+const ident = (name) => name.replace(/-(.)/g, (_, c) => c.toUpperCase());
+
+export function usage(name, dir = "./kerincing") {
+  const id = ident(name);
+  return `import ${id} from "${dir}/icons/${name}.js";
+import { mount } from "${dir}/mount.js";
+
+// The element should be a <button>, so the icon also plays from the keyboard.
+mount(document.querySelector("#my-button"), ${id}, { style: "fun", size: 48 });`;
+}

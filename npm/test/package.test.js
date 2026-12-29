@@ -1,0 +1,73 @@
+// Tests the packed tarball, not the working tree, so a missing file fails here and not for users.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { STYLES as shipped } from "../src/catalog.js";
+import { STYLES } from "../../studio/variants.js";
+
+const pkg = fileURLToPath(new URL("..", import.meta.url));
+let dir, bin;
+const run = (...args) => execFileSync(process.execPath, [bin, ...args], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+
+before(() => {
+  dir = mkdtempSync(join(tmpdir(), "kerincing-"));
+  execFileSync("npm", ["pack", "--pack-destination", dir], { cwd: pkg, stdio: "ignore" });
+  const tgz = readdirSync(dir).find((f) => f.endsWith(".tgz"));
+  execFileSync("npm", ["init", "-y"], { cwd: dir, stdio: "ignore" });
+  execFileSync("npm", ["install", "--no-audit", "--no-fund", `./${tgz}`], { cwd: dir, stdio: "ignore" });
+  bin = join(dir, "node_modules/kerincing/bin/kerincing.js");
+});
+after(() => rmSync(dir, { recursive: true, force: true }));
+
+test("the style list matches the studio", () => assert.deepEqual(shipped, STYLES));
+
+test("add copies files whose imports all resolve", () => {
+  run("add", "bell", "coffee-cup", "--dir", "src/k");
+  const files = readdirSync(join(dir, "src/k"), { recursive: true }).filter((f) => f.endsWith(".js")).map((f) => join(dir, "src/k", f));
+  assert.ok(files.some((f) => f.endsWith("coffee-cup.js")));
+  for (const f of files) {
+    const code = readFileSync(f, "utf8").replace(/^\s*\/\/.*$/gm, "");
+    for (const [, spec] of code.matchAll(/\bfrom\s+"([^"]+)"/g)) assert.ok(files.includes(resolve(dirname(f), spec)), `${f} imports ${spec}`);
+  }
+});
+
+test("add keeps a file you changed, unless forced", () => {
+  run("add", "bell", "--dir", "keep");
+  const f = join(dir, "keep/icons/bell.js");
+  appendFileSync(f, "// mine\n");
+  assert.match(run("add", "bell", "--dir", "keep"), /Kept your version/);
+  assert.match(readFileSync(f, "utf8"), /\/\/ mine/);
+  run("add", "bell", "--dir", "keep", "--force");
+  assert.doesNotMatch(readFileSync(f, "utf8"), /\/\/ mine/);
+});
+
+test("an unknown icon fails and writes nothing", () => {
+  assert.throws(() => run("add", "bel", "--dir", "none"), /no icon named "bel"/);
+  assert.ok(!readdirSync(dir).includes("none"));
+});
+
+test("search and list", () => {
+  assert.match(run("search", "coffee").split("\n")[0], /^coffee-/);
+  assert.match(run("list"), /Food & drink/);
+});
+
+test("the MCP server answers", async () => {
+  const client = new Client({ name: "test", version: "0" });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [bin, "mcp"], cwd: dir }));
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["get_icon", "list_groups", "search_icons"]);
+  const call = async (name, args = {}) => client.callTool({ name, arguments: args });
+  const found = JSON.parse((await call("search_icons", { query: "bell", limit: 3 })).content[0].text);
+  assert.equal(found.icons.length, 3);
+  assert.equal(found.icons[0].name, "bell");
+  assert.ok(JSON.parse((await call("list_groups")).content[0].text).length > 10);
+  assert.match((await call("get_icon", { name: "bell", source: true })).content[0].text, /export default/);
+  assert.equal((await call("get_icon", { name: "nope" })).isError, true);
+  await client.close();
+});

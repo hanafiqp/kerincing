@@ -9,7 +9,7 @@ and review time.
 
 ## Run
 
-Needs Go 1.26+. No Node.
+Needs Go 1.26+. No Node (only the site and the npm package need it).
 
 ```sh
 go run ./cmd/kerincing check    # check every source icon against STYLE.md
@@ -26,6 +26,9 @@ go test ./...
 | `internal/icon` | Parser, rule checker and style renderer |
 | `cmd/kerincing` | CLI: check, build, serve |
 | `web/` | Preview page and the runtime: `motion.js` (springs) and `sound.js` (Web Audio) |
+| `studio/` | The current icon set (`studio/icons/`, see ICONS.md), its runtime, and the studio page |
+| `site/` | Public site (Astro, on Vercel) |
+| `npm/` | npm package: CLI and MCP server |
 | `dist/` | Build output (not committed) |
 
 ## How it works
@@ -34,7 +37,39 @@ go test ./...
 - **Motion:** each icon names a preset (`swing`, `hop`, `dash`…). The preset kicks damped springs for rotation, position and scale. The motion respects `prefers-reduced-motion`.
 - **Sound:** nothing is recorded. Each sound is built from oscillators and noise when it plays. A stereo panner follows the icon as it moves. Three packs (felt, chime, arcade) change the timbre of every sound.
 
-## Not in the pilot
+## Site
 
-CLI install (`npx …`), MCP server, shadcn registry, framework components.
-These come after the pilot shows that the icons are good enough.
+`site/` is an Astro project: the landing page (`/`) and the studio (`/studio/`). It reads the icons
+from `studio/`, so there is one copy of everything. Needs Node 22+.
+
+```sh
+cd site && npm install && npm run dev
+```
+
+Vercel builds it with `site` as the root directory: a preview for each pull request, production from `pilot`.
+
+## npm package
+
+`npm/` is the `kerincing` package: the CLI (`npx kerincing add bell`) and the MCP server
+(`npx kerincing mcp`). `npm test` in there packs it, installs the tarball and tests that.
+
+### Release
+
+The CLI, the MCP server and the icons share one version. The site has none: it deploys on every merge.
+
+| Change | Version |
+|---|---|
+| Fix a drawing, motion, sound or bug | patch: 0.1.0 → 0.1.1 |
+| New icons or options | minor: 0.1.0 → 0.2.0 |
+| Rename or remove an icon, change `mount()` | minor before 1.0, major after |
+
+1. In `npm/`, run `npm version <patch|minor|major>`. It changes the version only, because this is a subfolder; merge that.
+2. Tag the merged commit: `git tag v0.2.0 && git push origin v0.2.0`. The release workflow tests and publishes it.
+
+Before the first release: choose a license (`license` in `npm/package.json`, plus a LICENSE file), remove
+`"private": true`, run `npm publish` by hand once, then add this repo's `release.yml` as a trusted publisher
+in the package settings on npmjs.com. Then set `published` in `site/src/config.js` to show the install commands.
+
+## Not yet
+
+shadcn registry, framework components.

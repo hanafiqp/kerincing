@@ -1,3 +1,7 @@
+---
+import { all } from "../../../studio/icons/index.js"; // build time only: the page itself loads just the icons it shows
+import { published } from "../config.js";
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,7 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kerincing — icons that move and make a sound</title>
 <meta name="description" content="Kerincing: an icon set where every icon moves and makes a sound. No audio files — every sound is made on the spot.">
-<style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style is:global>
   :root {
     --bg: #ffffff; --fg: #16181d; --muted: #737680; --line: #ececf0; --panel: #f3f3f6; --card: #ffffff; --tile: #f3f3f6; --tile-hover: #e9e9ee;
     color-scheme: light dark;
@@ -97,6 +102,9 @@
       @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
     }
   }
+
+  .install { margin-top: 14px; }
+  .install pre { margin: 10px 0 18px; padding: 14px 16px; border-radius: 14px; background: var(--card); overflow-x: auto; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -115,10 +123,10 @@
       <span class="say">/kə·rin·ching/ · <i>Indonesian</i></span>
     </div>
     <p class="defn"><i>n.</i> the jingle of small bells — here, <button id="heroBell" aria-label="Play the bell">the sound an icon makes</button> when you touch it.</p>
-    <p class="sub">An icon set that <b>moves</b> and <b>makes a sound</b>. <b id="count">500+</b> icons in <b>ten looks</b>, from front desk to food &amp; drink. No audio files: every sound is made the moment it plays.</p>
+    <p class="sub">An icon set that <b>moves</b> and <b>makes a sound</b>. <b>{all.length}</b> icons in <b>ten looks</b>, from front desk to food &amp; drink. No audio files: every sound is made the moment it plays.</p>
     <div class="cta">
       <a class="pill dark" href="/studio/">Open the studio</a>
-      <a class="pill" href="/studio/review.html">Review sheet</a>
+      {published && <a class="pill" href="#install">Install</a>}
     </div>
     <p class="hint">Touch one. Click fast if you like — each click cuts the old sound and starts clean.</p>
   </section>
@@ -143,125 +151,26 @@
     </div>
   </section>
 
+  {published && (
+    <section class="cardbox install reveal" id="install">
+      <h2>Take one home</h2>
+      <p>Copy an icon into your project, with the small runtime it needs:</p>
+      <pre><code>npx kerincing add bell</code></pre>
+      <p>Or let your coding agent pick icons for you:</p>
+      <pre><code>claude mcp add kerincing -- npx -y kerincing mcp</code></pre>
+    </section>
+  )}
+
   <footer>
     <span>Kerincing · a pilot — icons that move and make a sound.</span>
     <nav>
       <a href="/studio/">Studio</a>
-      <a href="/web/">Old preview</a>
     </nav>
   </footer>
 </div>
 
-<script type="module">
-import { trigger, reducedMotion, stopAllSounds } from "/studio/player.js";
-import { prepare, applyVariant } from "/studio/variants.js";
-import { setPack } from "/studio/audio.js";
-
-const { all: icons } = await import("/studio/icons/bundle.js")
-  .catch(() => import("/studio/icons/index.js"));
-setPack("crisp");
-
-const state = { sound: true, reduce: reducedMotion.matches };
-reducedMotion.addEventListener("change", (e) => (state.reduce = e.matches));
-document.getElementById("count").textContent = icons.length;
-
-const byName = new Map(icons.map((i) => [i.name, i]));
-const pick = (...names) => names.map((n) => byName.get(n)).find(Boolean);
-const used = new Set();
-const take = (...names) => {
-  let icon = pick(...names.filter((n) => !used.has(n)));
-  icon ??= icons[(Math.random() * icons.length) | 0];
-  used.add(icon.name);
-  return icon;
-};
-
-// Mount an icon into el and wire up press-to-play (studio rules: mouse on
-// pointerdown so it feels instant; touch, pen and keyboard on click).
-function mount(el, icon, size = 40) {
-  el.innerHTML = icon.svg;
-  const svg = el.querySelector("svg");
-  prepare(svg);
-  applyVariant(svg, "fun", icon, { size });
-  svg.style.width = svg.style.height = `${size}px`;
-  svg.style.display = "inline-block";
-  el.title = icon.label;
-  if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", `${icon.label}: ${icon.story ?? "play"}`);
-  const play = () => {
-    const r = svg.getBoundingClientRect();
-    const pan = innerWidth ? ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8 : 0;
-    trigger(svg, icon, { pan, sound: state.sound, reduced: state.reduce });
-  };
-  let lastType = "";
-  el.addEventListener("pointerdown", (e) => {
-    lastType = e.pointerType;
-    if (e.pointerType === "mouse" && e.button === 0) play();
-  });
-  el.addEventListener("click", (e) => {
-    if (e.detail === 0 || lastType !== "mouse") play();
-    lastType = "";
-  });
-  return svg;
-}
-
-// Hero bell: lives inside the sentence.
-const bell = take("handbell", "bell", "doorbell");
-mount(document.getElementById("heroBell").appendChild(document.createElement("span")), bell, 28)
-  .style.verticalAlign = "-6px";
-mount(document.getElementById("brandIcon"), bell, 26);
-
-// The pond: a row of icons to press.
-const POND = ["airplane", "keycard", "coffee-cup", "croissant", "do-not-disturb",
-  "cocktail", "heart", "star", "bicycle", "beach-umbrella", "sun", "scissors",
-  "luggage-cart", "guitar", "ice-cream", "headphones", "desk-fan", "toaster",
-  "owl", "doorbell", "key"];
-const pond = document.getElementById("pond");
-for (const name of POND) {
-  const b = document.createElement("button");
-  b.className = "drop";
-  pond.append(b);
-  mount(b, take(name));
-}
-
-// Card 1: three stories.
-for (const names of [["bell", "bell-notification"], ["airplane-takeoff", "airplane-landing"], ["suitcase", "luggage-rack"]]) {
-  const b = document.createElement("button");
-  b.className = "chip";
-  document.getElementById("demoMotion").append(b);
-  mount(b, take(...names));
-}
-
-// Card 2: stereo — one icon far left, one far right; pan follows position.
-const stereo = document.getElementById("demoStereo");
-for (const [side, names] of [["L", ["scooter", "bicycle", "bellhop-trolley"]], ["R", ["arrow-right", "paper-plane", "taxi"]]]) {
-  const fig = document.createElement("span");
-  const b = document.createElement("button");
-  b.className = "chip";
-  if (side === "L") { stereo.append(b, Object.assign(document.createElement("span"), { className: "lr", textContent: "L" })); }
-  else { stereo.append(Object.assign(document.createElement("span"), { className: "lr", textContent: "R" }), b); }
-  mount(b, take(...names));
-}
-
-// Card 3: the same icon in every look.
-const LOOKS = ["outline", "solid", "duotone", "tonal", "glass", "dots", "sticker", "fun"];
-const sample = pick("camera", "laptop", "coffee-cup") ?? icons[0];
-for (const look of LOOKS) {
-  const fig = document.createElement("figure");
-  const b = document.createElement("button");
-  b.className = "chip";
-  fig.append(b, Object.assign(document.createElement("figcaption"), { textContent: look === "fun" ? "fun" : look }));
-  document.getElementById("demoLooks").append(fig);
-  const svg = mount(b, sample, 34);
-  applyVariant(svg, look, sample, { size: 34 });
-}
-
-// Mute pill.
-const mute = document.getElementById("mute");
-mute.onclick = () => {
-  state.sound = !state.sound;
-  if (!state.sound) stopAllSounds();
-  mute.textContent = state.sound ? "Sound on" : "Sound off";
-  mute.setAttribute("aria-label", state.sound ? "Sound is on, press to turn it off" : "Sound is off, press to turn it on");
-};
+<script>
+  import "../scripts/landing.js";
 </script>
 </body>
 </html>

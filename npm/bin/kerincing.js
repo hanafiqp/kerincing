@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+import { parseArgs } from "node:util";
+import { groups, search, usage, version } from "../src/catalog.js";
+
+const HELP = `kerincing ${version}: icons that move and make a sound
+
+  kerincing add <name...>    copy icons and their runtime into ./kerincing
+      --dir <folder>         copy somewhere else
+      --force                overwrite files you changed
+  kerincing search <words>   find icons
+  kerincing list [group]     list the groups, or the icons in one group
+  kerincing mcp              run the MCP server (for coding agents)`;
+
+const print = (icons) => {
+  const w = Math.max(...icons.map((i) => i.name.length));
+  for (const i of icons) console.log(`${i.name.padEnd(w)}  ${i.story}`);
+};
+const fail = (message) => { console.error(message); process.exitCode = 1; };
+
+async function main() {
+  const { values, positionals: [command, ...rest] } = parseArgs({
+    allowPositionals: true,
+    options: {
+      dir: { type: "string", default: "kerincing" },
+      force: { type: "boolean", default: false },
+      help: { type: "boolean", short: "h" },
+      version: { type: "boolean", short: "v" },
+    },
+  });
+  if (values.version) return console.log(version);
+  if (values.help || !command) return console.log(HELP);
+
+  switch (command) {
+    case "add": {
+      if (!rest.length) return fail("Which icon? For example: kerincing add bell");
+      const { add } = await import("../src/add.js");
+      const r = add(rest, values.dir, values);
+      console.log(`Added ${rest.join(", ")} to ${values.dir} (${r.written.length} files written, ${r.unchanged.length} already there)`);
+      if (r.kept.length) console.log(`Kept your version of:\n  ${r.kept.join("\n  ")}\nUse --force to overwrite.`);
+      return console.log(`\n${usage(rest[0])}`);
+    }
+    case "search": {
+      const hits = search(rest.join(" "));
+      return hits.length ? print(hits) : fail(`Nothing found for "${rest.join(" ")}"`);
+    }
+    case "list": {
+      if (!rest.length) return groups().forEach((g) => console.log(`${String(g.icons).padStart(4)}  ${g.group}`));
+      const hits = search("", { group: rest.join(" ") });
+      return hits.length ? print(hits) : fail(`No group "${rest.join(" ")}". Run: kerincing list`);
+    }
+    case "mcp": return (await import("../src/mcp.js")).serve();
+    default: return fail(`Unknown command "${command}"\n\n${HELP}`);
+  }
+}
+
+main().catch((e) => fail(e.message));

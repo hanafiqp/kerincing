@@ -1,2 +1,8 @@
 dist/
 .DS_Store
+node_modules/
+.astro/
+.vercel/
+npm/studio/
+npm/icons.json
+*.tgz
