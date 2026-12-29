@@ -8,8 +8,11 @@
 //   i.object  what it is made of (body), how big (size), and its own fixed random row (seed())
 //   i.hits    when and where something lands in the motion: [{ t, x, gain }]
 //   i.obj     sounds of that material: hit, tap, rub, rustle, chime
+//   i.sample  a recording the icon brings along (sample.js); only roar plays one
 // s already shifts pitch and tempo per icon and follows the motion left and right,
 // so a preset only gives `pan` when it wants a place of its own.
+
+import { seconds } from "./sample.js";
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const notes = (s, t, freqs, step, { type = "triangle", gain = 0.22, dur = 0.22 } = {}) =>
@@ -246,6 +249,7 @@ export const presets = {
     s.voiced(t, 1.5, { tube: 20, f: [270, 440, 590, 610, 600, 560, 450, 330], mouth: [[380, 560, 640, 640, 630, 600, 500, 400], [900, 1000, 1100, 1100, 1080, 1000, 900, 800]], env: [0, 0.6, 0.9, 1, 0.95, 0.75, 0.4, 0], breath: 0.1, tight: 0.35, vib: [5, 0.012], gain: 0.3 });
   },
   roar(s, t, dur, i = plain) { // lion: "rawr", the jaw drops wide and shuts again. Folds that rattle this low sound like an engine, so they stay smooth and the air is loud
+    if (i.sample) return s.voiced(t, seconds(i.sample), { sample: i.sample, gain: 0.28 });
     const k = bySize(i, 3.4, 0.15);
     s.voiced(t, 1, { tube: 19 / k, f: [190, 270, 345, 350, 320, 260, 190].map((f) => f * k), mouth: [[380, 620, 920, 930, 780, 540, 380], [980, 1150, 1400, 1380, 1180, 920, 820]], env: [0, 0.75, 1, 0.97, 0.8, 0.42, 0], breath: 0.4, rough: 0.1, split: 0.12, tight: 0.5, gain: 0.34 });
   },

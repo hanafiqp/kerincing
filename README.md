@@ -35,7 +35,7 @@ go test ./...
 
 - **Styles:** the build makes outline, solid, duotone, tonal, glass, dots, sticker and alive from the same layers. Only the paint changes, never the shape.
 - **Motion:** each icon names a preset (`swing`, `hop`, `dash`…). The preset kicks damped springs for rotation, position and scale. The motion respects `prefers-reduced-motion`.
-- **Sound:** nothing is recorded. Each sound is built from oscillators and noise when it plays. A stereo panner follows the icon as it moves. Three packs (felt, chime, arcade) change the timbre of every sound.
+- **Sound:** each sound is built from oscillators and noise when it plays. One is recorded, the lion's roar (`studio/samples/`, CC0; made by `tools/sound/lion.mjs`). A stereo panner follows the icon as it moves. Three packs (felt, chime, arcade) change the timbre of every sound.
 
 ## Site
 

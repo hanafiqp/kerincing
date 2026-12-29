@@ -199,7 +199,7 @@ onPlays(showPlays);
 const playChosen = () => onSound(() => { mounted?.play(); showPlay(); });
 async function drawLine() {
   if (!state.icon.svg) return; // still on its way
-  const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
+  const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 2.4 });
   if (mine !== turn) return;
   // A few icons have no sound on purpose; the code then says so.
   const silent = [0, 1].every((c) => buffer.getChannelData(c).every((v) => Math.abs(v) < 1e-4));

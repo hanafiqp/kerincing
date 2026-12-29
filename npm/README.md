@@ -1,6 +1,7 @@
 # Kerincing
 
-Icons that move and make a sound when pressed. No audio files: every sound is made as it plays.
+Icons that move and make a sound when pressed. Every sound is made as it plays,
+except the roar of the lion: that is a real one, and it only comes along when you add the lion.
 
 ```sh
 npx kerincing search coffee

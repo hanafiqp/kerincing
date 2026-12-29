@@ -569,7 +569,7 @@ export function runMotion(ctx, motion, icon) {
       cues.sort((a, b) => a.t - b.t);
       const s = placed(c.sound, step.sfx, object, cues, t, lengthOf(step.sfx, e / 1000));
       // hits: where to land, unless the icon has set the moment itself.
-      presets[step.sfx](s, t, e / 1000, { object, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
+      presets[step.sfx](s, t, e / 1000, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
       if (LAYERED.has(step.sfx)) landing(objectSounds(c.sound, object), cues, e / 1000);
       end = Math.max(end, d + e);
     } else end = Math.max(end, d + verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step));
