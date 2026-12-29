@@ -1,8 +1,8 @@
 // How to use an icon on each platform. __id__ is a mark, which components/Fill.astro turns into an
 // element holding first.id; the studio then fills it with what was chosen there.
 //   name, id, snake: the icon's file name, variable name and Android name.
-//   color, colorJs, tone, toneIn: empty until something other than the default is chosen.
-export const first = { name: "bell", id: "bell", snake: "bell", look: "fun", size: "48", color: "", colorJs: "", tone: "", toneIn: "" };
+//   color, colorJs, tone, toneIn, offJsx, offVue, offJs: empty until something other than the default is chosen.
+export const first = { name: "bell", id: "bell", snake: "bell", look: "fun", size: "48", color: "", colorJs: "", tone: "", toneIn: "", offJsx: "", offVue: "", offJs: "", ask: "It should move and ring when it is pressed." };
 export const marked = (code) => code.replace(/__(\w+?)__/g, "Kx$1xK");
 const web = "Moves and sounds";
 const picture = "Picture and sound";
@@ -14,13 +14,13 @@ export const targets = [
   import __id__ from "./kerincing/icons/__name__.js";
   import { mount } from "./kerincing/mount.js";__toneIn__
 
-  mount(document.querySelector("#my-button"), __id__, { style: "__look__", size: __size____colorJs__ });
+  mount(document.querySelector("#my-button"), __id__, { style: "__look__", size: __size____colorJs____offJs__ });
 </script>` },
   { id: "react", label: "React", gets: web, add: "npx kerincing add __name__ --for react", lang: "jsx", code: `import __id__ from "./kerincing/icons/__name__.js";
 import { Kerincing } from "./kerincing/Kerincing.jsx";__tone__
 
 export function MyButton() {
-  return <Kerincing icon={__id__} look="__look__" size={__size__}__color__ />;
+  return <Kerincing icon={__id__} look="__look__" size={__size__}__color____offJsx__ />;
 }` },
   { id: "vue", label: "Vue", gets: web, add: "npx kerincing add __name__ --for vue", lang: "vue", code: `<script setup>
 import __id__ from "./kerincing/icons/__name__.js";
@@ -28,14 +28,14 @@ import Kerincing from "./kerincing/Kerincing.vue";__tone__
 </script>
 
 <template>
-  <Kerincing :icon="__id__" look="__look__" :size="__size__"__color__ />
+  <Kerincing :icon="__id__" look="__look__" :size="__size__"__color____offVue__ />
 </template>` },
   { id: "svelte", label: "Svelte", gets: web, add: "npx kerincing add __name__ --for svelte", lang: "svelte", code: `<script>
   import __id__ from "./kerincing/icons/__name__.js";
   import Kerincing from "./kerincing/Kerincing.svelte";__toneIn__
 </script>
 
-<Kerincing icon={__id__} look="__look__" size={__size__}__color__ />` },
+<Kerincing icon={__id__} look="__look__" size={__size__}__color____offJsx__ />` },
   { id: "flutter", label: "Flutter", gets: picture, files, add: "flutter pub add flutter_svg audioplayers", lang: "dart", code: `import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -87,5 +87,5 @@ fun MyButton() {
   }
 }` },
   { id: "agent", label: "Coding agent", gets: web, add: "claude mcp add kerincing -- npx -y kerincing mcp", lang: "md", code: `Add the __name__ icon from Kerincing to the header, in the __look__ style.
-It should move and ring when it is pressed.` },
+__ask__` },
 ];

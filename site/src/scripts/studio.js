@@ -15,6 +15,7 @@ import { calm, underline } from "./string.js";
 import { dots } from "./dots.js";
 import { onPlays, playsOf, tally, words } from "./plays.js";
 import { glass } from "./glass.js";
+import { dropWaiting, glassPicture, hidePicture, showPicture, warmUp } from "./glass-sheet.js";
 
 const $ = (id) => document.getElementById(id);
 const COLORS = [
@@ -24,7 +25,7 @@ const COLORS = [
 const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.searchParams.get(k)) ? url.searchParams.get(k) : or);
 const basic = (g) => (g === "Basics" ? 2 : g.startsWith("Basic ") ? 1 : 0); // the everyday sets come first
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - basic(a) || a.localeCompare(b));
-const state = { size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
+const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
 state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (state.group ? i.group === state.group : i.name === "bell")) ?? all[0];
 
 // The icon, style and group live in the address, so a link opens on the same view.
@@ -36,22 +37,58 @@ function remember() {
   history.replaceState(null, "", url);
 }
 
+// How an icon plays here: the switches next to the code, and the mute button of the whole site.
+const playing = { sound: () => state.sound && sound(), motion: () => state.motion };
+
 // ---- the grid ----
 const tiles = [], near = new Set();
 let version = 0; // goes up with every new style or color
+const live = (t) => {
+  hidePicture(t.svg);
+  t.svg.classList.remove("resting");
+  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+};
+const pictureOf = (t) => (state.style === "glass" ? glassPicture(t.icon, { ...state, svg: t.svg }) : null);
 function dress(t) {
   if (t.version === version) return;
   t.version = version;
-  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+  rest(t);
+}
+// A resting Glass icon is a picture, a moving one the real drawing: its filter is far too slow for a
+// whole grid. Every other style is always the real drawing.
+async function rest(t) {
+  const mine = t.version;
+  let p = pictureOf(t);
+  if (p?.then) p = await p;
+  if (mine !== version || mine !== t.version) return;
+  if (!p) return live(t);
+  if (moves(t).length) return;
+  showPicture(t.svg, p);
+  t.svg.classList.add("resting");
+}
+const moves = (t) => t.svg.getAnimations({ subtree: true }).filter((a) => a.effect.target !== t.svg);
+// Called as an icon is about to move.
+function wake(t) {
+  if (state.style !== "glass" || calm.matches) return;
+  if (t.svg.classList.contains("resting") || t.svg.dataset.variant !== "glass") live(t);
+  const settle = async () => {
+    const now = moves(t);
+    await Promise.allSettled(now.map((a) => a.finished));
+    if (moves(t).length) return settle();
+    if (state.style === "glass") rest(t);
+  };
+  requestAnimationFrame(settle);
 }
 const ready = getter({ tiles, load, came: (list) => list.forEach(show), lost: (yes) => { $("lost").hidden = !yes; } });
 function show(t) {
   if (t.svg || !near.has(t)) return;
-  t.svg = mount(t.button, t.icon, { style: state.style, size: state.size, color: state.color, sound }).svg;
+  const still = state.style === "glass";
+  t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
   t.svg.style.width = t.svg.style.height = "var(--size)";
   t.version = version;
+  if (still) { t.svg.classList.add("resting"); rest(t); }
   t.button.removeAttribute("title"); // the name shows in our own label
-  moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3 });
+  moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => { wake(t); return state; } });
 }
 const watch = new IntersectionObserver((entries) => {
   for (const e of entries) {
@@ -111,6 +148,7 @@ function filter() {
     any ||= shown > 0;
   }
   $("empty").hidden = any;
+  $("wanted").href = `/request/?icon=${encodeURIComponent($("q").value.trim())}`;
   $("clear").hidden = !$("q").value;
 }
 
@@ -142,7 +180,7 @@ const label = (e) => {
   if (!b || (e.type === "focusin" && !b.matches(":focus-visible"))) return tip.classList.remove("on");
   const r = b.getBoundingClientRect();
   const n = playsOf(tiles[b.dataset.i].icon.name);
-  tip.textContent = b.getAttribute("aria-label") + (n ? ` · ${n.toLocaleString("en")}` : "");
+  tip.textContent = b.getAttribute("aria-label") + (n ? ` · ${words(n).toLowerCase()}` : "");
   tip.style.left = `${r.left + r.width / 2}px`;
   tip.style.top = `${r.bottom}px`;
   tip.classList.add("on");
@@ -176,9 +214,9 @@ const button = (value, text) => {
   b.setAttribute("aria-label", text);
   return b;
 };
-const showPlay = () => { floor.ring(); line.play(seconds); };
+const showPlay = () => { if (state.motion) floor.ring(); if (state.sound) line.play(seconds); };
 $("preview").addEventListener("click", () => { showPlay(); tally(state.icon.name); });
-// How often visitors pressed the chosen icon. The number rolls up when it grows.
+// How often the chosen icon has been played, by everyone. The number rolls up when it grows.
 const plays = $("plays");
 let last = "";
 const showPlays = () => {
@@ -196,9 +234,6 @@ async function drawLine() {
   if (!state.icon.svg) return; // still on its way
   const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 2.4 });
   if (mine !== turn) return;
-  // A few icons have no sound on purpose; the code then says so.
-  const silent = [0, 1].every((c) => buffer.getChannelData(c).every((v) => Math.abs(v) < 1e-4));
-  document.querySelector("#codes .codes").classList.toggle("silent", silent);
   const s = shape(buffer);
   seconds = s.seconds;
   line.set(s);
@@ -207,7 +242,7 @@ function drawChosen() {
   const { icon, style, color } = state;
   if (!icon.svg) return;
   mounted?.destroy();
-  mounted = mount($("preview"), icon, { style, size: 148, color, sound });
+  mounted = mount($("preview"), icon, { style, size: 148, color, ...playing });
   $("preview").removeAttribute("title");
   $("preview").setAttribute("aria-label", `Play ${icon.label}`);
   $("name").textContent = icon.label;
@@ -259,9 +294,18 @@ $("show").addEventListener("pointermove", (e) => {
 });
 $("show").addEventListener("pointerleave", () => { floor.point(null); $("preview").style.transform = ""; });
 
+// Glass takes a moment to get ready: do it while the page is idle, and start on the pictures when the
+// pointer comes near the button.
+(globalThis.requestIdleCallback ?? setTimeout)(() => warmUp().catch(() => { /* glassPicture falls back by itself */ }), { timeout: 4000 });
+function foresee() {
+  if (state.style === "glass") return;
+  for (const t of near) if (t.svg && !t.button.hidden) glassPicture(t.icon, { ...state, svg: t.svg });
+}
+
 // ---- a new style or color runs through the grid from where it was chosen ----
 function spread(from) {
   version++;
+  dropWaiting();
   const o = from?.getBoundingClientRect(), queue = [];
   for (const t of near) {
     if (!t.svg || t.button.hidden) continue;
@@ -269,11 +313,12 @@ function spread(from) {
     queue.push([o ? Math.hypot(r.left + r.width / 2 - o.left - o.width / 2, r.top + r.height / 2 - o.top) : 0, t]);
   }
   queue.sort((a, b) => a[0] - b[0]);
+  for (const [, t] of queue) pictureOf(t); // asked for in the order they are shown
   if (calm.matches || !o) return queue.forEach(([, t]) => dress(t));
   const start = performance.now(), mine = version;
   const go = (now) => {
     if (mine !== version) return;
-    while (queue.length && queue[0][0] < (now - start) * 1.5) {
+    while (queue.length && queue[0][0] < (now - start) * 1.5 && !pictureOf(queue[0][1])?.then) {
       const [, t] = queue.shift();
       dress(t);
       t.svg.animate([{ transform: "scale(.6)" }, { transform: "scale(1.16)", offset: 0.55 }, { transform: "none" }], { duration: 320, easing: "ease-out" });
@@ -283,10 +328,21 @@ function spread(from) {
   requestAnimationFrame(go);
 }
 
+// ---- motion and sound, on or off, in the studio and in the code ----
+function flip(key) {
+  state[key] = !state[key];
+  $(key).setAttribute("aria-checked", String(state[key]));
+  $("show").classList.toggle("hushed", !state.sound);
+  document.querySelector("#codes .codes").classList.toggle("silent", !state.sound);
+  fillCode();
+}
+for (const key of ["motion", "sound"]) $(key).addEventListener("click", () => { flip(key); playChosen(); });
+
 // ---- the dock ----
 for (const style of STYLES) {
   const b = button(style, style);
   b.append(document.createElement("span"), Object.assign(document.createElement("small"), { textContent: style }));
+  if (style === "glass") for (const type of ["pointerenter", "focus"]) b.addEventListener(type, foresee);
   $("looks").append(b);
 }
 for (const [key, name, value, paint] of COLORS) {
@@ -326,7 +382,7 @@ async function drawTone() {
   $("tone-name").textContent = PACKS[prefs.tone].label;
   $("tone-line").setAttribute("d", linePath(shape(await renderSound(await ready(tiles.find((t) => t.icon.name === "bell")), { seconds: 1.4 }), 96), 48, 24));
 }
-onTone(() => { fillCode(); playChosen(); drawLine(); drawTone(); });
+onTone(() => { if (!state.sound) flip("sound"); fillCode(); playChosen(); drawLine(); drawTone(); });
 
 const trays = [["color-open", "color-pop"], ["tone-open", "tone-pop"]].map((p) => p.map($));
 const open = (which) => {
@@ -360,7 +416,7 @@ addEventListener("keydown", (e) => {
     knob.setAttribute("aria-valuetext", `${state.size} pixels`);
     $("size-name").textContent = `${state.size} px`;
   };
-  const done = () => { fillCode(); version++; for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
+  const done = () => { fillCode(); version++; dropWaiting(); for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
   const follow = (e) => { const r = track.getBoundingClientRect(); set(min + ((e.clientX - r.left - 9) / (r.width - 18)) * (max - min)); };
   track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); follow(e); track.addEventListener("pointermove", follow); });
   for (const type of ["pointerup", "pointercancel"]) track.addEventListener(type, () => { track.removeEventListener("pointermove", follow); done(); });
