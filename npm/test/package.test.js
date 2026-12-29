@@ -66,6 +66,16 @@ test("an unknown icon fails and writes nothing", () => {
   assert.ok(!readdirSync(dir).includes("none"));
 });
 
+test("everyday names find their icon", async () => {
+  const { find, search } = await import("../src/catalog.js");
+  for (const [typed, name] of Object.entries({ plus: "plus", minus: "minus", x: "x", check: "check", add: "plus", close: "x", delete: "trash-can", remove: "trash-can", trash: "trash-can", settings: "settings-gear", menu: "menu-burger", edit: "pencil-edit", copy: "copy-pages", mail: "envelope", lock: "padlock", loading: "loader-spinner" })) {
+    assert.equal(find(typed)?.name, name, typed);
+    assert.equal(search(typed)[0].name, name, `searching ${typed}`);
+  }
+  assert.match(run("add", "trash", "--dir", "other"), /Added trash-can/);
+  assert.ok(readdirSync(join(dir, "other/icons")).includes("trash-can.js"));
+});
+
 test("search and list", () => {
   assert.match(run("search", "coffee").split("\n")[0], /^coffee-/);
   assert.match(run("list"), /Food & drink/);
