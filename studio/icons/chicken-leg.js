@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chicken-leg", label: "Chicken leg", group: "More food", story: "Takes a bite", color: "#D98238", accent: "#8FA6C6",
+  name: "chicken-leg", label: "Chicken leg", group: "Food", story: "Takes a bite", color: "#D98238", accent: "#8FA6C6",
   body: "food", size: 0.6,
   glass: { front: ["meat"], back: ["bone"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

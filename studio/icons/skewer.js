@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "skewer", label: "Skewer", group: "More food", story: "Turns over the coals", color: "#8A5636", accent: "#FF5263",
+  name: "skewer", label: "Skewer", group: "Food", story: "Turns over the coals", color: "#8A5636", accent: "#FF5263",
   body: "food", size: 0.5,
   glass: { front: ["meat"], back: ["stick", "onion"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

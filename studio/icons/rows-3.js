@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "rows-3", label: "Rows 3", group: "Layouts", story: "Three rows shift in turn", color: "#16B8C4",
+  name: "rows-3", label: "Rows 3", group: "Layout", story: "Three rows shift in turn", color: "#16B8C4",
   body: "ui", size: 0.9,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="c1">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "spring", label: "Spring", group: "More tools", story: "Boings", color: "#8B5CF6", accent: "#7C8DB5",
+  name: "spring", label: "Spring", group: "Tools", story: "Boings", color: "#8B5CF6", accent: "#7C8DB5",
   body: "metal", size: 0.3,
   glass: { front: ["coil"], back: ["caps"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

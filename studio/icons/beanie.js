@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "beanie", label: "Beanie", group: "More clothing", story: "Pom-pom wobbles", color: "#16B8C4", accent: "#FF8A3D",
+  name: "beanie", label: "Beanie", group: "Clothing", story: "Pom-pom wobbles", color: "#16B8C4", accent: "#FF8A3D",
   body: "cloth", size: 0.2,
   glass: { front: ["hat"], back: ["pom", "cuff"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@ export default {
     </g>`,
   parts: { pom: null, hat: null, cuff: null },
   motion: [
-    { verb: "ring", part: "pom", pivot: [24, 13], style: "rattle", amp: 12, cycles: 3, tone: "none", material: "soft" },
-    { verb: "press", part: "hat", depth: 1, sfx: "rustle" },
+    { verb: "ring", part: "pom", pivot: [24, 13], style: "rattle", amp: 12, cycles: 3, tone: "none", sfx: "rustle" },
+    { verb: "press", part: "hat", depth: 1, sfx: "none" },
   ],
 };

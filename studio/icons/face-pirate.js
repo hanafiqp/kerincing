@@ -60,7 +60,7 @@ export default {
     </g>`,
   parts: { all: null, head: "all", eyes: "all", mouth: "all", patch: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 42], amp: 6, cycles: 2, tone: "none", sfx: "roar" },
+    { verb: "ring", part: "all", pivot: [24, 42], amp: 6, cycles: 2, tone: "none", sfx: "arr" },
     { verb: "slide", part: "patch", by: [0, -2], hold: 50, sfx: "click", delay: 120 },
   ],
 };

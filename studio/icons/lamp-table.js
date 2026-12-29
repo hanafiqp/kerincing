@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lamp-table", label: "Lamp table", group: "More home", story: "Clicks on", color: "#FFBE2E", accent: "#7C8DB5",
+  name: "lamp-table", label: "Lamp table", group: "Home & furniture", story: "Clicks on", color: "#FFBE2E", accent: "#7C8DB5",
   body: "cloth", size: 0.8,
   glass: { front: ["shade"], back: ["stand"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

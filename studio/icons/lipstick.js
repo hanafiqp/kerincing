@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lipstick", label: "Lipstick", group: "More home", story: "Twists up", color: "#FF5263", accent: "#FFBE2E",
+  name: "lipstick", label: "Lipstick", group: "Home & furniture", story: "Twists up", color: "#FF5263", accent: "#FFBE2E",
   body: "metal", size: 0.1,
   glass: { front: ["stick"], back: ["ring", "base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

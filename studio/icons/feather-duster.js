@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "feather-duster", label: "Feather duster", group: "More home", story: "Tickles the shelf", color: "#8B5CF6", accent: "#C98A3A",
+  name: "feather-duster", label: "Feather duster", group: "Home & furniture", story: "Tickles the shelf", color: "#8B5CF6", accent: "#C98A3A",
   body: "cloth", size: 0.3,
   glass: { front: ["fluff"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

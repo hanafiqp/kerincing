@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "obelisk", label: "Obelisk", group: "More buildings", story: "Shadow tells the hour", color: "#D9B26A",
+  name: "obelisk", label: "Obelisk", group: "Buildings", story: "Shadow tells the hour", color: "#D9B26A",
   body: "stone", size: 4,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

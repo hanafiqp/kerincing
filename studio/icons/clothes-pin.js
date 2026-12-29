@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "clothes-pin", label: "Clothes pin", group: "More home", story: "Pinches the line", color: "#C98A3A", accent: "#E9B872",
+  name: "clothes-pin", label: "Clothes pin", group: "Home & furniture", story: "Pinches the line", color: "#C98A3A", accent: "#E9B872",
   body: "wood", size: 0.1,
   glass: { front: ["left"], back: ["right", "spring"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

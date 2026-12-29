@@ -6,7 +6,7 @@ const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", 
 const arch = (x, y, w, h) => `M${n(x)} ${n(y + h)} V${n(y + w / 2)} A${n(w / 2)} ${n(w / 2)} 0 0 1 ${n(x + w)} ${n(y + w / 2)} V${n(y + h)} Z`;
 const roof = (x, y, w, h) => poly([[x + w / 2, y, 2.6], [x + w, y + h, 1.8], [x, y + h, 1.8]], 2);
 export default ({ things }) => {
-  const town = things("More buildings"), fun = things("Parks & fairs"), power = things("Energy"), camp = things("Camping"), beach = things("Beach & sea");
+  const town = things("Buildings"), fun = things("Parks & fairs"), power = things("Energy"), camp = things("Camping"), beach = things("Beach & sea");
   const build = (name, story, color, size, body, top, more, moves, o = {}) => town(name, story, color, o.body ?? "stone", size, { ...(o.first ?? {}), body: { m: body, cc: INK, ...more }, ...(top && { top }) }, moves, o.glass ? { glass: o.glass } : top ? { glass: { front: ["body", ...Object.keys(o.first ?? {})], back: ["top"] } } : {});
   build("cottage", "Smoke curls from the chimney", O, 3, box(8, 21, 32, 23, 2.6), { m: [box(31, 5, 6, 12, 1.4), roof(2.6, 4, 42.8, 19)], c: R }, { lt: [arch(19.4, 29, 9.2, 15)], dots: [[13.6, 31, 2.4], [34.4, 31, 2.4]] }, [hop("steam", [0, -2.6], { part: "top" })]);
   build("church", "The bell calls", V, 5, ["M17 19 L24 12.4 L31 19 V44 H17 Z", box(4, 29, 14, 15, 2), box(30, 29, 14, 15, 2)], { m: union(cap(24, 2.8, 24, 13, 3.8), cap(20, 6.4, 28, 6.4, 3.8)), c: Y }, { lt: [arch(20.6, 32, 6.8, 12)], dots: [[24, 23.4, 2.4]] }, [swing("tram-bell", 7, [24, 13], { part: "top" })]);

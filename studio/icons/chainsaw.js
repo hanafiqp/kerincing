@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chainsaw", label: "Chainsaw", group: "More tools", story: "Roars into life", color: "#FF8A3D", accent: "#A3B1CC",
+  name: "chainsaw", label: "Chainsaw", group: "Tools", story: "Roars into life", color: "#FF8A3D", accent: "#A3B1CC",
   body: "metal", size: 3,
   glass: { front: ["body"], back: ["bar", "grip"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

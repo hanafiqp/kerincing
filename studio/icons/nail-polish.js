@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "nail-polish", label: "Nail polish", group: "More home", story: "Brushes on a coat", color: "#FF5C93", accent: "#8B5CF6",
+  name: "nail-polish", label: "Nail polish", group: "Home & furniture", story: "Brushes on a coat", color: "#FF5C93", accent: "#8B5CF6",
   body: "glass", size: 0.1,
   glass: { front: ["bottle"], back: ["cap"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

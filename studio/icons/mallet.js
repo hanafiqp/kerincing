@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mallet", label: "Mallet", group: "More tools", story: "Taps it into place", color: "#C98A3A", accent: "#8A5636",
+  name: "mallet", label: "Mallet", group: "Tools", story: "Taps it into place", color: "#C98A3A", accent: "#8A5636",
   body: "wood", size: 1.4,
   glass: { front: ["head"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

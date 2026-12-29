@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "garbage-truck", label: "Garbage truck", group: "More vehicles", story: "Swallows the bins", color: "#2FC274", accent: "#FF8A3D",
+  name: "garbage-truck", label: "Garbage truck", group: "Vehicles", story: "Swallows the bins", color: "#2FC274", accent: "#FF8A3D",
   body: "metal", size: 7,
   glass: { front: ["body"], back: ["bin", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

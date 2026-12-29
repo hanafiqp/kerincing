@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "air-purifier", label: "Air purifier", group: "More home", story: "Breathes easy", color: "#16B8C4",
+  name: "air-purifier", label: "Air purifier", group: "Home & furniture", story: "Breathes easy", color: "#16B8C4",
   body: "plastic", size: 3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

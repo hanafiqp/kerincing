@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "robot-arm", label: "Robot arm", group: "More tools", story: "Picks and places", color: "#FF8A3D", accent: "#7C8DB5",
+  name: "robot-arm", label: "Robot arm", group: "Tools", story: "Picks and places", color: "#FF8A3D", accent: "#7C8DB5",
   body: "metal", size: 5,
   glass: { front: ["arm"], back: ["base", "claw"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

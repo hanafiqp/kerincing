@@ -5,6 +5,8 @@
 // never stack up into a long tail. A compressor on the master keeps many
 // icons at once from clipping.
 
+import { throat } from "./throat.js";
+
 // Tones: the same motions, voiced differently. A tone shapes each sound as it is made
 // (pitch, how fast it starts, how long it rings, an extra octave on top) and then the
 // whole mix (low and high shelf in dB, a cutoff, and how much of the small room is heard).
@@ -282,7 +284,26 @@ export class Voice {
   //   env        loudness points, evenly spread
   //   vib, am    [times per second, depth 0..1] wobble of pitch, of loudness
   //   rough      0..1 growl. breath: 0..1 air through the same resonances. sub: level of an octave below
-  voiced(sec, dur, { f = 200, formants = [[600, 2, 1]], env = [0, 1, 0.9, 0], vib, am, rough = 0, breath = 0, sub = 0, detune = 6, gain = 0.3, wave = "reed", pan, panTo } = {}) {
+  // With `mouth` it is a living voice instead, with its own settings: see throat.js.
+  voiced(sec, dur, spec = {}) {
+    if (spec.mouth) this._throat(sec, dur, spec);
+    else this._reed(sec, dur, spec);
+  }
+
+  _throat(sec, dur, { gain = 0.3, pan, panTo, ...spec }) {
+    const { c, pack } = this, t = this.at(sec), src = c.createBufferSource(), g = c.createGain();
+    const shift = (v, k) => (Array.isArray(v) ? v.map((x) => x * k) : v * k), pitch = pack.pitch * 2 ** (this.drift / 1200);
+    const samples = throat(c.sampleRate, dur, { ...spec, f: shift(spec.f ?? 200, pitch), mouth: spec.mouth.map((v) => shift(v, pitch ** 0.5)), square: pack.type === "square" });
+    src.buffer = c.createBuffer(1, samples.length, c.sampleRate);
+    src.buffer.copyToChannel(samples, 0);
+    g.gain.value = gain * pack.gain;
+    src.connect(g);
+    this._side(g, t, dur, pan, panTo);
+    src.start(t);
+    this._track(src, t + dur);
+  }
+
+  _reed(sec, dur, { f = 200, formants = [[600, 2, 1]], env = [0, 1, 0.9, 0], vib, am, rough = 0, breath = 0, sub = 0, detune = 6, gain = 0.3, wave = "reed", pan, panTo } = {}) {
     const c = this.c, t = this.at(sec), pack = this.pack, stop = t + dur + 0.03;
     const list = (v) => (Array.isArray(v) ? v : [v, v]);
     const glide = (param, points, k = 1) => {

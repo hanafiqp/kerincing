@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hair-comb", label: "Hair comb", group: "More home", story: "Runs through the tangles", color: "#8B5CF6",
+  name: "hair-comb", label: "Hair comb", group: "Home & furniture", story: "Runs through the tangles", color: "#8B5CF6",
   body: "plastic", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

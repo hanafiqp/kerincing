@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cheese-wheel", label: "Cheese wheel", group: "More food", story: "A wedge comes out", color: "#FFBE2E", accent: "#FF8A3D",
+  name: "cheese-wheel", label: "Cheese wheel", group: "Food", story: "A wedge comes out", color: "#FFBE2E", accent: "#FF8A3D",
   body: "food", size: 0.8,
   glass: { front: ["wheel"], back: ["wedge"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

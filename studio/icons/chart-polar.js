@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-polar", label: "Chart polar", group: "More charts", story: "Slices reach out", color: "#FF5C93", accent: "#FFBE2E",
+  name: "chart-polar", label: "Chart polar", group: "Charts", story: "Slices reach out", color: "#FF5C93", accent: "#FFBE2E",
   body: "ui", size: 0.6,
   glass: { front: ["a"], back: ["b", "c", "d"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

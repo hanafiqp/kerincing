@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pizza-slice", label: "Pizza slice", group: "More food", story: "Cheese stretches", color: "#FFBE2E", accent: "#FF8A3D",
+  name: "pizza-slice", label: "Pizza slice", group: "Food", story: "Cheese stretches", color: "#FFBE2E", accent: "#FF8A3D",
   body: "food", size: 0.6,
   glass: { front: ["slice"], back: ["crust"], top: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

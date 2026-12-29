@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "double-decker-bus", label: "Double decker bus", group: "More vehicles", story: "Sways round the corner", color: "#FF5263", accent: "#7A88B8",
+  name: "double-decker-bus", label: "Double decker bus", group: "Vehicles", story: "Sways round the corner", color: "#FF5263", accent: "#7A88B8",
   body: "metal", size: 8,
   glass: { front: ["body"], back: ["wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

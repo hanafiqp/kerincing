@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sports-car", label: "Sports car", group: "More vehicles", story: "Roars off", color: "#FF5263", accent: "#7A88B8",
+  name: "sports-car", label: "Sports car", group: "Vehicles", story: "Roars off", color: "#FF5263", accent: "#7A88B8",
   body: "metal", size: 2.4,
   glass: { front: ["body"], back: ["wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@ export default {
     </g>`,
   parts: { body: null, wheels: null },
   motion: [
-    { verb: "slide", part: "body", by: [5, 0], hold: 50, sfx: "roar" },
+    { verb: "slide", part: "body", by: [5, 0], hold: 50, sfx: "engine" },
     { verb: "slide", part: "wheels", by: [5, 0], hold: 50, sfx: "none" },
   ],
 };

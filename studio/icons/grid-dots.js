@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "grid-dots", label: "Grid dots", group: "Layouts", story: "Dots ripple", color: "#8B6CFF",
+  name: "grid-dots", label: "Grid dots", group: "Layout", story: "Dots ripple", color: "#8B6CFF",
   body: "ui", size: 0.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="a">

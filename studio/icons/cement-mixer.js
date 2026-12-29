@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cement-mixer", label: "Cement mixer", group: "More vehicles", story: "Drum keeps turning", color: "#FF8A3D", accent: "#16B8C4",
+  name: "cement-mixer", label: "Cement mixer", group: "Vehicles", story: "Drum keeps turning", color: "#FF8A3D", accent: "#16B8C4",
   body: "metal", size: 9,
   glass: { front: ["body"], back: ["drum", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

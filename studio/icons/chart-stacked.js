@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-stacked", label: "Chart stacked", group: "More charts", story: "Blocks pile up", color: "#FF8A3D", accent: "#4B5BD6",
+  name: "chart-stacked", label: "Chart stacked", group: "Charts", story: "Blocks pile up", color: "#FF8A3D", accent: "#4B5BD6",
   body: "ui", size: 0.8,
   glass: { front: ["high"], back: ["low"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

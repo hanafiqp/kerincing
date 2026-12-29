@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-dot-plot", label: "Chart dot plot", group: "More charts", story: "Dots stack in columns", color: "#8B5CF6", accent: "#4B5BD6",
+  name: "chart-dot-plot", label: "Chart dot plot", group: "Charts", story: "Dots stack in columns", color: "#8B5CF6", accent: "#4B5BD6",
   body: "ui", size: 0.5,
   glass: { front: ["dots"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hindu-temple", label: "Hindu temple", group: "More buildings", story: "Bells ring at the steps", color: "#FF8A3D", accent: "#FF5263",
+  name: "hindu-temple", label: "Hindu temple", group: "Buildings", story: "Bells ring at the steps", color: "#FF8A3D", accent: "#FF5263",
   body: "stone", size: 5,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

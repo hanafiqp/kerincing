@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "candelabra", label: "Candelabra", group: "More home", story: "Three flames dance", color: "#FFBE2E", accent: "#FF5263",
+  name: "candelabra", label: "Candelabra", group: "Home & furniture", story: "Three flames dance", color: "#FFBE2E", accent: "#FF5263",
   body: "metal", size: 1,
   glass: { front: ["stand"], back: ["flames"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

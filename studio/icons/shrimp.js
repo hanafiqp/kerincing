@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shrimp", label: "Shrimp", group: "More food", story: "Curls up", color: "#FF7A5C", accent: "#FF8A3D",
+  name: "shrimp", label: "Shrimp", group: "Food", story: "Curls up", color: "#FF7A5C", accent: "#FF8A3D",
   body: "creature", size: 0.2,
   glass: { front: ["body"], back: ["tail"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

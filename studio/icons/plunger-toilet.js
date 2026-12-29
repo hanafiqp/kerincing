@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "plunger-toilet", label: "Plunger toilet", group: "More home", story: "Un-clogs", color: "#FF5263", accent: "#C98A3A",
+  name: "plunger-toilet", label: "Plunger toilet", group: "Home & furniture", story: "Un-clogs", color: "#FF5263", accent: "#C98A3A",
   body: "rubber", size: 0.8,
   glass: { front: ["cup"], back: ["stick"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

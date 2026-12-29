@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "top-hat", label: "Top hat", group: "More clothing", story: "A tip of the hat", color: "#6C7BA8", accent: "#FF5263",
+  name: "top-hat", label: "Top hat", group: "Clothing", story: "A tip of the hat", color: "#6C7BA8", accent: "#FF5263",
   body: "cloth", size: 0.3,
   glass: { front: ["hat", "brim"], back: ["ribbon"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

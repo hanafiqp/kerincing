@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hut", label: "Hut", group: "More buildings", story: "Straw roof rustles", color: "#C98A3A", accent: "#FFBE2E",
+  name: "hut", label: "Hut", group: "Buildings", story: "Straw roof rustles", color: "#C98A3A", accent: "#FFBE2E",
   body: "wood", size: 2,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

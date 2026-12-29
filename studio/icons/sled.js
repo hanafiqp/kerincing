@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sled", label: "Sled", group: "More vehicles", story: "Slides over the snow", color: "#FF5263", accent: "#2FC274",
+  name: "sled", label: "Sled", group: "Vehicles", story: "Slides over the snow", color: "#FF5263", accent: "#2FC274",
   body: "wood", size: 0.8,
   glass: { front: ["seat"], back: ["runners", "bag"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

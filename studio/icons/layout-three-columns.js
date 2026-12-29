@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "layout-three-columns", label: "Layout three columns", group: "Layouts", story: "Middle column widens", color: "#FF6B5E", accent: "#FFB52E",
+  name: "layout-three-columns", label: "Layout three columns", group: "Layout", story: "Middle column widens", color: "#FF6B5E", accent: "#FFB52E",
   body: "ui", size: 1,
   glass: { front: ["frame"], back: [], top: ["main"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

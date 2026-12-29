@@ -17,7 +17,7 @@ const L2_F = "M11 35.4 L22 35.4 A1.4 1.4 0 0 1 22 38.2 L11 38.2 A1.4 1.4 0 0 1 1
 const TXT = "M12 22 L32 22";
 const TXT_F = "M12 20.5 L32 20.5 A1.5 1.5 0 0 1 32 23.5 L12 23.5 A1.5 1.5 0 0 1 12 20.5 Z";
 export default {
-  name: "accordion-ui", label: "Accordion", group: "Layout", story: "Section folds shut, then drops open", color: C.base,
+  name: "accordion-ui", label: "Accordion panel", group: "Layout", story: "Section folds shut, then drops open", color: C.base,
   body: "ui", size: 1.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="panel">${solid(PANEL, P, 1.4)}<path d="${TXT}" fill="none" stroke="${C.shade}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>

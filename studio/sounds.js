@@ -26,6 +26,8 @@ function beats(i, t, own, most = 4) {
   return hits.length ? hits.map((h) => ({ t: t + h.t, g: Math.max(0.35, Math.min(1, h.gain)), x: h.x })) : own.map((d, k) => ({ t: t + d, g: 1 - k * 0.15, x: undefined }));
 }
 const choose = (next, list) => list[Math.min(list.length - 1, Math.floor(next() * list.length))];
+// Bigger animals call lower: 1 at the usual size, never more than half again higher or lower.
+const bySize = (i, usual, by) => Math.max(0.67, Math.min(1.5, ((i.object.size || usual) / usual) ** -by));
 const at = (b) => (b.x == null ? {} : { pan: b.x, panTo: b.x });
 
 export const presets = {
@@ -211,9 +213,6 @@ export const presets = {
     s.voiced(t, d, { f: [f * 0.5, f * 1.7, f * 2.1, f * 2.15, f * 1.6, f * 0.6], formants: [[430, 1.4, 0.7], [1150, 2, 0.55], [2700, 2, 0.28]], env: [0.2, 0.9, 1, 1, 0.7, 0], rough: 0.1, breath: 0.1, gain: 0.22 });
     s.voiced(t, d, { f: [f * 3, f * 10, f * 12.4, f * 12.6, f * 9, f * 3.5], wave: "sine", formants: [[2200, 0.7, 1]], env: [0, 0.6, 1, 1, 0.5, 0], gain: 0.05 });
   },
-  bleat(s, t) { // goat: higher, faster and more nasal than a sheep
-    s.voiced(t, 0.55, { f: [520, 640, 610, 560, 480], formants: [[900, 4, 0.9], [1900, 5, 0.7], [3000, 5, 0.3]], env: [0, 1, 0.9, 0.7, 0], am: [13, 0.65], vib: [13, 0.03], breath: 0.08, gain: 0.24 });
-  },
   // ---- creatures & toys ----
   squeak(s, t, dur, i = plain) {
     // A hinge creaks low and rough, a toy or wet glass squeaks high and clean.
@@ -226,10 +225,6 @@ export const presets = {
     s.tone(t, f, 0.12, { to: f * 2, gain: 0.2 }); s.tone(t + 0.14, f * 1.8, 0.1, { to: f * choose(next, [1.15, 1.5, 2.3]), gain: 0.14 });
   },
   chirp(s, t) { [0, 0.12, 0.22].forEach((d, k) => { s.tone(t + d, 2500 + k * 120, 0.075, { to: 4100, gain: 0.12, attack: 0.008 }); s.tone(t + d + 0.05, 3900, 0.05, { to: 3000, gain: 0.05, attack: 0.008 }); }); },
-  meow(s, t) { s.voiced(t, 0.6, { f: [480, 720, 760, 690, 560, 430], formants: [[[380, 800, 980, 900, 620, 420], 4, 1], [[2300, 2000, 1650, 1350, 1050, 850], 5, 0.7], [3300, 5, 0.25]], env: [0, 0.8, 1, 0.9, 0.5, 0], vib: [6, 0.008], breath: 0.05, gain: 0.26 }); },
-  woof(s, t) {
-    [0, 0.24].forEach((d, k) => s.voiced(t + d, 0.17, { f: [170, 290, 230, 130], formants: [[[420, 720, 560, 380], 3, 1], [[950, 1300, 1050, 800], 3.5, 0.7], [2600, 3, 0.2]], env: [0.1, 1, 0.55, 0], rough: 0.45, breath: 0.3, gain: k ? 0.3 : 0.36 }));
-  },
   heartbeat(s, t) { [0, 0.18].forEach((d, i) => { s.tone(t + d, 120, 0.16, { to: 76, gain: i ? 0.42 : 0.55, attack: 0.008 }); s.tone(t + d, 236, 0.09, { to: 150, gain: i ? 0.1 : 0.14, attack: 0.006 }); }); },
   boing(s, t, dur, i = plain) {
     // A spring: how low, how far it bends and how it wobbles out depend on the thing that bounces.
@@ -239,20 +234,57 @@ export const presets = {
   },
   whistle(s, t) { s.voiced(t, 0.42, { f: [2500, 2850, 2880, 2820], wave: "sine", formants: [[2850, 0.8, 1]], am: [30, 0.6], vib: [30, 0.012], breath: 0.12, env: [0, 1, 1, 0.9, 0], gain: 0.16 }); },
   // ---- animal calls ----
+  // Each has its own throat (throat.js): how long it is, how the mouth moves, how rough the folds are.
+  meow(s, t) { // m-i-a-o-w: the mouth opens wide, then closes to a round "oo"
+    s.voiced(t, 0.78, { tube: 8.5, f: [520, 660, 760, 740, 670, 560, 440], mouth: [[430, 800, 1350, 1300, 1000, 700, 480], [2900, 2900, 2450, 2000, 1550, 1200, 950]], env: [0, 0.6, 1, 0.95, 0.75, 0.4, 0], breath: 0.1, tight: 0.55, vib: [5.5, 0.012], gain: 0.3 });
+  },
+  woof(s, t, dur, i = plain) { // two barks: the jaw drops, the pitch jumps up and falls
+    const k = bySize(i, 1, 0.3);
+    [[0, 0.21, 1], [0.27, 0.18, 0.93]].forEach(([d, l, h]) => s.voiced(t + d, l, { tube: 17 / k, f: [230, 430, 400, 300, 210, 150].map((f) => f * k * h), mouth: [[420, 900, 860, 640, 460, 380], [1100, 1650, 1500, 1200, 1000, 900]], env: [0.4, 1, 0.85, 0.45, 0.16, 0], breath: 0.35, rough: 0.4, split: 0.35, tight: 0.75, gain: h * 0.38 }));
+  },
+  howl(s, t) { // wolf: climbs, holds, sinks
+    s.voiced(t, 1.5, { tube: 20, f: [270, 440, 590, 610, 600, 560, 450, 330], mouth: [[380, 560, 640, 640, 630, 600, 500, 400], [900, 1000, 1100, 1100, 1080, 1000, 900, 800]], env: [0, 0.6, 0.9, 1, 0.95, 0.75, 0.4, 0], breath: 0.1, tight: 0.35, vib: [5, 0.012], gain: 0.3 });
+  },
+  roar(s, t, dur, i = plain) { // lion: "rawr", the jaw drops wide and shuts again. Folds that rattle this low sound like an engine, so they stay smooth and the air is loud
+    const k = bySize(i, 3.4, 0.15);
+    s.voiced(t, 1, { tube: 19 / k, f: [190, 270, 345, 350, 320, 260, 190].map((f) => f * k), mouth: [[380, 620, 920, 930, 780, 540, 380], [980, 1150, 1400, 1380, 1180, 920, 820]], env: [0, 0.75, 1, 0.97, 0.8, 0.42, 0], breath: 0.4, rough: 0.1, split: 0.12, tight: 0.5, gain: 0.34 });
+  },
+  growl(s, t, dur, i = plain) { // bear: a shorter, lower "hrrm" through a half-open mouth
+    const k = bySize(i, 4, 0.18);
+    s.voiced(t, 0.8, { tube: 24 / k, f: [150, 195, 215, 190, 140].map((f) => f * k), mouth: [[340, 480, 580, 480, 340], [900, 1050, 1150, 1000, 860]], env: [0, 0.85, 1, 0.75, 0], breath: 0.5, rough: 0.14, split: 0.12, tight: 0.5, gain: 0.34 });
+  },
+  arr(s, t) { // a pirate
+    s.voiced(t, 0.75, { tube: 17.5, f: [120, 150, 142, 125, 108, 95], mouth: [[650, 780, 760, 620, 520, 460], [1150, 1200, 1250, 1350, 1400, 1380]], env: [0, 1, 0.95, 0.85, 0.5, 0], breath: 0.15, rough: 0.3, split: 0.3, tight: 0.7, gain: 0.36 });
+  },
+  moo(s, t) { // cow: lips shut on the "m", then open
+    s.voiced(t, 1.2, { tube: 45, f: [104, 128, 150, 158, 154, 140, 112], mouth: [[220, 280, 480, 540, 510, 400, 260], [650, 740, 900, 960, 920, 800, 660]], env: [0, 0.55, 0.95, 1, 0.9, 0.6, 0], breath: 0.12, rough: 0.1, split: 0.15, tight: 0.65, vib: [4.5, 0.008], gain: 0.31 });
+  },
+  baa(s, t) { // sheep: a slow shake in the voice
+    s.voiced(t, 0.8, { tube: 20, f: [225, 262, 258, 246, 232, 205], mouth: [[560, 820, 860, 820, 760, 620], [1500, 1650, 1700, 1680, 1600, 1500]], env: [0, 1, 0.95, 0.85, 0.6, 0], breath: 0.14, rough: 0.12, tight: 0.75, am: [8.5, 0.55], vib: [8.5, 0.028], gain: 0.34 });
+  },
+  bleat(s, t) { // goat: higher, faster and more nasal than a sheep
+    s.voiced(t, 0.62, { tube: 14, f: [340, 420, 410, 385, 330], mouth: [[700, 1020, 1050, 980, 800], [1900, 2200, 2250, 2150, 1950]], env: [0, 1, 0.9, 0.7, 0], breath: 0.12, rough: 0.12, tight: 0.85, am: [14, 0.6], vib: [14, 0.035], gain: 0.3 });
+  },
+  oink(s, t) { // pig: two wet snorts, the second lifts
+    [[0, 0.17, 1], [0.23, 0.22, 1.25]].forEach(([d, l, h]) => s.voiced(t + d, l, { tube: 21, f: [130 * h, 190 * h, 235 * h, 170 * h], mouth: [[430, 620, 780, 520], [1200, 1600, 1950, 1400]], env: [0.2, 1, 0.8, 0], breath: 0.6, rough: 0.7, split: 0.5, tight: 0.8, gain: 0.28 }));
+  },
+  neigh(s, t) { // horse: a high whinny that shakes its way down
+    s.voiced(t, 1.05, { tube: 34, f: [560, 1020, 1080, 960, 820, 640, 460, 340], mouth: [[750, 1080, 1150, 1050, 950, 800, 640, 500], [1700, 2100, 2200, 2050, 1850, 1600, 1400, 1250]], env: [0, 0.9, 1, 0.9, 0.8, 0.6, 0.35, 0], breath: 0.22, rough: 0.18, split: 0.25, tight: 0.7, vib: [10.5, 0.065], am: [10.5, 0.45], gain: 0.3 });
+  },
+  quack(s, t) { // duck: short, tight and nasal
+    [[0, 1], [0.25, 0.92]].forEach(([d, h]) => s.voiced(t + d, 0.19, { tube: 12, f: [250, 305, 280, 245, 205].map((f) => f * h), mouth: [[900, 1250, 1180, 1020, 850], [2300, 2600, 2500, 2400, 2200]], env: [0.3, 1, 0.9, 0.6, 0], breath: 0.12, rough: 0.2, split: 0.3, tight: 1, gain: h * 0.26 }));
+  },
+  cluck(s, t) { // hen: buk, buk, buk, ba-gawk
+    [0, 0.14, 0.28, 0.5].forEach((d, k) => s.voiced(t + d, k === 3 ? 0.34 : 0.07, { tube: 9, f: k === 3 ? [430, 520, 820, 900, 700, 520] : [430, 560, 400], mouth: k === 3 ? [[800, 1000, 1500, 1550, 1250, 950], [2500, 2700, 3000, 3000, 2800, 2500]] : [950, 2500], env: k === 3 ? [0, 0.5, 1, 0.95, 0.5, 0] : [0.4, 1, 0], breath: 0.14, rough: 0.2, tight: 0.8, gain: k === 3 ? 0.32 : 0.24 }));
+  },
+  croak(s, t) { // frog: rib-bit, rib-bit, each a quick run of pops
+    [0, 0.29].forEach((d) => s.voiced(t + d, 0.22, { tube: 8, f: [150, 170, 230, 260], mouth: [[620, 700, 1150, 1300], [1700, 1900, 2500, 2700]], env: [0.2, 0.9, 1, 0], breath: 0.1, split: 0.4, tight: 1, am: [38, 0.85], gain: 0.3 }));
+  },
+  trumpet(s, t) { // elephant: air blasted through the trunk
+    s.voiced(t, 0.95, { tube: 30, f: [310, 520, 660, 690, 640, 480], mouth: [[700, 980, 1200, 1200, 1100, 850], [1600, 2000, 2300, 2300, 2150, 1800]], env: [0, 0.85, 1, 0.95, 0.75, 0], breath: 0.25, rough: 0.35, split: 0.45, tight: 1, vib: [7, 0.02], gain: 0.25 });
+  },
   hoot(s, t) { [[0, 0.2], [0.32, 0.42]].forEach(([d, l]) => s.voiced(t + d, l, { f: [350, 405, 395, 350], wave: "sine", formants: [[420, 1.2, 1], [900, 2, 0.25]], env: [0, 0.8, 1, 0.6, 0], breath: 0.1, gain: 0.3 })); }, // owl: hoo hoooo
   buzz(s, t, dur) { const d = Math.max(0.5, dur * 0.85); s.voiced(t, d, { f: [205, 235, 215, 245, 220], formants: [[420, 1.4, 0.7], [1150, 2, 0.6], [3100, 2.5, 0.25]], env: [0, 0.8, 1, 0.8, 0], vib: [7, 0.02], rough: 0.08, detune: 14, gain: 0.17 }); },
-  roar(s, t) {
-    // Lion: a rough low swell that rises and falls.
-    s.voiced(t, 1, { f: [82, 118, 124, 100, 72], formants: [[[260, 460, 520, 380, 260], 2, 1], [[750, 1050, 1100, 900, 700], 2.5, 0.6], [2400, 2, 0.18]], env: [0, 0.7, 1, 0.7, 0], rough: 0.75, breath: 0.45, sub: 0.4, gain: 0.34 });
-  },
-  trumpet(s, t) { s.voiced(t, 0.7, { f: [360, 560, 720, 700, 520], formants: [[950, 2, 0.8], [2000, 2.5, 0.7], [3300, 3, 0.35]], env: [0, 0.8, 1, 0.8, 0], rough: 0.28, breath: 0.12, detune: 14, gain: 0.24 }); }, // elephant
-  croak(s, t) { [0, 0.27].forEach((d) => s.voiced(t + d, 0.2, { f: [125, 150, 185], formants: [[[420, 520, 900], 4, 1], [[1100, 1300, 1900], 5, 0.6]], env: [0, 1, 0.9, 0], am: [36, 0.9], gain: 0.3 })); }, // frog: ribbit ribbit
-  moo(s, t) { s.voiced(t, 1.05, { f: [128, 150, 158, 150, 118], formants: [[[240, 330, 520, 480, 300], 3, 1], [[700, 780, 950, 880, 700], 4, 0.5], [2300, 4, 0.12]], env: [0, 0.8, 1, 0.8, 0], vib: [4.5, 0.006], breath: 0.08, gain: 0.32 }); },
-  baa(s, t) { s.voiced(t, 0.65, { f: [400, 455, 445, 420, 380], formants: [[720, 4, 1], [1450, 5, 0.6], [2700, 5, 0.25]], env: [0, 1, 0.95, 0.7, 0], am: [9, 0.6], vib: [9, 0.022], breath: 0.1, gain: 0.26 }); }, // sheep: a bleating vibrato
-  oink(s, t) { [0, 0.22].forEach((d) => s.voiced(t + d, 0.16, { f: [230, 330, 260], formants: [[[500, 900, 600], 3, 0.9], [[1500, 2100, 1600], 4, 0.7]], env: [0, 1, 0.7, 0], rough: 0.7, breath: 0.4, gain: 0.26 })); },
-  cluck(s, t) { [0, 0.13, 0.26, 0.52].forEach((d, k) => s.voiced(t + d, k === 3 ? 0.26 : 0.075, { f: k === 3 ? [480, 760, 900, 640] : [520, 640, 460], formants: [[1050, 4, 1], [2300, 5, 0.6], [3400, 5, 0.2]], env: [0, 1, 0.7, 0], rough: 0.15, breath: 0.1, gain: 0.24 })); },
-  neigh(s, t) { s.voiced(t, 0.85, { f: [620, 1050, 980, 820, 640, 460], formants: [[1050, 3, 0.9], [2100, 4, 0.7], [3300, 4, 0.3]], env: [0, 0.9, 1, 0.8, 0.5, 0], vib: [11, 0.07], am: [11, 0.35], rough: 0.2, breath: 0.15, gain: 0.23 }); }, // horse: a falling whinny
-  quack(s, t) { [0, 0.24].forEach((d) => s.voiced(t + d, 0.18, { f: [250, 310, 270, 215], formants: [[[900, 1250, 1000, 800], 5, 1], [2300, 5, 0.7], [3200, 5, 0.3]], env: [0, 1, 0.8, 0], rough: 0.25, breath: 0.1, gain: 0.26 })); },
   // ---- mechanical ----
   click(s, t, dur, i = plain) { // a latch or button
     for (const b of beats(i, t, [0], 2)) { s.noise(b.t, 0.018, { f: 3800, q: 2, gain: 0.26 * b.g, attack: 0.001, ...at(b) }); s.tone(b.t, 1500, 0.02, { gain: 0.08 * b.g, attack: 0.001, ...at(b) }); }

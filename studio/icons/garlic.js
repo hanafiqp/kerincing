@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "garlic", label: "Garlic", group: "Fruit & greens", story: "Cloves come apart", color: "#A99BC4", accent: "#FF5C93",
+  name: "garlic", label: "Garlic", group: "Fruits & vegetables", story: "Cloves come apart", color: "#A99BC4", accent: "#FF5C93",
   body: "food", size: 0.1,
   glass: { front: ["left", "right"], back: ["mid"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-sankey", label: "Chart sankey", group: "More charts", story: "Streams split and flow on", color: "#16B8C4", accent: "#FF5C93",
+  name: "chart-sankey", label: "Chart sankey", group: "Charts", story: "Streams split and flow on", color: "#16B8C4", accent: "#FF5C93",
   body: "ui", size: 0.9,
   glass: { front: ["high"], back: ["low", "ends"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

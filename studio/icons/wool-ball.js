@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "wool-ball", label: "Wool ball", group: "More clothing", story: "Rolls away unravelling", color: "#FF5C93",
+  name: "wool-ball", label: "Wool ball", group: "Clothing", story: "Rolls away unravelling", color: "#FF5C93",
   body: "cloth", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="ball">

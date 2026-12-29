@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "makeup-brush", label: "Makeup brush", group: "More home", story: "Dusts softly", color: "#FF5C93", accent: "#FFBE2E",
+  name: "makeup-brush", label: "Makeup brush", group: "Home & furniture", story: "Dusts softly", color: "#FF5C93", accent: "#FFBE2E",
   body: "cloth", size: 0.1,
   glass: { front: ["hair"], back: ["ring", "handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

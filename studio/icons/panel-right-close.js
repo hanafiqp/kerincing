@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "panel-right-close", label: "Panel right close", group: "Layouts", story: "Panel tucks away", color: "#8B6CFF", accent: "#FFB52E",
+  name: "panel-right-close", label: "Panel right close", group: "Layout", story: "Panel tucks away", color: "#8B6CFF", accent: "#FFB52E",
   body: "ui", size: 0.8,
   glass: { front: ["frame"], back: ["tip"], top: ["bar"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

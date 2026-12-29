@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "rocking-cradle", label: "Rocking cradle", group: "More home", story: "Rocks to sleep", color: "#FF5C93", accent: "#8B5CF6",
+  name: "rocking-cradle", label: "Rocking cradle", group: "Home & furniture", story: "Rocks to sleep", color: "#FF5C93", accent: "#8B5CF6",
   body: "wood", size: 2,
   glass: { front: ["bed"], back: ["cloth", "rocker"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

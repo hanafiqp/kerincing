@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "gears-pair", label: "Gears pair", group: "More tools", story: "Teeth mesh", color: "#FF8A3D", accent: "#4A90FF",
+  name: "gears-pair", label: "Gears pair", group: "Tools", story: "Teeth mesh", color: "#FF8A3D", accent: "#4A90FF",
   body: "metal", size: 1,
   glass: { front: ["big"], back: ["small"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

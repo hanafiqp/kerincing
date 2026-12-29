@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lava-lamp", label: "Lava lamp", group: "More home", story: "Blobs rise and fall", color: "#FF5C93", accent: "#8B5CF6",
+  name: "lava-lamp", label: "Lava lamp", group: "Home & furniture", story: "Blobs rise and fall", color: "#FF5C93", accent: "#8B5CF6",
   body: "glass", size: 1,
   glass: { front: ["glass"], back: ["ends"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

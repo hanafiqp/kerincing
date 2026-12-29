@@ -4,7 +4,7 @@ import { swing, shake, hop, push, pop, spin, lift, hoop } from "./thing.mjs";
 
 const M = [24, 24], R = "#FF5263", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", P = "#FF5C93", V = "#8B5CF6", T = "#16B8C4", O = "#FF8A3D", BREAD = "#E8A04A", CHOC = "#8A5636", CREAM = "#FFE2A8";
 export default ({ things }) => {
-  const eat = things("More food"), sip = things("More drinks"), veg = things("Fruit & greens");
+  const eat = things("Food"), sip = things("Drinks"), veg = things("Fruits & vegetables");
   eat("pizza-slice", "Cheese stretches", Y, "food", 0.6, { slice: { m: "M8.4 13 H39.6 L26 43 A2.4 2.4 0 0 1 22 43 Z" }, crust: { m: "M8 5 C18 2.6 30 2.6 40 5 A5 5 0 0 1 39.4 14.8 C30 13 18 13 8.6 14.8 A5 5 0 0 1 8 5 Z", c: O }, top: { m: [disc(18.4, 21, 3.6), disc(28.4, 23.4, 3.6), disc(23.4, 32, 3)], c: R } }, [hop("sizzle", [0, 3], { part: "slice" }), hop("none", [0, 3], { part: "top" })], { glass: { front: ["slice"], back: ["crust"], top: ["top"] } });
   eat("cookie", "Loses a crumb", "#D99A52", "food", 0.3, { cookie: { m: "M24 4 A20 20 0 1 0 44 25 A6.6 6.6 0 0 1 35.6 19 A6.6 6.6 0 0 1 28 11 A6.6 6.6 0 0 1 24 4 Z", dots: [[17, 17, 2.6], [15, 28.4, 2.4], [25, 25, 2.6], [32.4, 32, 2.6], [23, 36, 2.2]], cc: CHOC }, crumb: { m: [disc(37, 9, 3.4)], c: "#B87432" } }, [push("crunch", 2, { part: "cookie" }), hop("none", [2.4, 3], { part: "crumb", delay: 60 })]);
   eat("cake-slice", "Slides onto a plate", P, "food", 0.6, { plate: { m: cap(5.6, 43, 42.4, 43, 4.4), c: B }, cake: { m: "M5 22 L34 10 C40 11 43.4 15.6 43.4 22 V37 A2.4 2.4 0 0 1 41 39.4 H7.4 A2.4 2.4 0 0 1 5 37 Z", lt: ["M5 27.4 H43.4 V31.4 H5 Z"] }, cherry: { m: disc(30, 8.6, 4.8), c: R } }, [hop("squish", [0, -3], { part: "cake" }), hop("none", [0, -5], { part: "cherry", delay: 40 })], { accent: R });

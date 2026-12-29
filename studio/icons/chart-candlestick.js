@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-candlestick", label: "Chart candlestick", group: "More charts", story: "Candles jump with the market", color: "#2FC274", accent: "#4B5BD6",
+  name: "chart-candlestick", label: "Chart candlestick", group: "Charts", story: "Candles jump with the market", color: "#2FC274", accent: "#4B5BD6",
   body: "ui", size: 0.7,
   glass: { front: ["up"], back: ["axis", "down"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

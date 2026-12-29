@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pipe", label: "Pipe", group: "More tools", story: "Water rushes through", color: "#16B8C4", accent: "#FF8A3D",
+  name: "pipe", label: "Pipe", group: "Tools", story: "Water rushes through", color: "#16B8C4", accent: "#FF8A3D",
   body: "metal", size: 2,
   glass: { front: ["pipe"], back: ["flange"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

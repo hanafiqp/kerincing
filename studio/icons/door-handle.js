@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "door-handle", label: "Door handle", group: "More home", story: "Clicks down", color: "#FFBE2E", accent: "#7C8DB5",
+  name: "door-handle", label: "Door handle", group: "Home & furniture", story: "Clicks down", color: "#FFBE2E", accent: "#7C8DB5",
   body: "metal", size: 0.6,
   glass: { front: ["lever"], back: ["plate"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

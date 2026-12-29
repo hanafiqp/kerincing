@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "soldering-iron", label: "Soldering iron", group: "More tools", story: "A wisp of smoke", color: "#4A90FF", accent: "#A3B1CC",
+  name: "soldering-iron", label: "Soldering iron", group: "Tools", story: "A wisp of smoke", color: "#4A90FF", accent: "#A3B1CC",
   body: "plastic", size: 0.3,
   glass: { front: ["grip"], back: ["tip", "smoke"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

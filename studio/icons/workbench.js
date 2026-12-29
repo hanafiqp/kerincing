@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "workbench", label: "Workbench", group: "More tools", story: "Holds steady", color: "#C98A3A", accent: "#7C8DB5",
+  name: "workbench", label: "Workbench", group: "Tools", story: "Holds steady", color: "#C98A3A", accent: "#7C8DB5",
   body: "wood", size: 5,
   glass: { front: ["bench"], back: ["vise"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

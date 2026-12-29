@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-histogram", label: "Chart histogram", group: "More charts", story: "A hill of bars rises", color: "#16B8C4",
+  name: "chart-histogram", label: "Chart histogram", group: "Charts", story: "A hill of bars rises", color: "#16B8C4",
   body: "ui", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="data">

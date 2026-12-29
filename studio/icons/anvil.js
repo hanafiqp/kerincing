@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "anvil", label: "Anvil", group: "More tools", story: "Rings under the hammer", color: "#6C7BA8",
+  name: "anvil", label: "Anvil", group: "Tools", story: "Rings under the hammer", color: "#6C7BA8",
   body: "metal", size: 8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

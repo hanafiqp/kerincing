@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-combo", label: "Chart combo", group: "More charts", story: "Line hops over the bars", color: "#4A90FF", accent: "#FF5C93",
+  name: "chart-combo", label: "Chart combo", group: "Charts", story: "Line hops over the bars", color: "#4A90FF", accent: "#FF5C93",
   body: "ui", size: 0.8,
   glass: { front: ["bars"], back: ["line"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

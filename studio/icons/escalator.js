@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "escalator", label: "Escalator", group: "More buildings", story: "Carries you up", color: "#4A90FF", accent: "#FF8A3D",
+  name: "escalator", label: "Escalator", group: "Buildings", story: "Carries you up", color: "#4A90FF", accent: "#FF8A3D",
   body: "metal", size: 4,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

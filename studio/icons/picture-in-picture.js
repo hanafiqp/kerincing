@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "picture-in-picture", label: "Picture in picture", group: "Layouts", story: "Small window pops out", color: "#4B5BD6", accent: "#FFB52E",
+  name: "picture-in-picture", label: "Picture in picture", group: "Layout", story: "Small window pops out", color: "#4B5BD6", accent: "#FFB52E",
   body: "ui", size: 0.9,
   glass: { front: ["big"], back: ["small"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

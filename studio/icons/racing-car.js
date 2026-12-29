@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "racing-car", label: "Racing car", group: "More vehicles", story: "Screams down the straight", color: "#FF5263", accent: "#7A88B8",
+  name: "racing-car", label: "Racing car", group: "Vehicles", story: "Screams down the straight", color: "#FF5263", accent: "#7A88B8",
   body: "metal", size: 1.6,
   glass: { front: ["body"], back: ["wing", "driver", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
