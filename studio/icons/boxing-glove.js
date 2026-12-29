@@ -10,18 +10,18 @@ export default {
   name: "boxing-glove", label: "Boxing glove", group: "Sports", story: "Glove jabs forward and thumps", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="glove"><g ${TURN}>
-    ${solid(CUFF, { base: C.cuff, shade: C.cuffShade }, 1.2)}
-    <rect class="dt" x="14.5" y="35.5" width="21" height="2" fill="${C.cuffShade}"/>
+    ${solid(CUFF, C, 1.2)}
+    <rect x="14.5" y="34.5" width="21" height="4" fill="${C.cuff}"/>
     <g data-part="fist">${solid(MITT, C, 1.4)}${solid(THUMB, C, 0.8)}
       <path class="hl" d="M20 9.5 C23 8.3 27 8.2 30 9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g></g></g>
 </svg>`,
   glyph: `
   <g data-part="glove"><g ${TURN}>
-    <path d="${CUFF}"/><rect class="ko dt" x="14.5" y="35.5" width="21" height="2"/>
+    <path d="${CUFF}"/><rect class="ko" x="14.5" y="34.5" width="21" height="4"/>
     <g data-part="fist"><path class="gap" d="${MITT}"/><path d="${MITT}"/><path class="gap" d="${THUMB}"/><path d="${THUMB}"/></g></g></g>`,
   line: `
   <g data-part="glove"><g ${TURN}>
-    <path class="s lt" d="${CUFF}"/>
+    <path class="s" d="${CUFF}"/><path class="s lt" d="M14.5 34.5 H35.5 V38.5 H14.5 Z"/>
     <g data-part="fist"><path class="s" d="${MITT}"/><path class="s" d="${THUMB}"/></g></g></g>`,
   parts: { glove: null, fist: "glove" },
   motion: [

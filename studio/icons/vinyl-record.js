@@ -25,7 +25,7 @@ export default {
   glyph: `
   <path d="${SLEEVE}"/>
   <g data-part="disc"><path class="gap" d="${DISC}"/><path d="${DISC}"/>
-    <path class="ko" d="M14.2 22 A13.6 13.6 0 0 1 22 14.2" fill="none"/>
+    <path class="ko" d="M13.9 21.8 A14 14 0 0 1 21.8 13.9 L22.4 16.6 A11.2 11.2 0 0 0 16.6 22.4 Z"/>
     <path class="ko" d="${HALF}"/></g>`,
   line: `
   <path class="s ac" d="${SLEEVE}"/>

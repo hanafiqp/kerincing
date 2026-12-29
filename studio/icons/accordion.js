@@ -23,12 +23,12 @@ export default {
 </svg>`,
   glyph: `
   <g data-part="bellows"><path d="${BELLOWS}"/><rect class="ko" x="19.2" y="15" width="2" height="18" rx="1"/><rect class="ko" x="26.8" y="15" width="2" height="18" rx="1"/></g>
-  <g data-part="left"><path class="gap" d="${LEFT}"/><path d="${LEFT}"/><rect class="ko" ${KEYS}/></g>
+  <g data-part="left"><path class="gap" d="${LEFT}"/><path d="${LEFT}"/><rect class="ko" ${KEYS}/><path d="M7 18 H10 V20 H7 Z M7 23 H10 V25 H7 Z M7 28 H10 V30 H7 Z"/></g>
   <g data-part="right"><path class="gap" d="${RIGHT}"/><path d="${RIGHT}"/>
     <circle class="ko" cx="38.5" cy="18" r="1.8"/><circle class="ko" cx="38.5" cy="24" r="1.8"/><circle class="ko" cx="38.5" cy="30" r="1.8"/></g>`,
   line: `
   <g data-part="bellows"><path class="s ac" d="${BELLOWS}"/><path d="${FOLDS}"/></g>
-  <g data-part="left"><path class="s" d="${LEFT}"/><rect class="s lt" ${KEYS}/></g>
+  <g data-part="left"><path class="s" d="${LEFT}"/><rect class="s lt" ${KEYS}/><path d="M7.5 19 H9.6 M7.5 24 H9.6 M7.5 29 H9.6"/></g>
   <g data-part="right"><path class="s" d="${RIGHT}"/><circle class="dot" cx="38.5" cy="18" r="1"/><circle class="dot" cx="38.5" cy="24" r="1"/><circle class="dot" cx="38.5" cy="30" r="1"/></g>`,
   parts: { bellows: null, left: null, right: null },
   // The boards use the same open timeline as the bellows (rotate 0 + lift), so they stay on the bellows ends.
