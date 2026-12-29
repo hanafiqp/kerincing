@@ -2,6 +2,7 @@
 import { PACKS, setPack, audioReady, unlockAudio } from "../../../studio/audio.js";
 import { trigger, stopAllSounds, sounding } from "../../../studio/player.js";
 import { glass } from "./glass.js";
+import cup from "../../../studio/icons/coffee-cup.js";
 import mark from "../../../studio/icons/kerincing.js";
 
 // Kept in the browser, so the choice made on one page holds on the other.
@@ -96,6 +97,7 @@ function setTone(tone) {
 }
 const logo = document.querySelector("#mark svg");
 moveOnHover(document.querySelector(".top .name"), logo, mark);
+for (const el of document.querySelectorAll(".cup")) moveOnHover(el.closest(".treat") ?? el, el.querySelector("svg"), cup); // the coffee links
 mute.setAttribute("aria-pressed", String(prefs.muted));
 setPack(prefs.tone);
 for (const show of pickers) show(prefs.tone);
