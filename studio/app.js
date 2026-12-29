@@ -19,7 +19,7 @@ const LOOKS = [
   ["#1f9d55", "Green"], ["#2f6feb", "Blue"], ["#8e4ec6", "Purple"], ["#d6409f", "Pink"],
 ];
 const SIZES = [16, 20, 24, 32, 40, 48, 64];
-const state = { style: "fun", look: "own", size: 32, pack: "crisp", magnify: false, reduce: reducedMotion.matches, group: "All", q: "" };
+const state = { style: "fun", look: "own", size: 48, pack: "crisp", magnify: false, reduce: reducedMotion.matches, group: "All", q: "" };
 try { Object.assign(state, JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}")); } catch {}
 const save = () => history.replaceState(null, "", `#${encodeURIComponent(JSON.stringify({ style: state.style, look: state.look, size: state.size, pack: state.pack, magnify: state.magnify }))}`);
 
