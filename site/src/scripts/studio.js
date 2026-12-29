@@ -13,6 +13,7 @@ import { calm, underline } from "./string.js";
 import { dots } from "./dots.js";
 import { onPlays, playsOf, tally, words } from "./plays.js";
 import { glass } from "./glass.js";
+import { dropWaiting, glassPicture, hidePicture, showPicture, warmUp } from "./glass-sheet.js";
 
 const $ = (id) => document.getElementById(id);
 const COLORS = [
@@ -40,10 +41,41 @@ const playing = { sound: () => state.sound && sound(), motion: () => state.motio
 // ---- the grid ----
 const tiles = [], near = new Set();
 let version = 0; // goes up with every new style or color
+const live = (t) => {
+  hidePicture(t.svg);
+  t.svg.classList.remove("resting");
+  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+};
+const pictureOf = (t) => (state.style === "glass" ? glassPicture(t.icon, { ...state, svg: t.svg }) : null);
 function dress(t) {
   if (t.version === version) return;
   t.version = version;
-  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+  rest(t);
+}
+// A resting Glass icon is a picture, a moving one the real drawing: its filter is far too slow for a
+// whole grid. Every other style is always the real drawing.
+async function rest(t) {
+  const mine = t.version;
+  let p = pictureOf(t);
+  if (p?.then) p = await p;
+  if (mine !== version || mine !== t.version) return;
+  if (!p) return live(t);
+  if (moves(t).length) return;
+  showPicture(t.svg, p);
+  t.svg.classList.add("resting");
+}
+const moves = (t) => t.svg.getAnimations({ subtree: true }).filter((a) => a.effect.target !== t.svg);
+// Called as an icon is about to move.
+function wake(t) {
+  if (state.style !== "glass" || calm.matches) return;
+  if (t.svg.classList.contains("resting") || t.svg.dataset.variant !== "glass") live(t);
+  const settle = async () => {
+    const now = moves(t);
+    await Promise.allSettled(now.map((a) => a.finished));
+    if (moves(t).length) return settle();
+    if (state.style === "glass") rest(t);
+  };
+  requestAnimationFrame(settle);
 }
 const watch = new IntersectionObserver((entries) => {
   for (const e of entries) {
@@ -51,11 +83,13 @@ const watch = new IntersectionObserver((entries) => {
     if (!e.isIntersecting) { near.delete(t); continue; }
     near.add(t);
     if (t.svg) { dress(t); continue; }
-    t.svg = mount(t.button, t.icon, { style: state.style, size: state.size, color: state.color, ...playing }).svg;
+    const still = state.style === "glass";
+    t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
     t.svg.style.width = t.svg.style.height = "var(--size)";
     t.version = version;
+    if (still) { t.svg.classList.add("resting"); rest(t); }
     t.button.removeAttribute("title"); // the name shows in our own label
-    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => state });
+    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => { wake(t); return state; } });
   }
 }, { rootMargin: "400px" });
 
@@ -233,9 +267,18 @@ $("show").addEventListener("pointermove", (e) => {
 });
 $("show").addEventListener("pointerleave", () => { floor.point(null); $("preview").style.transform = ""; });
 
+// Glass takes a moment to get ready: do it while the page is idle, and start on the pictures when the
+// pointer comes near the button.
+(globalThis.requestIdleCallback ?? setTimeout)(() => warmUp().catch(() => { /* glassPicture falls back by itself */ }), { timeout: 4000 });
+function foresee() {
+  if (state.style === "glass") return;
+  for (const t of near) if (t.svg && !t.button.hidden) glassPicture(t.icon, { ...state, svg: t.svg });
+}
+
 // ---- a new style or color runs through the grid from where it was chosen ----
 function spread(from) {
   version++;
+  dropWaiting();
   const o = from?.getBoundingClientRect(), queue = [];
   for (const t of near) {
     if (!t.svg || t.button.hidden) continue;
@@ -243,11 +286,12 @@ function spread(from) {
     queue.push([o ? Math.hypot(r.left + r.width / 2 - o.left - o.width / 2, r.top + r.height / 2 - o.top) : 0, t]);
   }
   queue.sort((a, b) => a[0] - b[0]);
+  for (const [, t] of queue) pictureOf(t); // asked for in the order they are shown
   if (calm.matches || !o) return queue.forEach(([, t]) => dress(t));
   const start = performance.now(), mine = version;
   const go = (now) => {
     if (mine !== version) return;
-    while (queue.length && queue[0][0] < (now - start) * 1.5) {
+    while (queue.length && queue[0][0] < (now - start) * 1.5 && !pictureOf(queue[0][1])?.then) {
       const [, t] = queue.shift();
       dress(t);
       t.svg.animate([{ transform: "scale(.6)" }, { transform: "scale(1.16)", offset: 0.55 }, { transform: "none" }], { duration: 320, easing: "ease-out" });
@@ -271,6 +315,7 @@ for (const key of ["motion", "sound"]) $(key).addEventListener("click", () => { 
 for (const style of STYLES) {
   const b = button(style, style);
   b.append(document.createElement("span"), Object.assign(document.createElement("small"), { textContent: style }));
+  if (style === "glass") for (const type of ["pointerenter", "focus"]) b.addEventListener(type, foresee);
   $("looks").append(b);
 }
 for (const [key, name, value, paint] of COLORS) {
@@ -343,7 +388,7 @@ addEventListener("keydown", (e) => {
     knob.setAttribute("aria-valuetext", `${state.size} pixels`);
     $("size-name").textContent = `${state.size} px`;
   };
-  const done = () => { fillCode(); version++; for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
+  const done = () => { fillCode(); version++; dropWaiting(); for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
   const follow = (e) => { const r = track.getBoundingClientRect(); set(min + ((e.clientX - r.left - 9) / (r.width - 18)) * (max - min)); };
   track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); follow(e); track.addEventListener("pointermove", follow); });
   for (const type of ["pointerup", "pointercancel"]) track.addEventListener(type, () => { track.removeEventListener("pointermove", follow); done(); });

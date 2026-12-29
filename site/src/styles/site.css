@@ -191,7 +191,7 @@ main.block h1 { font-size: clamp(38px, 5.4vw, 68px); } main.block h2 { margin-to
 .set h2 { font-size: 17px; letter-spacing: -.01em; padding: 24px 0 8px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--size) + 42px), 1fr)); gap: 4px; margin: 0 -8px; padding-bottom: 4px; }
 .grid button { background: var(--b); border-radius: 16px; height: calc(var(--size) + 42px); display: grid; place-items: center; --b: var(--page); --k-ko: var(--b); --k-paper: var(--b); outline-offset: -2px; }
-.grid svg { transition: scale .12s ease-out; }
+.grid button > svg { transition: scale .12s ease-out; } .grid .resting > .k-v { display: none; }
 .grid button:hover { --b: var(--panel); } .grid button[aria-pressed="true"] { --b: var(--panel); box-shadow: inset 0 0 0 2px var(--strap); }
 .empty { padding: 32px 0 80px; color: var(--muted); }
 .tip { position: fixed; z-index: 7; translate: -50% -4px; background: var(--ink); color: #fff; font-size: 14px; border-radius: 7px; padding: 3px 9px; pointer-events: none; opacity: 0; white-space: nowrap; } .tip.on { opacity: 1; transition: opacity .12s .2s; }
