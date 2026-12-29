@@ -23,5 +23,5 @@ export default {
   <g data-part="note"><path class="s" d="${NOTE}"/><circle class="s lt" cx="22.5" cy="21.5" r="4.5"/>
     <path class="dt" d="M10 17 H12 M33 26 H35"/></g>`,
   parts: { note: null },
-  motion: [{ verb: "ring", part: "note", pivot: [5, 21.5], style: "swing", amp: 9, cycles: 3, tone: "none" }],
+  motion: [{ verb: "ring", part: "note", pivot: [5, 21.5], style: "swing", amp: 9, cycles: 3, tone: "none", sfx: "rustle" }],
 };

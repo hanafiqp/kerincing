@@ -8,6 +8,7 @@ const TIER_T = "M24 4.5 L34.4 16.7 A1.7 1.7 0 0 1 33.1 19.5 H14.9 A1.7 1.7 0 0 1
 const TRUNK = "M21 37 H27 V42.5 A1.5 1.5 0 0 1 25.5 44 H22.5 A1.5 1.5 0 0 1 21 42.5 Z";
 export default {
   name: "pine-tree", label: "Pine tree", group: "Garden", story: "Tiers bounce up one by one", color: C.base, accent: C.trunk,
+  face: { part: "tierB", x: 24, y: 32, s: 0.8 },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path d="${TRUNK}" fill="${C.trunk}"/>
   <g data-part="tierB">${solid(TIER_B, C, 1.4)}</g>

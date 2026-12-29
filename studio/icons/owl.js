@@ -8,6 +8,7 @@ const BEAK = "M21.6 25.5 H26.4 L24 29.8 Z";
 const BELLY = "M17.5 35.5 C17.5 32.5 20 31 24 32.5 C28 31 30.5 32.5 30.5 35.5 C30.5 39 27.5 41 24 41 C20.5 41 17.5 39 17.5 35.5 Z";
 export default {
   name: "owl", label: "Owl", group: "Animals", story: "Owl puffs up twice: hoo hoo", color: C.base, accent: C.beak,
+  body: "creature", size: 0.7,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="dt" d="M18 41 H21.5 V43.5 H18 Z M26.5 41 H30 V43.5 H26.5 Z" fill="${C.beak}"/>
   <g data-part="owl">${solid(BODY, C, 1.4)}

@@ -2,8 +2,8 @@ import { gloss } from "./kit.js";
 const C = { base: "#2DBE7E", shade: "#1C9660", light: "#D3F5E4", piece: "#FFB020", pieceShade: "#D98C00" };
 // Two jigsaw pieces locked together: the left piece's side knob sits in the right piece's socket.
 // Both knob and socket use the same arc, so their edges meet exactly.
-const LEFT = "M7 12 H12 V10.8 A3.6 3.6 0 1 1 16 10.8 V12 H23 V21 H24.2 A3.6 3.6 0 1 1 24.2 25 H23 V34 H7 A2 2 0 0 1 5 32 V14 A2 2 0 0 1 7 12 Z";
-const RIGHT = "M23 12 H39 A2 2 0 0 1 41 14 V32 A2 2 0 0 1 39 34 H34 V35.2 A3.6 3.6 0 1 1 30 35.2 V34 H23 V25 H24.2 A3.6 3.6 0 1 0 24.2 21 H23 Z";
+const LEFT = "M7 12 H11 V11.4 A4.2 4.2 0 1 1 17 11.4 V12 H23 V20 H23.6 A4.2 4.2 0 1 1 23.6 26 H23 V34 H7 A2 2 0 0 1 5 32 V14 A2 2 0 0 1 7 12 Z";
+const RIGHT = "M23 12 H39 A2 2 0 0 1 41 14 V32 A2 2 0 0 1 39 34 H35 V34.6 A4.2 4.2 0 1 1 29 34.6 V34 H23 V26 H23.6 A4.2 4.2 0 1 0 23.6 20 H23 Z";
 const sh = (d, fill) => `<path class="sh" d="${d}" fill="${fill}" transform="translate(0 1.6)"/>`;
 export default {
   name: "puzzle-piece", label: "Puzzle piece", group: "Games & toys", story: "Piece pops out, snaps back in", color: C.base, accent: C.piece,

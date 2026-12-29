@@ -5,6 +5,7 @@ const DECK = "M4 31 H44 V34 A3 3 0 0 1 41 37 H7 A3 3 0 0 1 4 34 Z";
 const DECK_R = "M6 31 H42 A2 2 0 0 1 44 33 V34 A3 3 0 0 1 41 37 H7 A3 3 0 0 1 4 34 V33 A2 2 0 0 1 6 31 Z"; // rounder copy for glyph/line
 export default {
   name: "laptop", label: "Laptop", group: "Office & tech", story: "Lid closes over the keys, opens, lights up", color: C.base,
+  body: "plastic", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="screen">${solid(SCREEN, C, 1.2)}
     <rect x="10.5" y="12.5" width="27" height="16" rx="1.5" fill="${C.light}"/>

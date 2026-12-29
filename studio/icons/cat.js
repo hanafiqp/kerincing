@@ -7,6 +7,7 @@ const TAIL = "M30 40.5 C37 41 41 37 40.5 30 C40.3 27.5 40 26 39 24.5 C38.3 23.3 
 const BELLY = "M19 36 A5 6 0 1 1 29 36 A5 6 0 1 1 19 36 Z";
 export default {
   name: "cat", label: "Cat", group: "Animals", story: "Tail swishes, head tilts, meow", color: C.base,
+  body: "creature", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="tail">${solid(TAIL, C, 1.2)}</g>
   ${solid(BODY, C, 1.4)}

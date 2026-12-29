@@ -6,6 +6,7 @@ const BODY = "M11 6 H37 A2 2 0 0 1 39 8 V11 H42 V14 A9 9 0 0 1 33 23 H15 A9 9 0 
 const WAVES = "M15 28.5 Q24 34 33 28.5 M10 33 Q24 41.5 38 33";
 export default {
   name: "smoke-detector", label: "Smoke detector", group: "Hotel room", story: "Red light blinks, alarm beeps", color: C.base,
+  body: "plastic", size: 0.7,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BODY, C, 1.6)}
   <rect class="dt" x="9" y="11" width="30" height="1.6" fill="${C.shade}"/>

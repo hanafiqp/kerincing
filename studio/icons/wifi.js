@@ -1,0 +1,27 @@
+const C = { base: "#1E9BF0", shade: "#1272B8", light: "#DDF0FF" };
+const f = (n) => +n.toFixed(2);
+// Signal bands around one point: fat arcs with round ends.
+const CX = 24, CY = 37.5, HALF = 43;
+const at = (r, a) => `${f(CX + r * Math.sin((a * Math.PI) / 180))} ${f(CY - r * Math.cos((a * Math.PI) / 180))}`;
+const band = (r, h) => `M${at(r + h, -HALF)} A${r + h} ${r + h} 0 0 1 ${at(r + h, HALF)} A${h} ${h} 0 0 1 ${at(r - h, HALF)} A${r - h} ${r - h} 0 0 0 ${at(r - h, -HALF)} A${h} ${h} 0 0 1 ${at(r + h, -HALF)} Z`;
+const MID = band(14.6, 3.7), FAR = band(26.8, 3.7), DOT = `cx="24" cy="37.5" r="4.7"`;
+const depth = (d) => `<path class="sh" d="${d}" fill="${C.shade}" transform="translate(0 1.4)"/><path d="${d}" fill="${C.base}"/>`;
+export default {
+  name: "wifi", label: "Wi-Fi", group: "AI & hardware", story: "Signal ripples up from the dot", color: C.base,
+  body: "ui", size: 0.8,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <g data-part="far">${depth(FAR)}</g><g data-part="mid">${depth(MID)}</g>
+  <g data-part="dot"><circle class="sh" cx="24" cy="38.9" r="4.7" fill="${C.shade}"/><circle ${DOT} fill="${C.base}"/></g>
+</svg>`,
+  glyph: `
+  <g data-part="far"><path d="${FAR}"/></g><g data-part="mid"><path d="${MID}"/></g><g data-part="dot"><circle ${DOT}/></g>`,
+  line: `
+  <g data-part="far"><path class="s" d="${FAR}"/></g><g data-part="mid"><path class="s" d="${MID}"/></g><g data-part="dot"><circle class="s" ${DOT}/></g>`,
+  parts: { far: null, mid: null, dot: null },
+  glass: { front: ["far"], back: ["mid", "dot"] },
+  motion: [
+    { verb: "pop", sfx: "beep", part: "dot", scale: 1.3, tone: "none" },
+    { verb: "pop", part: "mid", scale: 1.12, origin: "50% 100%", delay: 150, tone: "none" },
+    { verb: "pop", part: "far", scale: 1.1, origin: "50% 100%", delay: 300, tone: "pop" },
+  ],
+};

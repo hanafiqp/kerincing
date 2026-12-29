@@ -35,7 +35,6 @@ function remember() {
 // ---- the grid ----
 const tiles = [], near = new Set();
 let version = 0; // goes up with every new style or color
-const PX = 40; // icons are drawn for this size and scaled by the layout
 function dress(t) {
   if (t.version === version) return;
   t.version = version;
@@ -47,7 +46,7 @@ const watch = new IntersectionObserver((entries) => {
     if (!e.isIntersecting) { near.delete(t); continue; }
     near.add(t);
     if (t.svg) { dress(t); continue; }
-    t.svg = mount(t.button, t.icon, { style: state.style, size: PX, color: state.color, sound }).svg;
+    t.svg = mount(t.button, t.icon, { style: state.style, size: state.size, color: state.color, sound }).svg;
     t.svg.style.width = t.svg.style.height = "var(--size)";
     t.version = version;
     t.button.removeAttribute("title"); // the name shows in our own label
@@ -384,8 +383,8 @@ const save = (blob, name) => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
-function wav(buffer) {
-  const n = buffer.length, v = new DataView(new ArrayBuffer(44 + n * 4)), put = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+function wav(buffer, seconds) {
+  const n = Math.min(buffer.length, Math.ceil(seconds * buffer.sampleRate)), v = new DataView(new ArrayBuffer(44 + n * 4)), put = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
   put(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); put(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
   v.setUint32(24, buffer.sampleRate, true); v.setUint32(28, buffer.sampleRate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); put(36, "data"); v.setUint32(40, n * 4, true);
   const ch = [buffer.getChannelData(0), buffer.getChannelData(1)];
@@ -404,8 +403,8 @@ const picture = (icon) => {
 for (const b of document.querySelectorAll("[data-save]")) b.addEventListener("click", async () => {
   const { icon } = state;
   if (b.dataset.save === "svg") return save(picture(icon), `${icon.name}.svg`);
-  const s = shape(await renderSound(icon, { seconds: 2.5 }));
-  save(wav(await renderSound(icon, { seconds: s.seconds + 0.1 })), `${icon.name}.wav`);
+  const take = await renderSound(icon, { seconds: 5 }); // longer than any icon; the silent end is cut off
+  save(wav(take, shape(take).seconds + 0.1), `${icon.name}.wav`);
 });
 
 $("more").addEventListener("click", () => {

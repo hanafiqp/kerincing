@@ -5,6 +5,7 @@ const EAR = "M29 5 V10.5 A2.5 2.5 0 0 0 31.5 13 H37 Z";
 const PULL = "M20.5 28 H27.5 A2 2 0 0 1 29.5 30 V36 A5.5 5.5 0 0 1 18.5 36 V30 A2 2 0 0 1 20.5 28 Z";
 export default {
   name: "archive-zip", label: "Zip archive", group: "Files & documents", story: "Zip pull runs up and back down", color: C.base,
+  body: "leather", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(PAGE, C, 1.5)}<path d="${EAR}" fill="${C.light}"/>
   <rect x="21" y="5" width="6" height="25" fill="${C.light}"/>

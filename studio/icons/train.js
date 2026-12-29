@@ -10,6 +10,7 @@ const wheel = (part, [cx, cy]) => `<g data-part="${part}">
     <circle cx="${cx}" cy="${cy - 2.8}" r="1.3" fill="${C.light}"/></g>`;
 export default {
   name: "train", label: "Train", group: "Vehicles", story: "Wheels roll, chimney puffs, whistle toots", color: C.base,
+  body: "metal", size: 4,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="steam"><path data-part="puff" d="${PUFF}" fill="${C.steam}" opacity="0"/></g>
   ${solid(BODY, C, 1.5)}

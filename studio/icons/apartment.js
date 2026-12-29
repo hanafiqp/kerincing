@@ -24,5 +24,5 @@ export default {
   ${WINS.map(([n, x, y]) => win(x, y, ' class="s lt"') + lit(x, y, ` data-part="${n}" class="lit" opacity="0"`)).join("")}
   <path class="s lt" d="${DOOR}"/>`,
   parts: { w1: null, w2: null, w3: null, w4: null },
-  motion: [{ verb: "light", sequence: ["w3", "w2", "w4", "w1"], fill: true, hold: 450, tone: "none" }],
+  motion: [{ verb: "light", sequence: ["w3", "w2", "w4", "w1"], fill: true, hold: 450, tone: "none", sfx: "click" }],
 };

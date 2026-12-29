@@ -48,5 +48,5 @@ export default {
   ${LIGHTS.map((ps, i) => `<g data-part="${SH[i]}" opacity="0">${ps.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`).join("")}
   <path class="s lt" d="${CLOUDS}"/>`,
   parts: { shineA: null, shineB: null, shineC: null },
-  motion: [{ verb: "light", sequence: SH, fill: true, hold: 500, tone: "none" }],
+  motion: [{ verb: "light", sequence: SH, fill: true, hold: 500, tone: "none", sfx: "sparkle" }],
 };

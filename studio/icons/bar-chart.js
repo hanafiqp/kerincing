@@ -18,5 +18,5 @@ export default {
   <path class="s" d="${BOARD}"/>
   ${BARS.map(([n, x, y]) => `<rect class="s lt" ${B(x, y)}/><rect data-part="${n}" class="lit" ${B(x, y, 1.8)} opacity="0"/>`).join("")}`,
   parts: { bar1: null, bar2: null, bar3: null },
-  motion: [{ verb: "light", sequence: ["bar1", "bar2", "bar3"], fill: true, hold: 500, tone: "none" }],
+  motion: [{ verb: "light", sequence: ["bar1", "bar2", "bar3"], fill: true, hold: 500, tone: "none", sfx: "boot" }],
 };

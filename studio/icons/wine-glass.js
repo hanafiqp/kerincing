@@ -9,6 +9,7 @@ const FOOT = "M14 41 C14 39.2 18 38.4 24 38.4 C30 38.4 34 39.2 34 41 A2 2 0 0 1 
 const GLINT = "M39 4 Q39.6 7.4 43 8 Q39.6 8.6 39 12 Q38.4 8.6 35 8 Q38.4 7.4 39 4 Z";
 export default {
   name: "wine-glass", label: "Wine glass", group: "Restaurant & bar", story: "Glass rocks, clinks and glints", color: C.base,
+  body: "glass", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="glass">
     ${solid(FOOT, { base: C.glass, shade: C.glassShade }, 1.2)}

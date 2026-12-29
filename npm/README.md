@@ -41,7 +41,7 @@ import { setPack } from "./kerincing/audio.js";
 setPack("soft");
 ```
 
-A few icons, such as `cloud` and `share`, are silent on purpose.
+Every icon has a sound; pass `sound: false` to keep one silent.
 
 ## Updating
 
