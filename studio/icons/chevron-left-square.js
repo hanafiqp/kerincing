@@ -1,0 +1,33 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "chevron-left-square", label: "Chevron left square", group: "Basic squares", story: "Button presses, chevron nudges", color: "#9B6BFF",
+  body: "ui", size: 1.2,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="face1">
+    <path class="sh" d="M13 4.6 H35 A8 8 0 0 1 43 12.6 V34.6 A8 8 0 0 1 35 42.6 H13 A8 8 0 0 1 5 34.6 V12.6 A8 8 0 0 1 13 4.6 Z" fill="#7754c9" transform="translate(0 1.8)"/>
+    <path d="M13 4.6 H35 A8 8 0 0 1 43 12.6 V34.6 A8 8 0 0 1 35 42.6 H13 A8 8 0 0 1 5 34.6 V12.6 A8 8 0 0 1 13 4.6 Z" fill="#9B6BFF"/>
+    <g data-part="mark">
+    <path d="M27.8 31.4 Q29.02 30.15 27.77 28.93 L23.28 24.56 Q22.71 24 23.28 23.44 L27.77 19.07 Q29.02 17.85 27.8 16.6 L27.8 16.6 Q26.58 15.35 25.33 16.57 L18.26 23.44 Q17.69 24 18.26 24.56 L25.33 31.43 Q26.58 32.65 27.8 31.4 Z" fill="#e9deff"/>
+    </g>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="face1">
+    <path d="M12.6 4.6 H35.4 A8 8 0 0 1 43.4 12.6 V35.4 A8 8 0 0 1 35.4 43.4 H12.6 A8 8 0 0 1 4.6 35.4 V12.6 A8 8 0 0 1 12.6 4.6 Z"/>
+    <g data-part="mark">
+    <path class="ko" d="M27.8 31.4 Q29.02 30.15 27.77 28.93 L23.28 24.56 Q22.71 24 23.28 23.44 L27.77 19.07 Q29.02 17.85 27.8 16.6 L27.8 16.6 Q26.58 15.35 25.33 16.57 L18.26 23.44 Q17.69 24 18.26 24.56 L25.33 31.43 Q26.58 32.65 27.8 31.4 Z"/>
+    </g>
+    </g>`,
+  line: `
+    <g data-part="face1">
+    <path class="s" d="M13 5 H35 A8 8 0 0 1 43 13 V35 A8 8 0 0 1 35 43 H13 A8 8 0 0 1 5 35 V13 A8 8 0 0 1 13 5 Z"/>
+    <g data-part="mark">
+    <path d="M27.8 31.4 L20.2 24 L27.8 16.6"/>
+    </g>
+    </g>`,
+  parts: { face1: null, mark: "face1" },
+  motion: [
+    { verb: "press", part: "face1", depth: 2 },
+    { part: "mark", verb: "slide", by: [-4.4, 0], hold: 70, material: "switch", delay: 150 },
+  ],
+};

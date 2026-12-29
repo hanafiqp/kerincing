@@ -1,0 +1,59 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "key-off", label: "Key off", group: "Basic tools", story: "Key jingles, line strikes it out", color: "#F97316", accent: "#FF5263", accent2: "#C3CEDB",
+  body: "metal", size: 0.4,
+  glass: { front: ["mark"], back: ["base"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="base">
+    <g data-part="key">
+    <g data-part="turn">
+    <path class="sh" d="M18 19.5 H40 A1.6 1.6 0 0 1 41.3 20.2 L43.6 23.4 A1.3 1.3 0 0 1 43.4 25.1 L41.6 27 H38.2 L36.4 29.6 H33.4 L31.6 27 H29.4 L27.6 29.6 H24.6 L22.8 27 H18 Z" fill="#8F9DB0" transform="translate(0 1.2)"/>
+    <path d="M18 19.5 H40 A1.6 1.6 0 0 1 41.3 20.2 L43.6 23.4 A1.3 1.3 0 0 1 43.4 25.1 L41.6 27 H38.2 L36.4 29.6 H33.4 L31.6 27 H29.4 L27.6 29.6 H24.6 L22.8 27 H18 Z" fill="#C3CEDB"/>
+    <rect class="dt" x="22" y="22.4" width="16" height="1.8" rx=".9" fill="#8F9DB0"/>
+    <path class="sh" d="M9 13 H16 A4 4 0 0 1 20 17 V31 A4 4 0 0 1 16 35 H9 A5 5 0 0 1 4 30 V18 A5 5 0 0 1 9 13 Z" fill="#C9560A" transform="translate(0 1.6)"/>
+    <path d="M9 13 H16 A4 4 0 0 1 20 17 V31 A4 4 0 0 1 16 35 H9 A5 5 0 0 1 4 30 V18 A5 5 0 0 1 9 13 Z" fill="#F97316"/>
+    <circle cx="9.5" cy="24" r="2.6" fill="#C9560A"/>
+    <rect class="hl" x="12.5" y="15.5" width="4" height="1.6" rx=".8" fill="#fff" opacity=".4"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="sh" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z" fill="#c14256" transform="translate(0 1.1)"/>
+    <path d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z" fill="#FF5263"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="base">
+    <g data-part="key">
+    <g data-part="turn">
+    <path d="M18 19.5 H40 A1.6 1.6 0 0 1 41.3 20.2 L43.6 23.4 A1.3 1.3 0 0 1 43.4 25.1 L41.6 27 H38.2 L36.4 29.6 H33.4 L31.6 27 H29.4 L27.6 29.6 H24.6 L22.8 27 H18 Z"/>
+    <path class="gap" d="M9 13 H16 A4 4 0 0 1 20 17 V31 A4 4 0 0 1 16 35 H9 A5 5 0 0 1 4 30 V18 A5 5 0 0 1 9 13 Z"/>
+    <path d="M9 13 H16 A4 4 0 0 1 20 17 V31 A4 4 0 0 1 16 35 H9 A5 5 0 0 1 4 30 V18 A5 5 0 0 1 9 13 Z"/>
+    <circle class="ko" cx="9.5" cy="24" r="2.6"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="gap" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
+    <path d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
+    </g>`,
+  line: `
+    <g data-part="base">
+    <g data-part="key">
+    <g data-part="turn">
+    <path class="s a2" d="M18 19.5 H40 A1.6 1.6 0 0 1 41.3 20.2 L43.6 23.4 A1.3 1.3 0 0 1 43.4 25.1 L41.6 27 H38.2 L36.4 29.6 H33.4 L31.6 27 H29.4 L27.6 29.6 H24.6 L22.8 27 H18 Z"/>
+    <path class="dt" d="M23 23.3 H37"/>
+    <path class="s" d="M9 13 H16 A4 4 0 0 1 20 17 V31 A4 4 0 0 1 16 35 H9 A5 5 0 0 1 4 30 V18 A5 5 0 0 1 9 13 Z"/>
+    <circle class="dot" cx="9.5" cy="24" r="2"/>
+    </g>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
+    </g>`,
+  parts: { base: null, key: "base", turn: "key", mark: null },
+  motion: [
+    { verb: "ring", pivot: [10, 24], amp: 8, cycles: 1, tone: "none", sfx: "jingle", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+  ],
+};
