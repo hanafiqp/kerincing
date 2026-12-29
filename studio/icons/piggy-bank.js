@@ -8,6 +8,7 @@ const LEGS = "M12 34 H18 V40.5 A2.5 2.5 0 0 1 15.5 43 H14.5 A2.5 2.5 0 0 1 12 40
 const coinDisc = (r) => `M${20 - r} 11.5 A${r} ${r} 0 1 0 ${20 + r} 11.5 A${r} ${r} 0 1 0 ${20 - r} 11.5 Z`;
 export default {
   name: "piggy-bank", label: "Piggy bank", group: "Payments", story: "Coin plops in, the pig squashes", color: C.base,
+  body: "ceramic", size: 1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="coin"><path d="${coinDisc(5)}" fill="${C.coin}"/><rect class="dt" x="19" y="8.5" width="2" height="6" rx="1" fill="${C.coinShade}"/></g>
   <g data-part="pig">

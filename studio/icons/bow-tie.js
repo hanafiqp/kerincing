@@ -25,5 +25,5 @@ export default {
     <path class="dt" d="M8.5 19 L14.5 22.5 M39.5 19 L33.5 22.5"/>
     <rect class="s" ${KNOT}/></g>`,
   parts: { tie: null },
-  motion: [{ verb: "ring", part: "tie", pivot: [24, 24], style: "swing", amp: 12, cycles: 2, tone: "none" }],
+  motion: [{ verb: "ring", part: "tie", pivot: [24, 24], style: "swing", amp: 12, cycles: 2, tone: "none", sfx: "swoosh" }],
 };

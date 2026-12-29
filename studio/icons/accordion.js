@@ -33,7 +33,7 @@ export default {
   parts: { bellows: null, left: null, right: null },
   // The boards use the same open timeline as the bellows (rotate 0 + lift), so they stay on the bellows ends.
   motion: [
-    { verb: "open", sfx: "horn", part: "bellows", hinge: [24, 24], mode: "fold", axis: "x", fold: 0.76, hold: 420 },
+    { verb: "open", sfx: "reed", part: "bellows", hinge: [24, 24], mode: "fold", axis: "x", fold: 0.76, hold: 420 },
     { verb: "open", sfx: "none", part: "left", hinge: [15, 24], angle: 0, lift: [2.6, 0], hold: 420 },
     { verb: "open", sfx: "none", part: "right", hinge: [33, 24], angle: 0, lift: [-2.6, 0], hold: 420 },
   ],

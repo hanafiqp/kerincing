@@ -30,7 +30,7 @@ export default {
   parts: { plate: null, stick: null },
   motion: [
     // The crash lands when the stick does.
-    { verb: "press", sfx: "sizzle", sfxAt: 85, part: "stick", hinge: [44, 4], angle: -16, material: "stapler" },
+    { verb: "press", sfx: "crash", sfxAt: 85, part: "stick", hinge: [44, 4], angle: -16, material: "stapler" },
     { verb: "ring", part: "plate", pivot: [24, 21], style: "swing", amp: 7, cycles: 3, tone: "none", delay: 80 },
   ],
 };

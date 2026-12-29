@@ -4,6 +4,7 @@ const TOP = "M7 10 H41 A2 2 0 0 1 41 14 H7 A2 2 0 0 1 7 10 Z";
 const BODY = "M8 14 H40 V35 A3 3 0 0 1 37 38 V41.5 A1.5 1.5 0 0 1 35.5 43 A1.5 1.5 0 0 1 34 41.5 V38 H14 V41.5 A1.5 1.5 0 0 1 12.5 43 A1.5 1.5 0 0 1 11 41.5 V38 A3 3 0 0 1 8 35 Z";
 export default {
   name: "nightstand-drawer", label: "Nightstand", group: "Room", story: "Top drawer slides out toward you", color: C.base,
+  body: "wood", size: 1.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BODY, C, 1.5)}
   ${solid(TOP, C, 1.2)}${gloss(9, 10.8, 12)}

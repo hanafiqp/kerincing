@@ -41,7 +41,7 @@ export default {
   parts: { note: null, horn: null, valves: "horn" },
   motion: [
     // "horn" is two short brassy blasts; the "trumpet" preset is an elephant's call.
-    { verb: "press", sfx: "horn", part: "valves", depth: 2.6, hold: 380, glow: "note" },
+    { verb: "press", sfx: "brass", part: "valves", depth: 2.6, hold: 380, glow: "note" },
     { verb: "ring", part: "horn", pivot: [4, 20], style: "swing", amp: 3, cycles: 2, tone: "none", delay: 60 },
   ],
 };

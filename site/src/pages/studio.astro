@@ -8,7 +8,7 @@ const groups = new Map();
 for (const i of all) groups.set(i.group, [...(groups.get(i.group) ?? []), i]);
 const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
 ---
-<Base page="studio" title="Studio · Kerincing Icons" description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the code for your platform.`}>
+<Base page="studio" title={`Icon studio: try ${all.length} animated icons | Kerincing Icons`} description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the code for your platform.`}>
 <main class="app" id="app">
   <h1 class="sr">Studio</h1>
   <nav class="groups" id="groups" aria-label="Groups">

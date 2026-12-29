@@ -47,6 +47,12 @@ test("add keeps a file you changed, unless forced", () => {
   assert.doesNotMatch(readFileSync(f, "utf8"), /\/\/ mine/);
 });
 
+test("the usage lines are valid JavaScript for every icon", async () => {
+  const { usage } = await import("../src/catalog.js");
+  const { check } = await import("./syntax.js");
+  for (const name of ["package", "user-check", "bell"]) check(usage(name, "react").split("\n")[0]);
+});
+
 test("--for adds a component for the framework", () => {
   for (const [name, file] of [["react", "Kerincing.jsx"], ["vue", "Kerincing.vue"], ["svelte", "Kerincing.svelte"]]) {
     assert.match(run("add", "bell", "--dir", name, "--for", name), new RegExp(file));

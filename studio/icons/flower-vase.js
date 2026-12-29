@@ -45,5 +45,5 @@ export default {
   ${cls(RIM, "s")}
   <path class="dt" d="M15 39.5 H33"/>`,
   parts: { flower: null, head: "flower" },
-  motion: [{ verb: "ring", part: "flower", pivot: [24, 27], amp: 10, cycles: 3, tone: "none", lag: { part: "head", pivot: [FX, 21], amp: 14 } }],
+  motion: [{ verb: "ring", part: "flower", pivot: [24, 27], amp: 10, cycles: 3, tone: "none", sfx: "rustle", lag: { part: "head", pivot: [FX, 21], amp: 14 } }],
 };

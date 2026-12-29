@@ -16,6 +16,7 @@
   "engines": {
     "node": ">=20"
   },
+  "homepage": "https://kerincing.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hanafiqp/kerincing.git",
@@ -24,8 +25,16 @@
   "keywords": [
     "icons",
     "svg",
+    "svg-icons",
+    "icon-library",
     "animated-icons",
+    "animation",
     "sound",
+    "sound-effects",
+    "web-audio",
+    "react",
+    "vue",
+    "svelte",
     "mcp",
     "mcp-server"
   ],

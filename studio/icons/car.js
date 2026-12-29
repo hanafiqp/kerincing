@@ -13,6 +13,7 @@ const WINDOW_L = "M17.2 21.5 L19.8 16.3 A1.5 1.5 0 0 1 21.1 15.5 H29.6 A1.5 1.5 
 const BODY_L = "M4 26 A4 4 0 0 1 8 22 H10.5 L15 14 A3.5 3.5 0 0 1 18 12.5 H30 A3.5 3.5 0 0 1 32.8 13.9 L38 21.5 L41 22.3 A4 4 0 0 1 44 26.2 V32 A3 3 0 0 1 41 35 H7 A3 3 0 0 1 4 32 Z";
 export default {
   name: "car", label: "Car", group: "Transport", story: "Wheels roll, headlight flashes on", color: C.base,
+  body: "metal", size: 2.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BODY, C, 1.5)}
   <path d="${WINDOW}" fill="${C.light}"/>

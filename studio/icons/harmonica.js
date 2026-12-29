@@ -29,7 +29,7 @@ export default {
     <path d="${HOLES.map((x) => `M${x} 24.3 V28.2`).join(" ")}"/></g>`,
   parts: { note: null, harmonica: null },
   motion: [
-    { verb: "slide", sfx: "horn", part: "harmonica", by: [-2, 0], hold: 360, material: "none" },
+    { verb: "slide", sfx: "reed", part: "harmonica", by: [-2, 0], hold: 360, material: "none" },
     { verb: "light", glow: "note", tone: "none", delay: 150 },
   ],
 };

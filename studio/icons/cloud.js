@@ -38,7 +38,7 @@ export default {
   <g data-part="front"><path class="s" d="${FRONT}"/><path class="dt" d="M13 33.5 H28"/></g>`,
   parts: { back: null, front: null },
   motion: [
-    { verb: "ring", part: "front", pivot: [22, 46], amp: 5, cycles: 2, tone: "none" },
+    { verb: "ring", part: "front", pivot: [22, 46], amp: 5, cycles: 2, tone: "none", sfx: "swoosh" },
     { verb: "ring", part: "back", pivot: [33, 46], amp: -7, cycles: 2, tone: "none", delay: 120 },
   ],
 };

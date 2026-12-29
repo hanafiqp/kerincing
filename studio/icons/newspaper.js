@@ -6,6 +6,7 @@ const RIGHT = "M24 8 H39 A3 3 0 0 1 42 11 V37 A3 3 0 0 1 39 40 H24 Z";
 const lines = (x, ys, w) => ys.map((y) => `<rect class="dt" x="${x}" y="${y}" width="${w}" height="1.4" rx=".7" fill="${C.ink}"/>`).join("");
 export default {
   name: "newspaper", label: "Newspaper", group: "Concierge", story: "Page turns over the fold", color: C.base,
+  body: "paper", size: 1.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(LEFT, { base: C.paper, shade: C.paperShade }, 1.5)}
   <rect x="9" y="12" width="12" height="3.5" rx="1.5" fill="${C.base}"/>

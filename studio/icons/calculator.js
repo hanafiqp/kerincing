@@ -9,6 +9,7 @@ for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!(c === 3 && r >= 2)
 const keys = (cls) => keyAt.map(([x, y]) => `<rect class="${cls}" x="${x}" y="${y}" width="4.4" height="4" rx="1.4"${cls === "dt" ? ` fill="${C.light}"` : ""}/>`).join("");
 export default {
   name: "calculator", label: "Calculator", group: "Office & tech", story: "Equals pressed, display lights up", color: C.base,
+  body: "plastic", size: 0.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BODY, C)}
   <rect ${SCREEN} fill="${C.screen}"/>

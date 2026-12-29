@@ -26,7 +26,7 @@ export default {
   line: draw("line"),
   parts: { left: null, right: null },
   motion: [
-    { verb: "ring", sfx: "rain", part: "left", pivot: [19, 42], style: "rattle", amp: 9 },
+    { verb: "ring", sfx: "shaker", part: "left", pivot: [19, 42], style: "rattle", amp: 9 },
     { verb: "ring", sfx: "none", part: "right", pivot: [29, 42], style: "rattle", amp: 9, delay: 90 },
   ],
 };

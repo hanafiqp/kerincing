@@ -28,5 +28,5 @@ export default {
   ${WINS.map((x, i) => `<rect data-part="win${i + 1}" class="lit" x="${x}" y="27.5" width="5" height="5" rx="1" opacity="0"/>`).join("")}
   <path class="s ac" d="${ROOF}"/>`,
   parts: { win1: null, win2: null, win3: null },
-  motion: [{ verb: "light", sequence: ["win1", "win2", "win3"], fill: true, hold: 600, tone: "none" }],
+  motion: [{ verb: "light", sequence: ["win1", "win2", "win3"], fill: true, hold: 600, tone: "none", sfx: "clink" }],
 };

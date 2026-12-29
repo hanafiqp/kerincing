@@ -7,6 +7,7 @@ const HOUSING_L = "M17 4 H31 A5 5 0 0 1 36 9 V39 A5 5 0 0 1 31 44 H17 A5 5 0 0 1
 const LAMPS = [["red", 11.5, "#7A3B45", "#FF5A4E"], ["amber", 24, "#7D6A3A", "#FFC93C"], ["green", 36.5, "#2F6A55", "#35D483"]];
 export default {
   name: "traffic-light", label: "Traffic light", group: "Transport", story: "Red, amber, then green: go", color: C.base,
+  body: "metal", size: 1.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(HOUSING, C, 1.5)}
   ${gloss(18.5, 6, 5)}

@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import { count, groups } from "../../catalog.js";
+---
+<Base page="icons" title={`All ${count} animated icons by group | Kerincing Icons`} description={`Every Kerincing icon in ${groups.length} groups, from airport to weather. Free animated SVG icons with sound for HTML, React, Vue and Svelte.`}>
+<main class="block">
+  <h1>All {count} icons, by group</h1>
+  <p class="lead">Each one is an SVG that moves, and almost all of them make a sound. Pick a group, or search in the <a href="/studio/">studio</a>.</p>
+  <ul class="shelf">
+    {groups.map((g) => <li><a href={g.path}><span class="trio" aria-hidden="true">{g.icons.slice(0, 4).map((i) => <Fragment set:html={i.svg} />)}</span><b>{g.name}</b><small>{g.icons.length} icons</small></a></li>)}
+  </ul>
+</main>
+</Base>

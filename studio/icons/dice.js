@@ -27,6 +27,6 @@ export default {
   // Default sounds tell it: the spin whirr is the rattle, the snap slide clicks on take-off and on landing.
   motion: [
     { verb: "slide", part: "toss", by: [0, -6], material: "switch", hold: 520 },
-    { verb: "spin", part: "die", pivot: [24, 24], turns: 1, duration: 600, sound: "whirr" },
+    { verb: "spin", part: "die", pivot: [24, 24], turns: 1, duration: 600, sfx: "rattle" },
   ],
 };

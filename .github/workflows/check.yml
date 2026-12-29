@@ -14,3 +14,8 @@ jobs:
         working-directory: npm
       - run: npm ci && npm run build
         working-directory: site
+      # These need the site's packages (sharp draws the pictures), so they run after it.
+      - run: node --test tools/draw/draw.test.mjs tools/draw/variants.test.mjs tools/sound/sound.test.mjs
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: go test ./...

@@ -35,6 +35,6 @@ export default {
   parts: { goat: null },
   face: { part: "goat", x: 37, y: 15.5, s: 0.6 },
   motion: [
-    { verb: "open", sfx: "baa", part: "goat", hinge: [12, 43.5], angle: -15, hold: 160, material: "soft" },
+    { verb: "open", sfx: "bleat", part: "goat", hinge: [12, 43.5], angle: -15, hold: 160, material: "soft" },
   ],
 };

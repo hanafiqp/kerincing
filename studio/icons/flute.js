@@ -34,7 +34,7 @@ export default {
   parts: { note: null, flute: null, keys: "flute" },
   motion: [
     // "boot" is a rising run of soft sine notes, the closest preset to a flute.
-    { verb: "press", sfx: "boot", part: "keys", depth: 1.2, hold: 260, glow: "note" },
+    { verb: "press", sfx: "flute", part: "keys", depth: 1.2, hold: 260, glow: "note" },
     { verb: "ring", part: "flute", pivot: [24, 24], style: "swing", amp: 3, cycles: 2, tone: "none" },
   ],
 };

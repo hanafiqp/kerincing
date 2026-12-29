@@ -12,6 +12,7 @@ const tube = (x1, y1, x2, y2, w = 3) => {
 };
 export default {
   name: "bicycle", label: "Bicycle", group: "Transport", story: "Pedals turn, both wheels roll", color: C.base,
+  body: "metal", size: 1.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${wheel("wheelB", 12.5)}
   ${wheel("wheelF", 35.5)}

@@ -5,6 +5,7 @@ const FREEZER = "M14 5 H34 A3 3 0 0 1 37 8 V16 H11 V8 A3 3 0 0 1 14 5 Z";
 const DOOR = "M11 19 H37 V40 A2 2 0 0 1 35 42 H13 A2 2 0 0 1 11 40 Z";
 export default {
   name: "fridge", label: "Fridge", group: "Food & drink", story: "Door swings open, light comes on", color: C.base,
+  body: "metal", size: 2.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect class="dt" x="13" y="41" width="4" height="3" rx="1" fill="${C.deep}"/><rect class="dt" x="31" y="41" width="4" height="3" rx="1" fill="${C.deep}"/>
   ${solid(CAB, { base: C.shade, shade: C.deep }, 1.6)}

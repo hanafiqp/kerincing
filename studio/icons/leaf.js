@@ -8,6 +8,7 @@ const bar = (x1, y1, x2, y2, w = 2.4) => { const L = Math.hypot(x2 - x1, y2 - y1
   return `<path d="M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z"/>`; };
 export default {
   name: "leaf", label: "Leaf", group: "Weather & nature", story: "Leaf flutters on its stem", color: C.base,
+  body: "plant", size: 0.7,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="leaf">
     <path d="M13 35 L6.5 41.5" fill="none" stroke="${C.shade}" stroke-width="2.6" stroke-linecap="round"/>

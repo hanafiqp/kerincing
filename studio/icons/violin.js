@@ -36,7 +36,7 @@ export default {
   parts: { violin: null, bow: null },
   motion: [
     // Slide along the bow's own line, out and back.
-    { verb: "slide", sfx: "music", part: "bow", by: [4, -1.3], hold: 380, material: "none" },
+    { verb: "slide", sfx: "bow", part: "bow", by: [4, -1.3], hold: 380, material: "none" },
     { verb: "ring", part: "violin", pivot: [19, 43], style: "swing", amp: 3, cycles: 2, tone: "none" },
   ],
 };

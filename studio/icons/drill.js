@@ -34,6 +34,6 @@ export default {
     // The finger pulls the trigger back (lever about its top) and holds it through both bursts; press clicks on pull and release.
     { verb: "press", part: "trigger", hinge: [26.5, 23], angle: -14, hold: 900 },
     // Two buzzing bursts (rattle: 0-380 ms and 540-920 ms). No drill preset: buzz is the closest motor whine.
-    { verb: "ring", part: "drill", pivot: [30, 30], style: "rattle", amp: 2.5, tone: "none", sfx: "buzz", delay: 40 },
+    { verb: "ring", part: "drill", pivot: [30, 30], style: "rattle", amp: 2.5, tone: "none", sfx: "motor", delay: 40 },
   ],
 };
