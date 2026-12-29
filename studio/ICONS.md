@@ -57,6 +57,7 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
     Mark a second-material shape (leaf, stem, husk, cap, strap) `class="s ac"`: it fills with the icon's `accent`
     (falls back to `color`; a user-picked color paints both the same). One accent per icon at most.
     A liquid line (pour stream, drip) gets `class="liq"`: in fun it is drawn in the accent color instead of navy.
+    `lit` parts glow warm yellow in fun; set `glowColor: "#hex"` on the icon for another glow (a blue drop, a white puff).
     Pick icon colors that stay bright under a navy outline (no near-black bodies).
     **Ink budget:** from a distance a fun icon must read as its color, not as navy. Every outline and open line is navy,
     so many small shapes or many detail lines turn the icon dark. Keep navy at or below 45% of painted pixels at 32px:

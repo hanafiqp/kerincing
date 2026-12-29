@@ -20,6 +20,7 @@ Repo: `/Users/hanafiqp/.tuntas/workspaces/personal/kerincing` (branch `pilot`; d
 - Fun style is the default look: bright body color, cream (`s lt`) inner shapes, navy outline. Keep navy ink ≤ 45% at 32px.
 - Second material (leaf, stem, husk, strap) in fun: `class="s ac"` plus `accent: "#hex"` on the icon. One accent at most.
 - Pour streams and drips: `class="liq"` on the line, painted in the accent color in fun (not navy).
+- `lit` glows yellow in fun; `glowColor: "#hex"` on the icon changes it. `light` `tone: "beep"` keeps only sequence beeps; `tone: "none"` is silent.
 - Write only your own icon files. Do not edit `verbs.js`, `variants.js`, `app.js`, `ICONS.md`, `index.html` or other groups' icons.
 - After writing files run `go run ./cmd/kerincing index` from the repo root, so the review pages see them.
 

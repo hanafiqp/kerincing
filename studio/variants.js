@@ -163,6 +163,9 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   svg.style.setProperty("--c", color ?? icon.color);
   // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
   svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
+  // Glow color for fun lit parts: warm yellow unless the icon says otherwise (a blue drop, a white puff).
+  if (icon.glowColor) svg.style.setProperty("--k-glow", icon.glowColor);
+  else svg.style.removeProperty("--k-glow");
   w.style.filter = "";
   w.removeAttribute("mask");
   svg.querySelectorAll(".k-face").forEach((f) => f.remove());

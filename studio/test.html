@@ -322,6 +322,17 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     const liq = svg2.querySelector(".k-v .liq");
     check("fun paints a liq line (pour stream) in the accent color, not navy", !!liq && getComputedStyle(liq).stroke === "rgb(0, 170, 0)", liq ? getComputedStyle(liq).stroke : "no liq");
     host2.remove();
+    {
+      const h3 = document.createElement("div");
+      h3.innerHTML = icon.svg;
+      document.body.append(h3);
+      const s3 = h3.querySelector("svg");
+      prepare(s3);
+      applyVariant(s3, "fun", { ...icon, glowColor: "#00aaff", line: icon.line + `<path class="lit" d="M30 30h6v6h-6z"/>` }, { size: 48 });
+      const lit = s3.querySelector(".k-v .lit");
+      check("fun lit parts take the icon's glowColor", !!lit && getComputedStyle(lit).fill === "rgb(0, 170, 255)", lit ? getComputedStyle(lit).fill : "no lit");
+      h3.remove();
+    }
     const noAccent = { ...icon, accent: undefined };
     applyVariant(svg, "fun", noAccent, { size: 48 });
     check("without an accent, ac falls back to the icon color", fill(svg.querySelectorAll(".k-v path")[1]) === "rgb(255, 0, 0)", fill(svg.querySelectorAll(".k-v path")[1]));
