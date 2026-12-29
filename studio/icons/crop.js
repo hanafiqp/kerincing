@@ -28,7 +28,7 @@ export default {
   <g data-part="high"><path class="s" d="${HIGH}"/></g>`,
   parts: { low: null, high: null },
   motion: [
-    { verb: "slide", sfx: "shutter", part: "high", by: [-3, 3], hold: 260, material: "none" },
-    { verb: "slide", part: "low", by: [3, -3], hold: 260, material: "none" },
+    { verb: "slide", sfx: "shutter", part: "high", by: [-2, 2], hold: 260, material: "none" },
+    { verb: "slide", part: "low", by: [2, -2], hold: 260, material: "none" },
   ],
 };

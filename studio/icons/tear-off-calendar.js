@@ -15,7 +15,7 @@ export default {
     <g data-part="stack">${solid(PAGE, P, 2)}
       <rect ${DAY} fill="${C.light}"/></g>
     <g data-part="sheet"><path d="${SHEET}" fill="${P.base}"/>
-      <rect class="dt" x="14" y="15.5" width="20" height="2" rx="1" fill="${C.light}"/>
+      <rect x="16" y="15" width="16" height="2.2" rx="1.1" fill="${C.base}"/>
       <rect ${DAY} fill="${C.base}"/>
       <rect class="dt" x="18" y="23" width="12" height="2.2" rx="1.1" fill="${C.light}"/><rect class="dt" x="18" y="27" width="12" height="2.2" rx="1.1" fill="${C.light}"/>
       <path d="${CURL}" fill="${P.shade}"/></g>
@@ -25,13 +25,13 @@ export default {
   glyph: `
   <g data-part="pad">
     <g data-part="stack"><path d="${PAGE}"/></g>
-    <g data-part="sheet"><path class="gap" d="${SHEET}"/><path d="${SHEET}"/><rect class="ko" ${DAY}/>
+    <g data-part="sheet"><path class="gap" d="${SHEET}"/><path d="${SHEET}"/><rect class="ko" x="16" y="15" width="16" height="2.2" rx="1.1"/><rect class="ko" ${DAY}/>
       <path class="ko" d="${CURL}"/></g>
     <g data-part="binding"><path class="gap" d="${BIND}"/><path d="${BIND}"/><circle class="ko" cx="24" cy="9" r="1.9"/></g></g>`,
   line: `
   <g data-part="pad">
     <g data-part="stack"><path class="s lt" d="${PAGE}"/></g>
-    <g data-part="sheet"><path class="s lt" d="${SHEET}"/><rect class="s" ${DAY}/><path class="s lt" d="${CURL}"/></g>
+    <g data-part="sheet"><path class="s lt" d="${SHEET}"/><path d="M17 16.5 H31"/><rect class="s" ${DAY}/><path class="s lt" d="${CURL}"/></g>
     <g data-part="binding"><path class="s" d="${BIND}"/><circle class="dot" cx="24" cy="9" r="1.6"/></g></g>`,
   parts: { pad: null, stack: "pad", sheet: "pad", binding: "pad" },
   motion: [{ verb: "tear", a: "binding", b: "sheet", whole: "pad", hingeA: [24, 9], hingeB: [9, 12.5], angleA: -2, angleB: 16, driftB: [2, 5] }],

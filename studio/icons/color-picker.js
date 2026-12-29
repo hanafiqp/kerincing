@@ -7,7 +7,7 @@ const COLLAR = "M15.5 14.5 H32.5 A1.5 1.5 0 0 1 34 16 V18.5 A1.5 1.5 0 0 1 32.5 
 const TUBE = "M19 20 H29 V34 L25.6 42.6 Q24 45.4 22.4 42.6 L19 34 Z";
 const LIQUID = "M21.5 28 H26.5 V34.5 L24 40.8 L21.5 34.5 Z";
 // The picked color, falling from the tip (tip rests near x 12.4, y 34.6).
-const DROP = "M12.4 36 C14 38.4 15.2 39.8 15.2 41.2 A2.8 2.8 0 0 1 9.6 41.2 C9.6 39.8 10.8 38.4 12.4 36 Z";
+const DROP = "M12.4 34.8 C14.6 37.9 16.4 39.7 16.4 41.3 A4 4 0 0 1 8.4 41.3 C8.4 39.7 10.2 37.9 12.4 34.8 Z";
 export default {
   name: "color-picker", label: "Color picker", group: "Editing & text", story: "Bulb squeezes, a drop of color falls", color: C.base, accent: BULB.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -36,6 +36,6 @@ export default {
     // A squeeze is a pop that shrinks: the bulb pinches in and springs back.
     { verb: "pop", sfx: "squish", part: "bulb", scale: 0.8, origin: "50% 100%" , tone: "none" },
     { verb: "light", glow: "drop", delay: 140, hold: 260, tone: "none" },
-    { verb: "slide", part: "drop", by: [0, 2.5], hold: 200, material: "none", delay: 140 },
+    { verb: "slide", part: "drop", by: [0, 2], hold: 200, material: "none", delay: 140 },
   ],
 };
