@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "peanut", label: "Peanut", group: "Fruit & greens", story: "Shell cracks", color: "#D9A35A",
+  name: "peanut", label: "Peanut", group: "Fruits & vegetables", story: "Shell cracks", color: "#D9A35A",
   body: "food", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

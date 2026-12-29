@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "stairs", label: "Stairs", group: "More buildings", story: "Climb one step at a time", color: "#8B5CF6",
+  name: "stairs", label: "Stairs", group: "Buildings", story: "Climb one step at a time", color: "#8B5CF6",
   body: "stone", size: 3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

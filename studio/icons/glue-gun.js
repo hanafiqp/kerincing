@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "glue-gun", label: "Glue gun", group: "More tools", story: "Drips hot glue", color: "#FF8A3D", accent: "#A3B1CC",
+  name: "glue-gun", label: "Glue gun", group: "Tools", story: "Drips hot glue", color: "#FF8A3D", accent: "#A3B1CC",
   body: "plastic", size: 0.6,
   glass: { front: ["gun"], back: ["stick", "drop"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

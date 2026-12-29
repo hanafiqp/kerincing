@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "olive", label: "Olive", group: "Fruit & greens", story: "Slips off the stick", color: "#8FA83A", accent: "#FF5263",
+  name: "olive", label: "Olive", group: "Fruits & vegetables", story: "Slips off the stick", color: "#8FA83A", accent: "#FF5263",
   body: "food", size: 0.1,
   glass: { front: ["olive"], back: ["stick", "pit"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

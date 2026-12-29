@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ballet-shoes", label: "Ballet shoes", group: "More clothing", story: "On tiptoe", color: "#FF5C93", accent: "#8B5CF6",
+  name: "ballet-shoes", label: "Ballet shoes", group: "Clothing", story: "On tiptoe", color: "#FF5C93", accent: "#8B5CF6",
   body: "cloth", size: 0.2,
   glass: { front: ["shoes"], back: ["ribbon"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

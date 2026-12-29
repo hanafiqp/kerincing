@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-spline", label: "Chart spline", group: "More charts", story: "A smooth line waves by", color: "#2FC274", accent: "#4B5BD6",
+  name: "chart-spline", label: "Chart spline", group: "Charts", story: "A smooth line waves by", color: "#2FC274", accent: "#4B5BD6",
   body: "ui", size: 0.5,
   glass: { front: ["data"], back: ["axis"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

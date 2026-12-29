@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-venn", label: "Chart venn", group: "More charts", story: "Circles meet in the middle", color: "#4A90FF", accent: "#FF5C93",
+  name: "chart-venn", label: "Chart venn", group: "Charts", story: "Circles meet in the middle", color: "#4A90FF", accent: "#FF5C93",
   body: "ui", size: 0.5,
   glass: { front: ["b"], back: ["a"], top: ["both"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "panel-top-open", label: "Panel top open", group: "Layouts", story: "Panel slides open", color: "#16B8C4", accent: "#FFB52E",
+  name: "panel-top-open", label: "Panel top open", group: "Layout", story: "Panel slides open", color: "#16B8C4", accent: "#FFB52E",
   body: "ui", size: 1,
   glass: { front: ["frame"], back: ["tip"], top: ["bar"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

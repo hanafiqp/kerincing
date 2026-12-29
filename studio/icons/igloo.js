@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "igloo", label: "Igloo", group: "More buildings", story: "Cold outside, warm inside", color: "#7FC4F2", accent: "#4A90FF",
+  name: "igloo", label: "Igloo", group: "Buildings", story: "Cold outside, warm inside", color: "#7FC4F2", accent: "#4A90FF",
   body: "stone", size: 3,
   glass: { front: ["body"], top: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

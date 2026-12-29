@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-pyramid", label: "Chart pyramid", group: "More charts", story: "Layers settle on top", color: "#FFBE2E", accent: "#FF5263",
+  name: "chart-pyramid", label: "Chart pyramid", group: "Charts", story: "Layers settle on top", color: "#FFBE2E", accent: "#FF5263",
   body: "ui", size: 0.8,
   glass: { front: ["top"], back: ["low", "mid"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

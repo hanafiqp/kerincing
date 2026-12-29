@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "layout-bento", label: "Layout bento", group: "Layouts", story: "Boxes settle in", color: "#FF8F4A", accent: "#5B7CFF",
+  name: "layout-bento", label: "Layout bento", group: "Layout", story: "Boxes settle in", color: "#FF8F4A", accent: "#5B7CFF",
   body: "ui", size: 1,
   glass: { front: ["frame"], back: [], top: ["main"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

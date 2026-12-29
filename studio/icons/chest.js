@@ -3,7 +3,7 @@ const C = { base: "#C8773D", shade: "#94511F", gold: "#F7C53F", goldShade: "#C99
 const BODY = "M7 25 H41 V38 A3 3 0 0 1 38 41 H10 A3 3 0 0 1 7 38 Z";
 const LID = "M7 25 V19 A6 6 0 0 1 13 13 H35 A6 6 0 0 1 41 19 V25 Z";
 export default {
-  name: "chest", label: "Treasure chest", group: "Leisure", story: "Latch flips, lid opens, coins rise", color: C.base,
+  name: "chest", label: "Chest", group: "Leisure", story: "Latch flips, lid opens, coins rise", color: C.base,
   body: "wood", size: 1.3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="body">${solid(BODY, C)}

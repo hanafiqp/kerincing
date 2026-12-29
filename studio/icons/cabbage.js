@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cabbage", label: "Cabbage", group: "Fruit & greens", story: "Leaves fold in", color: "#6CC45A", accent: "#2F9E5A",
+  name: "cabbage", label: "Cabbage", group: "Fruits & vegetables", story: "Leaves fold in", color: "#6CC45A", accent: "#2F9E5A",
   body: "food", size: 0.6,
   glass: { front: ["in"], back: ["out"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

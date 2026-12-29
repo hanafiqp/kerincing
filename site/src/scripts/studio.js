@@ -1,10 +1,11 @@
 // The studio. Every icon gets its button at once, so the layout and search are exact; a drawing is
-// made, and kept up to date, only while its button is near the screen.
+// made, and kept up to date, only while its button is near the screen. The drawings come group by group:
+// until then an icon is only its name, label, group and story.
 import { mount } from "../../../studio/mount.js";
 import { trigger, renderSound } from "../../../studio/player.js";
 import { PACKS, Voice } from "../../../studio/audio.js";
 import { STYLES, applyVariant } from "../../../studio/variants.js";
-import { all } from "../../../studio/icons/index.js";
+import { list as all, load } from "virtual:icons";
 import { wordsOf, matches } from "../../../studio/aliases.js";
 import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
 import { codesFor } from "./codes.js";
@@ -77,25 +78,46 @@ function wake(t) {
   };
   requestAnimationFrame(settle);
 }
+// Waits for the drawing of a tile's icon, and gives its whole group theirs.
+async function ready(t) {
+  if (t.icon.svg) return t.icon;
+  const own = new Map((await load(t.icon.group)).map((i) => [i.name, i]));
+  for (const x of tiles) if (own.has(x.icon.name)) x.icon = own.get(x.icon.name);
+  return t.icon;
+}
+const failed = () => {
+  $("empty").textContent = "Some icons could not load. Check your connection and reload the page.";
+  $("empty").hidden = false;
+};
+function show(t) {
+  if (t.svg || !near.has(t)) return;
+  const still = state.style === "glass";
+  t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
+  t.svg.style.width = t.svg.style.height = "var(--size)";
+  t.version = version;
+  if (still) { t.svg.classList.add("resting"); rest(t); }
+  t.button.removeAttribute("title"); // the name shows in our own label
+  moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => { wake(t); return state; } });
+}
 const watch = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const t = tiles[e.target.dataset.i];
     if (!e.isIntersecting) { near.delete(t); continue; }
     near.add(t);
-    if (t.svg) { dress(t); continue; }
-    const still = state.style === "glass";
-    t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
-    t.svg.style.width = t.svg.style.height = "var(--size)";
-    t.version = version;
-    if (still) { t.svg.classList.add("resting"); rest(t); }
-    t.button.removeAttribute("title"); // the name shows in our own label
-    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3, wants: () => { wake(t); return state; } });
+    if (t.svg) dress(t);
+    else if (t.icon.svg) show(t);
+    else ready(t).then(() => show(t), failed);
   }
 }, { rootMargin: "400px" });
+// Fetch a group well before it scrolls into view.
+const ahead = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { ahead.unobserve(e.target); load(e.target.dataset.group).catch(() => {}); }
+}, { rootMargin: "1600px" });
 
 const sections = groups.map((group) => {
   const el = document.createElement("section"), h = document.createElement("h2"), grid = document.createElement("div");
   el.className = "set";
+  el.dataset.group = group;
   h.textContent = group;
   grid.className = "grid";
   el.append(h, grid);
@@ -112,6 +134,7 @@ const sections = groups.map((group) => {
     return t;
   });
   $("stage").append(el);
+  ahead.observe(el);
   return { el, group, own };
 });
 $("boot").remove();
@@ -211,8 +234,9 @@ const showPlays = () => {
   if (same && before !== plays.textContent && !calm.matches) plays.animate([{ transform: "translateY(7px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
 };
 onPlays(showPlays);
-const playChosen = () => onSound(() => { mounted.play(); showPlay(); });
+const playChosen = () => onSound(() => { mounted?.play(); showPlay(); });
 async function drawLine() {
+  if (!state.icon.svg) return; // still on its way
   const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
   if (mine !== turn) return;
   const s = shape(buffer);
@@ -221,6 +245,7 @@ async function drawLine() {
 }
 function drawChosen() {
   const { icon, style, color } = state;
+  if (!icon.svg) return;
   mounted?.destroy();
   mounted = mount($("preview"), icon, { style, size: 148, color, ...playing });
   $("preview").removeAttribute("title");
@@ -230,6 +255,7 @@ function drawChosen() {
   showPlays();
 }
 function drawLooks() {
+  if (!state.icon.svg) return;
   for (const b of $("looks").children) {
     b.firstElementChild.replaceChildren();
     mount(b.firstElementChild, state.icon, { style: b.dataset.value, size: 30, color: state.color, sound: false });
@@ -246,9 +272,13 @@ function fly(from) {
   ], { duration: 420, easing: "cubic-bezier(.2, .9, .25, 1.12)" });
 }
 const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
-function choose(t, { quiet = false } = {}) {
-  state.icon = t.icon;
+let choice = 0;
+async function choose(t, { quiet = false } = {}) {
+  const mine = ++choice;
   for (const x of tiles) x.button.setAttribute("aria-pressed", String(x === t));
+  try { await ready(t); } catch { return failed(); }
+  if (mine !== choice) return; // another one was chosen while this one was on its way
+  state.icon = t.icon;
   drawChosen();
   drawLooks();
   fillCode();
@@ -344,6 +374,7 @@ $("dab").style.background = COLORS[0][3];
 
 async function drawTones() {
   const icon = state.icon;
+  if (!icon.svg) return;
   for (const b of $("tone-pop").querySelectorAll("button")) {
     const s = shape(await renderSound(icon, { tone: b.dataset.value, seconds: 1.6 }));
     if (icon !== state.icon) return;
@@ -352,7 +383,7 @@ async function drawTones() {
 }
 async function drawTone() {
   $("tone-name").textContent = PACKS[prefs.tone].label;
-  $("tone-line").setAttribute("d", linePath(shape(await renderSound(all.find((i) => i.name === "bell"), { seconds: 1.4 }), 96), 48, 24));
+  $("tone-line").setAttribute("d", linePath(shape(await renderSound(await ready(tiles.find((t) => t.icon.name === "bell")), { seconds: 1.4 }), 96), 48, 24));
 }
 onTone(() => { if (!state.sound) flip("sound"); fillCode(); playChosen(); drawLine(); drawTone(); });
 
@@ -400,10 +431,10 @@ addEventListener("keydown", (e) => {
 }
 
 $("any").addEventListener("click", () => {
-  const shown = tiles.filter((t) => !t.button.hidden && !t.button.closest("[hidden]") && t.icon !== state.icon), t = shown[Math.floor(Math.random() * shown.length)];
+  const shown = tiles.filter((t) => !t.button.hidden && !t.button.closest("[hidden]") && t.icon.name !== state.icon.name), t = shown[Math.floor(Math.random() * shown.length)];
   if (!t) return;
   t.button.scrollIntoView({ block: "center", behavior: "instant" });
-  requestAnimationFrame(() => requestAnimationFrame(() => { choose(t); onSound(() => mounted.play()); }));
+  requestAnimationFrame(() => requestAnimationFrame(async () => { await choose(t); onSound(() => mounted?.play()); }));
 });
 
 // ---- groups and search ----
@@ -460,6 +491,7 @@ const picture = (icon) => {
 };
 for (const b of document.querySelectorAll("[data-save]")) b.addEventListener("click", async () => {
   const { icon } = state;
+  if (!icon.svg) return;
   if (b.dataset.save === "svg") return save(picture(icon), `${icon.name}.svg`);
   const take = await renderSound(icon, { seconds: 5 }); // longer than any icon; the silent end is cut off
   save(wav(take, shape(take).seconds + 0.1), `${icon.name}.wav`);
@@ -474,8 +506,8 @@ $("more").addEventListener("click", () => {
 // ---- start ----
 glass($("dock"), { bend: 40, depth: 26 });
 filter();
-choose(tiles.find((t) => t.icon === state.icon), { quiet: true });
-drawTone();
+choose(tiles.find((t) => t.icon.name === state.icon.name), { quiet: true });
+drawTone().catch(failed);
 const start = markGroup();
 $("groups").scrollTo({ top: start.offsetTop - 160, left: start.offsetLeft - 40 });
 document.fonts?.ready.then(markGroup);

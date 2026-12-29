@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "wheat", label: "Wheat", group: "Fruit & greens", story: "Sways in the field", color: "#E8B02E", accent: "#C98A2A",
+  name: "wheat", label: "Wheat", group: "Fruits & vegetables", story: "Sways in the field", color: "#E8B02E", accent: "#C98A2A",
   body: "plant", size: 0.2,
   glass: { front: ["ears"], back: ["stem"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

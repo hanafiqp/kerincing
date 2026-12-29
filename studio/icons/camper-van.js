@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "camper-van", label: "Camper van", group: "More vehicles", story: "Off on holiday", color: "#16B8C4", accent: "#FF8A3D",
+  name: "camper-van", label: "Camper van", group: "Vehicles", story: "Off on holiday", color: "#16B8C4", accent: "#FF8A3D",
   body: "metal", size: 4,
   glass: { front: ["body"], back: ["board", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

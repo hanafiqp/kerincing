@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "school-bus", label: "School bus", group: "More vehicles", story: "Children wave from the back", color: "#FFBE2E", accent: "#7A88B8",
+  name: "school-bus", label: "School bus", group: "Vehicles", story: "Children wave from the back", color: "#FFBE2E", accent: "#7A88B8",
   body: "metal", size: 6,
   glass: { front: ["body"], back: ["wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

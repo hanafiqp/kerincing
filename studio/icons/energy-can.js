@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "energy-can", label: "Energy can", group: "More drinks", story: "Fizzes with power", color: "#2FC274", accent: "#FFBE2E",
+  name: "energy-can", label: "Energy can", group: "Drinks", story: "Fizzes with power", color: "#2FC274", accent: "#FFBE2E",
   body: "metal", size: 0.3,
   glass: { front: ["can"], back: ["tab"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

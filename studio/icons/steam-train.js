@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "steam-train", label: "Steam train", group: "More vehicles", story: "Puffs up the hill", color: "#FF5263", accent: "#7A88B8",
+  name: "steam-train", label: "Steam train", group: "Vehicles", story: "Puffs up the hill", color: "#FF5263", accent: "#7A88B8",
   body: "metal", size: 9,
   glass: { front: ["body"], back: ["smoke", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

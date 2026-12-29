@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "layout-hero", label: "Layout hero", group: "Layouts", story: "Big headline lands", color: "#FF6FA5", accent: "#FFB52E",
+  name: "layout-hero", label: "Layout hero", group: "Layout", story: "Big headline lands", color: "#FF6FA5", accent: "#FFB52E",
   body: "ui", size: 1,
   glass: { front: ["frame"], back: [], top: ["main"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

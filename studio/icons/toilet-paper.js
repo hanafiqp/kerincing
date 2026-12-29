@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "toilet-paper", label: "Toilet paper", group: "More home", story: "Rolls away", color: "#4A90FF",
+  name: "toilet-paper", label: "Toilet paper", group: "Home & furniture", story: "Rolls away", color: "#4A90FF",
   body: "paper", size: 0.1,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="roll">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-box-plot", label: "Chart box plot", group: "More charts", story: "Whiskers stretch out", color: "#8B5CF6", accent: "#4B5BD6",
+  name: "chart-box-plot", label: "Chart box plot", group: "Charts", story: "Whiskers stretch out", color: "#8B5CF6", accent: "#4B5BD6",
   body: "ui", size: 0.6,
   glass: { front: ["box"], back: ["line"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

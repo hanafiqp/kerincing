@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pitchfork", label: "Pitchfork", group: "More tools", story: "Tosses the hay", color: "#C98A3A", accent: "#7C8DB5",
+  name: "pitchfork", label: "Pitchfork", group: "Tools", story: "Tosses the hay", color: "#C98A3A", accent: "#7C8DB5",
   body: "metal", size: 2,
   glass: { front: ["handle"], back: ["fork"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

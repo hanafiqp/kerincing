@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "supermarket", label: "Supermarket", group: "More buildings", story: "Doors slide apart", color: "#2FC274", accent: "#FFBE2E",
+  name: "supermarket", label: "Supermarket", group: "Buildings", story: "Doors slide apart", color: "#2FC274", accent: "#FFBE2E",
   body: "stone", size: 5,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

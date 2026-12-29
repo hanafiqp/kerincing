@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cookie", label: "Cookie", group: "More food", story: "Loses a crumb", color: "#D99A52", accent: "#B87432",
+  name: "cookie", label: "Cookie", group: "Food", story: "Loses a crumb", color: "#D99A52", accent: "#B87432",
   body: "food", size: 0.3,
   glass: { front: ["cookie"], back: ["crumb"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

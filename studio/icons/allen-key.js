@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "allen-key", label: "Allen key", group: "More tools", story: "Fits every flat pack", color: "#16B8C4",
+  name: "allen-key", label: "Allen key", group: "Tools", story: "Fits every flat pack", color: "#16B8C4",
   body: "metal", size: 0.2,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

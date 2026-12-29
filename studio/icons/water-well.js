@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "water-well", label: "Water well", group: "More buildings", story: "The bucket comes up", color: "#A9B6CE", accent: "#FF8A3D",
+  name: "water-well", label: "Water well", group: "Buildings", story: "The bucket comes up", color: "#A9B6CE", accent: "#FF8A3D",
   body: "stone", size: 4,
   glass: { front: ["body", "bucket"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

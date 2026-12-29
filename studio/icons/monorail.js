@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "monorail", label: "Monorail", group: "More vehicles", story: "Hums along its beam", color: "#4A90FF", accent: "#7C8DB5",
+  name: "monorail", label: "Monorail", group: "Vehicles", story: "Hums along its beam", color: "#4A90FF", accent: "#7C8DB5",
   body: "metal", size: 8,
   glass: { front: ["train"], back: ["beam"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

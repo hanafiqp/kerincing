@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "peas", label: "Peas", group: "Fruit & greens", story: "Pop out of the pod", color: "#2FC274", accent: "#8FDB4A",
+  name: "peas", label: "Peas", group: "Fruits & vegetables", story: "Pop out of the pod", color: "#2FC274", accent: "#8FDB4A",
   body: "food", size: 0.1,
   glass: { front: ["pod"], back: ["peas"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

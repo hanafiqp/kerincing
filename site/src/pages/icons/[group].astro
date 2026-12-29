@@ -11,7 +11,7 @@ const crumbs = { "@type": "BreadcrumbList", itemListElement: [["Icons", "/icons/
   <p class="trail"><a href="/icons/">All icons</a></p>
   <h1>Animated icons: {name}</h1>
   <p class="lead">{icons.length} animated SVG icons. Point at one to see it move, or open it in the studio to change its style, color and tone.</p>
-  <ul class="shelf wide" id="shelf">
+  <ul class="shelf wide" id="shelf" data-group={name}>
     {icons.map((i) => <li><a href={`/studio/?icon=${i.name}`} data-icon={i.name}><span aria-hidden="true" set:html={i.svg} /><b>{i.label}</b><small>{i.story}</small><small class="plays" hidden></small></a></li>)}
   </ul>
   <h2>Add one to your project</h2>
@@ -31,7 +31,7 @@ const crumbs = { "@type": "BreadcrumbList", itemListElement: [["Icons", "/icons/
     a.addEventListener("click", () => tally(icon)); // sent as this page closes
   }
   shelf.addEventListener("pointerover", async () => {
-    const { all } = await import("../../../../studio/icons/index.js");
-    for (const a of shelf.querySelectorAll("a")) moveOnHover(a, a.querySelector("svg"), all.find((i) => i.name === a.dataset.icon));
+    const { load } = await import("virtual:icons"), icons = await load(shelf.dataset.group);
+    for (const a of shelf.querySelectorAll("a")) moveOnHover(a, a.querySelector("svg"), icons.find((i) => i.name === a.dataset.icon));
   }, { once: true });
 </script>

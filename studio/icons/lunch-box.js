@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "lunch-box", label: "Lunch box", group: "More food", story: "Lid lifts: what's inside", color: "#2FC274", accent: "#FF8A3D",
+  name: "lunch-box", label: "Lunch box", group: "Food", story: "Lid lifts: what's inside", color: "#2FC274", accent: "#FF8A3D",
   body: "plastic", size: 0.9,
   glass: { front: ["box"], back: ["handle", "latch"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

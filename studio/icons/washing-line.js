@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "washing-line", label: "Washing line", group: "More home", story: "Clothes flap", color: "#4A90FF", accent: "#FF8A3D",
+  name: "washing-line", label: "Washing line", group: "Home & furniture", story: "Clothes flap", color: "#4A90FF", accent: "#FF8A3D",
   body: "cloth", size: 1,
   glass: { front: ["shirt"], back: ["line", "sock"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

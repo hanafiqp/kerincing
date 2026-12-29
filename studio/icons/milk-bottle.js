@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "milk-bottle", label: "Milk bottle", group: "More drinks", story: "Glugs", color: "#5BA8F0", accent: "#FF5263",
+  name: "milk-bottle", label: "Milk bottle", group: "Drinks", story: "Glugs", color: "#5BA8F0", accent: "#FF5263",
   body: "glass", size: 0.6,
   glass: { front: ["bottle"], back: ["cap"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

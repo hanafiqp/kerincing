@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "nail-clipper", label: "Nail clipper", group: "More home", story: "Click, snip", color: "#7C8DB5", accent: "#FF5263",
+  name: "nail-clipper", label: "Nail clipper", group: "Home & furniture", story: "Click, snip", color: "#7C8DB5", accent: "#FF5263",
   body: "metal", size: 0.1,
   glass: { front: ["body"], back: ["lever"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

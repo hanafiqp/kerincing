@@ -33,6 +33,6 @@ export default {
     </g>`,
   parts: { all: null, ball: "all" },
   motion: [
-    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1300, sfx: "roar" },
+    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1300, sfx: "thunder" },
   ],
 };

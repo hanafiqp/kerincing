@@ -266,7 +266,7 @@ const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C)
 const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
 const things = maker({ icons, layer, stack, shades, say });
 const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs"]) await (await import(f)).default(kit);
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");
@@ -295,5 +295,7 @@ if (lost.length) throw new Error(`no such icon in these families: ${lost.join(",
 let count = 0;
 for (const i of Object.values(icons)) if (!only || only.includes(i.name)) { writeFileSync(new URL(`../../studio/icons/${i.name}.js`, import.meta.url), file(i)); count++; }
 // A full run also takes away the files of icons that were renamed or dropped here.
-if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); }
+const gone = [];
+if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) { gone.push(name); unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); } }
 console.log(`${count} icons written`);
+if (gone.length) console.log(`taken away: ${gone.join(", ")}\nnow run: go run ./cmd/kerincing index`);

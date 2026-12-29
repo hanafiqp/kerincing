@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-org", label: "Chart org", group: "More charts", story: "The team hangs under its lead", color: "#2FC274", accent: "#4B5BD6",
+  name: "chart-org", label: "Chart org", group: "Charts", story: "The team hangs under its lead", color: "#2FC274", accent: "#4B5BD6",
   body: "ui", size: 0.7,
   glass: { front: ["team"], back: ["lines", "lead"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

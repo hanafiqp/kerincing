@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-radar", label: "Chart radar", group: "More charts", story: "Skills stretch in every direction", color: "#16B8C4", accent: "#FF5C93",
+  name: "chart-radar", label: "Chart radar", group: "Charts", story: "Skills stretch in every direction", color: "#16B8C4", accent: "#FF5C93",
   body: "ui", size: 0.6,
   glass: { front: ["web"], back: ["data"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

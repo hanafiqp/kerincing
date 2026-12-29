@@ -5,7 +5,7 @@ const STEMS = "M15.6 36 V11.6 A2 2 0 0 1 17.1 9.7 L36.1 4.7 A2 2 0 0 1 38.6 6.6 
 const head = (cx, cy) => `cx="${cx}" cy="${cy}" rx="5.8" ry="4.4" transform="rotate(-20 ${cx} ${cy})"`;
 const H1 = head(13, 37), H2 = head(33, 33);
 export default {
-  name: "music-note", label: "Music notes", group: "Celebration", story: "Notes bob to the beat and chime", color: C.base,
+  name: "music-note", label: "Music note", group: "Celebration", story: "Notes bob to the beat and chime", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="notes">
     ${solid(STEMS, C, 1.4)}

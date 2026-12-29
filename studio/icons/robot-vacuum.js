@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "robot-vacuum", label: "Robot vacuum", group: "More home", story: "Bumps and turns", color: "#7C8DB5", accent: "#2FC274",
+  name: "robot-vacuum", label: "Robot vacuum", group: "Home & furniture", story: "Bumps and turns", color: "#7C8DB5", accent: "#2FC274",
   body: "plastic", size: 2,
   glass: { front: ["body"], back: ["button"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -12,7 +12,7 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci && npm test
         working-directory: npm
-      - run: npm ci && npm run build
+      - run: npm ci && npm run build && node --test icons-plugin.test.mjs
         working-directory: site
       # The icon families must match the drawings in tools/family.
       - run: node --test tools/family/family.test.mjs

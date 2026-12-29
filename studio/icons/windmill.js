@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "windmill", label: "Windmill", group: "More buildings", story: "Sails turn in the wind", color: "#FF5263", accent: "#FFBE2E",
+  name: "windmill", label: "Windmill", group: "Buildings", story: "Sails turn in the wind", color: "#FF5263", accent: "#FFBE2E",
   body: "stone", size: 5,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

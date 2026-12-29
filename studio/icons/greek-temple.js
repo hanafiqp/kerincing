@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "greek-temple", label: "Greek temple", group: "More buildings", story: "Columns stand firm", color: "#A9B6CE", accent: "#4A90FF",
+  name: "greek-temple", label: "Greek temple", group: "Buildings", story: "Columns stand firm", color: "#A9B6CE", accent: "#4A90FF",
   body: "stone", size: 6,
   glass: { front: ["body"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

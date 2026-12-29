@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "takeout-box", label: "Takeout box", group: "More food", story: "Flaps unfold", color: "#FF5263", accent: "#8FA6C6",
+  name: "takeout-box", label: "Takeout box", group: "Food", story: "Flaps unfold", color: "#FF5263", accent: "#8FA6C6",
   body: "paper", size: 0.4,
   glass: { front: ["box"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

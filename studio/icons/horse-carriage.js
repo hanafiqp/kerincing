@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "horse-carriage", label: "Horse carriage", group: "More vehicles", story: "Clip, clop, clip, clop", color: "#FF5C93", accent: "#C98A3A",
+  name: "horse-carriage", label: "Horse carriage", group: "Vehicles", story: "Clip, clop, clip, clop", color: "#FF5C93", accent: "#C98A3A",
   body: "wood", size: 3,
   glass: { front: ["body"], back: ["pole", "wheels"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

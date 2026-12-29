@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ice-pop", label: "Ice pop", group: "More food", story: "Drips in the sun", color: "#16B8C4", accent: "#E9B872",
+  name: "ice-pop", label: "Ice pop", group: "Food", story: "Drips in the sun", color: "#16B8C4", accent: "#E9B872",
   body: "water", size: 0.2,
   glass: { front: ["pop"], back: ["stick"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

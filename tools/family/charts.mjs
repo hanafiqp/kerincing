@@ -4,7 +4,7 @@ import { swing, hop, push, pop, spin, hoop } from "./thing.mjs";
 
 const M = [24, 24], AX = thick([[5.4, 4], [5.4, 42.6], [44, 42.6]], 4.8, 2.2, 1.6), I = "#4B5BD6", V = "#8B5CF6", B = "#4A90FF", G = "#2FC274", Y = "#FFBE2E", O = "#FF8A3D", R = "#FF5263", P = "#FF5C93", T = "#16B8C4";
 export default ({ things }) => {
-  const put = things("More charts"), axis = { m: AX, c: I };
+  const put = things("Charts"), axis = { m: AX, c: I };
   const grow = (s, o = {}) => hop(s, [0, -3.4], { part: "data", ...o });
   put("chart-candlestick", "Candles jump with the market", G, "ui", 0.7, { axis, up: [cap(18, 14, 18, 37, 3.4), box(13.4, 19, 9.2, 13, 2.4)], down: { m: [cap(34, 5, 34, 31, 3.4), box(29.4, 10, 9.2, 15, 2.4)], c: R } }, [hop("coin", [0, -3], { part: "up" }), hop("none", [0, 3], { part: "down", delay: 80 })]);
   put("chart-gantt", "Tasks slide into place", V, "ui", 0.7, { a: box(4, 5, 23, 8.4, 3.4), b: { m: box(14, 19.8, 21, 8.4, 3.4), c: Y }, c: { m: box(24, 34.6, 20, 8.4, 3.4), c: T } }, [hop("~drawer", [4, 0], { part: "a" }), hop("none", [4, 0], { part: "b", delay: 90 }), hop("none", [-4, 0], { part: "c", delay: 180 })]);

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ketchup", label: "Ketchup", group: "More food", story: "Squirts", color: "#FF5263", accent: "#FFBE2E",
+  name: "ketchup", label: "Ketchup", group: "Food", story: "Squirts", color: "#FF5263", accent: "#FFBE2E",
   body: "plastic", size: 0.4,
   glass: { front: ["bottle"], back: ["cap"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
