@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Command from "../components/Command.astro";
+import Tones from "../components/Tones.astro";
+import { all } from "../../../studio/icons/index.js";
+
+const counts = new Map();
+for (const i of all) counts.set(i.group, (counts.get(i.group) ?? 0) + 1);
+const groups = [...counts].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base page="studio" title="Studio · Kerincing Icons" description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the command.`}>
+<main class="app" id="app">
+  <h1 class="sr">Studio</h1>
+  <nav class="groups" id="groups" aria-label="Groups">
+    <button type="button" data-group="" aria-pressed="true">All <span>{all.length}</span></button>
+    {groups.map(([g, n]) => <button type="button" data-group={g} aria-pressed="false">{g} <span>{n}</span></button>)}
+  </nav>
+
+  <div class="center">
+    <div class="controls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15 L20 20" /></svg>
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off" spellcheck="false">
+        <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
+      </div>
+      <div class="sizes" id="sizes" role="radiogroup" aria-label="Icon size in pixels">
+        {[24, 32, 40, 48, 64].map((n) => <button type="button" role="radio" aria-checked="false" data-value={n}>{n}</button>)}
+      </div>
+    </div>
+    <div id="stage"></div>
+    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
+  </div>
+
+  <aside class="detail" id="detail" aria-label="Chosen icon">
+    <button type="button" class="preview" id="preview"></button>
+    <div class="what"><h2 id="name"></h2><p id="story"></p></div>
+    <Command text="npx kerincing add bell" id="cmd" />
+    <div class="part"><h3>Style</h3><div class="looks" id="looks" role="radiogroup" aria-label="Style"></div></div>
+    <div class="part"><h3>Color</h3><div class="colors" id="colors" role="radiogroup" aria-label="Color"></div></div>
+    <div class="part"><h3>Tone</h3><svg id="wave" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true"><path /></svg><Tones /></div>
+  </aside>
+</main>
+<div class="tip" id="tip" aria-hidden="true"></div>
+</Base>
+<script>
+  import "../scripts/studio.js";
+</script>

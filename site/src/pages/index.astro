@@ -1,108 +1,111 @@
 ---
-import "@fontsource-variable/onest";
-import "../styles/site.css";
+import Base from "../layouts/Base.astro";
 import Command from "../components/Command.astro";
-import { coffee } from "../config.js";
-import mark from "../../../studio/icons/handbell.js";
+import Tones from "../components/Tones.astro";
+import { icons, wheel, folders, styled } from "../landing-icons.js";
 import { all } from "../../../studio/icons/index.js";
+import { STYLES } from "../../../studio/variants.js";
 
-const counts = new Map();
-for (const i of all) counts.set(i.group, (counts.get(i.group) ?? 0) + 1);
-const groups = [...counts].sort((a, b) => a[0].localeCompare(b[0]));
+const inGroup = (g) => all.filter((i) => i.group === g).length;
+const groups = new Set(all.map((i) => i.group)).size;
+// The strap's bells: one every 4.4 degrees of the ring, hanging from its lower edge.
+const bells = Array.from({ length: 19 }, (_, i) => (i - 9) * 4.4);
+const tints = ["#d9464d", "#f2a922", "#3aa76d", "#8e5bd0", "#3f7fe0", "#e0703a"];
+const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One small bell"], ["crowd", "Crowd", "Many more, not quite in tune"], ["room", "Room", "A short echo"]];
 const usage = `import bell from "./kerincing/icons/bell.js";
 import { mount } from "./kerincing/mount.js";
 
 mount(document.querySelector("#bell"), bell);`;
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerincing: icons that move and make a sound</title>
-<meta name="description" content={`${all.length} animated SVG icons with sound, in ten styles. Free, MIT licensed. By hanafiqp.`}>
-<meta name="author" content="hanafiqp">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head>
-<body>
-<header class="top">
-  <div class="brand">
-    <a class="name" href="/"><span class="mark" aria-hidden="true" set:html={mark.svg} />Kerincing</a>
-    <span class="by">by <a href="https://github.com/hanafiqp">hanafiqp</a></span>
-  </div>
-  <nav>
-    <a href="#icons">Icons</a>
-    <a href="#install">Install</a>
-    <a class="wide" href="https://www.npmjs.com/package/kerincing">npm</a>
-  </nav>
-</header>
-
+<Base page="landing" title="Kerincing Icons: icons that move and make a sound" description={`${all.length} animated SVG icons with sound, in ten styles. Free, MIT licensed. By hanafiqp.`}>
 <main>
-  <section class="intro">
-    <h1>Icons that move and make a sound</h1>
-    <div>
-      <p>{all.length} icons in ten styles, each with its own motion and its own sound. Press one below to try it.</p>
-      <Command text="npx kerincing add bell" />
-    </div>
-  </section>
-
-  <section class="app" id="icons" aria-label="Icon browser">
-    <nav class="groups" id="groups" aria-label="Groups">
-      <button data-group="" aria-pressed="true">All <span>{all.length}</span></button>
-      {groups.map(([g, n]) => <button data-group={g} aria-pressed="false">{g} <span>{n}</span></button>)}
-    </nav>
-
-    <div class="center">
-      <div class="controls">
-        <input id="q" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off">
-        <label>Size <select id="size"></select></label>
-        <label>Sound <select id="pack"></select></label>
+  <section class="hero">
+    <div class="sky" aria-hidden="true">
+      <div class="wheel">
+        {wheel.map((name, i) => <span class="rim" data-icon={name} style={`--a:${(i * 360) / wheel.length}deg`} set:html={icons[name].svg} />)}
       </div>
-      <div id="stage" aria-busy="true"></div>
-      <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
+      <div class="strap" id="strap">
+        {bells.map((a) => (
+          <span class="hang" style={`--a:${a}deg`}><svg class="jingle" viewBox="0 0 44 48"><path d="M22 2 V10" stroke="#8F1F28" stroke-width="5" /><circle cx="22" cy="27.5" r="17.5" fill="#C57A0C" /><circle cx="22" cy="26" r="17.5" fill="#F2A922" /><path d="M5 28 H39" stroke="#C57A0C" stroke-width="2.4" /><path d="M22 31 V41" stroke="#6E3F06" stroke-width="3" stroke-linecap="round" /><circle cx="22" cy="32" r="3" fill="#6E3F06" /><circle cx="15" cy="18" r="3.4" fill="#fff" opacity=".7" /></svg></span>
+        ))}
+      </div>
     </div>
-
-    <aside class="detail" id="detail" aria-label="Chosen icon">
-      <button class="preview" id="preview"></button>
-      <div><h2 id="name"></h2><p id="story"></p></div>
-      <div class="looks" id="looks" role="group" aria-label="Style"></div>
-      <div class="colors" id="colors" role="group" aria-label="Color"></div>
-      <Command text="npx kerincing add bell" id="cmd" />
-    </aside>
-  </section>
-
-  <section class="install" id="install">
-    <h2>Add them to your project</h2>
-    <div class="ways">
-      <div>
-        <h3>From the terminal</h3>
-        <p>Copies the icon and the small runtime it needs. The files are yours to change.</p>
+    <div class="pitch">
+      <h1>Icons that move and&nbsp;jingle</h1>
+      <p>{all.length} icons that move and sound when you press them. Ten styles, seven tones, free to use.</p>
+      <div class="go">
+        <a class="button" href="/studio/">Open the studio</a>
         <Command text="npx kerincing add bell" />
-        <pre>{usage}</pre>
       </div>
-      <div>
-        <h3>From your coding agent</h3>
-        <p>An MCP server, so the agent can search the set and add the icon that fits.</p>
-        <Command text="claude mcp add kerincing -- npx -y kerincing mcp" />
-        <dl class="facts">
-          <div><dt>No audio files, no framework</dt><dd>Plain JavaScript and SVG. Sounds are synthesized in the browser as they play.</dd></div>
-          <div><dt>Respects your visitors</dt><dd>Motion follows the reduced-motion setting, and sound plays only on a press.</dd></div>
-        </dl>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Look inside</h2><p>{groups} folders, from the kitchen to the airport. Here are six.</p></div>
+    <div class="folders">
+      {Object.entries(folders).map(([group, names], n) => (
+        <div class="folder" style={`--f:${tints[n]}`}>
+          <div class="case">
+            <div class="back"></div>
+            {names.map((name, i) => <button type="button" class="peek" tabindex="-1" data-icon={name} aria-label={`Play ${icons[name].label}`} style={`--i:${i - 2}`} set:html={icons[name].svg} />)}
+            <button type="button" class="front" aria-expanded="false"><b>{group}</b><span>{inGroup(group)} icons</span></button>
+          </div>
+          <a href={`/studio/?group=${encodeURIComponent(group)}`}>See all {inGroup(group)}<span class="sr"> in {group}</span></a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>You hear where it is</h2><p>Sounds are stereo and follow the icon across the page. Drag the bajaj from one speaker to the other. Headphones help.</p></div>
+    <div class="stereo" id="stereo">
+      <div class="speaker" data-side="left" aria-hidden="true"><i></i><i></i><span>Left</span></div>
+      <div class="road" id="road">
+        <button type="button" class="ride" id="ride" role="slider" aria-label="Where the sound is" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Middle"></button>
       </div>
+      <div class="speaker" data-side="right" aria-hidden="true"><i></i><i></i><span>Right</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Built the moment you press</h2><p>There are no audio files. Each sound is put together from layers in the browser. Take a layer away and listen again.</p></div>
+    <div class="lab">
+      <div class="build">
+        <div class="scope">
+          <button type="button" class="again" id="again" aria-label="Play the kerincing" set:html={icons.kerincing.svg} />
+          <svg id="wave" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+          <span class="head-line" id="playhead"></span>
+        </div>
+        <div class="layers" id="layers" role="group" aria-label="Layers of the sound">
+          {layers.map(([key, name, what]) => <button type="button" data-layer={key} aria-pressed="true"><b>{name}</b><small>{what}</small></button>)}
+        </div>
+      </div>
+      <div class="voices">
+        <h3>The same bells in seven tones</h3>
+        <Tones detailed />
+        <p>Your choice here goes with you to the studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>One icon, ten looks</h2><p>Every look keeps the same moving parts, so the motion never changes.</p></div>
+    <div class="picker" id="styled" role="radiogroup" aria-label="Icon to show">
+      {styled.map((name) => <button type="button" role="radio" data-value={name} aria-checked="false" aria-label={icons[name].label} set:html={icons[name].svg} />)}
+    </div>
+    <div class="tens" id="tens">{STYLES.map((s) => <div data-style={s}><span></span>{s}</div>)}</div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="head"><h2>One command puts it in your project</h2><p>You get the icon and the small runtime it needs, as files that are yours to change.</p></div>
+    <div class="code">
+      <div><h3>Terminal</h3><Command text="npx kerincing add bell" /></div>
+      <div><h3>Coding agent</h3><Command text="claude mcp add kerincing -- npx -y kerincing mcp" /><p>Then ask for “a bell that rings in the header”. The agent searches the set and adds the icon.</p></div>
+      <div><h3>JavaScript</h3><pre>{usage}</pre><p>Plain JavaScript and SVG, no framework. Motion follows the visitor's reduced-motion setting.</p></div>
     </div>
   </section>
 </main>
-
-<footer class="foot">
-  <p>Made by <a href="https://github.com/hanafiqp">hanafiqp</a>. In Indonesian, <i>kerincing</i> is the jingle of small bells.</p>
-  <nav>
-    {coffee && <a href={coffee}>Buy me a coffee</a>}
-    <a href="https://www.npmjs.com/package/kerincing">npm</a>
-    <span>MIT license</span>
-  </nav>
-</footer>
+</Base>
 <script>
-  import "../scripts/browser.js";
+  import "../scripts/landing.js";
 </script>
-</body>
-</html>

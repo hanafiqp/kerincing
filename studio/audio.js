@@ -96,15 +96,28 @@ function liveDesk() {
 
 // Play into memory instead of the speakers: play(voice) makes the sounds, and the result is
 // an AudioBuffer (for drawing a waveform, or checking a sound without hearing it).
+// tone: a name from PACKS, or an object shaped like one.
 export function render(play, { tone, pan = 0, seconds = 2, rate = 44100 } = {}) {
   const c = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate);
-  const d = desk(c), p = PACKS[tone] ?? pack;
+  const d = desk(c), p = tone?.label ? tone : PACKS[tone] ?? pack;
   d.shape(p);
   play(new Voice(pan, d, p));
   return c.startRendering();
 }
 
 const FADE = 0.03;
+
+// Play an AudioBuffer made by render(). Returns a function that stops it.
+export function playBuffer(buffer) {
+  const { c } = liveDesk(), src = c.createBufferSource(), g = c.createGain();
+  src.buffer = buffer;
+  src.connect(g).connect(c.destination);
+  src.start();
+  return () => {
+    g.gain.setTargetAtTime(0, c.currentTime, FADE / 3);
+    src.stop(c.currentTime + FADE * 2);
+  };
+}
 
 export class Voice {
   constructor(pan = 0, to = liveDesk(), tone = pack) {

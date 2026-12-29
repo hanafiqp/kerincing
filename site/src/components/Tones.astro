@@ -1,0 +1,17 @@
+---
+// The tone picker. Every one on the site shows and sets the same choice (scripts/shared.js).
+import { PACKS } from "../../../studio/audio.js";
+const about = {
+  crisp: "Quick and clear", soft: "Slow start, more room", muted: "Short, behind a door", bright: "Rings on, extra shine",
+  felt: "Low and padded", glass: "High and thin", arcade: "Square, like a cabinet",
+};
+const { detailed = false } = Astro.props;
+---
+<div class:list={["tones", { detailed }]} data-tones role="radiogroup" aria-label="Sound tone">
+  {Object.entries(PACKS).map(([key, p]) => (
+    <button type="button" role="radio" aria-checked="false" data-value={key}>
+      <b>{p.label}</b>
+      {detailed && <><svg viewBox="0 0 160 32" preserveAspectRatio="none" aria-hidden="true"><path /></svg><small>{about[key]}</small></>}
+    </button>
+  ))}
+</div>
