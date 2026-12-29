@@ -10,7 +10,7 @@ const disc = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A
 const GONG = disc(24, 25.5, 11.5);
 const BOSS = disc(24, 25.5, 4.5);
 export default {
-  name: "gong", label: "Gong", group: "Indonesia", story: "Boss is struck, the gong booms and sways", color: C.base, accent: C.frame,
+  name: "gong", label: "Gong", group: "Indonesia", story: "Struck at the boss, the gong booms", color: C.base, accent: C.frame,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(FRAME, { base: C.frame, shade: C.frameShade }, 1.2)}
   <rect class="dt" x="10" y="9.2" width="28" height="1.2" fill="${C.frameShade}" opacity=".6"/>

@@ -11,7 +11,7 @@ const bar = (x1, y1, x2, y2, w = 3.2) => {
 };
 const STICK = [35.5, 21, 44, 29];
 export default {
-  name: "kentongan", label: "Kentongan", group: "Indonesia", story: "Stick knocks the slit drum, it swings", color: C.base,
+  name: "kentongan", label: "Kentongan", group: "Indonesia", story: "Stick knocks tok-tok, the drum swings", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="drum">
     <path d="M24 4 L21 12 M24 4 L27 12" fill="none" stroke="${C.shade}" stroke-width="1.6" stroke-linecap="round"/>
@@ -33,7 +33,7 @@ export default {
   <g data-part="stick"><rect class="s" ${bar(...STICK)}/></g>`,
   parts: { drum: null, stick: null },
   motion: [
-    { verb: "press", part: "stick", hinge: [44, 29], angle: -30, material: "stapler" },
+    { verb: "press", sfx: "chop", part: "stick", hinge: [44, 29], angle: -30, material: "stapler" },
     { verb: "ring", part: "drum", pivot: [24, 4.5], amp: 4, cycles: 2, tone: "none", delay: 90 },
   ],
 };

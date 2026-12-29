@@ -36,10 +36,10 @@ export default {
   line: `
   <g data-part="mane"><path class="s" d="${MANE}"/></g>
   <path class="s ac" d="${EARS}"/><path class="s ac" d="${FACE}"/>
-  <path class="s lt" d="${MUZZLE}"/>
   <circle class="dot" cx="19.5" cy="22" r="1.2"/><circle class="dot" cx="28.5" cy="22" r="1.2"/>
+  <path d="M20.5 31 Q24 34 27.5 31"/>
   <g data-part="mouth" opacity="0"><path class="s" d="${MOUTH}"/></g>
-  <circle class="dot" cx="24" cy="27.5" r="1.3"/>`,
+  <path class="s" d="${NOSE}"/>`,
   parts: { mane: null, mouth: null },
   face: { x: 24, y: 22, s: 1.4 },
   motion: [

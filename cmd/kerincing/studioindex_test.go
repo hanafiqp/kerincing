@@ -71,3 +71,15 @@ func TestStudioBundleRejectsOddModules(t *testing.T) {
 		}
 	}
 }
+
+// A body line that merely starts with the letters "import" is not an import.
+func TestStudioBundleKeepsImportLikeLines(t *testing.T) {
+	src := "import { solid } from \"./kit.js\";\nconst o = {\nimportance: 2,\n};\nexport default { name: \"x\", o, motion: [] };\n"
+	out, err := studioBundle(map[string]string{"x.js": src}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out, "\nimportance: 2,\n") {
+		t.Errorf("importance line lost:\n%s", out)
+	}
+}

@@ -99,7 +99,7 @@ All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several 
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
 Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
 `strum` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; nature `thunder` `rain` `wind` `rustle` `fire` `water`
-`bubble` `sizzle` `steam` `ice`; food & textures `crunch` `crack` `slurp` `squish`; creatures & toys `squeak` `chirp` `meow` `woof` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
+`bubble` `sizzle` `steam` `ice`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 `sfx: "none"` makes a step silent (a second flap, a quiet part). Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
 
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).

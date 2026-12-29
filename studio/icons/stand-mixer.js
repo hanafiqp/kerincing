@@ -24,11 +24,11 @@ export default {
   line: `
   <g data-part="beater"><path class="s" d="${BEATER}"/></g>
   <path class="s" d="${BODY}"/>
-  <g data-part="dial"><circle class="s lt" cx="35.5" cy="11.5" r="2.6"/></g>
+  <g data-part="dial"><circle class="s lt" cx="35.5" cy="11.5" r="3.2"/><path d="M35.5 11.5 V8.6"/></g>
   <path class="s lt" d="${BOWL}"/>`,
   parts: { beater: null, dial: null },
   motion: [
     { verb: "spin", part: "dial", pivot: [35.5, 11.5], turns: 1, duration: 1000, sound: "whirr" },
-    { verb: "ring", part: "beater", pivot: [17, 17], style: "rattle", amp: 7, tone: "none", delay: 120 },
+    { verb: "ring", part: "beater", pivot: [17, 17], style: "rattle", amp: 12, tone: "none", delay: 120 },
   ],
 };

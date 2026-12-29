@@ -7,11 +7,34 @@ set -e
 D=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d)
 ST=${1:-fun}; SZ=${2:-32}; ONLY=${3:+&only=$3}
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$C" --headless --disable-gpu --user-data-dir="$T/n" --virtual-time-budget=8000 --dump-dom "http://127.0.0.1:5177/studio/ink.html?style=$ST&size=$SZ$ONLY" 2>/dev/null | sed -n '/<pre id="names">/,/<\/pre>/p' | sed 's/<[^>]*>//g' > "$T/names.txt"
+URL="http://127.0.0.1:5177/studio/ink.html?style=$ST"
+
+# chrome OUT MODE ARGS...: run headless Chrome, up to 3 tries. MODE "dom" saves the
+# dumped page to OUT; MODE "shot" expects Chrome itself to write OUT (--screenshot).
+# A busy machine can make Chrome hang on shutdown after its work is done, so a try
+# counts as done when OUT is non-empty, whatever Chrome's exit code.
+chrome() {
+  local out=$1 mode=$2; shift 2
+  for try in 1 2 3; do
+    rm -rf "$T/prof" "$out"
+    if [ "$mode" = dom ]; then
+      timeout -k 3 45 "$C" --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > "$out" 2>/dev/null || true
+    else
+      timeout -k 3 45 "$C" --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > /dev/null 2>&1 || true
+    fi
+    [ -s "$out" ] && return 0
+    echo "ink: chrome try $try gave no output, retrying" >&2
+  done
+  echo "ink: chrome failed 3 times for $out" >&2
+  return 1
+}
+
+chrome "$T/dom.html" dom --dump-dom "$URL&size=$SZ$ONLY"
+sed -n '/<pre id="names">/,/<\/pre>/p' "$T/dom.html" | sed 's/<[^>]*>//g' > "$T/names.txt"
 N=$(wc -w < "$T/names.txt"); H=$(( (N+9)/10*64 ))
 SHOTS=()
 for s in $((SZ-2)) $SZ $((SZ+2)); do
-  "$C" --headless --disable-gpu --user-data-dir="$T/p$s" --virtual-time-budget=8000 --force-device-scale-factor=1 --hide-scrollbars --window-size=640,$H --screenshot="$T/ink$s.png" "http://127.0.0.1:5177/studio/ink.html?style=$ST&size=$s$ONLY" 2>/dev/null
+  chrome "$T/ink$s.png" shot --force-device-scale-factor=1 --hide-scrollbars --window-size=640,$H --screenshot="$T/ink$s.png" "$URL&size=$s$ONLY"
   SHOTS+=("$T/ink$s.png")
 done
 go run "$D/main.go" "$T/names.txt" "${SHOTS[@]}"

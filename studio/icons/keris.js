@@ -29,20 +29,22 @@ export default {
     ${solid(HILT, { base: C.hilt, shade: "#6A3F1E" }, 1)}
     <rect class="dt" x="21.6" y="12.4" width="5.2" height="1.6" rx=".8" fill="${C.gold}"/>
     <path data-part="glint" d="${GLINT}" fill="#fff" opacity="0"/></g>
-  <path d="${GANDAR}" fill="${C.gold}"/>
+  <g data-part="sheath"><path d="${GANDAR}" fill="${C.gold}"/>
   <path class="dt" d="M22.5 26 V38 M25.5 26 V38" stroke="${C.goldShade}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
   ${solid(WARANGKA, C, 1.4)}
-  <rect class="dt" x="17" y="18.6" width="15" height="1.6" rx=".8" fill="${C.light}" opacity=".5"/></g>
+  <rect class="dt" x="17" y="18.6" width="15" height="1.6" rx=".8" fill="${C.light}" opacity=".5"/></g></g>
 </svg>`,
   glyph: `<g ${TILT}>
   <g data-part="blade"><path d="${BLADE}"/><rect ${GANJA}/><path d="${HILT}"/><path data-part="glint" class="lit" d="${GLINT}" opacity="0"/></g>
-  <path d="${GANDAR}"/><path class="gap" d="${WARANGKA}"/><path d="${WARANGKA}"/></g>`,
+  <g data-part="sheath"><path d="${GANDAR}"/><path class="gap" d="${WARANGKA}"/><path d="${WARANGKA}"/></g></g>`,
   line: `<g ${TILT}>
   <g data-part="blade"><path class="s lt" d="${BLADE}"/><rect class="s" ${GANJA}/><path class="s" d="${HILT}"/><path data-part="glint" class="lit" d="${GLINT}" opacity="0"/></g>
-  <path class="s ac" d="${GANDAR}"/><path class="s" d="${WARANGKA}"/></g>`,
-  parts: { blade: null, glint: "blade" },
+  <g data-part="sheath"><path class="s ac" d="${GANDAR}"/><path class="s" d="${WARANGKA}"/></g></g>`,
+  parts: { blade: null, glint: "blade", sheath: null },
   motion: [
+    // Hands pull apart: blade up, sheath down (both along the tilted keris), so more of the waves show.
     { verb: "slide", part: "blade", by: [0, -8], hold: 650, material: "whoosh" },
+    { verb: "slide", part: "sheath", by: [0, 5], hold: 650, material: "none" },
     { verb: "light", glow: "glint", hold: 250, tone: "ping", delay: 330 },
   ],
 };

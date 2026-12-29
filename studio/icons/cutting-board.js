@@ -1,5 +1,5 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#EE9A45", shade: "#C27426", light: "#FBDDB8", carrot: "#FF7A2E", carrotShade: "#D9581A", leaf: "#4CBF6B" };
+const C = { base: "#E3B26F", shade: "#B8864A", light: "#F7E2C2", carrot: "#FF7A2E", carrotShade: "#D9581A", leaf: "#4CBF6B" };
 // Wooden board with a hanging hole; a carrot lies on it in two pieces that split apart.
 const BOARD = "M8 13 H34 A4 4 0 0 1 38 17 V22 H41 A4 4 0 0 1 45 26 V28 A4 4 0 0 1 41 32 H38 V37 A4 4 0 0 1 34 41 H8 A4 4 0 0 1 4 37 V17 A4 4 0 0 1 8 13 Z";
 const TIP = "M7.2 26 L18.5 24.15 V29.85 L7.2 28 A1 1 0 0 1 7.2 26 Z";
@@ -25,5 +25,5 @@ export default {
   <g data-part="carrotA"><path class="s ac" d="${TIP}"/></g>
   <g data-part="carrotB"><path class="s lt" d="${LEAF}"/><path class="s ac" d="${ROOT}"/></g>`,
   parts: { carrotA: null, carrotB: null },
-  motion: [{ verb: "tear", a: "carrotA", b: "carrotB", hingeA: [7, 27], hingeB: [36, 27], angleA: 10, angleB: 14, driftB: [3.5, 0] }],
+  motion: [{ verb: "tear", sfx: "chop", a: "carrotA", b: "carrotB", hingeA: [7, 27], hingeB: [36, 27], angleA: 10, angleB: 14, driftB: [3.5, 0] }],
 };

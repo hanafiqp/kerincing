@@ -7,7 +7,7 @@ const EYE_L = disc(17.5, 20, 5), EYE_R = disc(30.5, 20, 5);
 const BEAK = "M21.6 25.5 H26.4 L24 29.8 Z";
 const BELLY = "M17.5 35.5 C17.5 32.5 20 31 24 32.5 C28 31 30.5 32.5 30.5 35.5 C30.5 39 27.5 41 24 41 C20.5 41 17.5 39 17.5 35.5 Z";
 export default {
-  name: "owl", label: "Owl", group: "Animals", story: "Owl blinks, puffs up: hoo hoo", color: C.base, accent: C.beak,
+  name: "owl", label: "Owl", group: "Animals", story: "Owl puffs up twice: hoo hoo", color: C.base, accent: C.beak,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="dt" d="M18 41 H21.5 V43.5 H18 Z M26.5 41 H30 V43.5 H26.5 Z" fill="${C.beak}"/>
   <g data-part="owl">${solid(BODY, C, 1.4)}
@@ -18,26 +18,21 @@ export default {
     <circle cx="17.8" cy="20.5" r="2.3" fill="${C.dark}"/><circle cx="30.2" cy="20.5" r="2.3" fill="${C.dark}"/>
     <circle class="dt" cx="18.6" cy="19.6" r=".7" fill="#fff"/><circle class="dt" cx="31" cy="19.6" r=".7" fill="#fff"/>
     ${solid(BEAK, { base: C.beak, shade: "#D99A1A" }, 0.8)}
-    <g data-part="lids" opacity="0"><path d="${EYE_L}" fill="${C.shade}"/><path d="${EYE_R}" fill="${C.shade}"/>
-      <path class="dt" d="M14 21 Q17.5 23 21 21 M27 21 Q30.5 23 34 21" fill="none" stroke="${C.dark}" stroke-width="1.6" stroke-linecap="round"/></g>
     ${gloss(15, 12.5, 4)}</g>
 </svg>`,
   glyph: `
   <g data-part="owl"><path d="${BODY}"/>
     <path class="ko" d="${EYE_L}"/><path class="ko" d="${EYE_R}"/>
     <circle cx="17.8" cy="20.5" r="2.3"/><circle cx="30.2" cy="20.5" r="2.3"/>
-    <path class="ko" d="${BEAK}"/><path class="ko dt" d="${BELLY}"/>
-    <g data-part="lids" opacity="0"><path d="${EYE_L}"/><path d="${EYE_R}"/></g></g>`,
+    <path class="ko" d="${BEAK}"/><path class="ko dt" d="${BELLY}"/></g>`,
   line: `
   <g data-part="owl"><path class="s" d="${BODY}"/>
     <path class="s lt" d="${EYE_L}"/><path class="s lt" d="${EYE_R}"/>
     <circle class="dot" cx="17.8" cy="20.5" r="1.4"/><circle class="dot" cx="30.2" cy="20.5" r="1.4"/>
-    <path class="s ac" d="${BEAK}"/>
-    <g data-part="lids" opacity="0"><path class="s" d="${EYE_L}"/><path class="s" d="${EYE_R}"/></g></g>`,
-  parts: { owl: null, lids: "owl" },
+    <path class="s ac" d="${BEAK}"/></g>`,
+  parts: { owl: null },
   face: { part: "owl", x: 24, y: 20.5, s: 2.8 },
   motion: [
-    { verb: "light", glow: "lids", hold: 90, tone: "none", sfx: "none" },
-    { verb: "pop", part: "owl", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%", tone: "beat", delay: 480 },
+    { verb: "pop", part: "owl", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%", tone: "beat" },
   ],
 };

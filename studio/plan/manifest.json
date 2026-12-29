@@ -862,5 +862,41 @@
   "bed-sheet",
   "mattress",
   "hand-sanitizer"
+ ],
+ "Beach & sea": [
+  "sandcastle",
+  "crab",
+  "snorkel",
+  "sun-lounger",
+  "anchor",
+  "jet-ski",
+  "buoy",
+  "pier",
+  "dolphin",
+  "message-bottle",
+  "pelican",
+  "jellyfish",
+  "beach-hut",
+  "sun-hat",
+  "scuba-tank",
+  "octopus"
+ ],
+ "Signs & safety": [
+  "no-smoking",
+  "no-pets",
+  "exit-sign",
+  "fire-extinguisher",
+  "wet-floor",
+  "parking-sign",
+  "restroom-sign",
+  "danger-sign",
+  "quiet-sign",
+  "assembly-point",
+  "emergency-light",
+  "fire-alarm",
+  "make-up-room",
+  "fire-blanket",
+  "evacuation-map",
+  "defibrillator"
  ]
 }

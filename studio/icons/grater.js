@@ -27,5 +27,5 @@ export default {
   <path class="s" d="${BODY}"/><path class="s lt" d="${S1}"/><path class="s lt" d="${S2}"/><path class="s lt" d="${S3}"/>
   <g data-part="cheese"><path class="s ac" d="${CHEESE}"/></g>`,
   parts: { cheese: null },
-  motion: [{ verb: "slide", part: "cheese", by: [0, 12], hold: 220, material: "zip" }],
+  motion: [{ verb: "slide", sfx: "rasp", part: "cheese", by: [0, 12], hold: 220, material: "zip" }],
 };

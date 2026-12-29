@@ -26,5 +26,5 @@ export default {
     <path class="s" d="${HANDLE}"/></g></g>`,
   parts: { knife: null },
   // Pivot = the blade tip after the tilt; the heel comes down onto the board with a thunk.
-  motion: [{ verb: "press", part: "knife", hinge: [4.2, 33.7], angle: 12, material: "stapler" }],
+  motion: [{ verb: "press", sfx: "chop", part: "knife", hinge: [4.2, 33.7], angle: 12, material: "stapler" }],
 };

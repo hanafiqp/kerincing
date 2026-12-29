@@ -19,12 +19,16 @@ import (
 //   ...consts...
 //   export default { ... };                  (exactly one export)
 // Anything else is an error, so an odd file fails loudly instead of silently.
+// The bundler reads lines, not JavaScript: an `export default ` at the start of a
+// line inside a template literal or comment would count as a second export,
+// which is an error, so it still cannot change an icon silently.
 
 var (
 	importLine = regexp.MustCompile(`^import\s*\{([^}]*)\}\s*from\s*"([^"]+)";?\s*$`)
 	exportLine = regexp.MustCompile(`^export\s`)
 	defaultExp = regexp.MustCompile(`^export\s+default\s+`)
 	asWord     = regexp.MustCompile(`\s+as\s+`)
+	importKw   = regexp.MustCompile(`^import[\s{"*]`) // the keyword, not "importance:"
 )
 
 // studioBundle returns one ES module holding every icon in srcs (file name ->
@@ -49,7 +53,7 @@ func studioBundle(srcs map[string]string, hero map[string]bool) (string, error) 
 		exports := 0
 		for _, l := range strings.Split(srcs[f], "\n") {
 			switch {
-			case strings.HasPrefix(l, "import"):
+			case importKw.MatchString(l):
 				m := importLine.FindStringSubmatch(l)
 				if m == nil {
 					return "", fmt.Errorf("%s: only one-line named imports are supported: %s", f, l)

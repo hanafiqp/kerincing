@@ -8,7 +8,7 @@ const TEA = "M9.5 20.3 A11.5 2.4 0 0 1 32.5 20.3 A11.5 2.4 0 0 1 9.5 20.3 Z";
 const BOWL = "M7 20 A14 3.5 0 0 0 35 20 C35 29.5 29 36 21 36 C13 36 7 29.5 7 20 Z";
 const HANDLE = "M34.6 23 H37 A4 4 0 0 1 37 31 H31.5";
 const SAUCER = "M6.5 36 H39.5 A2.5 2.5 0 0 1 39.5 41 H6.5 A2.5 2.5 0 0 1 6.5 36 Z";
-const CUBE = `x="18.5" y="4" width="7" height="7" rx="1.6"`;
+const CUBE = `x="17.5" y="3" width="8.5" height="8.5" rx="1.8"`;
 const DROPS = [[13.5, 14.5], [29, 13.5]];
 export default {
   name: "tea-cup", label: "Tea cup", group: "Drinks", story: "Sugar cube drops in, tea splashes", color: C.base,
@@ -16,7 +16,7 @@ export default {
   ${solid(SAUCER, C, 1.4)}
   <path class="sh" d="${HANDLE}" fill="none" stroke="${C.shade}" stroke-width="3.2" stroke-linecap="round" transform="translate(0 1.4)"/><path d="${HANDLE}" fill="none" stroke="${C.base}" stroke-width="3.2" stroke-linecap="round"/>
   <path d="${RIM}" fill="${C.light}"/><path d="${TEA}" fill="${C.tea}"/>
-  <g data-part="cube"><rect ${CUBE} fill="${C.sugar}"/><rect class="dt" x="18.5" y="9" width="7" height="2" rx="1" fill="${C.sugarShade}"/></g>
+  <g data-part="cube"><rect ${CUBE} fill="${C.sugar}"/><rect class="dt" x="17.5" y="9.5" width="8.5" height="2" rx="1" fill="${C.sugarShade}"/></g>
   <g data-part="splash" opacity="0">${DROPS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${C.tea}"/>`).join("")}</g>
   ${solid(BOWL, C, 1.4)}
   <path class="dt" d="M12 27 H30" stroke="${C.light}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>

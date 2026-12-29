@@ -4,7 +4,12 @@ import { PACKS, setPack } from "./audio.js";
 const $ = (id) => document.getElementById(id);
 // One request for every icon when `kerincing serve` bundles them; one module per icon otherwise.
 let iconSource = "bundle";
-const { all: icons } = await (new URLSearchParams(location.search).has("files") ? Promise.reject() : import("./icons/bundle.js")).catch(() => { iconSource = "files"; return import("./icons/index.js"); });
+const { all: icons } = await (new URLSearchParams(location.search).has("files") ? Promise.reject() : import("./icons/bundle.js")).catch((e) => {
+  // Not served by `kerincing serve`, or an icon file the bundler rejects: the error says which.
+  if (e) console.warn("kerincing: icon bundle unavailable, loading one file per icon.", e);
+  iconSource = "files";
+  return import("./icons/index.js");
+});
 const T0 = Math.round(performance.now()); // ?perf: time spent loading modules
 
 // Everything the sidebar controls. Kept in the URL hash so a look can be shared.

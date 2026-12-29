@@ -30,5 +30,5 @@ export default {
     <circle class="dot dt" cx="24" cy="40.6" r="1"/></g></g>`,
   parts: { whisk: null },
   // Pivot = the end of the handle (in the hand), after the tilt.
-  motion: [{ verb: "ring", part: "whisk", pivot: [14, 41.3], style: "swing", amp: 14, cycles: 3, tone: "tick" }],
+  motion: [{ verb: "ring", sfx: "clink", part: "whisk", pivot: [14, 41.3], style: "swing", amp: 14, cycles: 3, tone: "tick" }],
 };

@@ -34,6 +34,6 @@ export default {
   parts: { cup: null, clink: "cup" },
   motion: [
     { verb: "slide", part: "cup", by: [0, -6], hold: 220, material: "none" },
-    { verb: "ring", part: "clink", pivot: [23, 34.5], style: "rattle", amp: 4, tone: "bell", pitch: 3136, delay: 560 },
+    { verb: "ring", sfx: "clink", part: "clink", pivot: [23, 34.5], style: "rattle", amp: 4, tone: "bell", pitch: 3136, delay: 560 },
   ],
 };

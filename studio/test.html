@@ -195,16 +195,19 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     let err = "";
     const b = await import("./icons/bundle.js").catch((e) => { err = String(e); return null; });
     const i = await import("./icons/index.js");
-    const sig = (list) => list.map((x) => JSON.stringify({ n: x.name, g: x.group, m: x.motion, l: x.line, p: typeof x.play })).join("\n");
+    const sig = (list) => list.map((x) => JSON.stringify({ ...x, play: typeof x.play })).join("\n");
+    const names = (list) => list.map((x) => x.name).join(",");
     check("bundle loads", !!b, err);
-    check("bundle has the same icons as index.js", !!b && sig(b.all) === sig(i.all) && b.hero.length === i.hero.length, b ? `${b.all.length} vs ${i.all.length}` : "");
+    const same = !!b && names(b.all) === names(i.all);
+    check("bundle and index.js list the same icons", same, b && !same ? `${b.all.length} vs ${i.all.length}: index.js is stale, run \`go run ./cmd/kerincing index\`` : "");
+    check("bundle icons equal index.js icons field by field", same && sig(b.all) === sig(i.all) && names(b.hero) === names(i.hero), "");
   }
   // sfx presets: an object's own sound replaces the verb's default sound.
   {
     const { runMotion } = await import("./verbs.js");
     const sounds = await import("./sounds.js").catch(() => ({}));
     const presets = sounds.presets ?? {};
-    check("food and texture presets exist (crunch, crack, slurp, squish)", ["crunch", "crack", "slurp", "squish"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
+    check("food and texture presets exist (crunch, crack, slurp, squish, chop, clink, rasp)", ["crunch", "crack", "slurp", "squish", "chop", "clink", "rasp"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
     check("sound presets exist (engine, music, beep, squeak, thunder)", ["engine", "music", "beep", "squeak", "thunder"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
     const calls = [];
     const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };

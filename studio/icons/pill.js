@@ -23,7 +23,7 @@ export default {
     <g data-part="right"><path class="s ac" d="${RIGHT}"/></g></g>`,
   parts: { left: null, right: null },
   motion: [
-    { verb: "slide", part: "left", by: [-2.8, 0], hold: 420, material: "none" },
-    { verb: "slide", sfx: "pop", part: "right", by: [2.8, 0], hold: 420, material: "none" },
+    { verb: "slide", part: "left", by: [-4, 0], hold: 420, material: "none" },
+    { verb: "slide", sfx: "pop", part: "right", by: [4, 0], hold: 420, material: "none" },
   ],
 };

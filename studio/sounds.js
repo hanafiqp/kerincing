@@ -111,6 +111,19 @@ export const presets = {
   boing(s, t) { s.tone(t, 180, 0.4, { to: 620, type: "triangle", gain: 0.18 }); },
   whistle(s, t) { for (let i = 0; i < 6; i++) s.tone(t + i * 0.05, i % 2 ? 2700 : 2950, 0.05, { gain: 0.1 }); },
   // ---- food & textures ----
+  chop(s, t) {
+    // Knife through food onto a board: a woody knock with a short bright edge, twice.
+    [0, 0.2].forEach((d, i) => { s.tone(t + d, 210 - i * 20, 0.07, { to: 120, gain: 0.26, attack: 0.002 }); s.noise(t + d, 0.03, { f: 2400, q: 1, gain: 0.14, attack: 0.001 }); });
+  },
+  clink(s, t) {
+    // Metal or glass tapping: two high, slightly detuned partials that ring short.
+    [0, 0.14].forEach((d) => { s.tone(t + d, 2650, 0.22, { gain: 0.12, attack: 0.002 }); s.tone(t + d, 3920, 0.14, { gain: 0.06, attack: 0.002, detune: 12 }); });
+  },
+  rasp(s, t, dur) {
+    // Grating: a fast train of rough noise scrapes over the motion.
+    const n = Math.max(4, Math.min(10, Math.round(dur / 0.06)));
+    for (let i = 0; i < n; i++) s.noise(t + i * 0.055, 0.04, { f: rnd(1400, 2200), q: 3, gain: 0.13, attack: 0.004 });
+  },
   crunch(s, t) {
     // Three dry bites: short bright noise bursts, each a little different.
     for (let i = 0; i < 3; i++) s.noise(t + i * rnd(0.07, 0.09), 0.05, { filter: "highpass", f: rnd(1800, 2600), gain: 0.2, attack: 0.002 });

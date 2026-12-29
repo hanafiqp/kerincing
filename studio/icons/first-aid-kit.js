@@ -13,7 +13,7 @@ export default {
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="plaster"><rect ${PLASTER} transform="${PTILT}" fill="${C.plaster}"/><rect x="20.5" y="15.8" width="7" height="4.4" rx="1" transform="${PTILT}" fill="${C.light}"/></g>
   <g data-part="body">${solid(BODY, C, 1.6)}<path d="${CROSS}" fill="${C.cross}"/></g>
-  <g data-part="lid">${solid(HANDLE, { base: C.shade, shade: C.shade }, 0)}${solid(LID, C, 1.2)}${gloss(10, 16, 9)}
+  <g data-part="lid"><path d="${HANDLE}" fill="${C.shade}"/>${solid(LID, C, 1.2)}${gloss(10, 16, 9)}
     <g data-part="latch"><rect ${LATCH} fill="${C.light}"/></g></g>
 </svg>`,
   glyph: `
