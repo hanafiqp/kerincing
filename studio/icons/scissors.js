@@ -10,8 +10,8 @@ const ring = (cx, cy, rx, ry) => `M${cx - rx} ${cy} A${rx} ${ry} 0 1 0 ${cx + rx
 // Real scissors are two rigid pieces crossing at the screw: each piece is one blade
 // plus the finger loop on the OTHER side. Piece A: left blade + right loop. Piece B: right blade + left loop.
 const S = [24, 22];
-const BLADE_A = "M23 3.5 L26.2 22.5 A3.3 3.3 0 0 1 20 24 C19.4 16 20.4 9.5 23 3.5 Z";
-const BLADE_B = "M25 3.5 L21.8 22.5 A3.3 3.3 0 0 0 28 24 C28.6 16 27.6 9.5 25 3.5 Z";
+const BLADE_A = "M22.4 3.5 L26.8 22.5 A3.8 3.8 0 0 1 18.8 24 C18.2 16 19.4 9.5 22.4 3.5 Z";
+const BLADE_B = "M25.6 3.5 L21.2 22.5 A3.8 3.8 0 0 0 29.2 24 C29.8 16 28.6 9.5 25.6 3.5 Z";
 const NECK_A = bar(24, 22, 31, 33, 3.2);
 const NECK_B = bar(24, 22, 17, 33, 3.2);
 const LOOP_A = ring(33.5, 35.5, 8.2, 7.6), HOLE_A = ring(33.5, 35.5, 3.8, 3.2);

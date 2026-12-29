@@ -20,9 +20,9 @@ const bar = (x1, y1, x2, y2, r) => {
 };
 // Four-point sparkle.
 const spark = (x, y, r) => `M${x} ${y - r} Q${x + r * 0.22} ${y - r * 0.22} ${x + r} ${y} Q${x + r * 0.22} ${y + r * 0.22} ${x} ${y + r} Q${x - r * 0.22} ${y + r * 0.22} ${x - r} ${y} Q${x - r * 0.22} ${y - r * 0.22} ${x} ${y - r} Z`;
-const STICK = bar(8.5, 40.5, 27, 22, 3.4);
-const GRIP = bar(8.5, 40.5, 12.6, 36.4, 3.4);
-const STAR = round(starPts(31.5, 16.5, 12, 5.6, -80), 2.2);
+const STICK = bar(8.5, 40.5, 26, 23, 4);
+const GRIP = bar(8.5, 40.5, 13, 36, 4);
+const STAR = round(starPts(31.5, 16.5, 12.5, 6, -80), 2.2);
 const SPARKS = spark(12, 13, 4.5) + " " + spark(41, 35, 4) + " " + spark(7, 26, 3);
 export default {
   name: "magic-wand", label: "Magic wand", group: "Editing & text", story: "Wand waves, star twinkles, sparkles fly", color: C.base, accent: GOLD.base,
