@@ -1,5 +1,6 @@
 import { icons, styled } from "../landing-icons.js";
 import { prefs, sound, onTone, onSound, onWake, radios, moveOnHover, playIcon } from "./shared.js";
+import { tally } from "./plays.js";
 import { chime } from "./chime.js";
 import { Line, linePath, shape } from "./line.js";
 import { PACKS, Voice, render, playBuffer } from "../../../studio/audio.js";
@@ -12,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 const live = (el, icon) => { // an icon drawn at build time: make it play
   const svg = el.querySelector("svg");
   moveOnHover(el, svg, icon);
-  el.addEventListener("click", () => playIcon(svg, icon));
+  el.addEventListener("click", () => { playIcon(svg, icon); tally(icon.name); });
   return svg;
 };
 
@@ -128,7 +129,7 @@ for (const folder of document.querySelectorAll(".folder")) {
     b.setAttribute("aria-pressed", String(on.has(k)));
     if (await build()) play();
   });
-  $("again").addEventListener("click", () => buffer && play());
+  $("again").addEventListener("click", () => { if (buffer) { play(); tally(icon.name); } });
   onTone(async () => { if (await build()) play(); });
   // Drawn when the section comes near, so the first screen does not wait for it.
   const io = new IntersectionObserver(async ([e]) => {
@@ -150,6 +151,7 @@ for (const folder of document.querySelectorAll(".folder")) {
       b.type = "button";
       b.setAttribute("aria-label", `Play ${icons[name].label}, ${cell.dataset.style}`);
       cell.firstElementChild.replaceWith(b);
+      b.addEventListener("click", () => tally(name));
       const { svg } = mount(b, icons[name], { style: cell.dataset.style, size: 72, sound });
       b.removeAttribute("title");
       moveOnHover(b, svg, icons[name]);
