@@ -2,8 +2,17 @@
 import "@fontsource-variable/schibsted-grotesk";
 import "../styles/site.css";
 import { coffee } from "../config.js";
+import cup from "../../../studio/icons/coffee-cup.js";
 import mark from "../../../studio/icons/kerincing.js";
-const { title, description, page } = Astro.props;
+const { title, description, page, data = [] } = Astro.props;
+const here = new URL(Astro.url.pathname, Astro.site).href, home = Astro.site.href, picture = new URL("/og.png", Astro.site).href;
+const me = { "@type": "Person", "@id": `${home}#author`, name: "Hanafiq Praditia", alternateName: "hanafiqp", url: "https://hanafiqp.dev" };
+// What the site is, for search engines (schema.org).
+const facts = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "@id": `${home}#site`, name: "Kerincing Icons", alternateName: ["Kerincing", "kerincing.vercel.app"], url: home, inLanguage: "en", publisher: { "@id": me["@id"] } },
+  me,
+  ...data,
+] };
 ---
 <!doctype html>
 <html lang="en">
@@ -13,28 +22,48 @@ const { title, description, page } = Astro.props;
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="author" content="hanafiqp">
+<link rel="canonical" href={here}>
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerincing Icons">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={here}>
+<meta property="og:image" content={picture}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colorful icons hanging from a red string above the words Icons that move and jingle">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(facts).replaceAll("<", "\\u003c")} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class={page}>
 <header class="top" id="top"><div class="bar">
   <div class="brand">
     <a class="name" href="/"><span class="mark" id="mark" aria-hidden="true" set:html={mark.svg} /><span>Kerincing Icons</span></a>
-    <span class="by">by <a href="https://github.com/hanafiqp">hanafiqp</a></span>
+    <span class="by">by <a href="https://hanafiqp.dev">hanafiqp</a></span>
   </div>
   <nav aria-label="Main">
     <a href="/studio/" aria-current={page === "studio" ? "page" : undefined}>Studio</a>
     <a class="wide" href="/#code">Install</a>
     <a class="wide" href="https://www.npmjs.com/package/kerincing">npm</a>
+    {coffee && <a class="cup" href={coffee} aria-label="Buy me a coffee" set:html={cup.svg} />}
     <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Mute sounds">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" /><path class="on" d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /><path class="off" d="M16.2 9.8 L20.6 14.2 M20.6 9.8 L16.2 14.2" /></svg>
     </button>
   </nav>
 </div></header>
 <slot />
+{coffee && page === "landing" && <section class="block"><div class="treat">
+  <span class="cup" aria-hidden="true" set:html={cup.svg} />
+  <div><h2>Free, and made by one person</h2><p>If Kerincing is useful to you, a coffee helps pay for the next icons.</p></div>
+  <a class="button" href={coffee}>Buy me a coffee</a>
+</div></section>}
 <footer class="foot">
-  <p><b>Kerincing Icons</b> by <a href="https://github.com/hanafiqp">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
+  <p><b>Kerincing Icons</b> by <a href="https://hanafiqp.dev">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
   <nav aria-label="Footer">
     {coffee && <a href={coffee}>Buy me a coffee</a>}
+    <a href="/icons/">All icons</a>
     <a href="https://github.com/hanafiqp/kerincing">GitHub</a>
     <a href="https://www.npmjs.com/package/kerincing">npm</a>
     <span>MIT license</span>
