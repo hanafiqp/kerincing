@@ -1,6 +1,5 @@
 // Platform tabs and copy buttons.
 import { Voice } from "../../../studio/audio.js";
-import { targets } from "../code.js";
 import { underline } from "./string.js";
 import { canRing, onSound, panOf, sound } from "./shared.js";
 
@@ -67,18 +66,13 @@ for (const set of document.querySelectorAll("[data-codes]")) {
   new ResizeObserver(place).observe(list);
 }
 
-// Point every snippet in the page at another icon. The page is built with "bell" in all of them;
-// the text they came from says which ones stand for the file and which for the variable.
-export function codesFor(name) {
-  const id = name.replace(/-(.)/g, (_, c) => c.toUpperCase());
-  const swap = { __name__: name, __id__: id, __snake__: name.replaceAll("-", "_") };
-  for (const el of document.querySelectorAll("[data-codes] code")) {
-    const t = targets.find((x) => `code-${x.id}` === el.closest(".sheet").id), kinds = (el.closest(".run") ? t.add : t.code).match(/__(name|id|snake)__/g) ?? [];
-    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    let at = 0;
-    for (let n; (n = walk.nextNode());) {
-      n.source ??= n.data;
-      n.data = n.source.replace(/\bbell\b/g, () => swap[kinds[at++]]);
-    }
-  }
+// Fill every snippet on the page with what was chosen.
+export function codesFor({ name }, { style, size, color, tone }) {
+  const pack = tone === "crisp" ? null : ['import { setPack } from "./kerincing/audio.js";', `setPack("${tone}"); // once, for every icon`];
+  const now = {
+    name, id: name.replace(/-(.)/g, (_, c) => c.toUpperCase()), snake: name.replaceAll("-", "_"), look: style, size,
+    color: color ? ` color="${color}"` : "", colorJs: color ? `, color: "${color}"` : "",
+    tone: pack ? `\n${pack.join("\n")}` : "", toneIn: pack ? `\n  ${pack.join("\n  ")}` : "",
+  };
+  for (const el of document.querySelectorAll("[data-codes] [data-k]")) el.textContent = now[el.dataset.k];
 }

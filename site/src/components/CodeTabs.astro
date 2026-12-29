@@ -1,9 +1,9 @@
 ---
 import { Code } from "astro:components";
-import { targets } from "../code.js";
+import { marked, targets } from "../code.js";
+import Fill from "./Fill.astro";
 import Copy from "./Copy.astro";
-const { name = "bell", files = false } = Astro.props;
-const fill = (t) => t.replaceAll("__name__", name).replaceAll(/__(id|snake)__/g, name);
+const { files = false } = Astro.props;
 ---
 <div class="codes" data-codes>
   <div class="tabs" role="tablist" aria-label="Platform">
@@ -12,12 +12,12 @@ const fill = (t) => t.replaceAll("__name__", name).replaceAll(/__(id|snake)__/g,
   </div>
   {targets.map((t, i) => (
     <div class="sheet" role="tabpanel" id={`code-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i > 0}>
-      <p class="gets"><b>{t.gets}</b>{t.files && <> No motion here yet: the moving parts need a browser. {t.files}</>}</p>
+      <p class="gets"><b class="rings">{t.gets}</b><b class="quiet">{t.files ? "Picture only" : "Moves, no sound"}</b>{t.files && <span class="quiet"> This icon is silent, so leave out the lines about sound.</span>}{t.files && <> No motion here yet: the moving parts need a browser. {t.files}</>}</p>
       {t.files && (files
         ? <div class="files"><button type="button" class="button plain" data-save="svg">Color picture (.svg)</button><button type="button" class="button plain" data-save="wav">Sound (.wav)</button></div>
         : <a class="button plain" href="/studio/?icon=bell">Get the files in the studio</a>)}
-      {t.add && <div class="run"><code>{fill(t.add)}</code><Copy /></div>}
-      <div class="listing"><Code code={fill(t.code)} lang={t.lang} theme="github-dark-default" /><Copy /><canvas aria-hidden="true"></canvas></div>
+      {t.add && <div class="run"><code><Fill>{marked(t.add)}</Fill></code><Copy /></div>}
+      <div class="listing"><Fill><Code code={marked(t.code)} lang={t.lang} theme="github-dark-default" /></Fill><Copy /><canvas aria-hidden="true"></canvas></div>
     </div>
   ))}
 </div>

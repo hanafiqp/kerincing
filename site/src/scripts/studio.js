@@ -161,6 +161,9 @@ const playChosen = () => onSound(() => { mounted.play(); showPlay(); });
 async function drawLine() {
   const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
   if (mine !== turn) return;
+  // A few icons have no sound on purpose; the code then says so.
+  const silent = [0, 1].every((c) => buffer.getChannelData(c).every((v) => Math.abs(v) < 1e-4));
+  document.querySelector("#codes .codes").classList.toggle("silent", silent);
   const s = shape(buffer);
   seconds = s.seconds;
   line.set(s);
@@ -190,12 +193,13 @@ function fly(from) {
     { transform: "none" },
   ], { duration: 420, easing: "cubic-bezier(.2, .9, .25, 1.12)" });
 }
+const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
 function choose(t, { quiet = false } = {}) {
   state.icon = t.icon;
   for (const x of tiles) x.button.setAttribute("aria-pressed", String(x === t));
   drawChosen();
   drawLooks();
-  codesFor(t.icon.name);
+  fillCode();
   drawLine();
   remember();
   if (quiet) return;
@@ -249,6 +253,7 @@ for (const [key, name, value, paint] of COLORS) {
 radios($("looks"), (v) => {
   state.style = v;
   drawChosen();
+  fillCode();
   spread($("looks").querySelector(`[data-value=${v}]`));
   playChosen();
   remember();
@@ -259,6 +264,7 @@ radios($("colors"), (v) => {
   $("dab").style.background = c[3] ?? c[2];
   drawChosen();
   drawLooks();
+  fillCode();
   spread($("dab"));
 })("own");
 $("dab").style.background = COLORS[0][3];
@@ -275,7 +281,7 @@ async function drawTone() {
   $("tone-name").textContent = PACKS[prefs.tone].label;
   $("tone-line").setAttribute("d", linePath(shape(await renderSound(all.find((i) => i.name === "bell"), { seconds: 1.4 }), 96), 48, 24));
 }
-onTone(() => { playChosen(); drawLine(); drawTone(); });
+onTone(() => { fillCode(); playChosen(); drawLine(); drawTone(); });
 
 const trays = [["color-open", "color-pop"], ["tone-open", "tone-pop"]].map((p) => p.map($));
 const open = (which) => {
@@ -309,7 +315,7 @@ addEventListener("keydown", (e) => {
     knob.setAttribute("aria-valuetext", `${state.size} pixels`);
     $("size-name").textContent = `${state.size} px`;
   };
-  const done = () => { version++; for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
+  const done = () => { fillCode(); version++; for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
   const follow = (e) => { const r = track.getBoundingClientRect(); set(min + ((e.clientX - r.left - 9) / (r.width - 18)) * (max - min)); };
   track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); follow(e); track.addEventListener("pointermove", follow); });
   for (const type of ["pointerup", "pointercancel"]) track.addEventListener(type, () => { track.removeEventListener("pointermove", follow); done(); });
