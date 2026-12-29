@@ -10,11 +10,11 @@
 // whole mix (low and high shelf in dB, a cutoff, and how much of the small room is heard).
 const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, low: 0, high: 0, cut: 20000, from: 30, room: 0.1 };
 export const PACKS = {
-  crisp: { ...TONE, label: "Crisp", gain: 1, decay: 0.95, octave: 0.05, low: 0, high: 5, from: 55, room: 0.2 },
-  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, low: 2, high: -7, cut: 3800, room: 0.34 },
-  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, attack: 2, decay: 0.6, low: 1, high: -9, cut: 1700, room: 0.05 },
+  crisp: { ...TONE, label: "Crisp", gain: 1, decay: 0.95, octave: 0.05, low: 0, high: 5, from: 100, room: 0.2 },
+  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, from: 80, low: 2, high: -7, cut: 3800, room: 0.34 },
+  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, from: 80, attack: 2, decay: 0.6, low: 1, high: -9, cut: 1700, room: 0.05 },
   bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, low: -8, high: 10, from: 260, room: 0.26 },
-  felt: { ...TONE, label: "Felt", pitch: 0.82, gain: 1.5, attack: 3, decay: 0.8, low: 2, high: -5, cut: 2300, room: 0.18 },
+  felt: { ...TONE, label: "Felt", pitch: 0.82, from: 80, gain: 1.5, attack: 3, decay: 0.8, low: 2, high: -5, cut: 2300, room: 0.18 },
   glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, low: -8, high: 3, from: 420, room: 0.34 },
   arcade: { ...TONE, label: "Arcade", gain: 0.55, type: "square", decay: 0.8, cut: 4200, room: 0 },
 };
@@ -47,7 +47,7 @@ function desk(c) {
   comp.attack.value = 0.006;
   comp.release.value = 0.2;
   const out = c.createGain();
-  out.gain.value = 1.15;
+  out.gain.value = 1;
   input.connect(from).connect(low).connect(high).connect(cut);
   cut.connect(comp);
   cut.connect(send).connect(room).connect(comp);

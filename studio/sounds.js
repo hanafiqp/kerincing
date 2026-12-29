@@ -34,7 +34,7 @@ export const presets = {
     // The motor turns over and revs: one unbroken growl through the bonnet, twice if there is time.
     const revs = dur > 0.7 ? 2 : 1, d = Math.max(0.55, Math.min(1.2, dur)), low = 1 / Math.max(0.8, i.object.size ** 0.25);
     const f = revs === 2 ? [52, 74, 104, 66, 78, 122, 92, 60] : [52, 78, 118, 88, 58];
-    s.voiced(t, d, { f: f.map((hz) => hz * low * 1.25), formants: [[115, 1.1, 0.9], [270, 1.6, 0.8], [760, 1.8, 0.42], [2100, 1.4, 0.12]], env: revs === 2 ? [0.2, 0.75, 1, 0.6, 0.8, 1, 0.6, 0] : [0.2, 0.8, 1, 0.7, 0], rough: 0.32, breath: 0.12, sub: 0.45, gain: 0.34 });
+    s.voiced(t, d, { f: f.map((hz) => hz * low * 1.7), formants: [[150, 1.1, 0.7], [310, 1.5, 0.9], [820, 1.7, 0.5], [2300, 1.4, 0.16]], env: revs === 2 ? [0.2, 0.75, 1, 0.6, 0.8, 1, 0.6, 0] : [0.2, 0.8, 1, 0.7, 0], rough: 0.32, breath: 0.12, sub: 0.45, gain: 0.34 });
   },
   horn(s, t) {
     [0, 0.3].forEach((d) => [392, 494].forEach((f, k) => s.voiced(t + d, 0.24, { f: [f * 0.985, f, f, f], formants: [[620, 1.4, 0.8], [1500, 2, 0.5], [2900, 2, 0.2]], env: [0, 1, 0.95, 0.9, 0], gain: k ? 0.12 : 0.15 })));
@@ -165,7 +165,7 @@ export const presets = {
     // Trumpet, horn: the lips buzz, then the tone opens up; one blast per swing.
     beats(i, t, [0, 0.3], 2).forEach((b, k) => {
       const f = k ? 523 : 392;
-      s.voiced(b.t, k ? 0.5 : 0.24, { f: [f * 0.965, f, f, f], formants: [[[600, 1250, 1300, 900], 1.3, 0.9], [[1300, 2500, 2600, 1700], 1.6, 0.45], [420, 1, 0.4]], env: [0, 1, 0.85, 0.75, 0], vib: k ? [5.4, 0.006] : null, gain: 0.26 * b.g, detune: 3, ...at(b) });
+      s.voiced(b.t, k ? 0.5 : 0.24, { f: [f * 0.965, f, f, f], formants: [[[600, 1250, 1300, 900], 1.3, 0.9], [[1300, 2500, 2600, 1700], 1.6, 0.45], [420, 1, 0.4], [4600, 1.2, 0.4]], env: [0, 1, 0.85, 0.75, 0], vib: k ? [5.4, 0.006] : null, gain: 0.26 * b.g, detune: 3, ...at(b) });
     });
   },
   reed(s, t, dur, i = plain) {
@@ -179,7 +179,7 @@ export const presets = {
   },
   bow(s, t, dur) {
     // Violin: hair pulled over a string, swelling, with a slow vibrato, on two notes.
-    [[440, 0, 0.36], [659, 0.32, 0.6]].forEach(([f, w, d]) => s.voiced(t + w, d, { f: [f * 0.985, f, f, f], formants: [[290, 2, 0.5], [560, 2.2, 0.6], [1250, 2, 0.5], [2900, 2, 0.3]], env: [0, 0.6, 1, 0.8, 0], vib: [5.6, 0.007], breath: 0.06, detune: 2, gain: 0.24 }));
+    [[440, 0, 0.36], [659, 0.32, 0.6]].forEach(([f, w, d]) => s.voiced(t + w, d, { f: [f * 0.985, f, f, f], formants: [[290, 2, 0.5], [560, 2.2, 0.6], [1250, 2, 0.5], [2900, 2, 0.45], [5600, 1.2, 0.35]], env: [0, 0.6, 1, 0.8, 0], vib: [5.6, 0.007], breath: 0.06, detune: 2, gain: 0.24 }));
   },
   crash(s, t, dur, i = plain) {
     // Cymbal: a wash of metal, bright first, dark after.
@@ -222,7 +222,7 @@ export const presets = {
   woof(s, t) {
     [0, 0.24].forEach((d, k) => s.voiced(t + d, 0.17, { f: [170, 290, 230, 130], formants: [[[420, 720, 560, 380], 3, 1], [[950, 1300, 1050, 800], 3.5, 0.7], [2600, 3, 0.2]], env: [0.1, 1, 0.55, 0], rough: 0.45, breath: 0.3, gain: k ? 0.3 : 0.36 }));
   },
-  heartbeat(s, t) { [0, 0.18].forEach((d, i) => s.tone(t + d, 90, 0.16, { to: 50, gain: i ? 0.45 : 0.6 })); },
+  heartbeat(s, t) { [0, 0.18].forEach((d, i) => { s.tone(t + d, 120, 0.16, { to: 76, gain: i ? 0.42 : 0.55, attack: 0.008 }); s.tone(t + d, 236, 0.09, { to: 150, gain: i ? 0.1 : 0.14, attack: 0.006 }); }); },
   boing(s, t, dur, i = plain) {
     // A spring: how low, how far it bends and how it wobbles out depend on the thing that bounces.
     const next = i.object.seed(), f = 180 * i.object.size ** -0.45 * (0.8 + 0.4 * next()), bend = choose(next, [2.2, 2.8, 3.5]), wob = choose(next, [2, 3, 4]);

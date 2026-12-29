@@ -98,7 +98,8 @@ export function objectSounds(s, o, cues = []) {
       cues.push({ hit: true, t, x, gain });
       strike(t, { gain, x });
       // Weight: big things push air when they land.
-      if (o.size > 1.2) s.tone(t, 92 / o.size ** 0.35, 0.16 + 0.05 * o.size, { to: 42, gain: 0.2 * gain * Math.min(2, o.size), attack: 0.003, pan: x * 0.5 });
+      // Not below 75 Hz: laptop and phone speakers cannot play that, they only rattle.
+      if (o.size > 1.2) { const w = 150 / o.size ** 0.3, g = 0.13 * gain * Math.min(2, o.size); s.tone(t, w, 0.14 + 0.04 * o.size, { to: 78, gain: g, attack: 0.003, pan: x * 0.5 }); s.tone(t, w * 2.1, 0.09, { to: 170, gain: g * 0.45, attack: 0.002, pan: x * 0.5 }); }
     },
     // A small part of it clicks (a latch, a button, a key): higher and shorter.
     tap(t, { gain = 1, pitch = 1, x = 0 } = {}) {

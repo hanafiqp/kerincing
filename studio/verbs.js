@@ -543,7 +543,7 @@ const pop = {
       const at = (i * (up + settle.duration + gap)) / 1000;
       const tune = ctx.object?.tune ?? 1;
       if (tone === "pop") { s.tone(at, 520 * tune, 0.09, { to: 980 * tune, gain: 0.26 }); o.tap(at, { gain: 0.5 }); }
-      else if (tone === "beat") { o.cue({ hit: true, t: at, x: 0, gain: 1 }); s.tone(at, 95, 0.2, { to: 48, gain: i % 2 ? 0.45 : 0.62 }); s.noise(at, 0.06, { filter: "lowpass", f: 420, gain: 0.22 }); }
+      else if (tone === "beat") { o.cue({ hit: true, t: at, x: 0, gain: 1 }); s.tone(at, 125, 0.2, { to: 78, gain: i % 2 ? 0.42 : 0.56, attack: 0.006 }); s.noise(at, 0.06, { filter: "lowpass", f: 420, gain: 0.22 }); }
       else o.cue({ hit: true, t: at, x: 0, gain: 1 });
     }
     return end;
