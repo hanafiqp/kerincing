@@ -2,6 +2,7 @@
 import "@fontsource-variable/schibsted-grotesk";
 import "../styles/site.css";
 import { coffee } from "../config.js";
+import cup from "../../../studio/icons/coffee-cup.js";
 import mark from "../../../studio/icons/kerincing.js";
 const { title, description, page } = Astro.props;
 ---
@@ -25,12 +26,18 @@ const { title, description, page } = Astro.props;
     <a href="/studio/" aria-current={page === "studio" ? "page" : undefined}>Studio</a>
     <a class="wide" href="/#code">Install</a>
     <a class="wide" href="https://www.npmjs.com/package/kerincing">npm</a>
+    {coffee && <a class="cup" href={coffee} aria-label="Buy me a coffee" set:html={cup.svg} />}
     <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Mute sounds">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" /><path class="on" d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /><path class="off" d="M16.2 9.8 L20.6 14.2 M20.6 9.8 L16.2 14.2" /></svg>
     </button>
   </nav>
 </div></header>
 <slot />
+{coffee && page === "landing" && <section class="block"><div class="treat">
+  <span class="cup" aria-hidden="true" set:html={cup.svg} />
+  <div><h2>Free, and made by one person</h2><p>If Kerincing is useful to you, a coffee helps pay for the next icons.</p></div>
+  <a class="button" href={coffee}>Buy me a coffee</a>
+</div></section>}
 <footer class="foot">
   <p><b>Kerincing Icons</b> by <a href="https://github.com/hanafiqp">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
   <nav aria-label="Footer">
