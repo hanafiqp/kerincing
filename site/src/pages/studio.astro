@@ -24,6 +24,7 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
       <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
       <canvas id="under" aria-hidden="true"></canvas>
     </div>
+    <p class="empty" id="lost" role="status" hidden>Some icons could not load. Check your connection and reload the page.</p>
     <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
     <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
   </div>
