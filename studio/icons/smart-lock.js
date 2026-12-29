@@ -14,7 +14,7 @@ export default {
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(PLATE, C, 1.8)}
   <g data-part="pad"><rect ${PAD} fill="${C.light}"/><rect data-part="padGlow" ${PAD} fill="${C.glow}" opacity="0"/>
-    ${KEYS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${C.shade}"/>`).join("")}</g>
+    ${KEYS.map(([x, y]) => `<circle class="dt" cx="${x}" cy="${y}" r="1.7" fill="${C.shade}"/>`).join("")}</g>
   <g data-part="lever">${solid(LEVER, { base: C.lever, shade: C.leverShade }, 1.2)}${solid(ROSE, { base: C.lever, shade: C.leverShade }, 1.2)}</g>
 </svg>`,
   glyph: `

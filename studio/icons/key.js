@@ -22,7 +22,7 @@ export default {
     <path class="s" d="${HEAD}"/><circle class="dot" cx="9.5" cy="24" r="2"/></g></g>`,
   parts: { key: null, turn: "key" },
   motion: [
-    { verb: "slide", part: "key", by: [4, 0], hold: 950, material: "switch" },
-    { verb: "open", sfx: "shutter", part: "turn", hinge: [24, 24], mode: "fold", fold: 0.2, hold: 280, delay: 150 },
+    { verb: "slide", part: "key", by: [3, 0], hold: 950, material: "switch" },
+    { verb: "open", sfx: "shutter", part: "turn", hinge: [24, 24], mode: "fold", fold: 0.45, hold: 280, delay: 150 },
   ],
 };

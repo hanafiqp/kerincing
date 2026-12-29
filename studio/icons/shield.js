@@ -6,7 +6,7 @@ const SHIELD = "M24 4.5 C29 6.6 33.8 8 37.9 8.5 A2.6 2.6 0 0 1 40.2 11.1 V22 C40
 const RIGHT = "M24 4.5 C29 6.6 33.8 8 37.9 8.5 A2.6 2.6 0 0 1 40.2 11.1 V22 C40.2 32 33.6 39.6 24 44 Z";
 const GLINT = "M13.5 12 H18.5 L12.5 27 H10.8 V17 Z";
 export default {
-  name: "shield", label: "Shield", group: "Security", story: "Shield takes a hit, clinks, glints", color: C.base,
+  name: "shield", label: "Shield", group: "Security", story: "Shield takes a hit, clinks, glints", color: C.base, glowColor: C.glint,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="shield">${solid(SHIELD, C, 1.8)}
     <path d="${RIGHT}" fill="${C.light}"/>

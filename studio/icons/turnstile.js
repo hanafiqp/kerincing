@@ -8,14 +8,14 @@ const bar = (x1, y1, x2, y2, w = 5) => {
   const f = (v) => +v.toFixed(2);
   return `M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${h} ${h} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${h} ${h} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z`;
 };
-const HX = 28, HY = 22, ARM = 14.5;
+const HX = 28, HY = 22, ARM = 13.5;
 const ends = [0, 120, 240].map((a) => [HX + ARM * Math.cos((a * Math.PI) / 180), HY + ARM * Math.sin((a * Math.PI) / 180)]);
 const ARMS = ends.map(([x, y]) => bar(HX, HY, x, y)).join(" ");
 const HUB = disc(HX, HY, 4.6);
 const CAB = "M8.5 14 H23.5 A3.5 3.5 0 0 1 27 17.5 V40.5 A3.5 3.5 0 0 1 23.5 44 H8.5 A3.5 3.5 0 0 1 5 40.5 V17.5 A3.5 3.5 0 0 1 8.5 14 Z";
 const READER = `x="8.5" y="18" width="9" height="7" rx="2"`;
 export default {
-  name: "turnstile", label: "Turnstile", group: "Security", story: "Lamp beeps green, arms turn a third", color: C.base, accent: C.steel,
+  name: "turnstile", label: "Turnstile", group: "Security", story: "Lamp beeps green, arms turn a third", color: C.base, glowColor: C.lamp, accent: C.steel,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(CAB, C, 1.6)}
   <rect ${READER} fill="${C.light}"/>

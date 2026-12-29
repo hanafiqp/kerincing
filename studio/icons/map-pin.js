@@ -2,7 +2,7 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#F04A50", shade: "#C02E36", light: "#FFE3E3", spot: "#FFB547", spotShade: "#E08F1A" };
 // A fat map pin standing on its spot: a round head with a cream hole, tapering to a point.
 const PIN = "M24 41 C19.5 35.5 12 28 12 18 A12 12 0 0 1 36 18 C36 28 28.5 35.5 24 41 Z";
-const SPOT = "M16 41.5 A8 2.6 0 1 0 32 41.5 A8 2.6 0 1 0 16 41.5 Z";
+const SPOT = "M13.5 41 A10.5 3 0 1 0 34.5 41 A10.5 3 0 1 0 13.5 41 Z";
 export default {
   name: "map-pin", label: "Map pin", group: "Maps & places", story: "Pin hops up and drops on its spot", color: C.base, accent: C.spot,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -20,6 +20,6 @@ export default {
   parts: { spot: null, pin: null },
   motion: [
     { verb: "slide", part: "pin", by: [0, -7], hold: 90, material: "none", sfx: "boing" },
-    { verb: "pop", part: "spot", scale: 1.3, delay: 380, tone: "none" },
+    { verb: "pop", part: "spot", scale: 1.3, delay: 520, tone: "none" },
   ],
 };

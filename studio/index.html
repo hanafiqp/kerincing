@@ -12,6 +12,7 @@
     --line: light-dark(#ececf0, #24262d); --panel: light-dark(#f3f3f6, #1a1c22); --card: light-dark(#ffffff, #22252c);
     --tile: light-dark(#f3f3f6, #1a1c22); --tile-hover: light-dark(#e9e9ee, #23262e);
   }
+  /* data-theme is set from the URL hash by the head script below (before first paint) and by app.js when the Theme row is clicked. */
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
   /* Fun icons are drawn in navy ink, which vanishes on a dark tile: keep their tiles light, a little dimmed to avoid glare. */
@@ -69,6 +70,13 @@
   [hidden] { display: none !important; }
   @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; border-right: 0; } }
 </style>
+<script>
+  // Apply a saved theme before first paint, so a dark studio never flashes light while the icons load.
+  try {
+    const t = JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}").theme;
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch {}
+</script>
 </head>
 <body>
 <div class="app">

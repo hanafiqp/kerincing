@@ -24,7 +24,7 @@ export default {
   <path class="s" d="${FOOT}"/>
   <path class="s" d="${BEZEL}"/><circle class="s lt" cx="24" cy="21" r="11.5"/>
   <g data-part="sweep"><path class="s ac" d="${SWEEP}"/></g>
-  <circle data-part="blip" class="lit" cx="18" cy="27" r="2.6" opacity="0"/>`,
+  <circle data-part="blip" class="s ac" cx="18" cy="27" r="2.6" opacity="0"/>`,
   parts: { sweep: null, blip: null },
   motion: [
     { verb: "spin", part: "sweep", pivot: [24, 21], turns: 1, duration: 1100, sound: "none" },

@@ -5,7 +5,7 @@ const ORIG = "M10 5 H28 A3 3 0 0 1 31 8 V32 A3 3 0 0 1 28 35 H10 A3 3 0 0 1 7 32
 const COPY = "M20 13 H33 L41 21 V41 A3 3 0 0 1 38 44 H20 A3 3 0 0 1 17 41 V16 A3 3 0 0 1 20 13 Z";
 const FOLD = "M33 13 V18 A3 3 0 0 0 36 21 H41 Z";
 export default {
-  name: "copy-pages", label: "Copy", group: "Editing & text", story: "Copy slides onto the original and back out", color: C.base, accent: BACK.base,
+  name: "copy-pages", label: "Copy", group: "Editing & text", story: "Copy slides over, slides back", color: C.base, accent: BACK.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="sh" d="${ORIG}" fill="${BACK.shade}" transform="translate(0 1.4)"/><path d="${ORIG}" fill="${BACK.base}"/>
   <g data-part="copy"><path class="sh" d="${COPY}" fill="${C.shade}" transform="translate(0 1.6)"/><path d="${COPY}" fill="${C.base}"/>

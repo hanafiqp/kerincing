@@ -5,7 +5,7 @@ const BOARD = "M12 8 H36 A4 4 0 0 1 40 12 V40 A4 4 0 0 1 36 44 H12 A4 4 0 0 1 8 
 const SHEET = "M15.5 12 H32.5 A2.5 2.5 0 0 1 35 14.5 V37.5 A2.5 2.5 0 0 1 32.5 40 H15.5 A2.5 2.5 0 0 1 13 37.5 V14.5 A2.5 2.5 0 0 1 15.5 12 Z";
 const CLIP = "M19.5 3.5 H28.5 A3 3 0 0 1 31.5 6.5 V10 A3 3 0 0 1 28.5 13 H19.5 A3 3 0 0 1 16.5 10 V6.5 A3 3 0 0 1 19.5 3.5 Z";
 export default {
-  name: "clipboard-paste", label: "Paste", group: "Editing & text", story: "Clip lifts, a sheet drops in, clip snaps", color: C.base, accent: M.base,
+  name: "clipboard-paste", label: "Paste", group: "Editing & text", story: "Clip lifts, sheet drops in", color: C.base, accent: M.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="sh" d="${BOARD}" fill="${C.shade}" transform="translate(0 2)"/><path d="${BOARD}" fill="${C.base}"/>
   <g data-part="sheet"><path d="${SHEET}" fill="#FFFDF6"/>

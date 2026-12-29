@@ -19,7 +19,7 @@ const LOOP_B = ring(14.5, 35.5, 8.2, 7.6), HOLE_B = ring(14.5, 35.5, 3.8, 3.2);
 const piece = (blade, neck, loop, hole, gap) => ({
   svg: `<path class="sh" d="${neck}" fill="${C.shade}" transform="translate(0 1.4)"/><path d="${neck}" fill="${C.base}"/>
     <path class="sh" d="${loop}" fill="${C.shade}" transform="translate(0 1.4)"/><path d="${loop}" fill="${C.base}"/>
-    <path d="${hole}" fill="#fff"/>
+    <path d="${hole}" fill="${C.light}"/>
     <path d="${blade}" fill="${STEEL.base}"/>`,
   glyph: `${gap ? `<path class="gap" d="${neck}"/><path class="gap" d="${loop}"/><path class="gap" d="${blade}"/>` : ""}
     <path d="${neck}"/><path d="${loop}"/><path class="ko" d="${hole}"/><path d="${blade}"/>`,

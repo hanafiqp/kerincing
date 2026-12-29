@@ -12,9 +12,9 @@ export default {
   name: "link-chain", label: "Link", group: "Editing & text", story: "Links tug apart, clink back together", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="link1"><path class="sh" d="${LINK1}" fill="${C.shade}" transform="translate(0 1.6)"/><path d="${LINK1}" fill="${C.base}"/>
-    <path d="${HOLE1}" fill="#fff"/></g>
+    <path d="${HOLE1}" fill="${C.light}"/></g>
   <g data-part="link2"><path class="sh" d="${LINK2}" fill="${C.shade}" transform="translate(0 1.6)"/><path d="${LINK2}" fill="${C.base}"/>
-    <path d="${HOLE2}" fill="#fff"/><path class="hl" d="M24.6 18 L31 11.6" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
+    <path d="${HOLE2}" fill="${C.light}"/><path class="hl" d="M24.6 18 L31 11.6" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
 </svg>`,
   glyph: `
   <g data-part="link1"><path d="${LINK1}"/><path class="ko" d="${HOLE1}"/></g>

@@ -11,7 +11,7 @@ const line = (r, yl, yr) => `M${CX - r} ${yl} V${CY} A${r} ${r} 0 0 1 ${CX + r} 
 const RIDGES = [[3, 31, 29.5], [7, 36, 33], [11, 27.5, 29]];
 const BEAM = `x="6" y="5" width="36" height="3" rx="1.5"`;
 export default {
-  name: "fingerprint", label: "Fingerprint", group: "Security", story: "Scan line sweeps, print matches", color: C.base,
+  name: "fingerprint", label: "Fingerprint", group: "Security", story: "Scan line sweeps, print matches", color: C.base, glowColor: C.beam,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="pad">${solid(PAD, C, 1.6)}
     ${RIDGES.map(([r, a, b]) => `<path d="${band(r, a, b)}" fill="${C.light}"/>`).join("")}

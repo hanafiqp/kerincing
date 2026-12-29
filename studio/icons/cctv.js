@@ -8,7 +8,7 @@ const GLASS = "M7.5 18.5 H10.5 V32 H7.5 A2.5 2.5 0 0 1 5 29.5 V21 A2.5 2.5 0 0 1
 const MOUNT = "M39.5 7 H41 A3 3 0 0 1 44 10 V27 A3 3 0 0 1 41 30 H39.5 A3 3 0 0 1 36.5 27 V17 H28.5 V20 H23.5 V15 A3 3 0 0 1 26.5 12 H36.5 V10 A3 3 0 0 1 39.5 7 Z";
 const LAMP = `cx="29" cy="25.2" r="2"`;
 export default {
-  name: "cctv", label: "CCTV camera", group: "Security", story: "Camera pans, red lamp blinks", color: C.base,
+  name: "cctv", label: "CCTV camera", group: "Security", story: "Camera pans, red lamp blinks", color: C.base, glowColor: C.lamp,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(MOUNT, { base: C.mount, shade: C.mountShade }, 1.2)}
   <g data-part="camera">${solid(BODY, C, 1.6)}

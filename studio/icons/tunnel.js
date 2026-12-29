@@ -1,5 +1,5 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#46C36B", shade: "#2E9A50", light: "#FFF4DD", hole: "#5B6BB5", train: "#FFF4DD", lamp: "#FFD84D" };
+const C = { base: "#46C36B", shade: "#2E9A50", light: "#FFF4DD", hole: "#5B6BB5", lamp: "#FFD84D" };
 // A grassy hill with a stone arch portal and a dark opening. A train's face appears in the dark and rushes out.
 const HILL = "M4 42 V31 C4 17 13 8 24 8 C35 8 44 17 44 31 V42 Z";
 const ARCH = "M11.5 42 V30 A12.5 12.5 0 0 1 36.5 30 V42 Z";
@@ -13,8 +13,8 @@ export default {
   <path d="${ARCH}" fill="${C.light}"/>
   <path class="dt" d="M14 30 H16.5 M31.5 30 H34" stroke="${C.shade}" stroke-opacity=".5" stroke-width="1.4"/>
   <path d="${HOLE}" fill="${C.hole}"/>
-  <g data-part="train" opacity="0"><path d="${TRAIN}" fill="${C.train}"/>
-    <rect x="21" y="29" width="6" height="4" rx="1.5" fill="${C.hole}"/>
+  <g data-part="train" opacity="0"><path d="${TRAIN}" fill="${C.base}"/>
+    <rect x="21" y="29" width="6" height="4" rx="1.5" fill="${C.light}"/>
     <circle cx="21.8" cy="37.5" r="1.3" fill="${C.lamp}"/><circle cx="26.2" cy="37.5" r="1.3" fill="${C.lamp}"/></g>
 </svg>`,
   glyph: `
@@ -26,7 +26,7 @@ export default {
   <path class="s" d="${HILL}"/>
   <path class="s lt" d="${ARCH}"/>
   <path class="s ac" d="${HOLE}"/>
-  <g data-part="train" opacity="0"><path class="s lt" d="${TRAIN}"/><circle class="dot" cx="21.8" cy="37.5" r="1"/><circle class="dot" cx="26.2" cy="37.5" r="1"/></g>`,
+  <g data-part="train" opacity="0"><path class="s" d="${TRAIN}"/><circle class="dot" cx="21.8" cy="37.5" r="1"/><circle class="dot" cx="26.2" cy="37.5" r="1"/></g>`,
   parts: { train: null },
   motion: [
     { verb: "light", glow: "train", hold: 700, tone: "none", sfx: "train" },

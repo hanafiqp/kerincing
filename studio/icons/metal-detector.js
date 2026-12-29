@@ -7,10 +7,10 @@ const PADDLE = "M24 2.5 C28.2 2.5 31 5.5 31 9.5 V24 C31 27.5 28.2 30 24 30 C19.8
 const SLOT = "M24 7 C25.7 7 26.8 8.2 26.8 10 V20 C26.8 21.8 25.7 23 24 23 C22.3 23 21.2 21.8 21.2 20 V10 C21.2 8.2 22.3 7 24 7 Z";
 const GRIP = "M21.5 28 H26.5 A2.5 2.5 0 0 1 29 30.5 V43 A2.5 2.5 0 0 1 26.5 45.5 H21.5 A2.5 2.5 0 0 1 19 43 V30.5 A2.5 2.5 0 0 1 21.5 28 Z";
 const LAMP = `cx="24" cy="33.5" r="2.2"`;
-const TILT = `transform="rotate(-30 24 24)"`;
+const TILT = `transform="translate(0 -1) rotate(-30 24 24)"`;
 const WAVES = "M13.5 6.5 A9 9 0 0 0 12 12.5 M34.5 6.5 A9 9 0 0 1 36 12.5";
 export default {
-  name: "metal-detector", label: "Metal detector", group: "Security", story: "Wand sweeps, lamp blinks, beeps", color: C.base, accent: C.grip,
+  name: "metal-detector", label: "Metal detector", group: "Security", story: "Wand sweeps, lamp blinks, beeps", color: C.base, glowColor: C.lamp, accent: C.grip,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="wand"><g ${TILT}>
     ${solid(GRIP, { base: C.grip, shade: C.gripShade }, 1.2)}
@@ -32,7 +32,7 @@ export default {
     <path data-part="waves" d="${WAVES}" opacity="0"/></g></g>`,
   parts: { wand: null, lamp: "wand", waves: "wand" },
   motion: [
-    { verb: "ring", part: "wand", pivot: [33, 41], style: "swing", amp: 12, cycles: 2, tone: "none" },
+    { verb: "ring", part: "wand", pivot: [33, 40], style: "swing", amp: 12, cycles: 2, tone: "none" },
     { verb: "light", sfx: "beep", glow: "lamp", rays: "waves", blink: 2, hold: 250, delay: 450 },
   ],
 };

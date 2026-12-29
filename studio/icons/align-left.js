@@ -7,7 +7,7 @@ const bar = ([y, w]) => `M13.75 ${y} H${11 + w - 2.75} A2.75 2.75 0 0 1 ${11 + w
 const D = ROWS.map(bar);
 const rows = (fn) => D.map((d, i) => `<g data-part="row${i + 1}">${fn(d)}</g>`).join("\n  ");
 export default {
-  name: "align-left", label: "Align left", group: "Editing & text", story: "Lines drift right, snap back to the left edge", color: C.base,
+  name: "align-left", label: "Align left", group: "Editing & text", story: "Lines drift, snap back left", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="sh" d="${PAGE}" fill="${C.shade}" transform="translate(0 2)"/><path d="${PAGE}" fill="${C.base}"/>
   <rect class="hl" x="9" y="6.2" width="10" height="1.4" rx=".7" fill="#fff" opacity=".35"/>

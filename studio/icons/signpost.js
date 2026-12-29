@@ -18,11 +18,11 @@ export default {
   <g data-part="down"><path class="gap" d="${DOWN}"/><path d="${DOWN}"/><rect class="ko dt" x="16" y="25.4" width="15" height="2.2" rx="1.1"/></g>`,
   line: `
   <path class="s ac" d="${POST}"/>
-  <g data-part="up"><path class="s" d="${UP}"/><path class="dt" d="M17 14.5 H30"/></g>
+  <g data-part="up"><path class="s" d="${UP}"/></g>
   <g data-part="down"><path class="s" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "open", part: "up", hinge: [24, 14.5], mode: "fold", axis: "y", fold: -1, hold: 450, material: "hard", sfx: "swoosh" },
-    { verb: "open", part: "down", hinge: [24, 26.5], mode: "fold", axis: "y", fold: -1, hold: 450, material: "hard", sfx: "none", delay: 160 },
+    { verb: "open", part: "up", hinge: [24, 14.5], mode: "fold", axis: "x", fold: -1, hold: 450, material: "hard", sfx: "swoosh" },
+    { verb: "open", part: "down", hinge: [24, 26.5], mode: "fold", axis: "x", fold: -1, hold: 450, material: "hard", sfx: "none", delay: 160 },
   ],
 };
