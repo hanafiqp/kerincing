@@ -1,28 +1,68 @@
 ---
-// The studio's markup and styles live in studio/index.html, which `kerincing serve` also uses.
-// Reading them from there keeps one copy of the page.
-import html from "../../../studio/index.html?raw";
+import Base from "../layouts/Base.astro";
+import CodeTabs from "../components/CodeTabs.astro";
+import Tones from "../components/Tones.astro";
+import { all } from "../../../studio/icons/index.js";
 
-const cut = (from, to) => {
-  const a = html.indexOf(from), b = html.indexOf(to, a);
-  if (a < 0 || b < 0) throw new Error(`studio/index.html: cannot find ${from} … ${to}`);
-  return html.slice(a + from.length, b);
-};
-const head = cut("<head>", "</head>").replace("<title>Kerincing studio</title>", "");
-const body = cut("<body>", '<script type="module"')
-  .replace(/\s*<a href="review\.html">.*?<\/a>/, ' <a href="/">About Kerincing</a>'); // the review sheet is a local tool
+const groups = new Map();
+for (const i of all) groups.set(i.group, [...(groups.get(i.group) ?? []), i]);
+const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<title>Kerincing studio</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<Fragment set:html={head} />
-</head>
-<body>
-<Fragment set:html={body} />
-<script>
-  import "../../../studio/app.js";
+<Base page="studio" title="Studio · Kerincing Icons" description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the code for your platform.`}>
+<main class="app" id="app">
+  <h1 class="sr">Studio</h1>
+  <nav class="groups" id="groups" aria-label="Groups">
+    <span class="slide" aria-hidden="true"></span>
+    <button type="button" data-group="" aria-pressed="true">All <span>{all.length}</span></button>
+    {sorted.map(([g, list]) => <button type="button" data-group={g} aria-pressed="false">{g} <span>{list.length}</span></button>)}
+  </nav>
+
+  <div class="center">
+    <div class="search">
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder={`Search ${all.length} icons`} aria-label="Search icons" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
+      <canvas id="under" aria-hidden="true"></canvas>
+    </div>
+    <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
+    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
+  </div>
+
+  <aside class="detail" id="detail" aria-label="Chosen icon">
+    <div class="show" id="show">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <button type="button" class="preview" id="preview"></button>
+      <canvas id="wave" aria-hidden="true"></canvas>
+    </div>
+    <div class="what"><h2 id="name"></h2><p id="story"></p></div>
+    <button type="button" class="button plain more" id="more" aria-expanded="false" aria-controls="codes">Code</button>
+    <div id="codes"><CodeTabs files /></div>
+  </aside>
+
+  <div class="dock" id="dock">
+    <div class="looks" id="looks" role="radiogroup" aria-label="Style"></div>
+    <i class="rule"></i>
+    <div class="pop">
+      <button type="button" class="tool" id="color-open" aria-expanded="false" aria-controls="color-pop"><span class="dab" id="dab"></span><small>Color</small></button>
+      <div class="tray" id="color-pop" hidden><div class="colors" id="colors" role="radiogroup" aria-label="Color"></div></div>
+    </div>
+    <div class="pop">
+      <button type="button" class="tool" id="tone-open" aria-expanded="false" aria-controls="tone-pop"><svg viewBox="0 0 48 24" aria-hidden="true"><path id="tone-line" /></svg><small id="tone-name">Tone</small></button>
+      <div class="tray wide" id="tone-pop" hidden><Tones detailed /></div>
+    </div>
+    <div class="tool sizer"><div class="track" id="track"><button type="button" id="size" role="slider" aria-label="Icon size" aria-valuemin="24" aria-valuemax="72" aria-valuenow="40"></button></div><small id="size-name">40 px</small></div>
+    <button type="button" class="tool" id="any"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H7.5 C12 7 12 17 16.5 17 H20 M17.5 14.5 L20 17 L17.5 19.5 M4 17 H7.5 C9 17 10 16 10.7 14.8 M13.3 9.2 C14 8 15 7 16.5 7 H20 M17.5 4.5 L20 7 L17.5 9.5" /></svg><small>Any</small></button>
+  </div>
+</main>
+<div class="tip" id="tip" aria-hidden="true"></div>
+<script is:inline>
+  // If the icons cannot load, say so instead of leaving the page empty.
+  addEventListener("error", (e) => {
+    const p = document.getElementById("boot");
+    if (p && e.target.tagName === "SCRIPT") p.textContent = "The icons could not load. Reload the page; if it stays like this, a content blocker may be stopping a file.";
+  }, true);
 </script>
-</body>
-</html>
+</Base>
+<script>
+  import "../scripts/studio.js";
+</script>

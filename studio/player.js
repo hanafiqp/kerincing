@@ -4,7 +4,7 @@
 // snap back to rest) and fades out the old sound, then starts fresh.
 // Nothing queues, so 10 fast clicks never leave a delayed tail.
 
-import { Voice } from "./audio.js";
+import { Voice, render } from "./audio.js";
 import { spring } from "./easing.js";
 
 // Guarded so icon files can also be imported outside a browser (site build, CLI, MCP server).
@@ -22,7 +22,10 @@ export function stopAllSounds() {
   voices.clear();
 }
 
-export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMotion.matches } = {}) {
+// How many plays may still be sounding.
+export const sounding = () => voices.size;
+
+export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced = reducedMotion.matches } = {}) {
   // Stop what this icon was doing.
   const prev = running.get(svg);
   if (prev) {
@@ -31,7 +34,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
   }
   for (const a of svg.getAnimations({ subtree: true })) a.cancel();
 
-  const voice = sound ? new Voice(pan) : null;
+  const voice = sound ? new Voice(pan, undefined, undefined, volume) : null;
   const anims = [];
   const waiting = []; // animations that start after a step delay
   const ctx = {
@@ -86,5 +89,12 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
     .then(() => anims.forEach((a) => a.cancel()))
     .catch(() => {}); // cancelled by a re-trigger
 }
+
+// An icon's sound as an AudioBuffer, without playing it. options: see render() in audio.js.
+export const renderSound = (icon, options) =>
+  render((sound) => {
+    const ctx = { part: () => null, anim() {}, sound };
+    icon.motion ? runMotion(ctx, icon.motion) : icon.play(ctx);
+  }, options);
 
 const silent = new Proxy({}, { get: () => () => {} });

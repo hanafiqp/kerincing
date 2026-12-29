@@ -2,9 +2,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { find, readStudio, search } from "./catalog.js";
 import { RUNTIME } from "./files.js";
+import { WRAPPERS } from "./wrappers.js";
 
 // Copies icons and their runtime into dir. A file you changed is kept unless force is set.
-export function add(names, dir, { force = false } = {}) {
+// framework: also write the component for it (see wrappers.js).
+export function add(names, dir, { force = false, framework } = {}) {
+  const wrapper = framework && WRAPPERS[framework];
+  if (framework && !wrapper) throw new Error(`--for takes one of: ${Object.keys(WRAPPERS).join(", ")}`);
   const missing = names.filter((n) => !find(n));
   if (missing.length) {
     throw new Error(missing.map((n) => {
@@ -13,8 +17,10 @@ export function add(names, dir, { force = false } = {}) {
     }).join("\n"));
   }
   const result = { written: [], unchanged: [], kept: [] };
-  for (const file of [...RUNTIME, ...new Set(names.map((n) => `icons/${n}.js`))]) {
-    const path = join(dir, file), source = readStudio(file);
+  const files = [...RUNTIME, ...new Set(names.map((n) => `icons/${n}.js`))].map((file) => [file, readStudio(file)]);
+  if (wrapper) files.push([wrapper.file, wrapper.source]);
+  for (const [file, source] of files) {
+    const path = join(dir, file);
     if (existsSync(path)) {
       if (readFileSync(path, "utf8") === source) { result.unchanged.push(path); continue; }
       if (!force) { result.kept.push(path); continue; }

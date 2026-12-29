@@ -46,7 +46,7 @@ function ensureDefs() {
     svg[data-variant=outline] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
 
     /* Hand-drawn layers. Paint comes from here, never from the drawing. */
-    svg[data-layer=glyph] .k-v * { fill: var(--c); stroke: none; }
+    svg[data-layer=glyph] .k-v *:not(.k-face *) { fill: var(--c); stroke: none; }
     svg[data-layer=glyph] .k-v .ko { fill: var(--k-ko, #fff); }
     /* Tonal: light body, details in the full color (knockouts and t2 shapes). */
     svg[data-layer=glyph][data-variant=tonal] .k-v * { fill: color-mix(in srgb, var(--c) 40%, #fff); }

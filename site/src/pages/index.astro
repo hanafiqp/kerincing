@@ -1,124 +1,92 @@
 ---
-import "@fontsource-variable/fredoka";
-import "../styles/landing.css";
-import { all } from "../../../studio/icons/index.js"; // build time only: the browser loads the full set later, on scroll
-import { published, coffee } from "../config.js";
+import Base from "../layouts/Base.astro";
+import CodeTabs from "../components/CodeTabs.astro";
+import Tones from "../components/Tones.astro";
+import { icons, wheel, folders, styled } from "../landing-icons.js";
+import { all } from "../../../studio/icons/index.js";
+import { STYLES } from "../../../studio/variants.js";
 
-const letters = [..."kerincing"];
-const ways = [
-  { title: "With npx", text: "Copies the icon and the small runtime it needs into your project. The files are yours to edit.", command: "npx kerincing add bell" },
-  { title: "With your coding agent", text: "An MCP server that lets the agent search the set and add the icon that fits.", command: "claude mcp add kerincing -- npx -y kerincing mcp" },
-];
+const inGroup = (g) => all.filter((i) => i.group === g).length;
+const groups = new Set(all.map((i) => i.group)).size;
+const tints = ["#d9464d", "#f2a922", "#3aa76d", "#8e5bd0", "#3f7fe0", "#e0703a"];
+const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One small bell"], ["crowd", "Crowd", "Many more, not quite in tune"], ["room", "Room", "A short echo"]];
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerincing — icons that move and make a sound</title>
-<meta name="description" content="Kerincing: an icon set where every icon moves and makes a sound. No audio files: every sound is made on the spot.">
-<meta name="theme-color" content="#ffc93c">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head>
-<body>
-<div class="hero">
-  <header class="wrap">
-    <a class="brand" href="/"><span id="brandIcon" aria-hidden="true"></span>Kerincing</a>
-    <nav>
-      <a class="link" href="#icons">Icons</a>
-      <a class="link" href="#install">Install</a>
-      <button class="btn small" id="mute" aria-pressed="false">Sound on</button>
-    </nav>
-  </header>
-
-  <main class="stage wrap">
-    <div id="floaters" class="floaters" role="group" aria-label="Icons to press"></div>
-    <h1 class="sr">Kerincing: icons that move and make a sound</h1>
-    <div class="word" role="group" aria-label="Play the name like a xylophone">
-      {letters.map((l, i) => <button class="letter" data-note={i} aria-label={`${l}, note ${i + 1}`}>{l}</button>)}
-    </div>
-    <p class="say">/kə·rin·ching/ <span>Indonesian for the jingle of small bells</span></p>
-    <p class="lead">{all.length} icons that wiggle, bounce and make a noise when you poke them.</p>
-    <div class="cta">
-      <button class="btn big coral" id="shake">Shake everything</button>
-      <a class="btn big" href="#icons">Browse the icons</a>
-    </div>
-  </main>
-</div>
-
-<section class="beat" id="beat">
-  <div class="wrap">
-    <h2>Make a beat with them</h2>
-    <p>Every sound here is an icon being pressed. Tap the squares, then hit play.</p>
-    <div class="machine" id="machine"></div>
-    <div class="cta left">
-      <button class="btn big yellow" id="play">Play</button>
-      <button class="btn big" id="surprise">Surprise me</button>
-      <button class="btn big" id="clear">Clear</button>
-    </div>
-  </div>
-</section>
-
-<section class="icons" id="icons">
-  <div class="wrap">
-    <h2>Pick your favourite noise</h2>
-    <div class="finder">
-      <label class="sr" for="q">Search icons</label>
-      <input id="q" type="search" placeholder={`Search ${all.length} icons: coffee, cat, guitar…`} autocomplete="off">
-      <div class="groups" id="groups" role="group" aria-label="Groups"></div>
-    </div>
-    <div class="browser">
-      <div>
-        <div class="grid" id="grid" aria-live="polite"><p class="note">Loading the icons…</p></div>
-        <button class="btn" id="more" hidden>Show more</button>
+<Base page="landing" title="Kerincing Icons: icons that move and make a sound" description={`${all.length} animated SVG icons with sound, in ten styles. Free, MIT licensed. By hanafiqp.`}>
+<main>
+  <section class="hero" id="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hangers" aria-hidden="true">{wheel.slice(0, 26).map((name) => <span class="hung" data-icon={name} set:html={icons[name].svg} />)}</div>
+    <h1 aria-label="Icons that move and jingle">{["Icons that", "move and jingle"].map((line, n) => <span aria-hidden="true">{n ? <> </> : null}{line.split(" ").map((w, i) => <>{i ? " " : ""}<b>{[...w].map((c) => <i>{c}</i>)}</b></>)}</span>)}</h1>
+    <div class="pitch">
+      <p>{all.length} icons that move when you touch them, almost all with a sound. Ten styles, seven tones, free to use.</p>
+      <div class="go">
+        <button type="button" class="button" id="wake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" fill="currentColor" /><path d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /></svg><span>Turn the sound on</span></button>
+        <a class="button plain" href="/studio/">Open the studio</a>
       </div>
-      <aside class="card pickcard" id="picked" aria-label="Chosen icon" hidden>
-        <button class="bigicon" id="bigIcon"></button>
-        <h3 id="pickName"></h3>
-        <p id="pickStory"></p>
-        <div class="styles" id="styles" role="group" aria-label="Style"></div>
-        <div class="colors" id="colors" role="group" aria-label="Color"></div>
-        <div class="cmd"><code id="pickCmd"></code>{published && <button class="copy" id="pickCopy">Copy</button>}</div>
-        {!published && <p class="note">Coming soon to npm</p>}
-      </aside>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="install" id="install">
-  <div class="wrap">
-    <h2>Take them home {!published && <span class="soon">Coming soon to npm</span>}</h2>
-    <p>{published
-      ? "Free and open source, MIT licensed. Pick by hand, or let your coding agent pick for you."
-      : "These commands do not work yet: the package is built and tested, but not on npm. It will be free, under the MIT license."}</p>
-    <div class="ways">
-      {ways.map((w) => (
-        <div class="card">
-          <h3>{w.title}</h3>
-          <p>{w.text}</p>
-          <div class="cmd">
-            <code>{w.command}</code>
-            {published && <button class="copy" data-copy={w.command} aria-label={`Copy: ${w.command}`}>Copy</button>}
+  <section class="block">
+    <div class="head"><h2>Look inside</h2><p>{groups} folders, from the kitchen to the airport. Here are six.</p></div>
+    <div class="folders">
+      {Object.entries(folders).map(([group, names], n) => (
+        <div class="folder" style={`--f:${tints[n]}`}>
+          <div class="case">
+            <div class="back"></div>
+            {names.map((name, i) => <button type="button" class="peek" tabindex="-1" data-icon={name} aria-label={`Play ${icons[name].label}`} style={`--i:${i - 2}`} set:html={icons[name].svg} />)}
+            <button type="button" class="front" aria-expanded="false"><b>{group}</b><span>{inGroup(group)} icons</span></button>
           </div>
+          <a href={`/studio/?group=${encodeURIComponent(group)}`}>See all {inGroup(group)}<span class="sr"> in {group}</span></a>
         </div>
       ))}
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <span id="footIcon"></span>
-    <p>No audio files were used. Every sound is made the moment you press.</p>
-    <nav>
-      {coffee && <a class="btn yellow" href={coffee}>Buy me a coffee</a>}
-      <a class="link" href="/studio/">Open the studio</a>
-    </nav>
-  </div>
-</footer>
+  <section class="block">
+    <div class="head"><h2>You hear where it is</h2><p>Sounds are stereo and follow the icon across the page. Drag the bajaj from one speaker to the other. Headphones help.</p></div>
+    <div class="stereo" id="stereo">
+      <div class="speaker" data-side="left" aria-hidden="true"><i></i><i></i><span>Left</span></div>
+      <div class="road" id="road">
+        <button type="button" class="ride" id="ride" role="slider" aria-label="Where the sound is" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Middle"></button>
+      </div>
+      <div class="speaker" data-side="right" aria-hidden="true"><i></i><i></i><span>Right</span></div>
+    </div>
+  </section>
 
+  <section class="block">
+    <div class="head"><h2>Built the moment you press</h2><p>There are no audio files. Each sound is put together from layers in the browser. Take a layer away and listen again.</p></div>
+    <div class="lab">
+      <div class="build">
+        <div class="scope">
+          <button type="button" class="again" id="again" aria-label="Play the kerincing" set:html={icons.kerincing.svg} />
+          <canvas id="wave" aria-hidden="true"></canvas>
+        </div>
+        <div class="layers" id="layers" role="group" aria-label="Layers of the sound">
+          {layers.map(([key, name, what]) => <button type="button" data-layer={key} aria-pressed="true"><b>{name}</b><small>{what}</small></button>)}
+        </div>
+      </div>
+      <div class="voices">
+        <h3>The same bells in seven tones</h3>
+        <Tones detailed />
+        <p>Your choice here goes with you to the studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>One icon, ten looks</h2><p>Every look keeps the same moving parts, so the motion never changes.</p></div>
+    <div class="picker" id="styled" role="radiogroup" aria-label="Icon to show">
+      {styled.map((name) => <button type="button" role="radio" data-value={name} aria-checked="false" aria-label={icons[name].label} set:html={icons[name].svg} />)}
+    </div>
+    <div class="tens" id="tens">{STYLES.map((s) => <div data-style={s}><span></span>{s}</div>)}</div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="head"><h2>One command puts it in your project</h2><p>Pick your platform. On the web you get the icon and its small runtime as files that are yours to change.</p></div>
+    <CodeTabs />
+  </section>
+</main>
+</Base>
 <script>
   import "../scripts/landing.js";
 </script>
-</body>
-</html>

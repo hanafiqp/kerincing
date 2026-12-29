@@ -1,0 +1,409 @@
+// The studio. Every icon gets its button at once, so the layout and search are exact; a drawing is
+// made, and kept up to date, only while its button is near the screen.
+import { mount } from "../../../studio/mount.js";
+import { trigger, renderSound } from "../../../studio/player.js";
+import { PACKS, Voice } from "../../../studio/audio.js";
+import { STYLES, applyVariant } from "../../../studio/variants.js";
+import { all } from "../../../studio/icons/index.js";
+import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
+import { codesFor } from "./codes.js";
+import { Line, linePath, shape } from "./line.js";
+import { calm, underline } from "./string.js";
+import { dots } from "./dots.js";
+import { glass } from "./glass.js";
+
+const $ = (id) => document.getElementById(id);
+const COLORS = [
+  ["own", "The icon's own colors", undefined, "conic-gradient(#e5484d, #f7a516, #1f9d55, #2f6feb, #8e4ec6, #e5484d)"],
+  ["ink", "Ink", "#1b2340"], ["red", "Red", "#e5484d"], ["orange", "Orange", "#f76b15"], ["green", "Green", "#1f9d55"], ["blue", "Blue", "#2f6feb"], ["purple", "Purple", "#8e4ec6"], ["pink", "Pink", "#d6409f"],
+];
+const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.searchParams.get(k)) ? url.searchParams.get(k) : or);
+const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => a.localeCompare(b));
+const state = { size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
+state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (state.group ? i.group === state.group : i.name === "bell")) ?? all[0];
+
+// The icon, style and group live in the address, so a link opens on the same view.
+function remember() {
+  url.searchParams.set("icon", state.icon.name);
+  url.searchParams.set("style", state.style);
+  if (state.group) url.searchParams.set("group", state.group);
+  else url.searchParams.delete("group");
+  history.replaceState(null, "", url);
+}
+
+// ---- the grid ----
+const tiles = [], near = new Set();
+let version = 0; // goes up with every new style or color
+const PX = 40; // icons are drawn for this size and scaled by the layout
+function dress(t) {
+  if (t.version === version) return;
+  t.version = version;
+  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+}
+const watch = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const t = tiles[e.target.dataset.i];
+    if (!e.isIntersecting) { near.delete(t); continue; }
+    near.add(t);
+    if (t.svg) { dress(t); continue; }
+    t.svg = mount(t.button, t.icon, { style: state.style, size: PX, color: state.color, sound }).svg;
+    t.svg.style.width = t.svg.style.height = "var(--size)";
+    t.version = version;
+    t.button.removeAttribute("title"); // the name shows in our own label
+    moveOnHover(t.button, t.svg, t.icon, { wait: 90, volume: 0.3 });
+  }
+}, { rootMargin: "400px" });
+
+const sections = groups.map((group) => {
+  const el = document.createElement("section"), h = document.createElement("h2"), grid = document.createElement("div");
+  el.className = "set";
+  h.textContent = group;
+  grid.className = "grid";
+  el.append(h, grid);
+  const own = all.filter((i) => i.group === group).map((icon) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.i = tiles.length;
+    button.setAttribute("aria-label", icon.label);
+    grid.append(button);
+    const t = { icon, button, words: `${icon.name} ${icon.label} ${icon.group} ${icon.story}`.toLowerCase() };
+    button.addEventListener("click", () => choose(t));
+    tiles.push(t);
+    watch.observe(button);
+    return t;
+  });
+  $("stage").append(el);
+  return { el, group, own };
+});
+$("boot").remove();
+
+function filter() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  let any = false;
+  for (const s of sections) {
+    let shown = 0;
+    for (const t of s.own) {
+      const ok = (!state.group || s.group === state.group) && words.every((w) => t.words.includes(w));
+      t.button.hidden = !ok;
+      if (ok) shown++;
+    }
+    s.el.hidden = !shown;
+    any ||= shown > 0;
+  }
+  $("empty").hidden = any;
+  $("clear").hidden = !$("q").value;
+}
+
+// Icons near the mouse swell, most for the closest.
+let mouse = null, swelling = false;
+const swollen = new Set();
+const swell = () => {
+  swelling = false;
+  const reach = 105, todo = [];
+  for (const t of near) {
+    if (!t.svg || t.button.hidden) continue;
+    const r = t.button.getBoundingClientRect(), far = mouse ? Math.hypot(r.left + r.width / 2 - mouse[0], r.top + r.height / 2 - mouse[1]) : reach;
+    if (far < reach) todo.push([t, 1 + 0.42 * Math.cos((far / reach) * (Math.PI / 2)) ** 2]);
+    else if (swollen.has(t)) todo.push([t, 1]);
+  }
+  for (const [t, k] of todo) {
+    t.svg.style.scale = k === 1 ? "" : k.toFixed(3);
+    if (k === 1) swollen.delete(t); else swollen.add(t);
+  }
+};
+const swellSoon = () => { if (!swelling && !calm.matches) { swelling = true; requestAnimationFrame(swell); } };
+$("stage").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse = [e.clientX, e.clientY]; swellSoon(); } }, { passive: true });
+$("stage").addEventListener("pointerleave", () => { mouse = null; swellSoon(); tip.classList.remove("on"); });
+
+// One name label for the whole grid, under the tile with the mouse or the keyboard.
+const tip = $("tip");
+const label = (e) => {
+  const b = e.target.closest?.(".grid button");
+  if (!b || (e.type === "focusin" && !b.matches(":focus-visible"))) return tip.classList.remove("on");
+  const r = b.getBoundingClientRect();
+  tip.textContent = b.getAttribute("aria-label");
+  tip.style.left = `${r.left + r.width / 2}px`;
+  tip.style.top = `${r.bottom}px`;
+  tip.classList.add("on");
+};
+for (const type of ["pointerover", "focusin"]) $("stage").addEventListener(type, (e) => { if (e.pointerType !== "touch") label(e); });
+addEventListener("scroll", () => { tip.classList.remove("on"); if (mouse) swellSoon(); }, { passive: true });
+
+// Arrow keys walk the grid.
+$("stage").addEventListener("keydown", (e) => {
+  const step = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], from = document.activeElement;
+  if (!step || !from.dataset.i) return;
+  e.preventDefault();
+  const shown = tiles.filter((t) => !t.button.hidden && !t.button.closest("[hidden]")), at = shown.findIndex((t) => t.button === from);
+  let next = shown[at + step[0]];
+  if (step[1]) {
+    const r = from.getBoundingClientRect(), row = shown.map((t) => [t, t.button.getBoundingClientRect()]).filter(([, q]) => (q.top - r.top) * step[1] > 4);
+    const edge = Math.min(...row.map(([, q]) => Math.abs(q.top - r.top)));
+    next = row.filter(([, q]) => Math.abs(q.top - r.top) < edge + 4).sort((a, b) => Math.abs(a[1].left - r.left) - Math.abs(b[1].left - r.left))[0]?.[0];
+  }
+  next?.button.focus();
+});
+
+// ---- the chosen icon ----
+const floor = dots($("dots")), line = new Line($("wave"), { width: 1.5 });
+let mounted, seconds = 1, turn = 0;
+const button = (value, text) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("role", "radio");
+  b.dataset.value = value;
+  b.setAttribute("aria-label", text);
+  return b;
+};
+const showPlay = () => { floor.ring(); line.play(seconds); };
+$("preview").addEventListener("click", showPlay);
+const playChosen = () => onSound(() => { mounted.play(); showPlay(); });
+async function drawLine() {
+  const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
+  if (mine !== turn) return;
+  // A few icons have no sound on purpose; the code then says so.
+  const silent = [0, 1].every((c) => buffer.getChannelData(c).every((v) => Math.abs(v) < 1e-4));
+  document.querySelector("#codes .codes").classList.toggle("silent", silent);
+  const s = shape(buffer);
+  seconds = s.seconds;
+  line.set(s);
+}
+function drawChosen() {
+  const { icon, style, color } = state;
+  mounted?.destroy();
+  mounted = mount($("preview"), icon, { style, size: 148, color, sound });
+  $("preview").removeAttribute("title");
+  $("preview").setAttribute("aria-label", `Play ${icon.label}`);
+  $("name").textContent = icon.label;
+  $("story").textContent = icon.story;
+}
+function drawLooks() {
+  for (const b of $("looks").children) {
+    b.firstElementChild.replaceChildren();
+    mount(b.firstElementChild, state.icon, { style: b.dataset.value, size: 30, color: state.color, sound: false });
+    b.firstElementChild.removeAttribute("title");
+  }
+}
+// The icon leaves its tile and lands on the stage.
+function fly(from) {
+  const to = mounted.svg, a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (calm.matches || !b.width || a.bottom < 0) return;
+  to.animate([
+    { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` },
+    { transform: "none" },
+  ], { duration: 420, easing: "cubic-bezier(.2, .9, .25, 1.12)" });
+}
+const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
+function choose(t, { quiet = false } = {}) {
+  state.icon = t.icon;
+  for (const x of tiles) x.button.setAttribute("aria-pressed", String(x === t));
+  drawChosen();
+  drawLooks();
+  fillCode();
+  drawLine();
+  remember();
+  if (quiet) return;
+  if (t.svg) fly(t.svg);
+  showPlay();
+}
+// The stage leans toward the pointer.
+$("show").addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || calm.matches) return;
+  const r = $("show").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  floor.point([x, y]);
+  $("preview").style.transform = `perspective(500px) rotateY(${((x / r.width - 0.5) * 26).toFixed(1)}deg) rotateX(${((0.5 - y / r.height) * 26).toFixed(1)}deg)`;
+});
+$("show").addEventListener("pointerleave", () => { floor.point(null); $("preview").style.transform = ""; });
+
+// ---- a new style or color runs through the grid from where it was chosen ----
+function spread(from) {
+  version++;
+  const o = from?.getBoundingClientRect(), queue = [];
+  for (const t of near) {
+    if (!t.svg || t.button.hidden) continue;
+    const r = t.button.getBoundingClientRect();
+    queue.push([o ? Math.hypot(r.left + r.width / 2 - o.left - o.width / 2, r.top + r.height / 2 - o.top) : 0, t]);
+  }
+  queue.sort((a, b) => a[0] - b[0]);
+  if (calm.matches || !o) return queue.forEach(([, t]) => dress(t));
+  const start = performance.now(), mine = version;
+  const go = (now) => {
+    if (mine !== version) return;
+    while (queue.length && queue[0][0] < (now - start) * 1.5) {
+      const [, t] = queue.shift();
+      dress(t);
+      t.svg.animate([{ transform: "scale(.6)" }, { transform: "scale(1.16)", offset: 0.55 }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+    }
+    if (queue.length) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+
+// ---- the dock ----
+for (const style of STYLES) {
+  const b = button(style, style);
+  b.append(document.createElement("span"), Object.assign(document.createElement("small"), { textContent: style }));
+  $("looks").append(b);
+}
+for (const [key, name, value, paint] of COLORS) {
+  const b = button(key, name);
+  b.style.setProperty("--c0", paint ?? value);
+  $("colors").append(b);
+}
+radios($("looks"), (v) => {
+  state.style = v;
+  drawChosen();
+  fillCode();
+  spread($("looks").querySelector(`[data-value=${v}]`));
+  playChosen();
+  remember();
+})(state.style);
+radios($("colors"), (v) => {
+  const c = COLORS.find((x) => x[0] === v);
+  state.color = c[2];
+  $("dab").style.background = c[3] ?? c[2];
+  drawChosen();
+  drawLooks();
+  fillCode();
+  spread($("dab"));
+})("own");
+$("dab").style.background = COLORS[0][3];
+
+async function drawTones() {
+  const icon = state.icon;
+  for (const b of $("tone-pop").querySelectorAll("button")) {
+    const s = shape(await renderSound(icon, { tone: b.dataset.value, seconds: 1.6 }));
+    if (icon !== state.icon) return;
+    b.querySelector("path").setAttribute("d", linePath(s, 160, 32));
+  }
+}
+async function drawTone() {
+  $("tone-name").textContent = PACKS[prefs.tone].label;
+  $("tone-line").setAttribute("d", linePath(shape(await renderSound(all.find((i) => i.name === "bell"), { seconds: 1.4 }), 96), 48, 24));
+}
+onTone(() => { fillCode(); playChosen(); drawLine(); drawTone(); });
+
+const trays = [["color-open", "color-pop"], ["tone-open", "tone-pop"]].map((p) => p.map($));
+const open = (which) => {
+  for (const [b, tray] of trays) {
+    const on = b === which && tray.hidden;
+    tray.hidden = !on;
+    b.setAttribute("aria-expanded", String(on));
+    if (on) {
+      const r = b.getBoundingClientRect(), w = tray.offsetWidth; // keep it on the screen
+      tray.style.left = `${Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2))}px`;
+      tray.style.bottom = `${innerHeight - $("dock").getBoundingClientRect().top + 10}px`;
+      tray.querySelector("[aria-checked=true]")?.focus({ preventScroll: true });
+      if (tray.id === "tone-pop") drawTones();
+    }
+  }
+};
+for (const [b, tray] of trays) { document.body.append(tray); b.addEventListener("click", () => open(b)); }
+addEventListener("pointerdown", (e) => { if (!e.target.closest(".tray, .pop")) open(null); });
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { const was = trays.find(([, t]) => !t.hidden); open(null); was?.[0].focus(); }
+  if (e.key === "/" && !/INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+});
+
+{ // size
+  const knob = $("size"), track = $("track"), min = 24, max = 72;
+  const set = (v) => {
+    state.size = Math.max(min, Math.min(max, Math.round(v / 4) * 4));
+    $("stage").style.setProperty("--size", `${state.size}px`);
+    track.style.setProperty("--at", (state.size - min) / (max - min));
+    knob.setAttribute("aria-valuenow", state.size);
+    knob.setAttribute("aria-valuetext", `${state.size} pixels`);
+    $("size-name").textContent = `${state.size} px`;
+  };
+  const done = () => { fillCode(); version++; for (const t of near) if (t.svg) dress(t); }; // line weight depends on size
+  const follow = (e) => { const r = track.getBoundingClientRect(); set(min + ((e.clientX - r.left - 9) / (r.width - 18)) * (max - min)); };
+  track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); follow(e); track.addEventListener("pointermove", follow); });
+  for (const type of ["pointerup", "pointercancel"]) track.addEventListener(type, () => { track.removeEventListener("pointermove", follow); done(); });
+  knob.addEventListener("keydown", (e) => {
+    const v = { ArrowRight: state.size + 4, ArrowUp: state.size + 4, ArrowLeft: state.size - 4, ArrowDown: state.size - 4, Home: min, End: max }[e.key];
+    if (v !== undefined) { e.preventDefault(); set(v); done(); }
+  });
+  set(state.size);
+}
+
+$("any").addEventListener("click", () => {
+  const shown = tiles.filter((t) => !t.button.hidden && !t.button.closest("[hidden]") && t.icon !== state.icon), t = shown[Math.floor(Math.random() * shown.length)];
+  if (!t) return;
+  t.button.scrollIntoView({ block: "center", behavior: "instant" });
+  requestAnimationFrame(() => requestAnimationFrame(() => { choose(t); onSound(() => mounted.play()); }));
+});
+
+// ---- groups and search ----
+const groupButtons = [...$("groups").querySelectorAll("button")], slide = $("groups").querySelector(".slide");
+function markGroup() {
+  const on = groupButtons.find((b) => b.dataset.group === state.group);
+  for (const b of groupButtons) b.setAttribute("aria-pressed", String(b === on));
+  slide.style.cssText = `width:${on.offsetWidth}px;height:${on.offsetHeight}px;transform:translate(${on.offsetLeft}px,${on.offsetTop}px)`;
+  return on;
+}
+for (const b of groupButtons) b.addEventListener("click", () => {
+  state.group = b.dataset.group;
+  markGroup();
+  filter();
+  remember();
+  scrollTo({ top: 0, behavior: "instant" });
+});
+const wave = underline($("under"));
+let typed = 0;
+$("q").addEventListener("input", () => {
+  filter();
+  // Typing plucks the line under the words, where the last letter is.
+  const n = $("q").value.length, t = Math.min(0.9, 0.02 + n * 0.022);
+  wave(t, n >= typed ? 9 : -7);
+  typed = n;
+  if (canRing()) new Voice(t * 1.2 - 0.6, undefined, undefined, 0.22).strike(0, 392 * 2 ** ((n % 11) / 5), 0.35, "string", { gain: 0.3, tick: 0.2 });
+});
+const clear = () => { $("q").value = ""; typed = 0; filter(); wave(0.95, 12); };
+$("q").addEventListener("keydown", (e) => { if (e.key === "Escape") clear(); });
+$("clear").addEventListener("click", () => { clear(); $("q").focus(); });
+
+// ---- files for platforms without a browser ----
+const save = (blob, name) => {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+function wav(buffer) {
+  const n = buffer.length, v = new DataView(new ArrayBuffer(44 + n * 4)), put = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  put(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); put(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, buffer.sampleRate, true); v.setUint32(28, buffer.sampleRate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); put(36, "data"); v.setUint32(40, n * 4, true);
+  const ch = [buffer.getChannelData(0), buffer.getChannelData(1)];
+  for (let i = 0; i < n; i++) for (const c of [0, 1]) v.setInt16(44 + i * 4 + c * 2, Math.max(-1, Math.min(1, ch[c][i])) * 32767, true);
+  return new Blob([v], { type: "audio/wav" });
+}
+// The color drawing, without the parts that only show while it moves.
+const picture = (icon) => {
+  const svg = new DOMParser().parseFromString(icon.svg, "image/svg+xml").documentElement;
+  for (const el of svg.querySelectorAll('[opacity="0"]')) el.remove();
+  for (const el of svg.querySelectorAll("*")) { el.removeAttribute("class"); el.removeAttribute("data-part"); }
+  svg.setAttribute("width", 48);
+  svg.setAttribute("height", 48);
+  return new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" });
+};
+for (const b of document.querySelectorAll("[data-save]")) b.addEventListener("click", async () => {
+  const { icon } = state;
+  if (b.dataset.save === "svg") return save(picture(icon), `${icon.name}.svg`);
+  const s = shape(await renderSound(icon, { seconds: 2.5 }));
+  save(wav(await renderSound(icon, { seconds: s.seconds + 0.1 })), `${icon.name}.wav`);
+});
+
+$("more").addEventListener("click", () => {
+  const on = $("detail").classList.toggle("tall");
+  $("more").setAttribute("aria-expanded", String(on));
+  $("more").textContent = on ? "Close" : "Code";
+});
+
+// ---- start ----
+glass($("dock"), { bend: 40, depth: 26 });
+filter();
+choose(tiles.find((t) => t.icon === state.icon), { quiet: true });
+drawTone();
+const start = markGroup();
+$("groups").scrollTo({ top: start.offsetTop - 160, left: start.offsetLeft - 40 });
+document.fonts?.ready.then(markGroup);
+new ResizeObserver(markGroup).observe($("groups"));
