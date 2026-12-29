@@ -6,6 +6,7 @@ const HELP = `kerincing ${version}: icons that move and make a sound
 
   kerincing add <name...>    copy icons and their runtime into ./kerincing
       --dir <folder>         copy somewhere else
+      --for <framework>      add a component too: react, vue or svelte
       --force                overwrite files you changed
   kerincing search <words>   find icons
   kerincing list [group]     list the groups, or the icons in one group
@@ -22,6 +23,7 @@ async function main() {
     allowPositionals: true,
     options: {
       dir: { type: "string", default: "kerincing" },
+      for: { type: "string" },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -34,10 +36,10 @@ async function main() {
     case "add": {
       if (!rest.length) return fail("Which icon? For example: kerincing add bell");
       const { add } = await import("../src/add.js");
-      const r = add(rest, values.dir, values);
+      const r = add(rest, values.dir, { force: values.force, framework: values.for });
       console.log(`Added ${rest.join(", ")} to ${values.dir} (${r.written.length} files written, ${r.unchanged.length} already there)`);
       if (r.kept.length) console.log(`Kept your version of:\n  ${r.kept.join("\n  ")}\nUse --force to overwrite.`);
-      return console.log(`\n${usage(rest[0])}`);
+      return console.log(`\n${usage(rest[0], values.for)}`);
     }
     case "search": {
       const hits = search(rest.join(" "));
