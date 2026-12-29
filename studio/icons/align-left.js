@@ -1,23 +1,28 @@
 const C = { base: "#14B8A6", shade: "#0C8C7E", light: "#CCF5EF" };
-// Four fat lines of text, all starting at the same left edge.
-const ROWS = [[4.5, 37], [15, 25], [25.5, 32], [36, 19]];
-const bar = ([y, w]) => `M9.5 ${y} H${6 + w - 3.5} A3.5 3.5 0 0 1 ${6 + w - 3.5} ${y + 7} H9.5 A3.5 3.5 0 0 1 9.5 ${y} Z`;
+// A page with four fat lines of text, all starting at the same left edge.
+const PAGE = "M10 4 H38 A4 4 0 0 1 42 8 V40 A4 4 0 0 1 38 44 H10 A4 4 0 0 1 6 40 V8 A4 4 0 0 1 10 4 Z";
+// [top, width, how far it drifts right]
+const ROWS = [[9, 26, 3], [17.5, 17, 8], [26, 22, 5], [34.5, 12, 10]];
+const bar = ([y, w]) => `M13.75 ${y} H${11 + w - 2.75} A2.75 2.75 0 0 1 ${11 + w - 2.75} ${y + 5.5} H13.75 A2.75 2.75 0 0 1 13.75 ${y} Z`;
 const D = ROWS.map(bar);
-const parts = (fn) => D.map((d, i) => `<g data-part="row${i + 1}">${fn(d)}</g>`).join("\n  ");
+const rows = (fn) => D.map((d, i) => `<g data-part="row${i + 1}">${fn(d)}</g>`).join("\n  ");
 export default {
   name: "align-left", label: "Align left", group: "Editing & text", story: "Lines drift right, snap back to the left edge", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-  ${parts((d) => `<path class="sh" d="${d}" fill="${C.shade}" transform="translate(0 1.4)"/><path d="${d}" fill="${C.base}"/>`)}
+  <path class="sh" d="${PAGE}" fill="${C.shade}" transform="translate(0 2)"/><path d="${PAGE}" fill="${C.base}"/>
+  <rect class="hl" x="9" y="6.2" width="10" height="1.4" rx=".7" fill="#fff" opacity=".35"/>
+  ${rows((d) => `<path d="${d}" fill="${C.light}"/>`)}
 </svg>`,
   glyph: `
-  ${parts((d) => `<path d="${d}"/>`)}`,
+  <path d="${PAGE}"/>
+  ${rows((d) => `<path class="ko" d="${d}"/>`)}`,
   line: `
-  ${parts((d) => `<path class="s" d="${d}"/>`)}`,
+  <path class="s" d="${PAGE}"/>
+  ${rows((d) => `<path class="s lt" d="${d}"/>`)}`,
   parts: { row1: null, row2: null, row3: null, row4: null },
-  motion: [
-    { verb: "slide", sfx: "typing", part: "row1", by: [3, 0], hold: 120, material: "none" },
-    { verb: "slide", part: "row2", by: [9, 0], hold: 120, material: "none", delay: 50 },
-    { verb: "slide", part: "row3", by: [5, 0], hold: 120, material: "none", delay: 100 },
-    { verb: "slide", part: "row4", by: [11, 0], hold: 120, material: "switch", delay: 150 },
-  ],
+  motion: ROWS.map(([, , dx], i) => ({
+    verb: "slide", part: `row${i + 1}`, by: [dx, 0], hold: 120, ...(i ? { delay: i * 50 } : {}),
+    // One typing patter for the drift; the last line clicks home against the margin.
+    ...(i === 0 ? { sfx: "typing", material: "none" } : { material: i === 3 ? "switch" : "none" }),
+  })),
 };

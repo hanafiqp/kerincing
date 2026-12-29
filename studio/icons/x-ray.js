@@ -18,9 +18,9 @@ export default {
   ${gloss(10, 6.5, 8)}
 </svg>`,
   glyph: `
-  <path d="${FRAME}"/><rect class="ko" ${FILM}/>
+  <path d="${FRAME}"/><rect class="gap" ${FILM}/><rect ${FILM}/>
   <rect data-part="glow" class="lit" ${FILM} opacity="0"/>
-  <path d="${BONE}" transform="${TILT}"/>
+  <path class="gap" d="${BONE}" transform="${TILT}"/><path d="${BONE}" transform="${TILT}"/>
   <circle data-part="knob" class="ko" cx="37" cy="39.5" r="2.4"/>`,
   line: `
   <path class="s" d="${FRAME}"/><rect class="s" ${FILM}/>

@@ -3,14 +3,14 @@ const C = { base: "#A855F7", shade: "#8235D9", light: "#F1E4FF" };
 // A chunky "@": one filled outline (outer ring, tail, curl, stem and the "a" bowl) plus the bowl's hole.
 const f = (n) => n.toFixed(2);
 const pt = (r, deg, cx = 24, cy = 24) => `${f(cx + r * Math.cos((deg * Math.PI) / 180))} ${f(cy + r * Math.sin((deg * Math.PI) / 180))}`;
-const R = 19, r = 12.5, TAIL = 68, B = [21.5, 24], RB = 7, HOLE = 2.8;
+const R = 19, r = 12.5, TAIL = 68, B = [21.5, 24], RB = 7, HOLE = 3.2;
 const AT = [
   `M${pt(R, TAIL)} A${R} ${R} 0 1 1 ${pt(R, 15)}`,          // outer edge: tail, bottom, left, top, right
   `C40 33.5 35 33.6 31.8 31.4 L${pt(RB, 32, ...B)}`,          // curl underside into the bowl
   `A${RB} ${RB} 0 1 1 ${pt(RB, -40, ...B)} L28.5 19.5`,       // round the bowl to the stem
   `A2.5 2.5 0 0 1 33.5 19.5 V27 C33.5 29.6 36.2 29.6 ${pt(r, 12)}`, // stem top, down, curl up into the ring
   `A${r} ${r} 0 1 0 ${pt(r, TAIL)}`,                          // inner edge back round to the tail
-  `A3.25 3.25 0 0 0 ${pt(R, TAIL)} Z`,                        // round tail end
+  `A3.25 3.25 0 0 1 ${pt(R, TAIL)} Z`,                        // round tail end
   `M${f(B[0] - HOLE)} ${B[1]} A${HOLE} ${HOLE} 0 1 0 ${f(B[0] + HOLE)} ${B[1]} A${HOLE} ${HOLE} 0 1 0 ${f(B[0] - HOLE)} ${B[1]} Z`,
 ].join(" ");
 export default {
