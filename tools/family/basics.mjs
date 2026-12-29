@@ -1,24 +1,7 @@
 // The plain signs every interface needs: plus, minus, x, check... One fat rounded shape each.
-export default ({ icons, disc, box, shades, layer, stack, n, heart, star }) => {
-  const turn = (pts, deg, x = 24, y = 24) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return pts.map(([p, q, r]) => [x + (p - x) * c - (q - y) * s, y + (p - x) * s + (q - y) * c, r]); };
-  // A polygon with every corner rounded; a point's third number is its own radius.
-  const poly = (pts, r = 4) => pts.map((p, i) => {
-    const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(p[2] ?? r, la / 2, lb / 2);
-    return `${i ? "L" : "M"}${n(p[0] + ((a[0] - p[0]) * k) / la)} ${n(p[1] + ((a[1] - p[1]) * k) / la)} Q${n(p[0])} ${n(p[1])} ${n(p[0] + ((b[0] - p[0]) * k) / lb)} ${n(p[1] + ((b[1] - p[1]) * k) / lb)}`;
-  }).join(" ") + " Z";
-  // A line w thick through the points, as a polygon. Ends get radius `end`, bends `bend`.
-  const thick = (pts, w, end = w * 0.36, bend = 1.2) => {
-    const L = [], R = [], unit = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / l, (v[0] - u[0]) / l]; };
-    pts.forEach((p, i) => {
-      const a = pts[i - 1], b = pts[i + 1], u = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : u, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(...m), d = [m[0] / l, m[1] / l], k = w / 2 / (d[0] * u[0] + d[1] * u[1]), r = a && b ? bend : end;
-      L.push([p[0] + d[0] * k, p[1] + d[1] * k, r]); R.push([p[0] - d[0] * k, p[1] - d[1] * k, r]);
-    });
-    return poly([...L, ...R.reverse()]);
-  };
-  // k arms from the middle: a plus is 4, an asterisk 6.
-  const arms = (k, w, R, rot, x = 24, y = 24) => { const pts = [], inner = w / 2 / Math.sin(Math.PI / k); for (let i = 0; i < k; i++) { pts.push(...turn([[x + R, y - w / 2, w * 0.36], [x + R, y + w / 2, w * 0.36]], rot + (360 / k) * i, x, y), ...turn([[x + inner, y, 1.2]], rot + (360 / k) * (i + 0.5), x, y)); } return poly(pts); };
-  const ngon = (k, R, rot, r, y = 24) => poly(Array.from({ length: k }, (_, i) => turn([[24 + R, y]], rot + (360 / k) * i, 24, y)[0]), r);
-  const bow = (x, y, r, a, b, steps = 12) => Array.from({ length: steps + 1 }, (_, i) => { const t = ((a + ((b - a) * i) / steps) * Math.PI) / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)]; });
+import { n, disc, box, turn, poly, thick, arms, ngon, bow } from "./shape.mjs";
+
+export default ({ icons, shades, layer, stack }) => {
   const tint = (l) => ({ ...l, line: l.line.replaceAll('class="s"', 'class="s ac"') });
   const flat = (name, d, C, o) => layer(name, C, { main: d, ...o });
   const add = (name, label, story, color, size, parts, motion, more = {}, body = "ui") => {

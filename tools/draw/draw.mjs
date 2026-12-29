@@ -3,6 +3,7 @@
 // usage: node tools/draw/draw.mjs OUT.png name1,name2,...    contact sheet + checker + ink
 //        node tools/draw/draw.mjs --check [name1,...]        checker + ink only (all icons if no names)
 //        node tools/draw/draw.mjs --style glass OUT.png names   one style, big, at rest and moving
+//        node tools/draw/draw.mjs --wall OUT.png names          many at once: four styles each, three icons a row
 //        --dpr 2 for a sharp screen (default 1.5)
 // Needs sharp: run `npm ci` in site/ once.
 import { createRequire } from "node:module";
@@ -17,7 +18,7 @@ import { BODIES, GROUPS } from "../../studio/bodies.js";
 const root = new URL("../../", import.meta.url);
 const sharp = createRequire(new URL("site/package.json", root))("sharp");
 const args = process.argv.slice(2), take = (flag) => { const i = args.indexOf(flag); return i < 0 ? null : args.splice(i, 2)[1]; };
-const dpr = +(take("--dpr") ?? 1.5), one = take("--style"), only = args.includes("--check") && !!args.splice(args.indexOf("--check"), 1);
+const dpr = +(take("--dpr") ?? 1.5), one = take("--style"), only = args.includes("--check") && !!args.splice(args.indexOf("--check"), 1), wall = args.includes("--wall") && !!args.splice(args.indexOf("--wall"), 1);
 const out = only ? null : args.shift(), wanted = args[0]?.split(",").filter(Boolean);
 if (!only && !out?.endsWith(".png")) { console.error("usage: node tools/draw/draw.mjs OUT.png name1,name2   (or --check)"); process.exit(2); }
 
@@ -164,7 +165,17 @@ for (const [n, icon] of icons) {
 }
 console.log(`${icons.length} icons, ${bad ? `${bad} with problems` : "no problems"}`);
 
-if (out) {
+if (out && wall) {
+  const cols = [["fun", 60], ["solid", 44], ["outline", 44], ["glass", 48], ["fun", 24]], S = (v) => Math.round(v * dpr), each = 290, row = 84, layers = [], text = [];
+  for (const [i, [n, icon]] of icons.entries()) {
+    let x = (i % 3) * each + 8; const y = Math.floor(i / 3) * row + 34;
+    text.push(`<text x="${x}" y="${y + 44}">${n}</text>`);
+    for (const [st, px] of cols) { const c = await cell(icon, st, px); layers.push({ input: c.png, left: Math.max(0, Math.round(S(x + px / 2) - c.side / 2)), top: Math.max(0, Math.round(S(y) - c.side / 2)) }); x += px + 10; }
+  }
+  const W = each * 3, h = Math.ceil(icons.length / 3) * row + 4, label = `<svg xmlns="http://www.w3.org/2000/svg" width="${S(W)}" height="${S(h)}" viewBox="0 0 ${W} ${h}" font-family="Helvetica" font-size="10" fill="#666">${text.join("")}</svg>`;
+  await sharp({ create: { width: S(W), height: S(h), channels: 3, background: "#fff" } }).composite([{ input: Buffer.from(label) }, ...layers]).png().toFile(out);
+  console.log(`${out}  ${S(W)}x${S(h)}`);
+} else if (out) {
   const cols = one ? [[one, 24], [one, 40], [one, 72], ...[80, 200, 350, 550, 800, 1200].map((t) => [one, 72, t])]
     : [["fun", 72], ["solid", 56], ["outline", 56], ["duotone", 56], ["tonal", 56], ["glass", 56], ["sticker", 56], ["color", 56], ["fun", 24], ["solid", 24], ["outline", 24], ...[120, 250, 400, 600, 900, 1300].map((t) => ["fun", 56, t])];
   const H = 100, L = 120, xs = []; let x = L;
