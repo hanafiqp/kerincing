@@ -12,8 +12,8 @@ export default {
   <rect x="11" y="7" width="26" height="15" fill="${C.sash}"/>
   <rect x="14" y="10" width="20" height="9" rx="1" fill="${C.glass}"/>${gloss(16, 11.5, 6)}
   <g data-part="lowerSash">
-    <rect class="sh" x="11" y="23" width="26" height="15" fill="${C.shade}"/>
-    <rect x="11" y="22" width="26" height="15" fill="${C.sash}"/>
+    <rect class="sh" x="11" y="23" width="26" height="15" rx="3" fill="${C.shade}"/>
+    <rect x="11" y="22" width="26" height="15" rx="3" fill="${C.sash}"/>
     <rect x="14" y="25" width="20" height="9" rx="1" fill="${C.glass}"/>${gloss(16, 26.5, 6)}
     <rect class="dt" x="21.5" y="22.4" width="5" height="1.8" rx=".9" fill="${C.shade}"/></g>
   ${solid(SILL, C, 1)}
@@ -21,12 +21,12 @@ export default {
   glyph: `
   <path d="${FRAME}"/><rect class="ko" x="11" y="7" width="26" height="30"/>
   <rect x="11" y="7" width="26" height="15"/><rect class="ko" x="14" y="10" width="20" height="9" rx="1"/>
-  <g data-part="lowerSash"><rect x="11" y="22" width="26" height="15"/><rect class="ko" x="14" y="25" width="20" height="9" rx="1"/></g>
+  <g data-part="lowerSash"><rect x="11" y="22" width="26" height="15" rx="3"/><rect class="ko" x="14" y="25" width="20" height="9" rx="1"/></g>
   <path class="gap" d="${SILL}"/><path d="${SILL}"/>`,
   line: `
   <path class="s" d="M10 2.5 H38 A3.5 3.5 0 0 1 41.5 6 V40 H6.5 V6 A3.5 3.5 0 0 1 10 2.5 Z"/>
-  <rect x="15" y="11" width="18" height="7" rx="1"/>
-  <g data-part="lowerSash"><rect class="s" x="11" y="22" width="26" height="15"/><rect x="15" y="26" width="18" height="7" rx="1"/></g>
+  <rect class="s lt" x="15" y="11" width="18" height="7" rx="2"/>
+  <g data-part="lowerSash"><rect class="s" x="11" y="22" width="26" height="15" rx="3"/><rect class="s lt" x="15" y="26" width="18" height="7" rx="2"/></g>
   <path class="s" d="${SILL}"/>`,
   parts: { lowerSash: null },
   motion: [{ verb: "slide", part: "lowerSash", by: [0, -12], hold: 600, material: "drawer" }],

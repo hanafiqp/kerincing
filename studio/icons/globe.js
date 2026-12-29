@@ -1,4 +1,4 @@
-const C = { base: "#14A3A8", shade: "#0B7579", light: "#C4F1F2", land: "#8FD96B", stand: "#7A5A3E", standShade: "#5A3F2A" };
+const C = { base: "#1FB5BA", shade: "#13898D", light: "#C4F1F2", land: "#8FD96B", stand: "#7A5A3E", standShade: "#5A3F2A" };
 // Land sits within 10 units of the centre, so it stays on the ball while it turns.
 const LAND = [
   "M17 13.5 C19.5 11.5 24 12 25.5 14.5 C27 17 24 18 23.5 20.5 C23 23.5 19.5 25 17.5 23 C15.5 21 14.5 15.5 17 13.5 Z",
@@ -26,7 +26,7 @@ export default {
   line: `
   <path d="M18.2 4 A17 17 0 0 0 24 37 V40.5"/><path d="M15 41.75 H33"/>
   <circle class="s" cx="24" cy="20" r="13"/>
-  <g data-part="land"><path d="${LAND[0]}"/><path d="${LAND[1]}" transform="translate(1 0)"/></g>`,
+  <g data-part="land"><path class="s lt" d="${LAND[0]}"/><path class="s lt" d="${LAND[1]}" transform="translate(1 0)"/></g>`,
   parts: { land: null },
   motion: [{ verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 1200, sound: "whoosh" }],
 };

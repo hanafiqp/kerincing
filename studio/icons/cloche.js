@@ -3,7 +3,6 @@ const C = { base: "#F5B82E", shade: "#C68A10", light: "#FFE9AE", plate: "#EEF1F5
 const PLATE = "M6 36.5 H42 A2 2 0 0 1 42 40.5 H6 A2 2 0 0 1 6 36.5 Z";
 const DOME = "M8 37 A16 16 0 0 1 40 37 Z";
 const FOOD = "M13 37 C13 30.5 18 27.5 24 27.5 C30 27.5 35 30.5 35 37 Z";
-// layers-helpers-start
 const wispL = (x, y, h = 7.5, a = 2) => `M${x} ${y} C${x - a} ${y - h / 3} ${x + a} ${y - h * 0.53} ${x} ${y - h}`;
 const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
   `M${x - w} ${y} C${x - a - w} ${y - h / 3} ${x + a - w} ${y - h * 0.53} ${x - w} ${y - h} A${w} ${w} 0 0 1 ${x + w} ${y - h} ` +
@@ -11,7 +10,6 @@ const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
 const DOME_L = "M8 36 A16 16 0 0 1 40 36 Z";
 const FOOD_L = "M13 36 C13 30.5 18 27.5 24 27.5 C30 27.5 35 30.5 35 36 Z";
 const PLATE_L = "M6.5 36 H41.5 A2.5 2.5 0 0 1 41.5 41 H6.5 A2.5 2.5 0 0 1 6.5 36 Z";
-// layers-helpers-end
 export default {
   name: "cloche", label: "Room service", group: "Food & drink", story: "Dome lifts, hot dish steams", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

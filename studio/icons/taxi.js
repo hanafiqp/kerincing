@@ -23,7 +23,7 @@ export default {
 </svg>`,
   glyph: `
   <rect x="8" y="33" width="7" height="9" rx="2"/><rect x="33" y="33" width="7" height="9" rx="2"/>
-  <rect x="18" y="4.5" width="12" height="6" rx="1.6"/>
+  <rect x="18" y="4.5" width="12" height="6" rx="3"/>
   <rect data-part="signGlow" class="lit" x="20.5" y="6.2" width="7" height="2.4" rx="1.2" opacity="0"/>
   <path class="gap" d="${BODY}"/><path d="${BODY}"/>
   <path class="ko" d="${SHIELD}"/>
@@ -33,13 +33,13 @@ export default {
   <circle data-part="lampL" cx="11.5" cy="26" r="1.6" opacity="0"/>
   <circle data-part="lampR" cx="36.5" cy="26" r="1.6" opacity="0"/>`,
   line: `
-  <rect class="s" x="8" y="33" width="7" height="9" rx="2"/><rect class="s" x="33" y="33" width="7" height="9" rx="2"/>
-  <rect class="s" x="18" y="4.5" width="12" height="6" rx="1.6"/>
+  <rect class="s" x="8" y="33" width="7" height="9" rx="3"/><rect class="s" x="33" y="33" width="7" height="9" rx="3"/>
+  <rect class="s" x="18" y="4.5" width="12" height="6" rx="3"/>
   <rect data-part="signGlow" class="lit" x="20.5" y="6.5" width="7" height="2" rx="1" opacity="0"/>
   <path class="s" d="${BODY}"/>
-  <path d="${SHIELD}"/>
+  <path class="s lt" d="${SHIELD}"/>
   <path class="dt" d="M19.5 26.5 H28.5"/>
-  <circle cx="11.5" cy="26" r="2.6"/><circle cx="36.5" cy="26" r="2.6"/>
+  <circle class="s lt" cx="11.5" cy="26" r="2.6"/><circle class="s lt" cx="36.5" cy="26" r="2.6"/>
   <circle data-part="lampL" class="lit" cx="11.5" cy="26" r="2.6" opacity="0"/>
   <circle data-part="lampR" class="lit" cx="36.5" cy="26" r="2.6" opacity="0"/>`,
   parts: { signGlow: null, lampL: null, lampR: null },

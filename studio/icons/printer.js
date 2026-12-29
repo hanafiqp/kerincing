@@ -17,17 +17,17 @@ export default {
   <circle data-part="led" cx="37" cy="22.6" r="2.2" fill="${C.led}" opacity="0"/>
 </svg>`,
   glyph: `
-  <g data-part="page"><rect x="13" y="20" width="22" height="15" rx="1"/><rect class="ko" x="16" y="29" width="16" height="4" rx="1"/></g>
-  <path d="M14.5 6 H33.5 A1.5 1.5 0 0 1 35 7.5 V20 H13 V7.5 A1.5 1.5 0 0 1 14.5 6 Z"/>
+  <g data-part="page"><rect x="13" y="20" width="22" height="15" rx="3"/><rect class="ko" x="16" y="29" width="16" height="4" rx="1"/></g>
+  <path d="M16 6 H32 A3 3 0 0 1 35 9 V20 H13 V9 A3 3 0 0 1 16 6 Z"/>
   <rect class="ko dt" x="16" y="9.5" width="12" height="2" rx="1"/><rect class="ko dt" x="16" y="13.5" width="16" height="2" rx="1"/>
   <path class="gap" d="${BODY}"/><path d="${BODY}"/><rect class="ko dt" x="10" y="30" width="28" height="1.8" rx=".9"/>
   <circle class="ko" cx="37" cy="22.6" r="2.6"/>
   <circle data-part="led" cx="37" cy="22.6" r="1.4" opacity="0"/>`,
   line: `
-  <g data-part="page"><rect class="s" x="13" y="20" width="22" height="15" rx="1"/><path d="M17 31 H31"/></g>
-  <path class="s" d="M14.5 6 H33.5 A1.5 1.5 0 0 1 35 7.5 V20 H13 V7.5 A1.5 1.5 0 0 1 14.5 6 Z"/><path class="dt" d="M17 10.5 H27"/>
+  <g data-part="page"><rect class="s lt" x="13" y="20" width="22" height="15" rx="3"/><path d="M17 31 H31"/></g>
+  <path class="s lt" d="M16 6 H32 A3 3 0 0 1 35 9 V20 H13 V9 A3 3 0 0 1 16 6 Z"/><path class="dt" d="M17 10.5 H27"/>
   <path class="s" d="${BODY}"/><path class="dt" d="M11 30.5 H37"/>
-  <circle cx="36.5" cy="22.8" r="2.2"/>
+  <circle class="s lt" cx="36.5" cy="22.8" r="2.2"/>
   <circle data-part="led" class="lit" cx="36.5" cy="22.8" r="2.2" opacity="0"/>`,
   parts: { page: null, led: null },
   motion: [

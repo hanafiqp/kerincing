@@ -26,7 +26,7 @@ export default {
   line: `
   <g data-part="waveL" opacity="0"><path d="M9 15 A9 9 0 0 0 5.5 22.5"/><path d="M5.5 10 A14 14 0 0 0 1.8 19.5"/></g>
   <g data-part="waveR" opacity="0"><path d="M39 15 A9 9 0 0 1 42.5 22.5"/><path d="M42.5 10 A14 14 0 0 1 46.2 19.5"/></g>
-  <path class="s" d="${BODY}"/><circle cx="24" cy="32" r="5.6"/><circle class="dot" cx="24" cy="32" r="1.8"/>
+  <path class="s" d="${BODY}"/><circle class="s lt" cx="24" cy="32" r="5.6"/><circle class="dot" cx="24" cy="32" r="1.8"/>
   <g data-part="handset"><path class="s" d="${HANDSET}" transform="translate(0 -1.5)"/></g>`,
   parts: { waveL: null, waveR: null, handset: null },
   motion: [{ verb: "ring", part: "handset", pivot: [24, 19], style: "rattle", amp: 7, waves: ["waveL", "waveR"], tone: "phone" }],

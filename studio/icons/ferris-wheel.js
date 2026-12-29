@@ -5,6 +5,10 @@ const at = (deg) => [CX + R * Math.cos((deg * Math.PI) / 180), CY + R * Math.sin
 const KEPT = [-90, 30, 150], SMALL = [-30, 90, 210];
 const cab = (deg, cls = "") => { const [x, y] = at(deg); return `<circle${cls} cx="${x}" cy="${y}" r="3" fill="${C.cab}"/>`; };
 const spoke = (deg) => { const [x, y] = at(deg); return `<line class="dt" x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="${C.base}" stroke-width="1.6"/>`; };
+// A filled bar with round ends (the glyph layer has no strokes).
+const bar = (x1, y1, x2, y2, w = 2.2) => { const L = Math.hypot(x2 - x1, y2 - y1), r = w / 2, nx = (-(y2 - y1) / L) * r, ny = ((x2 - x1) / L) * r, f = (v) => +v.toFixed(2);
+  return `<path d="M${f(x1 + nx)} ${f(y1 + ny)} L${f(x2 + nx)} ${f(y2 + ny)} A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)} L${f(x1 - nx)} ${f(y1 - ny)} A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)} Z"/>`; };
+const ring = (r1, r2) => `M${CX - r1} ${CY} A${r1} ${r1} 0 1 0 ${CX + r1} ${CY} A${r1} ${r1} 0 1 0 ${CX - r1} ${CY} Z M${CX - r2} ${CY} A${r2} ${r2} 0 1 1 ${CX + r2} ${CY} A${r2} ${r2} 0 1 1 ${CX - r2} ${CY} Z`;
 export default {
   name: "ferris-wheel", label: "Ferris wheel", group: "Leisure", story: "Wheel turns, cabins glide round", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +22,20 @@ export default {
   <rect class="sh" x="6" y="41.2" width="36" height="3" rx="1.5" fill="${C.shade}"/>
   <rect x="6" y="40" width="36" height="3" rx="1.5" fill="${C.base}"/>
 </svg>`,
+  glyph: `
+  ${bar(24, 20, 13.5, 41, 3.2)}${bar(24, 20, 34.5, 41, 3.2)}
+  <g data-part="wheel">
+    ${[...KEPT, ...SMALL].map((d) => { const [x, y] = at(d); return `<g class="dt">${bar(CX, CY, x, y, 1.6)}</g>`; }).join("")}
+    <path d="${ring(15.4, 12.6)}"/><circle cx="${CX}" cy="${CY}" r="2.4"/>
+    ${KEPT.map((d) => { const [x, y] = at(d); return `<circle class="gap" cx="${x}" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/>`; }).join("")}
+    ${SMALL.map((d) => { const [x, y] = at(d); return `<g class="dt"><circle class="gap" cx="${x}" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/></g>`; }).join("")}</g>
+  <rect x="6" y="40" width="36" height="3.4" rx="1.7"/>`,
+  line: `
+  <path d="M13.5 41 L24 20 L34.5 41"/>
+  <g data-part="wheel">
+    <circle cx="${CX}" cy="${CY}" r="${R}"/><circle class="dot" cx="${CX}" cy="${CY}" r="1"/>
+    ${KEPT.map((d) => { const [x, y] = at(d); return `<circle class="s lt" cx="${x}" cy="${y}" r="3.2"/>`; }).join("")}</g>
+  <rect class="s" x="6" y="40" width="36" height="4" rx="2"/>`,
   parts: { wheel: null },
   motion: [{ verb: "spin", part: "wheel", pivot: [24, 20], turns: 1, duration: 1800, sound: "none" }],
 };

@@ -27,8 +27,8 @@ export default {
   <circle class="gap" cx="24" cy="4.6" r="1.9"/><circle cx="24" cy="4.6" r="1.9"/>`,
   line: `
   <g data-part="keyset" fill-rule="evenodd">
-    <g transform="rotate(28 24 8)"><path class="s" d="${KEY}"/></g>
-    <g data-part="fob"><g transform="rotate(-22 24 8)"><path class="s" d="${FOB}"/><path d="M21.5 31 H26.5"/></g></g>
+    <g transform="rotate(28 24 8)"><path class="s lt" d="${KEY}"/></g>
+    <g data-part="fob"><g transform="rotate(-22 24 8)"><path class="s" d="${FOB}"/><rect class="s lt" x="20.5" y="26" width="7" height="10" rx="2.5"/></g></g>
     <circle cx="24" cy="8" r="3.1"/></g>
   <circle class="dot" cx="24" cy="4.6" r="1.6"/>`,
   parts: { keyset: null, fob: "keyset" },

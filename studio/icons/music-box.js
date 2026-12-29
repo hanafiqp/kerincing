@@ -15,6 +15,16 @@ export default {
   <g data-part="lid">${solid(LID, C, 1.6)}
     <rect class="dt" x="5" y="20.5" width="36" height="1.6" fill="${C.gold}" opacity=".8"/>${gloss(10, 16.8, 10)}</g>
 </svg>`,
+  glyph: `
+  <rect x="36" y="30.5" width="6" height="3"/><rect x="41" y="27" width="3" height="10" rx="1.5"/>
+  <g data-part="body"><path d="${BODY}"/><rect class="ko dt" x="7" y="28" width="31" height="2"/><rect class="ko" x="21" y="32" width="3" height="5" rx="1.5"/></g>
+  <path data-part="tune" d="${NOTE}"/>
+  <g data-part="lid"><path class="gap" d="${LID}"/><path d="${LID}"/><rect class="ko dt" x="9" y="20.5" width="28" height="1.6" rx=".8"/></g>`,
+  line: `
+  <path d="M38 32 H40.5"/><rect class="s" x="40.8" y="27" width="3.4" height="10" rx="1.7"/>
+  <g data-part="body"><path class="s" d="${BODY}"/><path class="dt" d="M10 29 H35"/><circle class="dot" cx="22.5" cy="34.5" r="1"/></g>
+  <path data-part="tune" class="s lt" d="${NOTE}"/>
+  <g data-part="lid"><path class="s" d="${LID}"/><path class="dt" d="M9 20.5 H37"/></g>`,
   parts: { body: null, tune: null, lid: null },
   motion: [
     { verb: "open", part: "lid", hinge: [5, 24], angle: -24, lift: [0, -1], hold: 950, material: "hard" },

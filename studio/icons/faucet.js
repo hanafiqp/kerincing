@@ -1,5 +1,5 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#8E9BB0", shade: "#67748A", light: "#E1E7F0", deck: "#C7CFDB", deckShade: "#A3AEBE", water: "#5BB8FF" };
+const C = { base: "#84A0C6", shade: "#5F7BA3", light: "#E1E9F5", deck: "#C7CFDB", deckShade: "#A3AEBE", water: "#5BB8FF" };
 const DECK = "M6 41 H42 A2 2 0 0 1 44 43 V44 H4 V43 A2 2 0 0 1 6 41 Z";
 // Column and spout in one outline; the spout tip opens downward at x 33..38.
 const BODY = "M9 41 V20 A2 2 0 0 1 11 18 H18 A2 2 0 0 1 20 20 H33 A5 5 0 0 1 38 25 V28 A1 1 0 0 1 37 29 H34 A1 1 0 0 1 33 28 V26 A1.5 1.5 0 0 0 31.5 24.5 H20 V41 Z";
@@ -19,10 +19,10 @@ export default {
   <path d="${BODY}"/>
   <g data-part="lever"><path class="gap" d="${LEVER}"/><path d="${LEVER}"/></g>`,
   line: `
-  <path class="s" d="${DECK}"/>
+  <rect class="s" x="4" y="40" width="40" height="4.5" rx="2.25"/>
   <path data-part="water" d="M35.5 31 V39.5" opacity="0"/>
   <path class="s" d="${BODY}"/>
-  <path data-part="lever" class="s" d="${LEVER}"/>`,
+  <path data-part="lever" class="s" d="M11.5 18 V13.5 A2 2 0 0 1 13.5 11.5 H26 A2 2 0 0 1 26 15.5 H17.5 V18 Z"/>`,
   parts: { water: null, lever: null },
   motion: [{ verb: "pour", part: "lever", pivot: [14.5, 18], angle: -25, hold: 900, stream: "water" }],
 };

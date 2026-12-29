@@ -1,6 +1,6 @@
 import { solid, gloss } from "./kit.js";
 const C = { base: "#D6409F", shade: "#A52A7A", light: "#F8CCE7", ok: "#3FD98A" };
-const CARD = "M8 20 H38 A3 3 0 0 1 41 23 V39 A3 3 0 0 1 38 42 H8 A3 3 0 0 1 5 39 V23 A3 3 0 0 1 8 20 Z";
+const CARD = "M9 20 H37 A4 4 0 0 1 41 24 V38 A4 4 0 0 1 37 42 H9 A4 4 0 0 1 5 38 V24 A4 4 0 0 1 9 20 Z";
 const KEYHOLE = "M13 24 A3.2 3.2 0 0 1 14.7 29.9 L15.5 35 H10.5 L11.3 29.9 A3.2 3.2 0 0 1 13 24 Z";
 // Signal arcs as filled bands (the glyph layer has no strokes): centre (35, 18), 220..320 deg.
 const arc = (r, w = 2.6) => {

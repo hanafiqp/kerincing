@@ -33,9 +33,10 @@ export default {
     <circle cx="9.75" cy="28" r="3.2"/><circle class="ko" cx="9.75" cy="28" r="1.1"/></g>`,
   line: `
   <g data-part="water" opacity="0" stroke-dasharray="4 3">${JETS.map(([a, b]) => `<path d="M${a} 23.5 L${b} 42"/>`).join("")}</g>
-  <path d="M9.75 41 V12.5 A3.75 3.75 0 0 1 13.5 8.75 H28 A1.75 1.75 0 0 1 29.75 10.5 V13"/><path d="M7 41.75 H12.5"/>
+  <path class="s" d="M7.25 40 V11.5 A5.25 5.25 0 0 1 12.5 6.25 H28.5 A3.5 3.5 0 0 1 32 9.75 V13 H27.5 V12.5 A1.25 1.25 0 0 0 26.25 11.25 H13.5 A1.25 1.25 0 0 0 12.25 12.5 V40 Z"/>
+  <rect class="s" x="5.25" y="39.5" width="9" height="4.5" rx="2.25"/>
   <path class="s" d="${HEAD}"/>
-  <g data-part="handle"><path d="M11 28 H16"/><circle class="s" cx="9.75" cy="28" r="3.2"/></g>`,
+  <g data-part="handle"><path d="M12 28 H17"/><circle class="s lt" cx="9.75" cy="28" r="3.4"/></g>`,
   parts: { water: null, handle: null },
   motion: [{ verb: "pour", part: "handle", pivot: [9.75, 28], angle: -50, hold: 900, stream: "water" }],
 };

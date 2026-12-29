@@ -28,8 +28,7 @@ export default {
   line: `
   <path data-part="lidBack" class="s lt" d="${BOX}" opacity="0"/>
   <path class="s" d="${BOX}"/>
-  <circle class="s lt" cx="24" cy="26.5" r="10"/><circle cx="24" cy="26.5" r="6.5"/>
-  <circle class="dot dt" cx="22" cy="25" r="1"/><circle class="dot dt" cx="26.5" cy="27.5" r="1"/>
+  <circle class="s lt" cx="24" cy="26.5" r="10"/><circle class="s" cx="24" cy="26.5" r="6.5"/>
   <g data-part="lid"><path class="s" d="${BOX}"/><path class="s lt" d="${SLICE}"/></g>`,
   parts: { lidBack: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [24, 13], mode: "fold", fold: -0.32, back: "lidBack", hold: 600, material: "soft" }],

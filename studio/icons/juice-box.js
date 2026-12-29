@@ -1,10 +1,8 @@
 const C = { base: "#A6CE39", shade: "#7A9E1F", light: "#EEF8CC", straw: "#FF7BAC", leaf: "#5E8A12" };
 const FRONT = "M14 14 H30 A2 2 0 0 1 32 16 V41 A2 2 0 0 1 30 43 H14 A2 2 0 0 1 12 41 V16 A2 2 0 0 1 14 14 Z";
 const APPLE = "M22 25.5 C19 23.5 16 25 16 29 C16 33 19 36.2 22 35.2 C25 36.2 28 33 28 29 C28 25 25 23.5 22 25.5 Z";
-// layers-helpers-start
 const TOPF = "M12.5 14.2 L17 11 H36 L31.5 14.2 Z";
 const SIDE = "M31 14 L36 11 V40 L31 43 Z";
-// layers-helpers-end
 export default {
   name: "juice-box", label: "Juice box", group: "Food & drink", story: "Straw pokes in, box gets a squeeze", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

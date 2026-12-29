@@ -152,6 +152,35 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("light fill keeps the first part lit until the last goes off", Math.abs(offAt("c1") - offAt("c3")) < 1, `c1 off ${offAt("c1").toFixed(0)}, c3 off ${offAt("c3").toFixed(0)}`);
   }
 
+  // pop scales a part from its own centre, once per beat, and returns to rest.
+  {
+    const els = {}, anims = [];
+    const ctx = { part: (n) => (els[n] ??= { style: {} }), anim: (name, keyframes, opts) => anims.push({ name, keyframes, opts }), sound: new Proxy({}, { get: () => () => {} }) };
+    let end = 0, threw = null;
+    try { end = verbs.pop?.run(ctx, { verb: "pop", part: "heart", beats: 2 }) ?? 0; } catch (e) { threw = e; }
+    const a = anims.find((x) => x.name === "heart");
+    check("pop exists and runs", !!verbs.pop && !threw && !!a, threw?.message ?? "");
+    check("pop scales from the part's centre", els.heart?.style.transformOrigin === "50% 50%" && els.heart?.style.transformBox === "fill-box", JSON.stringify(els.heart?.style));
+    const scales = (a?.keyframes ?? []).map((k) => +((k.transform ?? "").match(/scale\(([\d.]+)/)?.[1] ?? 1));
+    const peaks = scales.filter((s, i) => s > 1.05 && s >= (scales[i - 1] ?? 0) && s >= (scales[i + 1] ?? 0)).length;
+    check("pop with beats: 2 peaks twice", peaks === 2, `scales ${scales.join(",")}`);
+    check("pop keyframes in order, ends at rest", !!a && ordered(a.keyframes) && a.keyframes.at(-1).transform === "none");
+    check("pop end covers its last frame", !!a && end >= (a.opts.delay ?? 0) + a.opts.duration - 0.5, `end ${end}`);
+  }
+
+  // slide materials "none" is silent and "whoosh" is a soft air sound, not a drawer thud.
+  {
+    const soundOf = (material) => {
+      const calls = [];
+      const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };
+      verbs.slide.run(ctx, { verb: "slide", part: "p", by: [6, 0], material });
+      return calls;
+    };
+    check("slide material none makes no sound", soundOf("none").length === 0, JSON.stringify(soundOf("none")));
+    const w = soundOf("whoosh");
+    check("slide material whoosh is noise only, no thud tone", w.length > 0 && w.every((c) => c[0] === "noise"), JSON.stringify(w.map((c) => c[0])));
+  }
+
   // Every real verb icon must pass.
   for (const icon of all.filter((i) => i.motion)) {
     const errs = checkIcon(icon, mk(icon.svg));

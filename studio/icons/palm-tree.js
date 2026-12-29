@@ -1,0 +1,38 @@
+import { solid } from "./kit.js";
+const C = { base: "#2DB46A", shade: "#1E8A4E", light: "#C9F2DA", trunk: "#C98A4B", trunkShade: "#9C6532", sand: "#FFD98A", sandShade: "#E8B85C", nut: "#8A5A2B" };
+// A curved trunk leaning right, from the sand up to the crown at (27, 14).
+const TRUNK = "M17.5 41 C19 31 21 22 25 15.5 L29 16.5 C25.5 23 24 32 23.5 41 Z";
+const SAND = "M7 44 A17 6.5 0 0 1 41 44 Z";
+// Four fronds, each a curved leaf from the crown out to a drooping tip.
+const FRONDS = [
+  "M27 14 Q15 2 5 16 Q17 15 27 14 Z",
+  "M27 14 Q20 1.5 10.5 5 Q23 12 27 14 Z",
+  "M27 14 Q33 1.5 42.5 5 Q30 13 27 14 Z",
+  "M27 14 Q38 4 44 17 Q36 15 27 14 Z",
+];
+const NUTS = "M22.2 18.3 A2.5 2.5 0 1 0 27.2 18.3 A2.5 2.5 0 1 0 22.2 18.3 Z M26.8 18.8 A2.5 2.5 0 1 0 31.8 18.8 A2.5 2.5 0 1 0 26.8 18.8 Z";
+const RINGS = "M19.4 34 L23.8 34.6 M20.6 27.5 L24.8 28.4 M22.4 21.5 L26.4 22.6";
+export default {
+  name: "palm-tree", label: "Palm tree", group: "Weather & nature", story: "Palm sways, fronds swish behind", color: C.base,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <g data-part="tree">
+    <path d="${TRUNK}" fill="${C.trunk}"/>
+    <path class="dt" d="${RINGS}" fill="none" stroke="${C.trunkShade}" stroke-width="1.6" stroke-linecap="round"/>
+    <g data-part="fronds">
+      ${FRONDS.map((d) => `<path class="sh" d="${d}" fill="${C.shade}" transform="translate(0 1.4)"/>`).join("")}
+      ${FRONDS.map((d) => `<path d="${d}" fill="${C.base}"/>`).join("")}
+      <path d="${NUTS}" fill="${C.nut}"/></g></g>
+  ${solid(SAND, { base: C.sand, shade: C.sandShade }, 0)}
+  <path class="dt" d="M14 42 H18 M29 41 H33" fill="none" stroke="${C.sandShade}" stroke-width="1.6" stroke-linecap="round"/>
+</svg>`,
+  glyph: `
+  <g data-part="tree"><path d="${TRUNK}"/>
+    <g data-part="fronds">${FRONDS.map((d) => `<path class="gap" d="${d}"/><path d="${d}"/>`).join("")}<path class="gap" d="${NUTS}"/><path class="t2" d="${NUTS}"/></g></g>
+  <path class="gap" d="${SAND}"/><path d="${SAND}"/>`,
+  line: `
+  <g data-part="tree"><path class="s lt" d="${TRUNK}"/><path class="dt" d="${RINGS}"/>
+    <g data-part="fronds">${FRONDS.map((d) => `<path class="s" d="${d}"/>`).join("")}<path class="s lt" d="${NUTS}"/></g></g>
+  <path class="s lt" d="${SAND}"/>`,
+  parts: { tree: null, fronds: "tree" },
+  motion: [{ verb: "ring", part: "tree", pivot: [21, 41], amp: 4, cycles: 3, tone: "none", lag: { part: "fronds", pivot: [27, 14], amp: 9 } }],
+};

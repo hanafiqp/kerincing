@@ -29,7 +29,7 @@ export default {
   <g data-part="plane">
     <path class="dt" d="M14 29 V31.5 M36 29 V31.5"/>
     <path class="s" d="${BODY}"/>
-    <path class="dt" d="M19 23.3 H31"/>
+    ${[19, 23, 27, 31].map((x) => `<circle class="dot dt" cx="${x}" cy="23.3" r="1"/>`).join("")}
     <path d="M37 22.8 H39.5"/>
     <path class="s" d="${WING}"/></g>`,
   parts: { plane: null },

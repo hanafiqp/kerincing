@@ -20,12 +20,12 @@ export default {
   <g data-part="body"><path d="${BODY}"/><rect class="ko dt" x="13" y="25" width="2" height="16"/><rect class="ko dt" x="33" y="25" width="2" height="16"/></g>
   <g data-part="coins"><circle cx="19" cy="22" r="3"/><circle cx="29" cy="22" r="3"/><circle class="gap" cx="24" cy="21" r="3"/><circle cx="24" cy="21" r="3"/></g>
   <g data-part="lid"><path class="gap" d="${LID}"/><path d="${LID}"/><rect class="ko dt" x="13" y="13" width="2" height="12"/><rect class="ko dt" x="33" y="13" width="2" height="12"/>
-    <g data-part="latch"><rect class="gap" x="20.5" y="21" width="7" height="8.5" rx="1.8"/><rect x="20.5" y="21" width="7" height="8.5" rx="1.8"/><circle class="ko" cx="24" cy="25.5" r="1.4"/></g></g>`,
+    <g data-part="latch"><rect class="gap" x="20.5" y="21" width="7" height="8.5" rx="2.6"/><rect x="20.5" y="21" width="7" height="8.5" rx="2.6"/><circle class="ko" cx="24" cy="25.5" r="1.4"/></g></g>`,
   line: `
   <g data-part="body"><path class="s" d="${BODY}"/><path class="dt" d="M14 28 V41 M34 28 V41"/></g>
-  <g data-part="coins"><circle class="s" cx="19" cy="22" r="2.8"/><circle class="s" cx="29" cy="22" r="2.8"/><circle class="s" cx="24" cy="21" r="2.8"/></g>
+  <g data-part="coins"><circle class="s lt" cx="19" cy="22" r="2.8"/><circle class="s lt" cx="29" cy="22" r="2.8"/><circle class="s lt" cx="24" cy="21" r="2.8"/></g>
   <g data-part="lid"><path class="s" d="${LID}"/><path class="dt" d="M14 13 V25 M34 13 V25"/>
-    <g data-part="latch"><rect class="s" x="20.5" y="21" width="7" height="8.5" rx="1.8"/><circle class="dot dt" cx="24" cy="25.5" r="1.2"/></g></g>`,
+    <g data-part="latch"><rect class="s lt" x="20.5" y="21" width="7" height="8.5" rx="2.6"/><circle class="dot dt" cx="24" cy="25.5" r="1.2"/></g></g>`,
   parts: { body: null, coins: null, lid: null, latch: "lid" },
   motion: [{ verb: "open", part: "lid", hinge: [7, 25], angle: -20, lift: [0, -1], latches: "latch", reveal: "coins", revealBy: -6, material: "hard" }],
 };

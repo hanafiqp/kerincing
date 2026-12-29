@@ -1,7 +1,7 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#4F5D73", shade: "#36414F", light: "#D5DCE6", door: "#66778F", inside: "#262E3A", gold: "#F5C542", goldShade: "#C99A1E" };
+const C = { base: "#5E8FD6", shade: "#3F6DB0", light: "#E0EAF8", door: "#78A3E0", inside: "#262E3A", gold: "#F5C542", goldShade: "#C99A1E" };
 const BODY = "M9 6 H39 A3 3 0 0 1 42 9 V38 A3 3 0 0 1 39 41 H9 A3 3 0 0 1 6 38 V9 A3 3 0 0 1 9 6 Z";
-const DOOR = "M12 10 H36 A2 2 0 0 1 38 12 V35 A2 2 0 0 1 36 37 H12 A2 2 0 0 1 10 35 V12 A2 2 0 0 1 12 10 Z";
+const DOOR = "M13 10 H35 A3 3 0 0 1 38 13 V34 A3 3 0 0 1 35 37 H13 A3 3 0 0 1 10 34 V13 A3 3 0 0 1 13 10 Z";
 // Two gold bars stacked inside, seen once the door swings open.
 const BARS = "M21 37 L22.5 32 H34 L35.5 37 Z M24 32 L25.5 28 H31 L32.5 32 Z";
 export default {
@@ -29,9 +29,9 @@ export default {
     <g data-part="dial"><circle class="ko" cx="27" cy="23.5" r="6"/><rect x="25.5" y="19.5" width="3" height="8" rx="1.5"/></g></g>`,
   line: `
   <rect class="s" x="4.5" y="4.5" width="39" height="38" rx="4"/>
-  <rect x="10" y="10" width="28" height="27" rx="2"/><path class="s" transform="translate(0 -1)" d="${BARS}"/>
+  <rect class="s lt" x="10" y="10" width="28" height="27" rx="3"/><path class="s" transform="translate(0 -1)" d="${BARS}"/>
   <g data-part="door"><path class="s" d="${DOOR}"/>
-    <g data-part="dial"><circle cx="27" cy="23.5" r="6.5"/><circle class="dot" cx="27" cy="21.5" r="1.4"/></g></g>`,
+    <g data-part="dial"><circle class="s lt" cx="27" cy="23.5" r="6.5"/><circle class="dot" cx="27" cy="21.5" r="1.4"/></g></g>`,
   parts: { door: null, dial: "door" },
   motion: [
     { verb: "spin", part: "dial", pivot: [27, 23.5], turns: 1, dir: 1, duration: 700, sound: "whirr" },

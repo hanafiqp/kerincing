@@ -1,8 +1,8 @@
 import { solid, gloss } from "./kit.js";
 const C = { base: "#0EA5E9", shade: "#0B7CB0", light: "#CDEFFC", accent: "#FFC940" };
 const BODY = "M18 4 H30 A5 5 0 0 1 35 9 V39 A5 5 0 0 1 30 44 H18 A5 5 0 0 1 13 39 V9 A5 5 0 0 1 18 4 Z";
-const SCREEN = `x="16" y="8" width="16" height="29" rx="2"`;
-const BUBBLE = `x="18" y="12" width="12" height="6.5" rx="2"`;
+const SCREEN = `x="16" y="8" width="16" height="29" rx="3"`;
+const BUBBLE = `x="18" y="12" width="12" height="6.5" rx="3"`;
 // Buzz waves either side of the phone, the same in every layer.
 // "glyph" has no strokes, so its arcs are filled bands.
 const P = (r, a) => `${(24 + r * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(24 + r * Math.sin((a * Math.PI) / 180)).toFixed(2)}`;
@@ -35,8 +35,8 @@ export default {
     <g data-part="glow" opacity="0"><rect ${BUBBLE}/><rect class="dt" x="18" y="22" width="10" height="2" rx="1"/></g></g>`,
   line: `
   ${buzz("line")}
-  <g data-part="phone"><path class="s" d="${BODY}"/><rect ${SCREEN}/><path class="dt" d="M21.5 40.5 H26.5"/>
-    <g data-part="glow" opacity="0"><rect class="lit" ${BUBBLE}/></g></g>`,
+  <g data-part="phone"><path class="s" d="${BODY}"/><rect class="s lt" ${SCREEN}/><path class="dt" d="M21.5 40.5 H26.5"/>
+    <g data-part="glow" opacity="0"><rect class="s" ${BUBBLE}/><path class="dt" d="M19 23 H27"/></g></g>`,
   parts: { waveL: null, waveR: null, phone: null, glow: "phone" },
   motion: [
     { verb: "ring", part: "phone", pivot: [24, 24], style: "rattle", amp: 5, waves: ["waveL", "waveR"], tone: "bell", pitch: 1760 },

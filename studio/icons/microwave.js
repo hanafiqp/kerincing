@@ -36,7 +36,6 @@ export default {
   <path class="s" d="${BOWL}"/>
   <rect class="s lt dt" x="34.5" y="14" width="6" height="4" rx="1"/>
   <rect data-part="screen" class="lit" x="35.7" y="15.2" width="3.6" height="1.6" rx=".6" opacity="0"/>
-  <circle class="dot dt" cx="35.6" cy="22" r="1"/><circle class="dot dt" cx="39.4" cy="22" r="1"/>
   <circle data-part="button" class="s lt" cx="37.5" cy="30.5" r="2.6"/>`,
   parts: { glow: null, screen: null, button: null },
   motion: [{ verb: "press", part: "button", depth: 1, glow: ["glow", "screen"], ding: 1760 }],

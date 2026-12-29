@@ -18,6 +18,15 @@ export default {
     <circle cx="35.5" cy="25.5" r="2.8" fill="${C.light}"/>
     <circle data-part="btnAGlow" cx="35.5" cy="25.5" r="2.8" fill="${C.accent}" opacity="0"/></g>
 </svg>`,
+  glyph: `
+  <path d="${BODY}"/><path class="ko" d="${DPAD}"/>
+  <rect class="ko dt" x="20.5" y="21" width="3" height="2" rx="1"/><rect class="ko dt" x="25" y="21" width="3" height="2" rx="1"/>
+  <circle class="ko" cx="29" cy="20" r="2.8"/>
+  <g data-part="btnA"><circle class="ko" cx="35.5" cy="25.5" r="2.8"/><circle data-part="btnAGlow" cx="35.5" cy="25.5" r="2.8" opacity="0"/></g>`,
+  line: `
+  <path class="s" d="${BODY}"/><path d="M10.5 22.5 H17.5 M14 19 V26"/>
+  <circle class="s lt" cx="29" cy="20" r="2.6"/>
+  <g data-part="btnA"><circle class="s lt" cx="35.5" cy="25.5" r="2.6"/><circle data-part="btnAGlow" class="lit" cx="35.5" cy="25.5" r="1.6" opacity="0"/></g>`,
   parts: { btnA: null, btnAGlow: "btnA" },
   motion: [{ verb: "press", part: "btnA", depth: 0.9, glow: "btnAGlow", ding: 1568 }],
 };

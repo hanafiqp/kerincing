@@ -12,6 +12,14 @@ export default {
     <path class="dt" d="M24 18 V6.5 A7 7 0 0 1 28.5 9.5 Z" fill="${C.light}" opacity=".6" transform="rotate(180 24 18)"/>
     <circle cx="24" cy="18" r="3.4" fill="${C.light}"/></g>
 </svg>`,
+  glyph: `
+  <rect x="22.4" y="18" width="3.2" height="26" rx="1.6"/>
+  <g data-part="blades">${[0, 90, 180, 270].map((a) => `<path d="${VANE}" transform="rotate(${a} 24 18)"/>`).join("")}
+    <circle class="ko" cx="24" cy="18" r="1.8"/></g>`,
+  line: `
+  <rect class="s" x="22.4" y="20" width="3.2" height="24" rx="1.6"/>
+  <g data-part="blades">${[0, 90, 180, 270].map((a) => `<path class="s${a % 180 ? " lt" : ""}" d="${VANE}" transform="rotate(${a} 24 18)"/>`).join("")}
+    <circle class="s lt" cx="24" cy="18" r="3"/></g>`,
   parts: { blades: null },
   motion: [{ verb: "spin", part: "blades", pivot: [24, 18], turns: 2, duration: 1200, sound: "whoosh" }],
 };

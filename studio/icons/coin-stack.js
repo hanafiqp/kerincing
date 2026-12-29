@@ -21,7 +21,7 @@ export default {
     <ellipse class="ko" cx="24" cy="9.5" rx="7.5" ry="1.8"/></g>`,
   line: `
   <g data-part="stack">${[[12, 36.5], [13, 29], [12, 21.5], [12.6, 14]].map(([x, y]) => `<path class="s" d="${tall(x, y)}"/>`).join("")}</g>
-  <g data-part="coin"><path class="s" d="${band(12, 9.5)}"/><ellipse class="s" cx="24" cy="9.5" rx="12" ry="3.5"/></g>`,
+  <g data-part="coin"><path class="s" d="${band(12, 9.5)}"/><ellipse class="s lt" cx="24" cy="9.5" rx="12" ry="3.5"/></g>`,
   parts: { stack: null, coin: null },
   motion: [
     { verb: "slide", part: "coin", by: [0, -5], hold: 160, material: "switch" },

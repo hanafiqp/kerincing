@@ -2,7 +2,7 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#C026D3", shade: "#911BA0", light: "#F5C8FA" };
 // Headband: a tall arch whose ends tuck under the ear cups.
 const BAND = "M10 28 A14 21 0 0 1 38 28 H34.5 A10.5 17.5 0 0 0 13.5 28 Z";
-const CUP = (x) => `M${x + 3.5} 25 H${x + 6.5} A3.5 3.5 0 0 1 ${x + 10} 28.5 V40.5 A3.5 3.5 0 0 1 ${x + 6.5} 44 H${x + 3.5} A3.5 3.5 0 0 1 ${x} 40.5 V28.5 A3.5 3.5 0 0 1 ${x + 3.5} 25 Z`;
+const CUP = (x) => `M${x + 4} 25 H${x + 6} A4 4 0 0 1 ${x + 10} 29 V40 A4 4 0 0 1 ${x + 6} 44 H${x + 4} A4 4 0 0 1 ${x} 40 V29 A4 4 0 0 1 ${x + 4} 25 Z`;
 // Sound waves beside the cups, the same in every layer ("glyph" has no strokes: filled bands).
 const P = (r, a) => `${(24 + r * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(34.5 + r * Math.sin((a * Math.PI) / 180)).toFixed(2)}`;
 const arc = (kind, r, mid, s = 20) => kind === "glyph"
@@ -32,7 +32,8 @@ export default {
     <circle class="ko dt" cx="15" cy="34.5" r="1.8"/><circle class="ko dt" cx="33" cy="34.5" r="1.8"/></g>`,
   line: `
   ${music("line")}
-  <g data-part="phones"><path class="s" d="${BAND}"/><path class="s" d="${CUP(10)}"/><path class="s" d="${CUP(28)}"/></g>`,
+  <g data-part="phones"><path class="s" d="${BAND}"/><path class="s" d="${CUP(10)}"/><path class="s" d="${CUP(28)}"/>
+    <circle class="dot dt" cx="15" cy="34.5" r="1.2"/><circle class="dot dt" cx="33" cy="34.5" r="1.2"/></g>`,
   parts: { waveL: null, waveR: null, phones: null },
   motion: [{ verb: "ring", part: "phones", pivot: [24, 7], style: "swing", amp: 6, cycles: 3, waves: ["waveL", "waveR"], pitch: 659 }],
 };

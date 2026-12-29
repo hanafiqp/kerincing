@@ -44,7 +44,7 @@ export default {
     <g data-part="ticket" ${box("50% 50%")}>
       <g data-part="main" ${box("100% 100%")}><path d="${MAIN}"/>
         <rect class="ko" x="9" y="19" width="14" height="3.4" rx="1.7"/><rect class="ko dt" x="9" y="26" width="9" height="3" rx="1.5"/></g>
-      <g data-part="stub" ${box("0% 100%")}><path class="gap" d="M32.5 16 L33 17 L31 19 L33 21 L31 23 L33 25 L31 27 L33 29 L31 31 L31.5 32"/><path d="${STUB}"/><circle class="ko" cx="38.4" cy="24" r="2.8"/></g>
+      <g data-part="stub" ${box("0% 100%")}><path class="gap" d="M32.5 16 L33 17 L31 19 L33 21 L31 23 L33 25 L31 27 L33 29 L31 31 L31.5 32"/><path d="${STUB}"/><circle class="ko" cx="38.6" cy="24" r="2.6"/></g>
       <rect data-part="fleck1" x="31.2" y="19" width="1.8" height="1.8" rx=".4" opacity="0"/>
       <rect data-part="fleck2" x="31.6" y="25" width="1.5" height="1.5" rx=".4" opacity="0"/>
       <rect data-part="fleck3" x="31" y="29.5" width="1.6" height="1.6" rx=".4" opacity="0"/>
@@ -54,7 +54,7 @@ export default {
   <g transform="rotate(-8 24 24)">
     <g data-part="ticket" ${box("50% 50%")}>
       <g data-part="main" ${box("100% 100%")}><path class="s" d="${MAIN}"/><path d="M10 20.5 H21"/><path class="dt" d="M10 27 H16"/></g>
-      <g data-part="stub" ${box("0% 100%")}><path class="s" d="${STUB}"/><circle class="dot" cx="38.2" cy="24" r="2"/></g>
+      <g data-part="stub" ${box("0% 100%")}><path class="s" d="${STUB}"/><circle class="s lt" cx="38.6" cy="24" r="2.4"/></g>
       <rect data-part="fleck1" class="dot" x="31.2" y="19" width="1.8" height="1.8" rx=".4" opacity="0"/>
       <rect data-part="fleck2" class="dot" x="31.6" y="25" width="1.5" height="1.5" rx=".4" opacity="0"/>
       <rect data-part="fleck3" class="dot" x="31" y="29.5" width="1.6" height="1.6" rx=".4" opacity="0"/>

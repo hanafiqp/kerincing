@@ -4,7 +4,7 @@ const BODY = "M9 5 H39 A3 3 0 0 1 42 8 V40 A2 2 0 0 1 40 42 H8 A2 2 0 0 1 6 40 V
 // Knob with a pointer, so its turn shows in the silhouette.
 const KNOB = "M14 6.9 L16.3 9.2 A3.2 3.2 0 1 1 11.7 9.2 Z";
 export default {
-  name: "oven", label: "Oven", group: "Food & drink", story: "Knob clicks round, oven glows hot", color: C.base,
+  name: "oven", label: "Oven", group: "Food & drink", story: "Knob clicks round, oven glows hot", color: "#7F97D8",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <rect class="dt" x="9" y="42" width="5" height="2.5" rx="1" fill="${C.shade}"/><rect class="dt" x="34" y="42" width="5" height="2.5" rx="1" fill="${C.shade}"/>
   ${solid(BODY, C, 1.8)}

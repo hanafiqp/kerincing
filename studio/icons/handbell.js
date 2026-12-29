@@ -30,7 +30,7 @@ export default {
   <g data-part="waveR" opacity="0"><path d="M39 21 A9 9 0 0 1 42.5 28.5"/><path d="M42.5 16 A14 14 0 0 1 46.2 25.5"/></g>
   <g data-part="bell">
     <rect class="s" x="21.5" y="3.5" width="5" height="9.5" rx="2.5"/>
-    <g data-part="clapper"><path d="M24 28 V36"/><circle class="dot" cx="24" cy="38.6" r="2.8"/></g>
+    <g data-part="clapper"><path d="M24 28 V36"/><circle class="s" cx="24" cy="38.6" r="2.8"/></g>
     <path class="s" d="${BODY}"/><rect class="s" x="9" y="32.5" width="30" height="4.5" rx="2.25"/>
     <path d="M18.5 25 C18.5 20 20 17.5 22 16.4"/></g>`,
   parts: { waveL: null, waveR: null, bell: null, clapper: "bell" },

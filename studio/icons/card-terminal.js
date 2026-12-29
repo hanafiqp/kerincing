@@ -1,5 +1,5 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#5B53D6", shade: "#3F38A8", light: "#DCDAFB", card: "#F5B83D", ok: "#3DD68C" };
+const C = { base: "#6A63E8", shade: "#4B44C0", light: "#DCDAFB", card: "#F5B83D", ok: "#3DD68C" };
 const BODY = "M15 4 H33 A4 4 0 0 1 37 8 V30 A4 4 0 0 1 33 34 H15 A4 4 0 0 1 11 30 V8 A4 4 0 0 1 15 4 Z";
 const keys = [15.5, 22, 28.5].flatMap((x) => [21.5, 25.5, 29.5].map((y) => `<rect class="dt" x="${x}" y="${y}" width="4" height="2.6" rx="1.2" fill="${C.light}" opacity=".85"/>`)).join("");
 export default {
@@ -14,13 +14,13 @@ export default {
   ${keys}
 </svg>`,
   glyph: `
-  <g data-part="card"><rect x="15" y="24" width="18" height="20" rx="2"/><rect class="ko dt" x="15" y="37.5" width="18" height="2.4"/></g>
-  <path class="gap" d="${BODY}"/><path d="${BODY}"/><rect class="ko" x="15" y="8.5" width="18" height="9.5" rx="2"/>
+  <g data-part="card"><rect x="15" y="24" width="18" height="20" rx="3"/><rect class="ko dt" x="15" y="37.5" width="18" height="2.4"/></g>
+  <path class="gap" d="${BODY}"/><path d="${BODY}"/><rect class="ko" x="15" y="8.5" width="18" height="9.5" rx="3"/>
   <g data-part="ok" opacity="0"><path d="M19.6 13.6 L21.2 12 L23 13.8 L26.8 10 L28.4 11.6 L23 17 Z"/></g>
   ${[15.5, 22, 28.5].flatMap((x) => [21.5, 25.5, 29.5].map((y) => `<rect class="ko dt" x="${x}" y="${y}" width="4" height="2.6" rx="1.2"/>`)).join("")}`,
   line: `
-  <g data-part="card"><rect class="s" x="15" y="24" width="18" height="20" rx="2"/><path class="dt" d="M16 39 H32"/></g>
-  <path class="s" d="${BODY}"/><rect x="16" y="9.5" width="16" height="7.5" rx="1.5"/>
+  <g data-part="card"><rect class="s" x="15" y="24" width="18" height="20" rx="3"/><path class="dt" d="M16 39 H32"/></g>
+  <path class="s" d="${BODY}"/><rect class="s lt" x="15.5" y="8.5" width="17" height="9.5" rx="3"/>
   <g data-part="ok" opacity="0"><path d="M20.5 13.3 L23 15.7 L27.5 10.9"/></g>
   <path class="dt" d="M17 23 H31 M17 27 H31"/>`,
   parts: { card: null, ok: null },

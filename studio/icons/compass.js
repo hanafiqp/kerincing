@@ -23,8 +23,9 @@ export default {
   line: `
   <circle cx="24" cy="5" r="2.4"/>
   <path class="s" d="${CASE}"/>
-  <path class="dt" d="M24 11 V13.5 M24 36.5 V39 M10 25 H12.5 M35.5 25 H38"/>
-  <g data-part="needle"><path class="s" d="M24 14 L27.4 25 L24 36 L20.6 25 Z"/><path d="M20.6 25 H27.4"/></g>`,
+  <circle class="s lt" cx="24" cy="25" r="14"/>
+  <path class="dt" d="M12.5 25 H14.5 M33.5 25 H35.5"/>
+  <g data-part="needle"><path class="s" d="M24 14 L27.4 25 H20.6 Z"/><path class="s lt" d="M20.6 25 H27.4 L24 36 Z"/></g>`,
   parts: { needle: null },
   motion: [{ verb: "spin", part: "needle", pivot: [24, 25], turns: 1, duration: 1100, sound: "whirr" }],
 };

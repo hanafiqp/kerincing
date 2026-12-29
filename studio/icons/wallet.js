@@ -15,12 +15,12 @@ export default {
     <g data-part="snap"><circle cx="29" cy="26" r="2.6" fill="${C.light}"/><circle class="dt" cx="29" cy="26" r="1" fill="${C.shade}"/></g></g>
 </svg>`,
   glyph: `
-  <g data-part="card"><rect x="13" y="5.5" width="17" height="9" rx="2"/><rect class="ko dt" x="13" y="8.5" width="17" height="1.8"/></g>
+  <g data-part="card"><rect x="13" y="5.5" width="17" height="9" rx="3"/><rect class="ko dt" x="13" y="8.5" width="17" height="1.8"/></g>
   <g data-part="body"><rect class="gap" x="12" y="11" width="19" height="1.6"/><path d="${BODY}"/></g>
   <g data-part="flap"><path class="gap" d="${FLAP}"/><path d="${FLAP}"/>
     <g data-part="snap"><circle class="ko" cx="29" cy="26" r="2.4"/></g></g>`,
   line: `
-  <g data-part="card"><rect class="s" x="13" y="8.5" width="17" height="10" rx="2"/></g>
+  <g data-part="card"><rect class="s lt" x="13" y="8.5" width="17" height="10" rx="3"/></g>
   <g data-part="body"><path class="s" d="${BODY}"/><path class="dt" d="M10 18.5 H21"/></g>
   <g data-part="flap"><path class="s" d="${FLAP}"/>
     <g data-part="snap"><circle class="dot" cx="29" cy="26" r="2"/></g></g>`,

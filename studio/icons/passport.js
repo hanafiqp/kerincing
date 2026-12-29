@@ -1,9 +1,9 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#24427E", shade: "#172E5C", light: "#C9D6F0", gold: "#E9BE4F" };
+const C = { base: "#D9456E", shade: "#A82D52", light: "#F8CCD8", gold: "#F4C752" };
 const P = { base: "#FBF6EC", shade: "#DCD3C1" };
 // Spine on the left; the cover hinges there and opens to the left.
-const COVER = "M14 5 H33 A3.5 3.5 0 0 1 36.5 8.5 V39.5 A3.5 3.5 0 0 1 33 43 H14 A2 2 0 0 1 12 41 V7 A2 2 0 0 1 14 5 Z";
-const PAGE = "M12.5 5.5 H33 A3 3 0 0 1 36 8.5 V39.5 A3 3 0 0 1 33 42.5 H12.5 Z";
+const COVER = "M14 5 H33 A3.5 3.5 0 0 1 36.5 8.5 V39.5 A3.5 3.5 0 0 1 33 43 H15 A3 3 0 0 1 12 40 V8 A3 3 0 0 1 15 5 Z";
+const PAGE = "M15.5 5.5 H33 A3 3 0 0 1 36 8.5 V39.5 A3 3 0 0 1 33 42.5 H15.5 A3 3 0 0 1 12.5 39.5 V8.5 A3 3 0 0 1 15.5 5.5 Z";
 export default {
   name: "passport", label: "Passport", group: "Front desk", story: "Cover opens to the photo page", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -25,15 +25,15 @@ export default {
   <g data-part="coverIn" opacity="0"><path d="${COVER}" fill="${C.shade}"/><rect class="dt" x="15" y="8" width="18.5" height="32" rx="2" fill="${C.base}"/></g>
 </svg>`,
   glyph: `
-  <path d="${PAGE}"/><rect class="ko" x="16" y="10" width="7.5" height="9.5" rx="1.2"/>
+  <path d="${PAGE}"/><rect class="ko" x="16" y="10" width="7.5" height="9.5" rx="2.2"/>
   <rect class="ko dt" x="16" y="24" width="17" height="2" rx="1"/><rect class="ko dt" x="16" y="28" width="13" height="2" rx="1"/>
   <g data-part="cover"><path class="gap" d="${COVER}"/><path d="${COVER}"/>
     <circle class="ko" cx="24.25" cy="19" r="6.2"/><circle cx="24.25" cy="19" r="3"/>
     <rect class="ko dt" x="17.5" y="29" width="13.5" height="2.2" rx="1.1"/></g>
   <g data-part="coverIn" opacity="0"><path class="gap" d="${COVER}"/><path d="${COVER}"/></g>`,
   line: `
-  <path class="s" d="${PAGE}"/><rect x="16.5" y="10.5" width="6.5" height="8" rx="1"/><path class="dt" d="M16.5 25 H32 M16.5 29.5 H28"/>
-  <g data-part="cover"><path class="s" d="${COVER}"/><circle cx="24.25" cy="19" r="5"/><path class="dt" d="M18.5 31 H30"/></g>
+  <path class="s lt" d="${PAGE}"/><rect class="s" x="16.5" y="10.5" width="7" height="8.5" rx="2"/><path class="dt" d="M16.5 25 H32 M16.5 29.5 H28"/>
+  <g data-part="cover"><path class="s" d="${COVER}"/><circle class="s lt" cx="24.25" cy="19" r="5.2"/><path class="dt" d="M18.5 31 H30"/></g>
   <g data-part="coverIn" opacity="0"><path class="s" d="${COVER}"/></g>`,
   parts: { cover: null, coverIn: null },
   motion: [{ verb: "open", part: "cover", hinge: [12, 24], mode: "fold", axis: "x", fold: -0.45, back: "coverIn", hold: 420, material: "soft" }],

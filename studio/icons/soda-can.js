@@ -2,9 +2,7 @@ import { solid } from "./kit.js";
 const C = { base: "#E63946", shade: "#B3222F", light: "#FFD5D8", top: "#D7DDE5", tab: "#97A3B2", fizz: "#FFE7E9" };
 const BODY = "M16.5 11 H31.5 A4 4 0 0 1 35.5 15 V39 A4 4 0 0 1 31.5 43 H16.5 A4 4 0 0 1 12.5 39 V15 A4 4 0 0 1 16.5 11 Z";
 const BAND = "M12.5 23 C18 20 30 26 35.5 23 V31 C30 34 18 28 12.5 31 Z";
-// layers-helpers-start
 const BODY_L = "M12.5 11 H35.5 V39 A4 4 0 0 1 31.5 43 H16.5 A4 4 0 0 1 12.5 39 Z";
-// layers-helpers-end
 export default {
   name: "soda-can", label: "Soda can", group: "Food & drink", story: "Tab pops open, fizz bubbles up", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

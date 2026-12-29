@@ -18,6 +18,18 @@ export default {
     ${gloss(10, 16.2, 10)}
     <g data-part="latch"><rect x="21.5" y="20" width="5" height="7" rx="1.6" fill="${C.shade}"/></g></g>
 </svg>`,
+  glyph: `
+  <rect x="4" y="27" width="40" height="3" rx="1.5"/>
+  <g data-part="body"><path class="gap" d="${BODY}"/><path d="${BODY}"/><rect class="ko dt" x="8" y="34" width="32" height="1.8"/></g>
+  <g data-part="can"><rect x="23" y="16.5" width="6" height="6.5" rx="1.5"/><rect class="ko dt" x="23" y="18.6" width="6" height="1.6"/></g>
+  <g data-part="lid"><path class="gap" d="${LID}"/><path d="${LID}"/>
+    <g data-part="latch"><rect class="gap" x="21.5" y="20" width="5" height="7" rx="1.5"/><rect x="21.5" y="20" width="5" height="7" rx="1.5"/><rect class="ko dt" x="23" y="23" width="2" height="2.4" rx="1"/></g></g>`,
+  line: `
+  <rect class="s" x="4" y="26.5" width="6" height="4" rx="2"/><rect class="s" x="38" y="26.5" width="6" height="4" rx="2"/>
+  <g data-part="body"><path class="s" d="${BODY}"/><path class="dt" d="M8 35 H40"/></g>
+  <g data-part="can"><rect class="s lt" x="23" y="16.5" width="6" height="6.5" rx="1.5"/></g>
+  <g data-part="lid"><path class="s lt" d="${LID}"/>
+    <g data-part="latch"><rect class="s" x="21.5" y="20" width="5" height="7" rx="1.5"/></g></g>`,
   parts: { body: null, can: null, lid: null, latch: "lid" },
   motion: [{ verb: "open", part: "lid", hinge: [7, 23], angle: -22, lift: [0, -0.5], hold: 500, latches: "latch", reveal: "can", revealBy: -0.6, material: "hard" }],
 };

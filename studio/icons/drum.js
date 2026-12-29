@@ -16,6 +16,19 @@ export default {
     <path d="M26.6 5.5 H43 A1.5 1.5 0 0 1 43 8.5 H26.6 A2.2 2.2 0 1 1 26.6 5.5 Z" fill="${C.stick}"/>
     <circle class="dt" cx="25" cy="7" r="1.6" fill="${C.tip}"/></g></g>
 </svg>`,
+  glyph: `
+  <g data-part="drum">
+    <path d="${SHELL}"/>
+    ${[11, 17, 24.4, 30.4].map((x) => `<rect class="ko dt" x="${x}" y="30.5" width="2.4" height="5.5" rx="1.2"/>`).join("")}
+    <ellipse cx="22" cy="25" rx="16" ry="4.8"/><ellipse class="ko" cx="22" cy="25.2" rx="13.4" ry="2.6"/></g>
+  <g data-part="stick"><g transform="rotate(-20 43 7)">
+    <path d="M26.6 5.5 H43 A1.5 1.5 0 0 1 43 8.5 H26.6 A2.2 2.2 0 1 1 26.6 5.5 Z"/></g></g>`,
+  line: `
+  <g data-part="drum">
+    <path class="s" d="${SHELL}"/><path class="dt" d="M6 34 A16 4.8 0 0 0 38 34"/>
+    <ellipse class="s lt" cx="22" cy="25" rx="16" ry="4.8"/></g>
+  <g data-part="stick"><g transform="rotate(-20 43 7)">
+    <path d="M26 7 H43.5"/><circle class="dot" cx="25" cy="7" r="1.2"/></g></g>`,
   parts: { drum: null, stick: null },
   motion: [{ verb: "press", part: "stick", hinge: [43, 7], angle: -17, material: "stapler", squash: "drum" }],
 };

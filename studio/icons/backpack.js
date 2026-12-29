@@ -31,7 +31,7 @@ export default {
   <path d="M20 11 V9 A4 4 0 0 1 28 9 V11"/>
   <path class="s" d="${BODY}"/>
   <path class="dt" d="M17 17.3 H31"/>
-  <path class="s" d="${MOUTH}"/>
+  <path class="s lt" d="${MOUTH}"/>
   <g data-part="pocket"><path class="s" d="${POCKET}"/>
     <path data-part="pull" d="M17.6 30 V33"/></g>`,
   parts: { pocket: null, pull: "pocket" },

@@ -6,13 +6,11 @@ const TOP = "M17 25 H31 L35 11.5 H13 Z";
 const SPOUT = "M33 11.5 L42 9 L35.5 17.5 Z";
 const HANDLE = "M15.5 13.5 H9.5 Q7 13.5 7.4 16 L8.2 21.4 Q8.6 23.8 11 23.8 H17";
 const LID = "M13 9 H35 A1.5 1.5 0 0 1 35 12 H13 A1.5 1.5 0 0 1 13 9 Z";
-// layers-helpers-start
 const wispL = (x, y, h = 7.5, a = 2) => `M${x} ${y} C${x - a} ${y - h / 3} ${x + a} ${y - h * 0.53} ${x} ${y - h}`;
 const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
   `M${x - w} ${y} C${x - a - w} ${y - h / 3} ${x + a - w} ${y - h * 0.53} ${x - w} ${y - h} A${w} ${w} 0 0 1 ${x + w} ${y - h} ` +
   `C${x + a + w} ${y - h * 0.53} ${x - a + w} ${y - h / 3} ${x + w} ${y} A${w} ${w} 0 0 1 ${x - w} ${y} Z`;
 const BOTTOM_L = "M15.8 28 H32.2 L34.5 40 A2 2 0 0 1 32.5 42.5 H15.5 A2 2 0 0 1 13.5 40 Z";
-// layers-helpers-end
 export default {
   name: "coffee-pot", label: "Coffee pot", group: "Food & drink", story: "Lid flips up, coffee steam rises", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

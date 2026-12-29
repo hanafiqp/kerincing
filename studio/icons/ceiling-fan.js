@@ -8,7 +8,7 @@ const at = (a) => {
 };
 const blade = (a) => {
   const p = at(a);
-  return `M${p(22.4, 18)} L${p(21, 7)} A3 3 0 0 1 ${p(27, 7)} L${p(25.6, 18)} Z`;
+  return `M${p(22, 18)} L${p(20, 8)} A4 4 0 0 1 ${p(28, 8)} L${p(26, 18)} Z`;
 };
 const rib = (a) => {
   const p = at(a);
@@ -28,7 +28,7 @@ export default {
   <circle cx="24" cy="24" r="6.5"/><circle class="ko" cx="24" cy="24" r="3.5"/>`,
   line: `
   <g data-part="blades">${ANGLES.map((a) => `<path class="s" d="${blade(a)}"/>`).join("")}</g>
-  <circle class="s" cx="24" cy="24" r="6.5"/><circle class="dot" cx="24" cy="24" r="2"/>`,
+  <circle class="s" cx="24" cy="24" r="6.5"/><circle class="s lt" cx="24" cy="24" r="3"/>`,
   parts: { blades: null },
   motion: [{ verb: "spin", part: "blades", pivot: [24, 24], turns: 2, dir: 1, duration: 1500, sound: "whoosh" }],
 };

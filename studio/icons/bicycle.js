@@ -29,10 +29,10 @@ export default {
   <rect x="14" y="14.5" width="8" height="3.4" rx="1.7"/>
   <g data-part="crank"><circle class="gap" cx="23" cy="31" r="3.2"/><circle cx="23" cy="31" r="3.2"/><circle class="ko" cx="23" cy="31" r="1.2"/>${tube(23, 31, 25.5, 34.6, 2)}</g>`,
   line: `
-  <g data-part="wheelB"><circle cx="12.5" cy="31" r="7.5"/><path class="dt" d="M12.5 26 V36 M7.5 31 H17.5"/></g>
-  <g data-part="wheelF"><circle cx="35.5" cy="31" r="7.5"/><path class="dt" d="M35.5 26 V36 M30.5 31 H40.5"/></g>
+  <g data-part="wheelB"><circle class="s lt" cx="12.5" cy="31" r="7.5"/><path class="dt" d="M12.5 26 V36 M7.5 31 H17.5"/></g>
+  <g data-part="wheelF"><circle class="s lt" cx="35.5" cy="31" r="7.5"/><path class="dt" d="M35.5 26 V36 M30.5 31 H40.5"/></g>
   <path d="M12.5 31 L23 31 L18.5 19 M12.5 31 L18.5 19 H31 L23 31 M31 19 L35.5 31 M31 19 L29.5 13 H33.5"/>
-  <path d="M15 16.2 H21"/>
+  <rect class="s" x="13.5" y="13.5" width="9" height="4.5" rx="2.25"/>
   <g data-part="crank"><circle class="s" cx="23" cy="31" r="3"/><path d="M24.7 33.4 L26 35.2"/></g>`,
   parts: { wheelB: null, wheelF: null, crank: null },
   motion: [

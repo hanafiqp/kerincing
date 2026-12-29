@@ -14,7 +14,7 @@ const C = { base: "#E3A469", shade: "#B9783F", light: "#F7D9B3" };   // 1 hue + 
 export default {
   name: "gift-box",            // = file name, lower-case words joined by "-"
   label: "Gift box",           // shown under the tile
-  group: "Room",               // one of: Room, Front desk, Food & drink, Travel, Transport, Office & tech, Leisure
+  group: "Room",               // one of: Interface, Room, Front desk, Housekeeping, Payments, Food & drink, Spa & wellness, Travel, Transport, Weather & nature, Office & tech, Leisure, Celebration
   story: "Lid lifts, a heart pops out",   // the motion as a 3-7 word story
   color: C.base,               // main color; outline/duotone/tonal use it
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"> ... </svg>`,
@@ -85,7 +85,8 @@ All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several 
 | `spin` | `part`, `pivot` | `turns`, `dir` 1\|-1, `style` spin\|tick, `step` deg + `steps` (tick: clock hands), `duration` ms, `sound` whirr\|whoosh\|none |
 | `pour` | `part`, `pivot` | `angle` deg, `hold` ms, `stream` (part, drawn as a falling column below the spout, grows from its top), `fill` (part that rises, grows from its bottom) |
 | `light` | `glow` or `sequence` | `rays` (part), `fill` (sequence parts stay lit as the next comes on, like a battery), `press` (switch part), `flicker`, `blink` n, `hold` ms, `tone` ping\|hum\|none |
-| `slide` | `part`, `by` [dx,dy] | `grow` (scale at the end), `hold` ms, `material` drawer\|zip\|switch |
+| `slide` | `part`, `by` [dx,dy] | `grow` (scale at the end), `hold` ms, `material` drawer\|zip\|switch\|whoosh\|none (whoosh = soft air, for wind, waves, rising suns; none = silent) |
+| `pop` | `part` | `scale` (peak, default 1.25), `beats` (default 1), `gap` ms between beats, `origin` (default "50% 50%", the part's centre), `tone`: "pop" / "beat" / "none". Use for hearts, badges, stickers, bubbles instead of `slide` with `grow`. |
 
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).
 

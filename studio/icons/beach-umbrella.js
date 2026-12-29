@@ -14,6 +14,14 @@ export default {
     <path class="hl" d="M9 16 C10.5 12.5 13 10 16 8.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g>
   ${solid(SAND, { base: C.sand, shade: C.sandShade }, 1)}
 </svg>`,
+  glyph: `
+  <rect x="22.5" y="2.5" width="3" height="39" rx="1.5"/>
+  <g data-part="canopy"><path class="gap" d="${CANOPY}"/><path d="${CANOPY}"/></g>
+  <path class="gap" d="${SAND}"/><path d="${SAND}"/>`,
+  line: `
+  <rect class="s" x="22.5" y="2.5" width="3" height="37" rx="1.5"/>
+  <g data-part="canopy"><path class="s" d="${CANOPY}"/><path d="M24 5 C19.5 5.8 15 12 14.5 22 M24 5 C28.5 5.8 33 12 33.5 22"/></g>
+  <path class="s lt" d="${SAND}"/>`,
   parts: { canopy: null },
   motion: [{ verb: "open", part: "canopy", hinge: [24, 6], angle: 10, flop: 0.35, hold: 220, material: "soft" }],
 };

@@ -61,7 +61,9 @@ function ensureDefs() {
     svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * 1.25); }
     svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
     svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
-    svg[data-layer=line][data-variant=fun] .k-v .dot, svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-ink, #1b2340); }
+    svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
+    /* Lit parts glow warm in fun; navy made a light turning on read as switching off. */
+    svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-glow, #ffd65c); }
     svg[data-layer=line][data-variant=duotone] .k-v .s { fill: color-mix(in srgb, var(--c) 26%, var(--k-paper, #fff)); }
     svg[data-layer] .k-v g { fill: none; stroke: none; }
     svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }

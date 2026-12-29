@@ -8,7 +8,7 @@ const pleat = (x) => `<rect class="dt" x="${x}" y="11" width="1.6" height="28" r
 export default {
   name: "curtains", label: "Curtains", group: "Room", story: "Curtains draw apart, sunlight in", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-  <rect x="10" y="11" width="28" height="29" rx="1.5" fill="${C.sky}"/>
+  <rect x="10" y="11" width="28" height="29" rx="3" fill="${C.sky}"/>
   <rect class="dt" x="23.2" y="11" width="1.6" height="29" fill="${C.bar}"/><rect class="dt" x="10" y="24.7" width="28" height="1.6" fill="${C.bar}"/>
   <circle cx="29" cy="18.5" r="3.6" fill="${C.sun}"/>
   <g data-part="left">${solid(LEFT, C, 1.2)}${pleat(12)}${pleat(16.5)}${pleat(21)}</g>
@@ -17,13 +17,13 @@ export default {
   <circle class="dt" cx="5.5" cy="7.5" r="1.6" fill="${C.rodShade}"/><circle class="dt" cx="42.5" cy="7.5" r="1.6" fill="${C.rodShade}"/>
 </svg>`,
   glyph: `
-  <rect x="9" y="10" width="30" height="31" rx="2"/><rect class="ko" x="12" y="13" width="24" height="25" rx="1"/>
+  <rect x="9" y="10" width="30" height="31" rx="3.5"/><rect class="ko" x="12" y="13" width="24" height="25" rx="2"/>
   <circle cx="29" cy="18.5" r="3.6"/>
   <g data-part="left"><path class="gap" d="${LEFT}"/><path d="${LEFT}"/><rect class="ko dt" x="15.7" y="12" width="1.6" height="26" rx=".8"/></g>
   <g data-part="right"><path class="gap" d="${RIGHT}"/><path d="${RIGHT}"/><rect class="ko dt" x="30.7" y="12" width="1.6" height="26" rx=".8"/></g>
   <path class="gap" d="${ROD}"/><path d="${ROD}"/>`,
   line: `
-  <rect x="10" y="11" width="28" height="29" rx="1.5"/><circle cx="29" cy="18.5" r="3.6"/>
+  <rect class="s lt" x="10" y="11" width="28" height="29" rx="3"/><circle class="s" cx="29" cy="18.5" r="3.6"/>
   <g data-part="left"><path class="s" d="${LEFT}"/><path class="dt" d="M16 14 V37"/></g>
   <g data-part="right"><path class="s" d="${RIGHT}"/><path class="dt" d="M32 14 V37"/></g>
   <path class="s" d="${ROD}"/>`,

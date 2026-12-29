@@ -3,12 +3,10 @@ const C = { base: "#E04F9B", shade: "#AE2E72", light: "#FFD3E8", grip: "#5B3550"
 const BODY = "M10 41 H38 A2 2 0 0 0 40 39 C40 29 34 21 24 21 C14 21 8 29 8 39 A2 2 0 0 0 10 41 Z";
 const SPOUT = "M35 31 L41.6 20.6 A1.8 1.8 0 0 1 44.6 22.6 L39 35 Z";
 const LID = "M18 21.8 C18 18 20.5 16.5 24 16.5 C27.5 16.5 30 18 30 21.8 Z";
-// layers-helpers-start
 const wispL = (x, y, h = 7.5, a = 2) => `M${x} ${y} C${x - a} ${y - h / 3} ${x + a} ${y - h * 0.53} ${x} ${y - h}`;
 const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
   `M${x - w} ${y} C${x - a - w} ${y - h / 3} ${x + a - w} ${y - h * 0.53} ${x - w} ${y - h} A${w} ${w} 0 0 1 ${x + w} ${y - h} ` +
   `C${x + a + w} ${y - h * 0.53} ${x - a + w} ${y - h / 3} ${x + w} ${y} A${w} ${w} 0 0 1 ${x - w} ${y} Z`;
-// layers-helpers-end
 export default {
   name: "kettle", label: "Kettle", group: "Food & drink", story: "Lid rattles, whistles, steam puffs", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

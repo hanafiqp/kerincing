@@ -18,14 +18,14 @@ export default {
     ${gloss(17, 14.5, 6)}</g>
 </svg>`,
   glyph: `
-  <g data-part="grains" opacity="0"><circle cx="34" cy="33" r="1.1"/><circle cx="34" cy="36.2" r="1.1"/><circle cx="34" cy="39.4" r="1.1"/><circle cx="34" cy="42.6" r="1.1"/></g>
+  <g data-part="grains" opacity="0"><circle cx="34" cy="33.5" r="1.2"/><circle cx="34" cy="38" r="1.2"/><circle cx="34" cy="42.5" r="1.2"/></g>
   <g data-part="shaker">
     <path d="${BODY}"/>
     <rect class="ko" x="17.5" y="21" width="13" height="9" rx="1.5"/>
     <path class="gap" d="${CAP}"/><path d="${CAP}"/>
     <circle class="ko dt" cx="20" cy="11.5" r="1"/><circle class="ko dt" cx="24" cy="10.2" r="1"/><circle class="ko dt" cx="28" cy="11.5" r="1"/></g>`,
   line: `
-  <g data-part="grains" opacity="0"><circle class="dot" cx="34" cy="33" r="1"/><circle class="dot" cx="34" cy="36.2" r="1"/><circle class="dot" cx="34" cy="39.4" r="1"/><circle class="dot" cx="34" cy="42.6" r="1"/></g>
+  <g data-part="grains" opacity="0"><circle class="dot" cx="34" cy="33.5" r="1"/><circle class="dot" cx="34" cy="38" r="1"/><circle class="dot" cx="34" cy="42.5" r="1"/></g>
   <g data-part="shaker">
     <path class="s lt" d="${BODY}"/>
     <path d="M15 30 H33"/>

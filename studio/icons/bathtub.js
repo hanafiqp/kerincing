@@ -26,9 +26,9 @@ export default {
   <path class="gap" d="${TAP}"/><path d="${TAP}"/>
   <g data-part="handle"><path class="gap" d="${CROSS}"/><path d="${CROSS}"/></g>`,
   line: `
-  <rect class="s" x="11" y="33" width="5" height="8" rx="2"/><rect class="s" x="32" y="33" width="5" height="8" rx="2"/>
+  <rect class="s" x="11" y="33" width="5" height="8" rx="2.5"/><rect class="s" x="32" y="33" width="5" height="8" rx="2.5"/>
   <path data-part="water" d="M17.5 13 V20" opacity="0"/>
-  <path data-part="foam" class="s" d="${FOAM}"/>
+  <path data-part="foam" class="s lt" d="${FOAM}"/>
   <path class="s" d="${TUB}"/>
   <path d="M9 21 V10 A3.5 3.5 0 0 1 12.5 6.5 H14.5 A3 3 0 0 1 17.5 9.5 V11"/>
   <path data-part="handle" class="s" d="${CROSS}"/>`,

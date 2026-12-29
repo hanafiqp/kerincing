@@ -26,10 +26,10 @@ export default {
     ${[[35.5, 29.5], [38.5, 25], [41, 20.5]].map(([x, y]) => `<circle class="ko dt" cx="${x}" cy="${y}" r=".9"/>`).join("")}</g>
   <g data-part="pin"><path class="gap" d="${PIN}"/><path d="${PIN}"/><circle class="ko" cx="11" cy="18" r="1.8"/></g>`,
   line: `
-  <path class="s" d="${P1}"/>
+  <path class="s lt" d="${P1}"/>
   <path class="s" d="${P2}"/>
   <path class="dt" d="M17 31 C20 26 24 25.5 28 29"/>
-  <g data-part="flap"><path class="s" d="${P3}"/></g>
+  <g data-part="flap"><path class="s lt" d="${P3}"/></g>
   <g data-part="pin"><path class="s" d="${PIN}"/><circle class="dot" cx="11" cy="18" r="1"/></g>`,
   parts: { flap: null, pin: null },
   motion: [

@@ -1,5 +1,5 @@
 import { solid } from "./kit.js";
-const C = { base: "#8A5A3B", shade: "#633F28", light: "#E9D3BF", sand: "#F2BE5C", glass: "#EAF4F8" };
+const C = { base: "#C77D3A", shade: "#96592A", light: "#F1D9C0", sand: "#F2BE5C", glass: "#EAF4F8" };
 const cap = (y) => `M12 ${y} H36 A2.75 2.75 0 0 1 36 ${y + 5.5} H12 A2.75 2.75 0 0 1 12 ${y} Z`;
 const GLASS = "M15 10.5 H33 C33 17.5 26.6 20.5 26 24 C26.6 27.5 33 30.5 33 37.5 H15 C15 30.5 21.4 27.5 22 24 C21.4 20.5 15 17.5 15 10.5 Z";
 const SAND_TOP = "M17.8 14 H30.2 C29.7 18 26 20.5 24 22.3 C22 20.5 18.3 18 17.8 14 Z";
@@ -24,7 +24,7 @@ export default {
   line: `
   <g data-part="hourglass">
     <path class="dt" d="M12.75 10 V38 M35.25 10 V38"/>
-    <path class="s" d="${GLASS}"/><path class="dot" d="${SAND_TOP}"/><path class="dot" d="${SAND_LOW}"/>
+    <path class="s lt" d="${GLASS}"/><path class="s" d="${SAND_TOP}"/><path class="s" d="${SAND_LOW}"/>
     <rect data-part="stream" class="lit" x="23.2" y="22.5" width="1.6" height="9.5" rx=".8" opacity="0"/>
     <path class="s" d="${cap(5)}"/><path class="s" d="${cap(37.5)}"/></g>`,
   parts: { hourglass: null, stream: "hourglass" },

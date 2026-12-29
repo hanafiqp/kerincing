@@ -19,6 +19,16 @@ export default {
   <rect x="14" y="33" width="20" height="6.5" rx="3" fill="${C.shade}"/>
   ${slot(34.2)}${slot(36.8)}
 </svg>`,
+  glyph: `
+  <path d="${CAB}"/><path class="ko" d="${WINDOW}"/>
+  <path data-part="windowGlow" d="${WINDOW}" opacity="0"/>
+  <g data-part="record"><circle class="gap" cx="24" cy="21" r="6"/><circle cx="24" cy="21" r="6"/><circle class="ko" cx="24" cy="17.4" r="1.5"/></g>
+  <rect class="ko" x="14" y="33" width="20" height="6.5" rx="3"/><rect class="dt" x="16.5" y="35.4" width="15" height="1.6" rx=".8"/>`,
+  line: `
+  <path class="s" d="${CAB}"/><path class="s lt" d="${WINDOW}"/>
+  <path data-part="windowGlow" class="lit" d="M15 22 A9 9 0 0 1 33 22 V27 H15 Z" opacity="0"/>
+  <g data-part="record"><circle class="s" cx="24" cy="21" r="6"/><circle class="dot" cx="24" cy="17.6" r="1"/></g>
+  <rect class="s" x="14" y="33" width="20" height="6.5" rx="3"/><path class="dt" d="M17.5 36.25 H30.5"/>`,
   parts: { windowGlow: null, record: null },
   motion: [
     { verb: "spin", part: "record", pivot: [24, 21], turns: 2, duration: 1400, sound: "none" },

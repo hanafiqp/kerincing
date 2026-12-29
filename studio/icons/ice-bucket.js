@@ -4,9 +4,7 @@ const BUCKET = "M8.5 23 H39.5 L37 40 A2.5 2.5 0 0 1 34.5 42 H13.5 A2.5 2.5 0 0 1
 const RIM = "M8 20 H40 A2.25 2.25 0 0 1 40 24.5 H8 A2.25 2.25 0 0 1 8 20 Z";
 const NECK = "M25 24 V16.5 C25 13.5 27 12.5 27 9.5 V5 H31 V9.5 C31 12.5 33 13.5 33 16.5 V24 Z";
 const cube = (x, y, r) => `<g transform="rotate(${r} ${x + 3} ${y + 3})"><rect class="sh" x="${x}" y="${y + 1}" width="6" height="6" rx="1.6" fill="${C.iceShade}"/><rect x="${x}" y="${y}" width="6" height="6" rx="1.6" fill="${C.ice}"/></g>`;
-// layers-helpers-start
 const cubeAt = (x, y, r, cls = "") => `<rect${cls} x="${x}" y="${y}" width="6" height="6" rx="1.6" transform="rotate(${r} ${x + 3} ${y + 3})"/>`;
-// layers-helpers-end
 export default {
   name: "ice-bucket", label: "Ice bucket", group: "Food & drink", story: "Ice rattles round the bottle: clink", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

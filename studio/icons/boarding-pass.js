@@ -1,5 +1,5 @@
 import { solid } from "./kit.js";
-const C = { base: "#FAF7F0", shade: "#D9D1C1", ink: "#8D93A1", accent: "#4C63F0" };
+const C = { base: "#FAF7F0", shade: "#D9D1C1", ink: "#8D93A1", accent: "#6E7BFF" };
 // Pass and stub meet on the dotted seam at x 31, with a half notch on each side.
 const MAIN = "M7 12 H29 A2 2 0 0 0 31 14 V34 A2 2 0 0 0 29 36 H7 A3 3 0 0 1 4 33 V15 A3 3 0 0 1 7 12 Z";
 const STUB = "M31 14 A2 2 0 0 0 33 12 H39 A3 3 0 0 1 42 15 V33 A3 3 0 0 1 39 36 H33 A2 2 0 0 0 31 34 Z";
@@ -27,7 +27,7 @@ export default {
   </g>`,
   line: `
   <g data-part="pass">
-    <g data-part="main"><path class="s" d="${MAIN}"/>
+    <g data-part="main"><path class="s lt" d="${MAIN}"/>
       <path d="M10 25.3 H24.5 M13.5 18.5 L18.5 25.3 L13.5 32 M9.5 22.5 L11.5 25.3 L9.5 28"/>
       <path class="dt" d="M8 15.5 H16"/></g>
     <g data-part="stub"><path class="s" d="${STUB}"/><path class="dt" d="M34.8 19 V30 M38.3 19 V30"/></g>

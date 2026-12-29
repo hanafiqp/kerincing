@@ -18,7 +18,7 @@ export default {
   line: `
   <path class="s" d="${BASE}"/>
   <g transform="rotate(-5 9.5 33)"><g data-part="arm"><path class="s" d="${ARM}"/><path class="dt" d="M14 27.8 H27"/></g></g>
-  <circle class="s" cx="9.5" cy="33" r="3.4"/>`,
+  <circle class="s lt" cx="9.5" cy="33" r="3.4"/>`,
   parts: { arm: null },
   motion: [{ verb: "press", part: "arm", hinge: [9.5, 33], angle: 9, material: "stapler" }],
 };

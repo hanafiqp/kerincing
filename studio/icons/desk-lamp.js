@@ -2,7 +2,7 @@ import { solid } from "./kit.js";
 const C = { base: "#FF6F61", shade: "#D94C40", light: "#FFD3CD", bulb: "#FFF1C2", glow: "#FFD54A", beam: "#FFE58A" };
 const BASE = "M10 38 H22 A4 4 0 0 1 26 42 V43 H6 V42 A4 4 0 0 1 10 38 Z";
 // Shade points down-right; its mouth runs from (31.5,29.5) to (44,25).
-const HEAD = "M29.5 14 A3.5 3.5 0 0 1 35 10.5 L44 25 L31.5 29.5 Z";
+const HEAD = "M29.5 14 A3.5 3.5 0 0 1 35 10.5 L43.2 23.6 A1.5 1.5 0 0 1 42.4 25.8 L33 29.3 A1.5 1.5 0 0 1 31.1 28.3 Z";
 const BULB = "M34.46 28.44 A3.5 3.5 0 0 0 41.04 26.06 Z";
 // Glyph has no strokes: a line becomes a filled capsule from (x1,y1) to (x2,y2).
 const cap = (x1, y1, x2, y2, w = 2.4) => {
@@ -31,10 +31,10 @@ export default {
   <path d="${HEAD}"/>`,
   line: `
   <g data-part="beam" opacity="0"><path d="M39.95 33.37 L40.97 36.19 M36.6 33.65 L36.07 36.61 M42.72 31.44 L43.6 32.2"/></g>
-  <rect data-part="switch" class="s" x="16.5" y="35.4" width="5" height="3" rx="1.2"/>
+  <rect data-part="switch" class="s" x="16.5" y="35" width="5" height="3.5" rx="1.75"/>
   <path class="s" d="${BASE}"/>
   <path d="M12.5 38.5 L20 19 L31.5 14.5"/><circle class="dot" cx="20" cy="19" r="2.2"/>
-  <path d="${BULB}"/><path data-part="bulbGlow" class="lit" d="${BULB}" opacity="0"/>
+  <path d="${BULB}"/><path data-part="bulbGlow" class="s lt" d="${BULB}" opacity="0"/>
   <path class="s" d="${HEAD}"/>`,
   parts: { beam: null, switch: null, bulbGlow: null },
   motion: [{ verb: "light", glow: ["bulbGlow", "beam"], press: "switch", hold: 800, tone: "none" }],

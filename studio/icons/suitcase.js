@@ -44,15 +44,15 @@ export default {
     <g data-part="lid" style="transform-box:view-box;transform-origin:6px 22.5px">
       <path d="M17.5 15 V10.5 A4.5 4.5 0 0 1 22 6 H26 A4.5 4.5 0 0 1 30.5 10.5 V15 H27 V11 A1.5 1.5 0 0 0 25.5 9.5 H22.5 A1.5 1.5 0 0 0 21 11 V15 Z"/>
       <rect class="gap" x="6" y="22.5" width="36" height=".01"/><path d="${LID}"/>
-      <g data-part="latchL" ${box("50% 0%")}><rect class="gap" x="12.5" y="19.5" width="5.5" height="6" rx="1.6"/><rect x="12.5" y="19.5" width="5.5" height="6" rx="1.6"/></g>
-      <g data-part="latchR" ${box("50% 0%")}><rect class="gap" x="30" y="19.5" width="5.5" height="6" rx="1.6"/><rect x="30" y="19.5" width="5.5" height="6" rx="1.6"/></g></g></g>`,
+      <g data-part="latchL" ${box("50% 0%")}><rect class="gap" x="12.5" y="19.5" width="5.5" height="6" rx="2.2"/><rect x="12.5" y="19.5" width="5.5" height="6" rx="2.2"/></g>
+      <g data-part="latchR" ${box("50% 0%")}><rect class="gap" x="30" y="19.5" width="5.5" height="6" rx="2.2"/><rect x="30" y="19.5" width="5.5" height="6" rx="2.2"/></g></g></g>`,
   line: `
   <g data-part="case" ${box("50% 100%")}>
     <g data-part="body"><path class="s" d="${BODY}"/><path class="dt" d="M15.6 28 V35 M32.4 28 V35"/></g>
     <g data-part="lid" style="transform-box:view-box;transform-origin:6px 22.5px">
-      <path d="M19 14 V10.8 A2.8 2.8 0 0 1 21.8 8 H26.2 A2.8 2.8 0 0 1 29 10.8 V14"/><path class="s" d="${LID}"/>
-      <g data-part="latchL" ${box("50% 0%")}><rect class="s" x="12.5" y="19.5" width="5.5" height="6" rx="1.6"/></g>
-      <g data-part="latchR" ${box("50% 0%")}><rect class="s" x="30" y="19.5" width="5.5" height="6" rx="1.6"/></g></g></g>`,
+      <path class="s" d="M17.5 15 V10.5 A4.5 4.5 0 0 1 22 6 H26 A4.5 4.5 0 0 1 30.5 10.5 V15 H27 V11 A1.5 1.5 0 0 0 25.5 9.5 H22.5 A1.5 1.5 0 0 0 21 11 V15 Z"/><path class="s" d="${LID}"/>
+      <g data-part="latchL" ${box("50% 0%")}><rect class="s lt" x="12.5" y="19.5" width="5.5" height="6" rx="2.2"/></g>
+      <g data-part="latchR" ${box("50% 0%")}><rect class="s lt" x="30" y="19.5" width="5.5" height="6" rx="2.2"/></g></g></g>`,
 
   play({ anim, sound }) {
     const settle = spring({ stiffness: 300, damping: 13 });

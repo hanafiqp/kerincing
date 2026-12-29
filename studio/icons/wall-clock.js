@@ -20,7 +20,7 @@ export default {
   <rect data-part="minute" x="22.8" y="10.8" width="2.4" height="14.4" rx="1.2"/>
   <circle cx="24" cy="24" r="2.6"/>`,
   line: `
-  <path class="s" d="${RIM}"/><path class="dt" d="M24 9.5 V11.5 M38.5 24 H36.5 M24 38.5 V36.5 M9.5 24 H11.5"/>
+  <path class="s" d="${RIM}"/><circle class="s lt" cx="24" cy="24" r="14.5"/><path class="dt" d="M24 12 V13.5 M36 24 H34.5 M24 36 V34.5 M12 24 H13.5"/>
   <path d="M24 24 L30 27.5"/><path data-part="minute" d="M24 24 V12.5"/><circle class="dot" cx="24" cy="24" r="2"/>`,
   parts: { minute: null },
   motion: [

@@ -2,7 +2,7 @@ import { solid, gloss } from "./kit.js";
 const C = { base: "#E8483F", shade: "#B5302A", light: "#FBD3CF", ring: "#5B6170" };
 const P = { base: "#FFFDF9", shade: "#E3DBD0" };
 const BOARD = "M10.5 8 H37.5 A3.5 3.5 0 0 1 41 11.5 V39.5 A3.5 3.5 0 0 1 37.5 43 H10.5 A3.5 3.5 0 0 1 7 39.5 V11.5 A3.5 3.5 0 0 1 10.5 8 Z";
-const SHEET = `x="10" y="19" width="28" height="21" rx="2"`;
+const SHEET = `x="10" y="19" width="28" height="21" rx="3"`;
 // Day grid: 4 columns x 3 rows; one cell is today's marker.
 const grid = [12, 18, 24, 30].flatMap((x) => [22.5, 28.5, 34.5].map((y) => `<rect class="dt" x="${x}" y="${y}" width="5" height="4" rx="1" fill="${C.light}"/>`)).join("");
 export default {
@@ -25,10 +25,10 @@ export default {
   <rect data-part="pageBack" class="ko" ${SHEET} opacity="0"/>`,
   line: `
   <path class="s" d="${BOARD}"/><path class="dt" d="M20.5 13.7 H27.5"/>
-  <rect class="s" ${SHEET}/><rect class="dot dt" x="24" y="28.5" width="5" height="4.5" rx="1"/>
-  <path d="M15.5 5 V11 M32.5 5 V11"/>
-  <g data-part="page"><rect class="s" ${SHEET}/><rect class="dot" x="18" y="28.5" width="5" height="4.5" rx="1"/><path class="dt" d="M13 23.5 H35"/></g>
-  <rect data-part="pageBack" class="s" ${SHEET} opacity="0"/>`,
+  <rect class="s lt" ${SHEET}/><rect class="s dt" x="24" y="28.5" width="5" height="4.5" rx="1.5"/>
+  <rect class="s" x="14" y="4" width="3" height="8" rx="1.5"/><rect class="s" x="31" y="4" width="3" height="8" rx="1.5"/>
+  <g data-part="page"><rect class="s lt" ${SHEET}/><rect class="s" x="18" y="28.5" width="5" height="4.5" rx="1.5"/><path class="dt" d="M13 23.5 H35"/></g>
+  <rect data-part="pageBack" class="s lt" ${SHEET} opacity="0"/>`,
   parts: { page: null, pageBack: null },
   motion: [{ verb: "open", part: "page", hinge: [24, 19], mode: "fold", axis: "y", fold: -0.4, back: "pageBack", hold: 320, material: "paper" }],
 };

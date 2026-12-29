@@ -18,6 +18,23 @@ export default {
     <circle data-part="btnGlow" cx="24" cy="28" r="7.5" fill="${C.glow}" opacity="0"/>
     <path d="${BELL}" fill="${C.base}"/><circle class="dt" cx="24" cy="31" r="1.1" fill="${C.base}"/></g>
 </svg>`,
+  glyph: `
+  <g data-part="waves" opacity="0">
+    <path d="M9.5 23.5 A8 8 0 0 0 9.5 32.5 L11.7 32.5 A8 8 0 0 1 11.7 23.5 Z"/><path d="M5.5 22 A9 9 0 0 0 5.5 34 L7.7 34 A9 9 0 0 1 7.7 22 Z"/>
+    <path d="M38.5 23.5 A8 8 0 0 1 38.5 32.5 L36.3 32.5 A8 8 0 0 0 36.3 23.5 Z"/><path d="M42.5 22 A9 9 0 0 1 42.5 34 L40.3 34 A9 9 0 0 0 40.3 22 Z"/></g>
+  <path d="${PLATE}"/>
+  <rect class="ko" x="18" y="9" width="12" height="5" rx="1.5"/>
+  <g data-part="button">
+    <circle class="gap" cx="24" cy="28" r="7.5"/><circle cx="24" cy="28" r="7.5"/><path class="ko" d="${BELL}"/>
+    <g data-part="btnGlow" opacity="0"><circle class="lit" cx="24" cy="28" r="6"/><path d="${BELL}"/></g></g>`,
+  line: `
+  <g data-part="waves" opacity="0"><path d="M9.5 23.5 A8 8 0 0 0 9.5 32.5 M5.5 22 A9 9 0 0 0 5.5 34 M38.5 23.5 A8 8 0 0 1 38.5 32.5 M42.5 22 A9 9 0 0 1 42.5 34"/></g>
+  <path class="s" d="${PLATE}"/>
+  <rect class="s lt" x="18" y="9" width="12" height="5" rx="1.5"/>
+  <g data-part="button">
+    <circle class="s lt" cx="24" cy="28" r="7.5"/>
+    <circle data-part="btnGlow" class="lit" cx="24" cy="28" r="6" opacity="0"/>
+    <path class="s" d="${BELL}"/></g>`,
   parts: { waves: null, button: null, btnGlow: "button" },
   motion: [
     { verb: "press", part: "button", depth: 1.5, ding: 1318 },

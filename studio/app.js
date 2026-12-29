@@ -87,7 +87,7 @@ $("magnify").checked = state.magnify;
 $("magnify").onchange = (e) => { state.magnify = e.target.checked; if (!state.magnify) clearMag(); save(); };
 
 // ---- groups and tiles ----
-const ORDER = ["Room", "Front desk", "Food & drink", "Travel", "Transport", "Office & tech", "Leisure"];
+const ORDER = ["Interface", "Room", "Front desk", "Housekeeping", "Payments", "Food & drink", "Spa & wellness", "Travel", "Transport", "Weather & nature", "Office & tech", "Leisure", "Celebration"];
 const groups = [...new Set(icons.map((i) => i.group ?? "Other"))]
   .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 const gridFor = {};

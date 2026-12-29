@@ -1,6 +1,6 @@
 import { solid, gloss } from "./kit.js";
 const C = { base: "#D69A4E", shade: "#A8722F", light: "#F6E1C2", string: "#D9483B" };
-const TOP = "M19.5 8 H28.5 Q29.5 8 30.2 8.7 L34.3 12.8 Q35 13.5 35 14.5 V32 H13 V14.5 Q13 13.5 13.7 12.8 L17.8 8.7 Q18.5 8 19.5 8 Z";
+const TOP = "M20 8 H28 Q29.6 8 30.8 9.2 L33.8 12.2 Q35 13.4 35 15 V32 H13 V15 Q13 13.4 14.2 12.2 L17.2 9.2 Q18.4 8 20 8 Z";
 const STUB = "M13 32 H35 V41 A3 3 0 0 1 32 44 H16 A3 3 0 0 1 13 41 Z";
 export default {
   name: "luggage-tag", label: "Luggage tag", group: "Front desk", story: "Claim stub tears off the tag", color: C.base,
@@ -28,7 +28,7 @@ export default {
   line: `
   <g data-part="tag">
     <g data-part="top"><path class="s" d="${TOP}"/><circle cx="24" cy="13.5" r="2.2"/>
-      <path d="M24 11.3 C20.5 8.5 20.5 4 24 3.5 C27.5 4 27.5 8.5 24 11.3"/><path class="dt" d="M17.5 21 H30.5 M17.5 26 H27"/></g>
+      <path d="M24 11.3 C20.5 8.5 20.5 4 24 3.5 C27.5 4 27.5 8.5 24 11.3"/><rect class="s lt" x="16.5" y="18.5" width="15" height="10.5" rx="3"/><path class="dt" d="M19.5 22.5 H28.5 M19.5 25.5 H26"/></g>
     <g data-part="stub"><path class="s" d="${STUB}"/><path d="M17.5 37.2 H30.5"/></g></g>`,
   parts: { tag: null, top: "tag", stub: "tag" },
   motion: [{ verb: "tear", a: "top", b: "stub", whole: "tag", hingeA: [35, 32], hingeB: [13, 32], angleA: -3, angleB: 14, driftB: [1, 3] }],

@@ -9,6 +9,7 @@
 //   pour   a part tilts, a stream flows, a level rises (pots, bottles, cans)
 //   light  parts glow on, maybe flicker or blink, then fade (bulbs, lamps)
 //   slide  a part slides out along a line and back (drawers, zips, switches)
+//   pop    a part swells from its centre and springs back, per beat (hearts, badges)
 //
 // Any step can take `delay` (ms) to start later, so steps can follow each other.
 //
@@ -487,6 +488,11 @@ const slide = {
       s.tone(tOut / 1000, 150, 0.08, { gain: 0.25 });
       s.noise(tBack / 1000, 0.2, { filter: "lowpass", f: 900, f2: 500, gain: 0.1, attack: 0.04 });
       sfx.thud(s, tBack / 1000 + 0.2, 0.5);
+    } else if (material === "whoosh") {
+      s.noise(0, tOut / 1000 + 0.05, { filter: "bandpass", f: 700, f2: 1800, q: 0.8, gain: 0.12, attack: 0.04 });
+      s.noise(tBack / 1000, 0.25, { filter: "bandpass", f: 1500, f2: 600, q: 0.8, gain: 0.08, attack: 0.04 });
+    } else if (material === "none") {
+      // silent: the part moves without a sound of its own
     } else if (material === "zip") {
       for (let i = 0; i < 14; i++) s.noise((i / 14) * (tOut / 1000), 0.008, { filter: "highpass", f: 3000, gain: 0.25 });
       for (let i = 0; i < 14; i++) s.noise(tBack / 1000 + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3200, gain: 0.2 });
@@ -498,7 +504,36 @@ const slide = {
   },
 };
 
-export const verbs = { open, press, tear, ring, spin, pour, light, slide };
+// pop: a part swells from its own centre and springs back, once per beat
+// (hearts, badges, stickers, bubbles). `scale` is the peak size.
+const pop = {
+  required: ["part"],
+  partKeys: ["part"],
+  run(ctx, p) {
+    const { part, scale = 1.25, beats = 1, gap = 180, tone = "pop" } = p;
+    originAt(ctx, part, p.origin ?? "50% 50%");
+    const up = 110, settle = spring({ stiffness: 420, damping: 13 });
+    const frames = [[0, "none", ease.out]];
+    let t = 0;
+    for (let i = 0; i < beats; i++) {
+      const start = i ? t + gap : 0;
+      if (i) frames.push([start, "none", ease.out]);
+      frames.push([start + up, `scale(${scale})`, settle.easing]);
+      t = start + up + settle.duration;
+      frames.push([t, "none"]);
+    }
+    const end = timeline(ctx, part, frames);
+    const s = ctx.sound;
+    for (let i = 0; i < beats; i++) {
+      const at = (i * (up + settle.duration + gap)) / 1000;
+      if (tone === "pop") s.tone(at, 520, 0.09, { to: 980, gain: 0.3 });
+      else if (tone === "beat") sfx.thud(s, at, i ? 0.6 : 0.8);
+    }
+    return end;
+  },
+};
+
+export const verbs = { open, press, tear, ring, spin, pour, light, slide, pop };
 
 // Run every step; `delay` shifts a step's motion and sound together.
 export function runMotion(ctx, motion) {

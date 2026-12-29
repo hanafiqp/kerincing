@@ -4,9 +4,7 @@ const JAR = "M11.5 10.5 H36.5 L33 33 H15 Z";
 // The drink shares the jar's walls, so its top edge reads as the fill line.
 const MIX = "M12.98 20 H35.02 L33 33 H15 Z";
 const BASE = "M14 33 H34 L37 40.5 A2 2 0 0 1 35 43 H13 A2 2 0 0 1 11 40.5 Z";
-// layers-helpers-start
 const LIDP = "M12 6 H36 A2 2 0 0 1 38 8 V10.5 H10 V8 A2 2 0 0 1 12 6 Z";
-// layers-helpers-end
 export default {
   name: "blender", label: "Blender", group: "Food & drink", story: "Button pressed, blades whirr round", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

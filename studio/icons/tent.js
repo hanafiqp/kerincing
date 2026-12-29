@@ -25,7 +25,7 @@ export default {
   line: `
   <path class="dt" d="M24 6.5 V3.5"/>
   <path class="s" d="${TENT}"/>
-  <path d="${DOOR}"/>
+  <path class="s lt" d="${DOOR}"/>
   <circle data-part="glow" class="lit" cx="24" cy="35" r="2.2" opacity="0"/>
   <path data-part="flapL" class="s" d="M24 17 V41.4 H14 Z"/>
   <path data-part="flapR" class="s" d="M24 17 L34 41.4 H24 Z"/>`,

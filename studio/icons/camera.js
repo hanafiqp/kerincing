@@ -24,7 +24,7 @@ export default {
 </svg>`,
   glyph: `
   <g data-part="rays" opacity="0">${tube(43, 12.5, 45.5, 9.5, 2.2)}${tube(45, 18.5, 47.5, 18.5, 2.2)}${tube(43, 23.5, 45.5, 26, 2.2)}</g>
-  <rect data-part="shutter" x="32" y="9.5" width="7" height="5" rx="1.5"/>
+  <rect data-part="shutter" x="32" y="9.5" width="7" height="5" rx="2.5"/>
   <path class="gap" d="${BODY}"/><path d="${BODY}"/>
   <rect class="ko dt" x="4" y="22" width="3" height="12" rx="1.5"/>
   <circle class="ko" cx="24" cy="26.5" r="9"/><circle cx="24" cy="26.5" r="5.5"/><circle class="ko dt" cx="22.5" cy="25" r="1.2"/>
@@ -32,11 +32,11 @@ export default {
   <rect data-part="flashGlow" x="35" y="15.5" width="7" height="6" rx="1.6" opacity="0"/>`,
   line: `
   <g data-part="rays" opacity="0"><path d="M43 12.5 L45.5 9.5 M45 18.5 H47.5 M43 23.5 L45.5 26"/></g>
-  <rect data-part="shutter" class="s" x="32" y="9.5" width="7" height="5" rx="1.5"/>
+  <rect data-part="shutter" class="s" x="32" y="9.5" width="7" height="5" rx="2.5"/>
   <path class="s" d="${BODY}"/>
-  <circle cx="24" cy="26.5" r="9"/><circle cx="24" cy="26.5" r="5"/>
-  <rect x="36" y="16.5" width="5" height="4" rx="1.2"/>
-  <rect data-part="flashGlow" class="lit" x="36" y="16.5" width="5" height="4" rx="1.2" opacity="0"/>`,
+  <circle class="s lt" cx="24" cy="26.5" r="9"/><circle class="s" cx="24" cy="26.5" r="5"/>
+  <rect class="s lt" x="36" y="16.5" width="5" height="4" rx="2"/>
+  <rect data-part="flashGlow" class="lit" x="36" y="16.5" width="5" height="4" rx="2" opacity="0"/>`,
   parts: { rays: null, shutter: null, flashGlow: null },
   motion: [
     { verb: "press", part: "shutter", depth: 1.6 },

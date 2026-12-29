@@ -4,12 +4,10 @@ const CUP = "M9 16 H33 V29 A9 9 0 0 1 24 38 H18 A9 9 0 0 1 9 29 Z";
 // Handle as one stroked loop, so it stays a single line in outline.
 const HANDLE = "M33 20.5 H35.5 A4.5 4.5 0 0 1 35.5 29.5 H32.5";
 const SAUCER = "M6 38 H42 A2 2 0 0 1 42 42 H6 A2 2 0 0 1 6 38 Z";
-// layers-helpers-start
 const wispL = (x, y, h = 7.5, a = 2) => `M${x} ${y} C${x - a} ${y - h / 3} ${x + a} ${y - h * 0.53} ${x} ${y - h}`;
 const wispG = (x, y, h = 7.5, a = 2, w = 1.2) =>
   `M${x - w} ${y} C${x - a - w} ${y - h / 3} ${x + a - w} ${y - h * 0.53} ${x - w} ${y - h} A${w} ${w} 0 0 1 ${x + w} ${y - h} ` +
   `C${x + a + w} ${y - h * 0.53} ${x - a + w} ${y - h / 3} ${x + w} ${y} A${w} ${w} 0 0 1 ${x - w} ${y} Z`;
-// layers-helpers-end
 export default {
   name: "coffee-cup", label: "Coffee cup", group: "Food & drink", story: "Spoon stirs and clinks, steam rises", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
