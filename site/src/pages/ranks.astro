@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base page="ranks" title="The most played icons | Kerincing Icons" description="Which animated icons do visitors play the most? A live ranking of the Kerincing set, counted from every press by everyone.">
+<main class="block">
+  <h1>The most played icons</h1>
+  <p class="lead" id="sum">Every press by every visitor counts. The more an icon is played, the lower it hangs.</p>
+  <div class="hangs" id="hangs" aria-hidden="true"></div>
+  <ol class="ranking" id="ranks"></ol>
+  <p class="empty" id="wait" role="status">Counting…</p>
+  <p class="lead">Is your favorite missing? <a href="/request/">Request an icon</a> or play it in the <a href="/studio/">studio</a>.</p>
+</main>
+</Base>
+<script>
+  import "../scripts/ranks.js";
+</script>

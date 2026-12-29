@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base page="request" title="Request an icon | Kerincing Icons" description="Missing an icon? Describe it, say how it should move and sound, and hanafiqp may draw it for the free Kerincing set.">
+<main class="block ask">
+  <div class="wish" aria-hidden="true"><i></i><div class="blank"><span id="wish">?</span></div></div>
+  <div>
+    <h1>Request an icon</h1>
+    <p class="lead">Tell me what is missing. The good ones get drawn, with their own motion and sound.</p>
+    <form id="form" novalidate>
+      <label for="icon">Which icon?</label>
+      <input id="icon" name="icon" type="text" maxlength="80" placeholder="Rice cooker" autocomplete="off" required aria-describedby="e-icon">
+      <p class="wrong" id="e-icon"></p>
+      <label for="idea">How do you picture it?</label>
+      <textarea id="idea" name="idea" rows="5" maxlength="600" placeholder="A round pot with a glass lid. Steam lifts the lid a little, then the button pops up with a click." required aria-describedby="e-idea"></textarea>
+      <p class="wrong" id="e-idea"></p>
+      <label for="name" id="who">Who are you? <small>Optional</small></label>
+      <div class="who">
+        <div class="tabs" id="site" role="radiogroup" aria-label="Where to find you"><button type="button" role="radio" data-value="instagram" aria-checked="true">Instagram</button><button type="button" role="radio" data-value="github" aria-checked="false">GitHub</button></div>
+        <input id="name" name="name" type="text" maxlength="200" placeholder="@yourname" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="e-name">
+      </div>
+      <p class="wrong" id="e-name"></p>
+      <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button" id="send">Send the request</button>
+      <p class="note">Only hanafiqp reads this. Your name is used to tell you, or credit you, when the icon is ready.</p>
+      <p class="wrong" id="e-all" role="alert"></p>
+    </form>
+    <div id="sent" tabindex="-1" hidden><h2>Got it, thank you</h2><p class="lead">Your request for <b id="what"></b> is in the list.</p><p class="go"><button type="button" class="button" id="again">Request another</button><a class="button plain" href="/ranks/">See the most played icons</a></p></div>
+  </div>
+</main>
+</Base>
+<script>
+  import "../scripts/request.js";
+</script>

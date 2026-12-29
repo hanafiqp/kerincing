@@ -11,6 +11,7 @@ const keep = (name) => { try { localStorage.setItem(KEY, JSON.stringify({ ...rec
 const shown = new Set();
 const redraw = () => { for (const fn of shown) fn(); };
 export const onPlays = (fn) => { shown.add(fn); if (counts) fn(); };
+export const totals = () => counts;
 export const playsOf = (name) => (counts ? counts[name] ?? 0 : null);
 export const words = (n) => `${n.toLocaleString("en")} total ${n === 1 ? "play" : "plays"}`;
 
