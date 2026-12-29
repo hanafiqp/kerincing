@@ -28,8 +28,10 @@ Repo: `/Users/hanafiqp/.tuntas/workspaces/personal/kerincing` (branch `pilot`; d
 ## Check your work (all required)
 - Server: `http://127.0.0.1:5177` (already running; if it is down, start `go run ./cmd/kerincing serve` in the background).
 - **Never use the `mcp__tuntas-preview__*` tools.** They pop a permission prompt on the user's screen.
-- Screenshots only with headless Chrome and a fresh profile every time:
-  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --user-data-dir=$(mktemp -d) --virtual-time-budget=5000 --window-size=1300,900 --screenshot=OUT.png "URL"`
+- **Never touch the macOS Keychain, passwords, keys or any other credential store.** If a Keychain dialog appears anyway, stop at once and report it. Never ask the user for a password.
+- Ink check: use only `tools/ink/run.sh`. Do not copy it to a scratch folder.
+- Screenshots and page dumps only through `tools/chrome.sh` (it turns Keychain access off and uses a fresh profile). Never start a browser binary yourself, never reuse older scripts from other scratch folders:
+  `tools/chrome.sh --window-size=1300,900 --screenshot=OUT.png "URL"` or `tools/chrome.sh --dump-dom "URL"`
   then Read the PNG. Use your scratch folder for PNGs (given in your task).
 - Look at: `studio/review.html?mode=styles&only=...`, `?style=fun&only=...` (filmstrip), `?style=outline&only=...`, `?mode=sizes&only=...`.
 - The review page must say "checker found no problems" for your icons.

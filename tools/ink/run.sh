@@ -6,7 +6,14 @@
 set -e
 D=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d)
 ST=${1:-fun}; SZ=${2:-32}; ONLY=${3:+&only=$3}
-C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Browser: $CHROME if set, else Google Chrome, else the newest Playwright Chromium.
+C=${CHROME:-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
+if [ ! -x "$C" ]; then
+  C=$(ls -d "$HOME"/Library/Caches/ms-playwright/chromium-*/chrome-mac*/*.app/Contents/MacOS/* 2>/dev/null | sort -V | tail -1)
+fi
+[ -x "$C" ] || { echo "ink: no Chrome found, set CHROME=/path/to/browser" >&2; exit 1; }
+# Without these flags Chromium opens a macOS Keychain password dialog on the user's screen.
+NOKEY="--use-mock-keychain --password-store=basic"
 URL="http://127.0.0.1:5177/studio/ink.html?style=$ST"
 
 # chrome OUT MODE ARGS...: run headless Chrome, up to 3 tries. MODE "dom" saves the
@@ -18,9 +25,9 @@ chrome() {
   for try in 1 2 3; do
     rm -rf "$T/prof" "$out"
     if [ "$mode" = dom ]; then
-      timeout -k 3 45 "$C" --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > "$out" 2>/dev/null || true
+      timeout -k 3 45 "$C" $NOKEY --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > "$out" 2>/dev/null || true
     else
-      timeout -k 3 45 "$C" --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > /dev/null 2>&1 || true
+      timeout -k 3 45 "$C" $NOKEY --headless --disable-gpu --user-data-dir="$T/prof" --virtual-time-budget=8000 "$@" > /dev/null 2>&1 || true
     fi
     [ -s "$out" ] && return 0
     echo "ink: chrome try $try gave no output, retrying" >&2
