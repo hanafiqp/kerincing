@@ -26,9 +26,10 @@ const WHITE = [255, 255, 255], INK = [16, 18, 34];
 // The rounding filters blur the shape and cut its edge sharp again. The cut must fade over about one
 // screen pixel: steeper turns a small icon into stairs, flatter leaves a big one blurry.
 // px: size the icon is shown at. dpr: screen pixels per CSS pixel. In steps, so icons share filters.
+// The numbers are measured: they give an edge as soft as a plain shape's (tools/draw/draw.test.mjs).
 export function edgeSlope(px, dpr) {
-  const want = 2.2 * ((px || 48) / 48) * (dpr || 1);
-  return [2.5, 3.5, 5, 7, 10, 14].find((s) => want <= s * 1.2) ?? 18;
+  const want = 1.4 * (((px || 48) / 48) * (dpr || 1)) ** 1.2;
+  return [1.5, 2, 2.8, 4, 5.6, 8, 11].find((s) => want <= s * 1.19) ?? 16;
 }
 export const cutAt = (slope) => +(0.5 - 0.444 * slope).toFixed(3); // the edge stays where it is, however steep
 

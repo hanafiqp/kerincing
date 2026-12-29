@@ -121,6 +121,9 @@ Pick the verb that tells the story. If none fits well, combine two (e.g. `press`
 
 ## Check your work
 
-Open `http://127.0.0.1:5177/studio/review.html?only=<name1>,<name2>` (filmstrip + checker),
-`...&mode=styles` (all 8 styles) and `...?mode=sizes&only=...` (16/24/32px). Fix anything the checker lists, anything that floats, folds the wrong way, or turns to mush at 24px.
-Then run `tools/ink/run.sh fun 32 <names>` (from the repo root) and fix any icon over 45%.
+`node tools/draw/draw.mjs OUT.png <name1>,<name2>` draws the icons without a browser: every style, 24px sizes and moments of the
+motion on one sheet, and prints what the checker found and the ink share (limit 40% there). Needs `npm ci` in `site/` once.
+Fix anything it lists, anything that floats, folds the wrong way, or turns to mush at 24px.
+
+In a browser, if you want to click: `http://127.0.0.1:5177/studio/review.html?only=<name1>,<name2>` (filmstrip + checker),
+`...&mode=styles` and `...?mode=sizes&only=...`. `tools/ink/run.sh fun 32 <names>` measures ink there (limit 45%).
