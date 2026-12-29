@@ -1,0 +1,51 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "face-dizzy", label: "Face dizzy", group: "Faces", story: "Spins till it sees crosses", color: "#FFC533",
+  body: "creature", size: 1,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="all">
+    <g data-part="head">
+    <path class="sh" d="M3.6 24 A20.4 20.4 0 1 0 44.4 24 A20.4 20.4 0 1 0 3.6 24 Z" fill="#c19732" transform="translate(0 1.6)"/>
+    <path d="M3.6 24 A20.4 20.4 0 1 0 44.4 24 A20.4 20.4 0 1 0 3.6 24 Z" fill="#FFC533"/>
+    </g>
+    <g data-part="eyes">
+    <path d="M13.6 16.8 L19.2 22.4 M19.2 16.8 L13.6 22.4 M28.8 16.8 L34.4 22.4 M34.4 16.8 L28.8 22.4" fill="none" stroke="#5B3306" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-part="mouth">
+    <circle cx="24" cy="33" r="4.6" fill="#5B3306"/>
+    </g>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="all">
+    <g data-part="head">
+    <path class="gap" d="M3.6 24 A20.4 20.4 0 1 0 44.4 24 A20.4 20.4 0 1 0 3.6 24 Z"/>
+    <path d="M3.6 24 A20.4 20.4 0 1 0 44.4 24 A20.4 20.4 0 1 0 3.6 24 Z"/>
+    </g>
+    <g data-part="eyes">
+    <path class="ko" d="M13.5 16.9 Q12.3 18.1 13.5 19.3 L16.7 22.5 Q17.9 23.7 19.1 22.5 L19.3 22.3 Q20.5 21.1 19.3 19.9 L16.1 16.7 Q14.9 15.5 13.7 16.7 Z"/>
+    <path class="ko" d="M19.1 16.7 Q17.9 15.5 16.7 16.7 L13.5 19.9 Q12.3 21.1 13.5 22.3 L13.7 22.5 Q14.9 23.7 16.1 22.5 L19.3 19.3 Q20.5 18.1 19.3 16.9 Z"/>
+    <path class="ko" d="M28.7 16.9 Q27.5 18.1 28.7 19.3 L31.9 22.5 Q33.1 23.7 34.3 22.5 L34.5 22.3 Q35.7 21.1 34.5 19.9 L31.3 16.7 Q30.1 15.5 28.9 16.7 Z"/>
+    <path class="ko" d="M34.3 16.7 Q33.1 15.5 31.9 16.7 L28.7 19.9 Q27.5 21.1 28.7 22.3 L28.9 22.5 Q30.1 23.7 31.3 22.5 L34.5 19.3 Q35.7 18.1 34.5 16.9 Z"/>
+    </g>
+    <g data-part="mouth">
+    <circle class="ko" cx="24" cy="33" r="4.6"/>
+    </g>
+    </g>`,
+  line: `
+    <g data-part="all">
+    <g data-part="head">
+    <path class="s" d="M3.6 24 A20.4 20.4 0 1 0 44.4 24 A20.4 20.4 0 1 0 3.6 24 Z"/>
+    </g>
+    <g data-part="eyes">
+    <path d="M13.6 16.8 L19.2 22.4 M19.2 16.8 L13.6 22.4 M28.8 16.8 L34.4 22.4 M34.4 16.8 L28.8 22.4"/>
+    </g>
+    <g data-part="mouth">
+    <circle class="dot" cx="24" cy="33" r="3.91"/>
+    </g>
+    </g>`,
+  parts: { all: null, head: "all", eyes: "all", mouth: "all" },
+  motion: [
+    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "whistle" },
+  ],
+};

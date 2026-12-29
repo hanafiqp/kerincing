@@ -2,10 +2,11 @@
 // A base (a person, a folder) and a mark (a check, a clock) are each drawn once here, so a family stays
 // in step. The files it writes are ordinary icons that stand on their own.
 // usage: node tools/family/make.mjs [name1,name2]     change a drawing here, not in the written file
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { solid } from "../../studio/icons/kit.js";
 import { n, disc, box, cap, polar, arc, band, shift, puff, gear, star, heart, person, thick, place } from "./shape.mjs";
 import { STROKES } from "./marks.mjs";
+import { maker } from "./thing.mjs";
 
 // ---------- marks ----------
 // lines: [x1, y1, x2, y2] around 0,0, about 8 units across. col: colors to try, the first that is not close to the base.
@@ -263,8 +264,9 @@ const from = async (icon, base) => {
 const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C) => { const ls = parts(C); return { ...stack(...ls.map(([p, l]) => (l.svg ? l : layer(p, C, l)))), parts: Object.fromEntries(ls.map(([p, , up]) => [p, up ?? null])), steps: [base.step].flat(), back: ls.filter(([, , up]) => !up).map(([p]) => p) }; } });
 // The thing itself, without a mark.
 const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
-const kit = { own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs"]) await (await import(f)).default(kit);
+const things = maker({ icons, layer, stack, shades, say });
+const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");
@@ -292,4 +294,6 @@ const lost = only?.filter((name) => !icons[name]) ?? [];
 if (lost.length) throw new Error(`no such icon in these families: ${lost.join(", ")}`);
 let count = 0;
 for (const i of Object.values(icons)) if (!only || only.includes(i.name)) { writeFileSync(new URL(`../../studio/icons/${i.name}.js`, import.meta.url), file(i)); count++; }
+// A full run also takes away the files of icons that were renamed or dropped here.
+if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); }
 console.log(`${count} icons written`);

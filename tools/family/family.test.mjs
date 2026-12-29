@@ -20,6 +20,7 @@ const generated = (dir) => readdirSync(dir).filter((f) => f.endsWith(".js") && r
 test("one run from the hand-drawn icons gives the files in the repo", (t) => {
   const { icons, make } = copy(t), want = generated(join(root, "studio/icons"));
   for (const f of generated(icons)) rmSync(join(icons, f));
+  writeFileSync(join(icons, "old-name.js"), `${HEADER}/make.mjs.\nexport default {};`); // left over from an icon that was renamed
   make();
   assert.deepEqual(generated(icons), want);
   for (const f of want) assert.equal(readFileSync(join(icons, f), "utf8"), readFileSync(join(root, "studio/icons", f), "utf8"), f);

@@ -33,13 +33,13 @@ export const poly = (pts, r = 4) => pts.map((p, i) => {
   const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(p[2] ?? r, la / 2, lb / 2);
   return `${i ? "L" : "M"}${n(p[0] + ((a[0] - p[0]) * k) / la)} ${n(p[1] + ((a[1] - p[1]) * k) / la)} Q${n(p[0])} ${n(p[1])} ${n(p[0] + ((b[0] - p[0]) * k) / lb)} ${n(p[1] + ((b[1] - p[1]) * k) / lb)}`;
 }).join(" ") + " Z";
-// A line w thick through the points, as a polygon. Ends get radius `end`, bends `bend`. A line that ends where it starts becomes a ring.
+// A line w thick through the points, as a polygon. Ends get radius `end` (or [first, last]), bends `bend`. A line that ends where it starts becomes a ring.
 export const thick = (pts, w, end = w * 0.36, bend = 1.2) => {
   const z = pts.at(-1), closed = pts.length > 3 && Math.hypot(z[0] - pts[0][0], z[1] - pts[0][1]) < 0.01;
   if (closed) { const p = pts.slice(0, -1), N = p.length, side = (k) => p.map(([x, y], i) => { const a = p[(i + N - 1) % N], b = p[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [x - ((b[1] - a[1]) / l) * k, y + ((b[0] - a[0]) / l) * k]; }); return `${poly(side(w / 2), 9)} ${poly(side(-w / 2).reverse(), 9)}`; }
   const L = [], R = [], unit = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / l, (v[0] - u[0]) / l]; };
   pts.forEach((p, i) => {
-    const a = pts[i - 1], b = pts[i + 1], u = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : u, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(...m), d = [m[0] / l, m[1] / l], k = w / 2 / (d[0] * u[0] + d[1] * u[1]), r = a && b ? bend : end;
+    const a = pts[i - 1], b = pts[i + 1], u = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : u, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(...m), d = [m[0] / l, m[1] / l], k = w / 2 / (d[0] * u[0] + d[1] * u[1]), r = a && b ? bend : end[a ? 1 : 0] ?? end;
     L.push([p[0] + d[0] * k, p[1] + d[1] * k, r]); R.push([p[0] - d[0] * k, p[1] - d[1] * k, r]);
   });
   return poly([...L, ...R.reverse()]);
@@ -111,4 +111,11 @@ export const union = (...ds) => {
     d += `${d ? " " : ""}${path} Z`;
   }
   return d;
+};
+// One outline from lines w thick. Where lines meet or turn sharply, the joint is a full round.
+export const fat = (strokes, w) => {
+  const segs = strokes.flatMap((pts) => { const out = [[pts[0]]]; pts.slice(1).forEach((p, i) => { out.at(-1).push(p); const a = pts[i], b = pts[i + 2]; if (!b) return; let t = Math.abs(Math.atan2(b[1] - p[1], b[0] - p[0]) - Math.atan2(p[1] - a[1], p[0] - a[0])); if (Math.min(t, 2 * Math.PI - t) > 0.7) out.push([p]); }); return out; });
+  const ends = segs.flatMap((s) => [s[0], s.at(-1)]), met = ([x, y]) => ends.filter(([a, b]) => Math.hypot(a - x, b - y) < 0.1).length > 1;
+  const joints = ends.filter((p, i) => met(p) && ends.findIndex(([a, b]) => Math.hypot(a - p[0], b - p[1]) < 0.1) === i);
+  return union(segs.map((s) => thick(s, w, [s[0], s.at(-1)].map((p) => (met(p) ? 0.05 : 3)), 1)), joints.map((p) => disc(...p, w / 2 - 0.02)));
 };
