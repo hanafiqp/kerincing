@@ -94,6 +94,7 @@ function filter() {
     any ||= shown > 0;
   }
   $("empty").hidden = any;
+  $("wanted").href = `/request/?icon=${encodeURIComponent($("q").value.trim())}`;
   $("clear").hidden = !$("q").value;
 }
 

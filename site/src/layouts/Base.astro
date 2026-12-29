@@ -45,6 +45,8 @@ const facts = { "@context": "https://schema.org", "@graph": [
   </div>
   <nav aria-label="Main">
     <a href="/studio/" aria-current={page === "studio" ? "page" : undefined}>Studio</a>
+    <a class="wide" href="/ranks/" aria-current={page === "ranks" ? "page" : undefined}>Ranks</a>
+    <a class="wide" href="/request/" aria-current={page === "request" ? "page" : undefined}>Request</a>
     <a class="wide" href="/#code">Install</a>
     <a class="wide" href="https://www.npmjs.com/package/kerincing">npm</a>
     {coffee && <a class="cup" href={coffee} aria-label="Buy me a coffee" set:html={cup.svg} />}
@@ -64,6 +66,8 @@ const facts = { "@context": "https://schema.org", "@graph": [
   <nav aria-label="Footer">
     {coffee && <a href={coffee}>Buy me a coffee</a>}
     <a href="/icons/">All icons</a>
+    <a href="/ranks/">Ranks</a>
+    <a href="/request/">Request an icon</a>
     <a href="https://github.com/hanafiqp/kerincing">GitHub</a>
     <a href="https://www.npmjs.com/package/kerincing">npm</a>
     <span>MIT license</span>

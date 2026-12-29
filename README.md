@@ -48,6 +48,7 @@ cd site && npm install && npm run dev
 
 `site/api/plays.js` counts how often each icon is played, by all visitors together. It needs a Redis database: in the Vercel project,
 Storage > Upstash for Redis, connected to Production and Preview, then redeploy. Without one the counts stay hidden.
+Requests from `/request/` land in the same database, in the list `requests`: open it in the Upstash data browser.
 Previews count in a separate list.
 
 Vercel builds it with `site` as the root directory: a preview for each pull request, production from `pilot`.
