@@ -25,7 +25,7 @@ export const BODIES = {
   food: { f: 180, modes: [[1, 0.3, 0.05], [1.7, 0.1, 0.03]], tap: [1100, 0.7, 0.03, 0.3], rub: [900, 0.7, 0.07], grain: [1400, 3400, 0.025, 8, 0.16] },
   water: { f: 520, modes: [[1, 0.24, 0.07], [1.6, 0.12, 0.05]], tap: [1100, 1, 0.05, 0.15], rub: [800, 1, 0.1], grain: [700, 1900, 0.04, 8, 0.12], bend: 1.7 },
   creature: { f: 115, modes: [[1, 0.36, 0.09]], tap: [500, 0.6, 0.05, 0.22], rub: [900, 0.5, 0.06], grain: [900, 2300, 0.05, 6, 0.1] },
-  ui: { f: 740, modes: [[1, 0.24, 0.07], [2, 0.08, 0.05]], tap: [4200, 1.5, 0.006, 0.12], rub: [1500, 1.6, 0.045], grain: [2600, 4600, 0.01, 6, 0.08], bend: 1.12 },
+  ui: { f: 740, modes: [[1, 0.24, 0.07], [2, 0.08, 0.05]], tap: [4200, 1.5, 0.006, 0.12], rub: [1500, 1.2, 0.15], grain: [2600, 4600, 0.01, 6, 0.08], bend: 1.12 },
 };
 
 // Used when an icon does not say: [body, size].
@@ -145,7 +145,7 @@ const PASSING = new Set(["engine", "train", "jet", "siren", "horn", "ship-horn",
 // Made of many small things: spread around the listener.
 const AROUND = { rain: 0.9, cheer: 0.9, sparkle: 0.7, wind: 0.5, fire: 0.45, ice: 0.4, bubble: 0.35, water: 0.35, sizzle: 0.3, thunder: 0.3, typing: 0.35 };
 // Shift the pitch by whole musical steps, so tunes stay tunes.
-const TUNES = new Set(["music", "boot", "success", "strum", "coin"]);
+const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "reed", "flute", "bow"]);
 const STEPS = [-5, -3, 0, 2, 4, 7].map((n) => 2 ** (n / 12));
 
 // Wraps a sound output so a preset plays with this object's character, along its motion.

@@ -32,7 +32,7 @@ export default {
     <g data-part="keys">${KEYS.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="1"/>`).join("")}</g></g>`,
   parts: { note: null, sax: null, keys: "sax" },
   motion: [
-    { verb: "press", sfx: "horn", part: "keys", depth: 1, hold: 420, glow: "note" },
+    { verb: "press", sfx: "reed", part: "keys", depth: 1, hold: 420, glow: "note" },
     { verb: "ring", part: "sax", pivot: [24, 43], style: "swing", amp: 5, cycles: 2, tone: "none" },
   ],
 };

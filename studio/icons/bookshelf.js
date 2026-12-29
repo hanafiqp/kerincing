@@ -21,8 +21,8 @@ export default {
 </svg>`,
   glyph: `
   <path d="${FRAME}"/><path class="ko" d="${BAY1}"/><path class="ko" d="${BAY2}"/>
-  <path d="M12 12.5 H17.5 V22 H12 Z"/>
-  <path d="${FLAT1}"/><path d="${STAND}"/>
+  <path class="gap" d="${BOOK_A}"/><path d="${BOOK_A}"/>
+  <path class="gap" d="${FLAT1}"/><path d="${FLAT1}"/><path class="gap" d="${STAND}"/><path d="${STAND}"/>
   <g data-part="book"><path class="gap" d="${BOOK}"/><path d="${BOOK}"/></g>`,
   line: `
   <path class="s" d="${FRAME}"/><path class="s lt" d="${BAY1}"/><path class="s lt" d="${BAY2}"/>

@@ -39,9 +39,10 @@ chrome() {
 chrome "$T/dom.html" dom --dump-dom "$URL&size=$SZ$ONLY"
 sed -n '/<pre id="names">/,/<\/pre>/p' "$T/dom.html" | sed 's/<[^>]*>//g' > "$T/names.txt"
 N=$(wc -w < "$T/names.txt"); H=$(( (N+9)/10*64 ))
+# Headless Chrome keeps about 87px of the window for itself; without the extra height the last rows are cut off.
 SHOTS=()
 for s in $((SZ-2)) $SZ $((SZ+2)); do
-  chrome "$T/ink$s.png" shot --force-device-scale-factor=1 --hide-scrollbars --window-size=640,$H --screenshot="$T/ink$s.png" "$URL&size=$s$ONLY"
+  chrome "$T/ink$s.png" shot --force-device-scale-factor=1 --hide-scrollbars --window-size=640,$((H + 120)) --screenshot="$T/ink$s.png" "$URL&size=$s$ONLY"
   SHOTS+=("$T/ink$s.png")
 done
 go run "$D/main.go" "$T/names.txt" "${SHOTS[@]}"

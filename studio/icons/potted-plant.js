@@ -8,6 +8,7 @@ const RIM = "M12 27.5 H36 A2 2 0 0 1 38 29.5 V31 A2 2 0 0 1 36 33 H12 A2 2 0 0 1
 const POT = "M13 33 H35 L32.9 41.7 A3 3 0 0 1 30 44 H18 A3 3 0 0 1 15.1 41.7 Z";
 export default {
   name: "potted-plant", label: "Potted plant", group: "Garden", story: "Side leaves stretch out, middle leaf shoots up", color: C.base, accent: C.leaf,
+  face: { x: 24, y: 37.5, s: 0.8 },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="leafL"><path d="${LEAF_L}" fill="${C.leafShade}"/>
     <path class="dt" d="M20.5 26 Q14 21 9 16" fill="none" stroke="${C.leaf}" stroke-width="1.2" stroke-linecap="round"/></g>

@@ -76,7 +76,7 @@ export const presets = {
     const next = i.object.seed(), f = choose(next, [880, 1050, 1250, 1480, 1760]), up = choose(next, [1, 1, 1.25, 1.335, 1.5, 0.75]);
     const n = choose(next, [1, 2, 2, 3]), len = choose(next, [0.05, 0.07, 0.11]), type = choose(next, ["square", "square", "sine", "triangle"]);
     const start = i.hits[0]?.t ?? 0;
-    for (let k = 0; k < n; k++) s.tone(t + start + k * (len + 0.05), k === n - 1 ? f * up : f, k === n - 1 ? len * 1.5 : len, { type, gain: type === "square" ? 0.06 : 0.2 });
+    for (let k = 0; k < n; k++) s.tone(t + start + k * (len + 0.05), k === n - 1 ? f * up : f, k === n - 1 ? len * 1.5 : len, { type, gain: type === "square" ? 0.085 : 0.22 });
   },
   boot(s, t, dur, i = plain) { notes(s, t, choose(i.object.seed(), [[523, 659, 784, 1047], [392, 587, 784], [523, 784, 698, 1047], [440, 554, 659, 880]]), 0.07, { type: "sine", gain: 0.18, dur: 0.3 }); },
   music(s, t, dur, i = plain) {
@@ -144,6 +144,55 @@ export const presets = {
   },
   sizzle(s, t, dur) { s.noise(t, Math.max(0.6, dur), { filter: "highpass", f: 4000, gain: 0.12, attack: 0.05 }); },
 
+  // ---- instruments ----
+  brass(s, t, dur, i = plain) {
+    // Trumpet, horn: the tone opens up after the lips buzz; one blast per swing.
+    beats(i, t, [0, 0.3], 2).forEach((b, k) => [[1, 0.1, "sawtooth"], [2, 0.05, "sawtooth"], [3.01, 0.03, "square"]].forEach(([r, g, type], n) => {
+      s.tone(b.t, (k ? 523 : 392) * r * 0.985, k ? 0.42 : 0.2, { to: (k ? 523 : 392) * r, type, gain: g * b.g, attack: 0.02 + n * 0.02, ...at(b) });
+    }));
+  },
+  reed(s, t, dur, i = plain) {
+    // Accordion, harmonica, saxophone: two reeds a hair apart beat against each other, with some breath.
+    const chord = choose(i.object.seed(), [[262, 330, 392], [294, 370, 440], [233, 294, 349]]), d = Math.max(0.35, Math.min(0.8, dur * 0.7));
+    chord.forEach((f, k) => [-7, 7].forEach((detune) => s.tone(t + k * 0.03, f, d, { type: "square", gain: 0.032, attack: 0.05, detune, pan: (k - 1) * 0.35 })));
+    s.noise(t, d, { f: 1800, q: 0.8, gain: 0.025, attack: 0.05 });
+  },
+  flute(s, t, dur, i = plain) {
+    const tune = choose(i.object.seed(), [[784, 988, 880, 1175], [880, 1047, 1319], [659, 784, 988, 784]]);
+    tune.forEach((f, k) => { const w = k * 0.15; s.tone(t + w, f * 0.99, 0.2, { to: f, gain: 0.17, attack: 0.03 }); s.noise(t + w, 0.12, { f: f * 2, q: 3, gain: 0.05, attack: 0.02 }); });
+  },
+  bow(s, t, dur) {
+    // Violin: hair pulled over a string, swelling, with a slow vibrato, on two notes.
+    [[440, 0], [659, 0.32]].forEach(([f, w]) => {
+      for (let k = 0; k < 5; k++) [1, 2, 3].forEach((r) => s.tone(t + w + k * 0.07, f * r * (k % 2 ? 1.006 : 0.996), 0.1, { type: "sawtooth", gain: (0.05 / r) * Math.sin((Math.PI * (k + 1)) / 6), attack: 0.025 }));
+      s.noise(t + w, 0.3, { f: 3200, q: 0.7, gain: 0.025, attack: 0.05 });
+    });
+  },
+  crash(s, t, dur, i = plain) {
+    // Cymbal: a wash of metal, bright first, dark after.
+    const b = beats(i, t, [0], 1)[0];
+    s.noise(b.t, 1.3, { filter: "highpass", f: 4200, f2: 6800, gain: 0.2, attack: 0.002, pan: -0.5, panTo: 0.2 });
+    s.noise(b.t + 0.01, 1.1, { f: 2600, f2: 1500, q: 0.6, gain: 0.1, attack: 0.004, pan: 0.5, panTo: -0.2 });
+    [1, 1.34, 1.79, 2.41].forEach((r, k) => s.tone(b.t, 640 * r, 0.7 - k * 0.1, { type: "square", gain: 0.014, attack: 0.002 }));
+  },
+  shaker(s, t, dur, i = plain) {
+    // Maracas: the seeds land on every turn, each time on the other side.
+    for (const b of beats(i, t, [0, 0.14, 0.28, 0.42], 8)) for (let k = 0; k < 6; k++) s.noise(b.t + k * rnd(0.004, 0.011), 0.014, { filter: "highpass", f: rnd(4500, 7500), gain: 0.13 * b.g, attack: 0.001, ...at(b) });
+  },
+  rattle(s, t, dur) {
+    // Dice, seeds in a pod: hard little knocks that slow down and settle.
+    let d = 0;
+    for (let k = 0; k < 9 && d < Math.max(0.5, dur); k++) { const f = rnd(850, 1700), pan = rnd(-0.5, 0.5); s.tone(t + d, f, 0.03, { gain: 0.2 - k * 0.015, attack: 0.001, pan }); s.noise(t + d, 0.012, { f: 3000, q: 1, gain: 0.16, attack: 0.001, pan }); d += 0.035 + k * 0.012; }
+  },
+  motor(s, t, dur, i = plain) {
+    // Drill, mixer: winds up, whines, runs down.
+    const f = 170 * i.object.size ** -0.4, d = Math.max(0.45, Math.min(1, dur));
+    [[1, 0.09], [2.02, 0.05], [5.1, 0.02]].forEach(([r, g]) => { s.tone(t, f * r, d * 0.6, { to: f * r * 2.3, type: "sawtooth", gain: g, attack: 0.03 }); s.tone(t + d * 0.45, f * r * 2.3, d * 0.55, { to: f * r * 0.8, type: "sawtooth", gain: g, attack: 0.05 }); });
+    s.noise(t, d, { f: 2400, f2: 3400, q: 1, gain: 0.07, attack: 0.06 });
+  },
+  bleat(s, t) { // goat: higher, faster and more nasal than a sheep
+    for (let k = 0; k < 11; k++) { const f = (k % 2 ? 640 : 560) * (1 - k * 0.012); s.tone(t + k * 0.042, f, 0.045, { type: "sawtooth", gain: 0.075, attack: 0.003 }); s.noise(t + k * 0.042, 0.04, { f: f * 3, q: 4, gain: 0.06, attack: 0.003 }); }
+  },
   // ---- creatures & toys ----
   squeak(s, t, dur, i = plain) {
     // A hinge creaks low and rough, a toy or wet glass squeaks high and clean.
