@@ -1,10 +1,10 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#06B6D4", shade: "#0891A8", light: "#DDF8FD", accent: "#94A3B8", accentShade: "#6B7A90" };
+const C = { base: "#06B6D4", shade: "#0891A8", light: "#DDF8FD", accent: "#FFB547", accentShade: "#DB8C1C" };
 // Satellite dish aimed up-right: a deep bowl with its cream face, a feed arm to the receiver knob,
 // a short mast on a stand. Two signal arcs come in at the knob.
-const DISH = "M8.5 13.5 A22 22 0 0 0 33.5 38.5 Z";
+const DISH = "M8.5 13.5 A19 19 0 0 0 33.5 38.5 Z";
 // The bowl's open face: an ellipse along the rim, turned 45°.
-const FACE = `cx="21" cy="26" rx="17.2" ry="4.6" transform="rotate(45 21 26)"`;
+const FACE = `cx="21" cy="26" rx="17.4" ry="3.6" transform="rotate(45 21 26)"`;
 const ARM = "M20 25.4 L29.6 15.8 L31.4 17.6 L21.8 27.2 Z";
 const KNOB = `cx="31.5" cy="15.5" r="3.2"`;
 const MAST = "M14 30 H19.5 V39 H14 Z";

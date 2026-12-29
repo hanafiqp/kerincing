@@ -5,7 +5,7 @@ const EAR = "M27 4 V9.5 A2.5 2.5 0 0 0 29.5 12 H35 Z";
 const SIGN = "M11 30 C12.5 25 15.5 25 15.5 29.5 C15.5 33 19.5 32 20.5 28 C21 26.5 23 27 23.5 29.5 H26";
 const RIBBON = "M29.5 36 L27.5 43.5 L30.5 42.3 L32.5 44 L34 40 L35.5 44 L37.5 42.3 L40.5 43.5 L38.5 36 Z";
 export default {
-  name: "contract-signature", label: "Signed contract", group: "Files & documents", story: "Seal stamps down beside the signature", color: C.base, accent: C.accent,
+  name: "contract-signature", label: "Signed contract", group: "Files & documents", story: "Seal pops on with a stamp thud", color: C.base, accent: C.accent,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(PAGE, C, 1.5)}<path d="${EAR}" fill="${C.light}"/>
   <rect class="dt" x="11" y="11" width="12" height="2.2" rx="1.1" fill="${C.light}" opacity=".75"/>

@@ -1,8 +1,8 @@
 import { gloss } from "./kit.js";
 const C = { base: "#3B82F6", shade: "#2563C9", light: "#DCEAFF", accent: "#FFC940", accentShade: "#D99A1A" };
 // Seen from above: an X frame under a square body, a propeller blade on each arm end.
-const ARM = (a) => `x="7" y="21.5" width="34" height="5" rx="2.5" transform="rotate(${a} 24 24)"`;
-const BODY = `x="16" y="16" width="16" height="16" rx="5"`;
+const ARM = (a) => `x="7" y="20.75" width="34" height="6.5" rx="3.25" transform="rotate(${a} 24 24)"`;
+const BODY = `x="14.5" y="14.5" width="19" height="19" rx="5.5"`;
 const HUBS = { prop1: [12, 12, -45], prop2: [36, 12, 45], prop3: [12, 36, 45], prop4: [36, 36, -45] };
 const blade = (name, attrs, gap = "") => {
   const [x, y, a] = HUBS[name];
@@ -16,8 +16,8 @@ export default {
   <g data-part="drone">
     <rect ${ARM(45)} fill="${C.shade}"/><rect ${ARM(-45)} fill="${C.shade}"/>
     <rect class="sh" ${BODY} fill="${C.shade}" transform="translate(0 1.6)"/><rect ${BODY} fill="${C.base}"/>
-    <circle cx="24" cy="24" r="3.6" fill="${C.light}"/>
-    ${gloss(19, 18, 6)}
+    <circle cx="24" cy="24" r="4" fill="${C.light}"/>
+    ${gloss(18, 16.6, 7)}
     ${Object.keys(HUBS).map((n) => {
       const [x, y, a] = HUBS[n];
       return `<g data-part="${n}"><ellipse cx="${x}" cy="${y}" rx="8.5" ry="3" fill="${C.accent}" transform="rotate(${a} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="1.8" fill="${C.accentShade}"/></g>`;
@@ -26,13 +26,13 @@ export default {
 </svg>`,
   glyph: `
   <g data-part="drone">
-    <rect ${ARM(45)}/><rect ${ARM(-45)}/><rect ${BODY}/><circle class="ko" cx="24" cy="24" r="3.6"/>
+    <rect ${ARM(45)}/><rect ${ARM(-45)}/><rect ${BODY}/><circle class="ko" cx="24" cy="24" r="4"/>
     ${props("", true)}
   </g>`,
   line: `
   <g data-part="drone">
     <rect class="s" ${ARM(45)}/><rect class="s" ${ARM(-45)}/>
-    <rect class="s" ${BODY}/><circle class="s lt" cx="24" cy="24" r="3.6"/>
+    <rect class="s" ${BODY}/><circle class="s lt" cx="24" cy="24" r="4"/>
     ${props(' class="s ac"')}
   </g>`,
   parts: { drone: null, prop1: "drone", prop2: "drone", prop3: "drone", prop4: "drone" },

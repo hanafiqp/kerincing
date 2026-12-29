@@ -29,5 +29,5 @@ export default {
     <path class="s lt" d="M-3.5 6 L0 13 L3.5 6 Z"/><rect class="s ac" x="-3.5" y="-14" width="7" height="20"/>
     <rect class="s" x="-3.5" y="-18.5" width="7" height="4.5" rx="2"/></g></g>`,
   parts: { pencil: null },
-  motion: [{ verb: "ring", part: "pencil", pivot: [42.5, 13.5], style: "rattle", amp: 5, tone: "none", sfx: "rasp" }],
+  motion: [{ verb: "ring", part: "pencil", pivot: [42.5, 13.5], style: "rattle", amp: 10, tone: "none", sfx: "rasp" }],
 };

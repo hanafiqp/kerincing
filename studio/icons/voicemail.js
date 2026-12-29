@@ -31,9 +31,8 @@ export default {
   <rect class="s lt" ${WIN}/>
   <path d="M15.5 ${CY + RR} H26"/>
   ${REELS.map(([n, x]) => `<g data-part="${n}"><circle class="s" cx="${x}" cy="${CY}" r="${RR}"/><path d="M${x} ${CY} V${CY - RR + 1.6}"/></g>`).join("")}
-  <circle class="s lt" cx="37.5" cy="22" r="2.4"/>
-  <circle data-part="led" class="lit" cx="37.5" cy="22" r="2.4" opacity="0"/>
-  <path class="dt" d="M35.5 30 H39.5"/>`,
+  <circle class="dot" cx="37.5" cy="22" r="1.4"/>
+  <circle data-part="led" class="lit" cx="37.5" cy="22" r="2.6" opacity="0"/>`,
   parts: { reelL: null, reelR: null, led: null },
   motion: [
     { verb: "light", sfx: "beep", glow: "led", blink: 2, hold: 500, tone: "none" },
