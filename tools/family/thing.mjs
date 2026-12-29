@@ -1,7 +1,7 @@
 // Single things: anchor, telescope, pizza. One short description gives the color, solid, outline and Glass drawings.
 //   const put = things("Food");
 //   put("pizza", "Slice slides out", "#FFB52E", "food", 0.6, { crust: d, top: { m: d, c: "#FF5263", cut: [...] } }, [hop("sizzle")]);
-// A part is path data, or { m: paths, c: its own color, lt: pale shapes on it, cut: lines on it, dots: [x, y, r] on it, dark: dark shapes on it, pale: pale shapes under it (the face of a dial), w: how wide a line is, cc: color of lines, dots and dark shapes }.
+// A part is path data, or { m: paths, c: its own color, lt: pale shapes on it, cut: lines on it, dots: [x, y, r] on it, dark: dark shapes on it, pale: pale shapes under it (the face of a dial), w: how wide a line is, cc: color of lines, dots and dark shapes, ink: dark shapes stay filled in the outline }.
 // The first color of its own becomes the accent. Parts are drawn in the order they are given.
 import { n, disc, thick } from "./shape.mjs";
 
@@ -22,12 +22,12 @@ export const maker = ({ icons, layer, stack, shades, say }) => (group) => (name,
   const steps = [motion].flat(), whole = steps.some((s) => s.part === "all"), own = [], plain = [], list = Object.entries(parts);
   let accent = more.accent;
   const drawn = list.map(([part, p]) => {
-    const q = typeof p === "string" || Array.isArray(p) ? { m: p } : p, C = shades(q.c ?? color), { cut = [], dots = [], dark = [], pale = [], w = 2.6, cc = C.shade } = q, main = [q.m ?? []].flat();
+    const q = typeof p === "string" || Array.isArray(p) ? { m: p } : p, C = shades(q.c ?? color), { cut = [], dots = [], dark = [], pale = [], w = 2.6, cc = C.shade, ink = false } = q, main = [q.m ?? []].flat();
     const d = cut.map((l) => "M" + l.map(([x, y]) => `${n(x)} ${n(y)}`).join(" L")).join(" ");
     const l = layer(part, C, { main, lt: q.lt ?? [], soft: q.soft ?? 1.6,
       detail: (d ? `<path d="${d}" fill="none" stroke="${cc}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` : "") + dark.map((s) => `<path d="${s}" fill="${cc}"/>`).join("") + dots.map(([x, y, r]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${cc}"/>`).join(""),
       ko: cut.map((l) => `<path class="ko" d="${thick(l, w * 1.08, w / 2, 0.8)}"/>`).join("") + dark.map((s) => `<path class="ko" d="${s}"/>`).join("") + dots.map(([x, y, r]) => `<circle class="ko" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`).join(""),
-      dt: (d ? `<path d="${d}"/>` : "") + dark.map((s) => `<path class="s lt" d="${s}"/>`).join("") + dots.map(([x, y, r]) => `<circle class="dot" cx="${n(x)}" cy="${n(y)}" r="${n(Math.max(1.3, r * 0.85))}"/>`).join("") });
+      dt: (d ? `<path d="${d}"/>` : "") + dark.map((s) => `<path class="${ink ? "dot" : "s lt"}" d="${s}"/>`).join("") + dots.map(([x, y, r]) => `<circle class="dot" cx="${n(x)}" cy="${n(y)}" r="${n(Math.max(1.3, r * 0.85))}"/>`).join("") });
     if (pale.length) { l.svg = l.svg.replace(">", ">" + pale.map((s) => `<path d="${s}" fill="${C.light}"/>`).join("")); l.line = l.line.replace(">", ">" + pale.map((s) => `<path class="s lt" d="${s}"/>`).join("")); }
     if (main.length) (q.c ? own : plain).push(part);
     if (!q.c) return l;

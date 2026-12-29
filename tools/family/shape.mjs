@@ -119,3 +119,13 @@ export const fat = (strokes, w) => {
   const joints = ends.filter((p, i) => met(p) && ends.findIndex(([a, b]) => Math.hypot(a - p[0], b - p[1]) < 0.1) === i);
   return union(segs.map((s) => thick(s, w, [s[0], s.at(-1)].map((p) => (met(p) ? 0.05 : 3)), 1)), joints.map((p) => disc(...p, w / 2 - 0.02)));
 };
+// Any path data with its points moved by f. mirror: f turns left into right, so arcs bend the other way. deg: how far f turns it.
+export const remap = (d, f, mirror = false, deg = 0) => { let p = [0, 0]; const s = (q) => f(q).map(n).join(" "); return d.replace(/([MLHVACQZ])([^A-Z]*)/g, (_, c, raw) => {
+  const v = raw.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  if (c === "Z") return "Z "; if (c === "H") return `L${s((p = [v[0], p[1]]))} `; if (c === "V") return `L${s((p = [p[0], v[0]]))} `;
+  if (c === "A") return `A${v[0]} ${v[1]} ${n(v[2] + deg)} ${v[3]} ${mirror ? 1 - v[4] : v[4]} ${s((p = [v[5], v[6]]))} `;
+  const out = []; for (let i = 0; i < v.length; i += 2) out.push(s((p = [v[i], v[i + 1]]))); return `${c}${out.join(" ")} `;
+}); };
+export const flipX = (d) => remap(d, ([x, y]) => [48 - x, y], true);
+export const flipY = (d) => remap(d, ([x, y]) => [x, 48 - y], true);
+export const rot = (d, deg, x = 24, y = 24) => remap(d, (p) => turn([p], deg, x, y)[0].slice(0, 2), false, deg);
