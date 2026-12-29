@@ -190,6 +190,15 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     host.remove();
   }
 
+  // Bundle: `kerincing serve` answers icons/bundle.js with every icon in one module.
+  {
+    let err = "";
+    const b = await import("./icons/bundle.js").catch((e) => { err = String(e); return null; });
+    const i = await import("./icons/index.js");
+    const sig = (list) => list.map((x) => JSON.stringify({ n: x.name, g: x.group, m: x.motion, l: x.line, p: typeof x.play })).join("\n");
+    check("bundle loads", !!b, err);
+    check("bundle has the same icons as index.js", !!b && sig(b.all) === sig(i.all) && b.hero.length === i.hero.length, b ? `${b.all.length} vs ${i.all.length}` : "");
+  }
   // sfx presets: an object's own sound replaces the verb's default sound.
   {
     const { runMotion } = await import("./verbs.js");

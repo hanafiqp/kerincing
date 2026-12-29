@@ -51,6 +51,7 @@ func main() {
 			os.Exit(1)
 		}
 		http.Handle("/", http.FileServer(http.Dir(".")))
+		http.HandleFunc("/studio/icons/bundle.js", serveStudioBundle)
 		log.Printf("preview: http://%s/web/", *addr)
 		log.Fatal(http.ListenAndServe(*addr, nil))
 	default:

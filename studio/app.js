@@ -1,8 +1,11 @@
 import { trigger, reducedMotion, stopAllSounds } from "./player.js";
-import { all as icons } from "./icons/index.js";
 import { STYLES, prepare, applyVariant } from "./variants.js";
 import { PACKS, setPack } from "./audio.js";
 const $ = (id) => document.getElementById(id);
+// One request for every icon when `kerincing serve` bundles them; one module per icon otherwise.
+let iconSource = "bundle";
+const { all: icons } = await (new URLSearchParams(location.search).has("files") ? Promise.reject() : import("./icons/bundle.js")).catch(() => { iconSource = "files"; return import("./icons/index.js"); });
+const T0 = Math.round(performance.now()); // ?perf: time spent loading modules
 
 // Everything the sidebar controls. Kept in the URL hash so a look can be shared.
 const LOOKS = [
@@ -176,3 +179,6 @@ if (q.has("freeze")) {
     for (const a of svg.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t; }
   }
 }
+
+// ?perf: log how long the studio took to build, for the load-speed check.
+if (new URLSearchParams(location.search).has("perf")) requestAnimationFrame(() => setTimeout(() => console.log(`kerincing-perf from=${iconSource} modules=${T0}ms ready=${Math.round(performance.now())}ms tiles=${document.querySelectorAll("#stage .tile").length}`)));

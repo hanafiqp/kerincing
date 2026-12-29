@@ -28,3 +28,46 @@ func TestStudioIndexRejectsBadNames(t *testing.T) {
 		}
 	}
 }
+
+func TestStudioBundle(t *testing.T) {
+	srcs := map[string]string{
+		"desk-fan.js": "import { solid, gloss as g } from \"./kit.js\";\nconst C = 1;\nexport default { name: \"desk-fan\", c: C, motion: [] };\n",
+		"ticket.js":   "import { trigger } from \"../player.js\";\nconst C = 2;\nexport default { name: \"ticket\", play() {} };\n",
+	}
+	out, err := studioBundle(srcs, map[string]bool{"ticket.js": true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`import * as m0 from "./kit.js";`,
+		`import * as m1 from "../player.js";`,
+		"const i_deskFan = (() => {",
+		"const { solid, gloss: g } = m0;",
+		"const { trigger } = m1;",
+		"return { name: \"desk-fan\", c: C, motion: [] };",
+		"export const hero = [i_ticket];",
+		"export const verbIcons = [i_deskFan];",
+		"export const all = [...hero, ...verbIcons];",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "export default") || strings.Contains(out, `} from "./kit.js"`) {
+		t.Errorf("icon imports/exports left in bundle:\n%s", out)
+	}
+}
+
+func TestStudioBundleRejectsOddModules(t *testing.T) {
+	for name, src := range map[string]string{
+		"no-export.js":  "const a = 1;\n",
+		"two-export.js": "export default {};\nexport default {};\n",
+		"star.js":       "import * as k from \"./kit.js\";\nexport default {};\n",
+		"bare.js":       "import \"./kit.js\";\nexport default {};\n",
+		"named.js":      "export const x = 1;\nexport default {};\n",
+	} {
+		if _, err := studioBundle(map[string]string{name: src}, nil); err == nil {
+			t.Errorf("%s: want error", name)
+		}
+	}
+}

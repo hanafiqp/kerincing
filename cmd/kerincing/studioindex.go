@@ -12,7 +12,7 @@ import (
 const studioIcons = "studio/icons"
 
 // Files in studio/icons that are helpers, not icons.
-var notIcons = map[string]bool{"kit.js": true, "index.js": true}
+var notIcons = map[string]bool{"kit.js": true, "index.js": true, "bundle.js": true}
 
 var validFile = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*\.js$`)
 
@@ -51,13 +51,14 @@ func studioIndex(files []string, hero map[string]bool) (string, error) {
 	return b.String(), nil
 }
 
-// writeStudioIndex scans studio/icons and rewrites index.js.
-func writeStudioIndex() (int, error) {
+// scanStudioIcons reads every icon file in studio/icons: file name -> source,
+// and which are hero icons (hand-written play()).
+func scanStudioIcons() (map[string]string, map[string]bool, error) {
 	entries, err := os.ReadDir(studioIcons)
 	if err != nil {
-		return 0, err
+		return nil, nil, err
 	}
-	var files []string
+	srcs := map[string]string{}
 	hero := map[string]bool{}
 	for _, e := range entries {
 		n := e.Name()
@@ -66,10 +67,23 @@ func writeStudioIndex() (int, error) {
 		}
 		src, err := os.ReadFile(filepath.Join(studioIcons, n))
 		if err != nil {
-			return 0, err
+			return nil, nil, err
 		}
-		files = append(files, n)
+		srcs[n] = string(src)
 		hero[n] = !strings.Contains(string(src), "motion:") // no motion data: hand-written play()
+	}
+	return srcs, hero, nil
+}
+
+// writeStudioIndex scans studio/icons and rewrites index.js.
+func writeStudioIndex() (int, error) {
+	srcs, hero, err := scanStudioIcons()
+	if err != nil {
+		return 0, err
+	}
+	files := make([]string, 0, len(srcs))
+	for f := range srcs {
+		files = append(files, f)
 	}
 	out, err := studioIndex(files, hero)
 	if err != nil {
