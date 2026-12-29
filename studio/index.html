@@ -11,6 +11,8 @@
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #111216; --fg: #f2f2f4; --muted: #9a9ca6; --line: #24262d; --panel: #1a1c22; --card: #22252c; --tile: #1a1c22; --tile-hover: #23262e; }
+    /* Fun icons are drawn in navy ink, which vanishes on a dark tile: keep their tiles light, a little dimmed to avoid glare. */
+    #stage[data-style=fun] { --tile: #e6e6ec; --tile-hover: #dadae2; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);

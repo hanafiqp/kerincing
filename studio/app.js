@@ -140,6 +140,7 @@ $("q").oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); applyFi
 function restyle() {
   const color = lookColor();
   const stage = $("stage");
+  stage.dataset.style = state.style;
   stage.style.setProperty("--icon-size", `${state.size}px`);
   stage.style.setProperty("--tile-size", `${Math.max(76, state.size + 52)}px`);
   for (const svg of stage.querySelectorAll(".tile svg")) applyVariant(svg, state.style, iconOf.get(svg), { size: state.size, color });
