@@ -66,8 +66,8 @@ The CLI, the MCP server and the icons share one version. The site has none: it d
 1. In `npm/`, run `npm version <patch|minor|major>`. It changes the version only, because this is a subfolder; merge that.
 2. Tag the merged commit: `git tag v0.2.0 && git push origin v0.2.0`. The release workflow tests and publishes it.
 
-The first release: run `npm login` and `npm publish` in `npm/` by hand once, then add this repo's `release.yml` as a trusted publisher
-in the package settings on npmjs.com. Then set `published` in `site/src/config.js` so the landing page drops its "coming soon" label.
+0.1.0 was published by hand. Before the first tag, add this repo's `release.yml` as a trusted publisher
+in the package settings on npmjs.com. A new version can take a few minutes to show up on npm.
 
 ## Not yet
 
