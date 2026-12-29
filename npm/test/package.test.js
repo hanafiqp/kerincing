@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { STYLES as shipped } from "../src/catalog.js";
+import { WRAPPERS } from "../src/wrappers.js";
 import { STYLES } from "../../studio/variants.js";
 
 const pkg = fileURLToPath(new URL("..", import.meta.url));
@@ -67,6 +68,10 @@ test("--for adds a component for the framework", () => {
     assert.match(readFileSync(join(dir, name, file), "utf8"), /destroy/);
   }
   assert.throws(() => run("add", "bell", "--for", "ember"), /--for takes one of/);
+});
+
+test("every component passes sound and motion on", () => {
+  for (const { source } of Object.values(WRAPPERS)) for (const option of ["sound", "motion"]) assert.match(source, new RegExp(`mount\\(.*\\b${option}\\b`));
 });
 
 test("an unknown icon fails and writes nothing", () => {

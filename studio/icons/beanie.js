@@ -48,6 +48,6 @@ export default {
   parts: { pom: null, hat: null, cuff: null },
   motion: [
     { verb: "ring", part: "pom", pivot: [24, 13], style: "rattle", amp: 12, cycles: 3, tone: "none", material: "soft" },
-    { verb: "press", part: "hat", depth: 1, sfx: "none" },
+    { verb: "press", part: "hat", depth: 1, sfx: "rustle" },
   ],
 };

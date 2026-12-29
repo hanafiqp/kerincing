@@ -25,7 +25,7 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
       <canvas id="under" aria-hidden="true"></canvas>
     </div>
     <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
-    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
+    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All. Still missing? <a id="wanted" href="/request/">Request it</a>.</p>
   </div>
 
   <aside class="detail" id="detail" aria-label="Chosen icon">
@@ -36,7 +36,12 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
     </div>
     <div class="what"><h2 id="name"></h2><p id="story"></p><p class="plays" id="plays" hidden></p></div>
     <button type="button" class="button plain more" id="more" aria-expanded="false" aria-controls="codes">Code</button>
-    <div id="codes"><CodeTabs files /></div>
+    <div id="codes">
+      <div class="switches">
+        <button type="button" role="switch" id="motion" aria-checked="true"><i></i>Motion</button>
+        <button type="button" role="switch" id="sound" aria-checked="true"><i></i>Sound</button>
+      </div>
+      <CodeTabs files /></div>
   </aside>
 
   <div class="dock" id="dock">

@@ -41,12 +41,15 @@ for (const type of ["pointerup", "keydown"]) addEventListener(type, async () => 
 // Play an icon when a mouse comes over it and stays a moment: softer than a press, and never
 // while it is already playing, or while many others are.
 const canHover = matchMedia("(hover: hover)");
-export function moveOnHover(el, svg, icon, { wait = 45, volume = 0.45 } = {}) {
+export function moveOnHover(el, svg, icon, { wait = 45, volume = 0.45, wants } = {}) {
   let timer;
   el.addEventListener("pointerenter", (e) => {
     if (e.pointerType !== "mouse" || !canHover.matches) return;
     timer = setTimeout(() => {
-      if (!svg.getAnimations({ subtree: true }).length) trigger(svg, icon, { sound: canRing() && sounding() < 8, volume, pan: panOf(svg) });
+      if (!svg.getAnimations({ subtree: true }).length) {
+        const { sound = true, motion = true } = wants?.() ?? {}; // the switches in the studio
+        trigger(svg, icon, { sound: sound && canRing() && sounding() < 8, volume, pan: panOf(svg), ...(motion ? {} : { reduced: true }) });
+      }
     }, wait);
   });
   el.addEventListener("pointerleave", () => clearTimeout(timer));
