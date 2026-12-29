@@ -4,7 +4,15 @@ import "../styles/site.css";
 import { coffee } from "../config.js";
 import cup from "../../../studio/icons/coffee-cup.js";
 import mark from "../../../studio/icons/kerincing.js";
-const { title, description, page } = Astro.props;
+const { title, description, page, data = [] } = Astro.props;
+const here = new URL(Astro.url.pathname, Astro.site).href, home = Astro.site.href, picture = new URL("/og.png", Astro.site).href;
+const me = { "@type": "Person", "@id": `${home}#author`, name: "Hanafiq Praditia", alternateName: "hanafiqp", url: "https://hanafiqp.dev" };
+// What the site is, for search engines (schema.org).
+const facts = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "@id": `${home}#site`, name: "Kerincing Icons", alternateName: ["Kerincing", "kerincing.vercel.app"], url: home, inLanguage: "en", publisher: { "@id": me["@id"] } },
+  me,
+  ...data,
+] };
 ---
 <!doctype html>
 <html lang="en">
@@ -14,6 +22,19 @@ const { title, description, page } = Astro.props;
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="author" content="hanafiqp">
+<link rel="canonical" href={here}>
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerincing Icons">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={here}>
+<meta property="og:image" content={picture}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colorful icons hanging from a red string above the words Icons that move and jingle">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(facts).replaceAll("<", "\\u003c")} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class={page}>
@@ -42,6 +63,7 @@ const { title, description, page } = Astro.props;
   <p><b>Kerincing Icons</b> by <a href="https://hanafiqp.dev">hanafiqp</a>. Kerincing are small bells that jingle, like the ones round a Javanese dancer's ankle.</p>
   <nav aria-label="Footer">
     {coffee && <a href={coffee}>Buy me a coffee</a>}
+    <a href="/icons/">All icons</a>
     <a href="https://github.com/hanafiqp/kerincing">GitHub</a>
     <a href="https://www.npmjs.com/package/kerincing">npm</a>
     <span>MIT license</span>

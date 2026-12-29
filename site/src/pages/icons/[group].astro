@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { groups } from "../../catalog.js";
+export const getStaticPaths = () => groups.map((g, i) => ({ params: { group: g.path.split("/")[2] }, props: { group: g, before: groups.at(i - 1), after: groups[(i + 1) % groups.length] } }));
+const { group, before, after } = Astro.props, { name, icons } = group;
+const some = icons.slice(0, 3).map((i) => i.label.toLowerCase()).join(", ");
+const crumbs = { "@type": "BreadcrumbList", itemListElement: [["Icons", "/icons/"], [name, group.path]].map(([label, path], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: new URL(path, Astro.site).href })) };
+---
+<Base page="icons" title={`${name}: ${icons.length} animated icons with sound | Kerincing Icons`} description={`${icons.length} free animated SVG icons for ${name.toLowerCase()}: ${some} and more. Add one with a single command to HTML, React, Vue or Svelte.`} data={[crumbs]}>
+<main class="block">
+  <p class="trail"><a href="/icons/">All icons</a></p>
+  <h1>{name} icons</h1>
+  <p class="lead">{icons.length} animated SVG icons. Point at one to see it move, or open it in the studio to change its style, color and tone.</p>
+  <ul class="shelf wide" id="shelf">
+    {icons.map((i) => <li><a href={`/studio/?icon=${i.name}`} data-icon={i.name}><span aria-hidden="true" set:html={i.svg} /><b>{i.label}</b><small>{i.story}</small></a></li>)}
+  </ul>
+  <h2>Add one to your project</h2>
+  <p class="lead">This copies the icon and its small runtime into your project. For a component, add <code>--for react</code>, <code>--for vue</code> or <code>--for svelte</code>.</p>
+  <pre class="plain"><code>npx kerincing add {icons[0].name}</code></pre>
+  <nav class="near" aria-label="Other groups"><a href={before.path}>{before.name}</a><a href={after.path}>{after.name}</a></nav>
+</main>
+</Base>
+<script>
+  import { moveOnHover } from "../../scripts/shared.js";
+  // The icons' motion loads when the mouse first comes near, so the page itself stays light.
+  const shelf = document.getElementById("shelf");
+  shelf.addEventListener("pointerover", async () => {
+    const { all } = await import("../../../../studio/icons/index.js");
+    for (const a of shelf.querySelectorAll("a")) moveOnHover(a, a.querySelector("svg"), all.find((i) => i.name === a.dataset.icon));
+  }, { once: true });
+</script>
