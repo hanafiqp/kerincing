@@ -46,7 +46,7 @@ icons and their runtime from `studio/`. The page in `studio/index.html` is the l
 cd site && npm install && npm run dev
 ```
 
-`site/api/plays.js` counts how many visitors have played each icon. It needs a Redis database: in the Vercel project,
+`site/api/plays.js` counts how often each icon is played, by all visitors together. It needs a Redis database: in the Vercel project,
 Storage > Upstash for Redis, connected to Production and Preview, then redeploy. Without one the counts stay hidden.
 Previews count in a separate list.
 

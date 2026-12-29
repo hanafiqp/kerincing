@@ -158,7 +158,7 @@ const button = (value, text) => {
 };
 const showPlay = () => { floor.ring(); line.play(seconds); };
 $("preview").addEventListener("click", () => { showPlay(); tally(state.icon.name); });
-// How many visitors have played the chosen icon. The number rolls up when it grows.
+// How often the chosen icon has been played, by everyone. The number rolls up when it grows.
 const plays = $("plays");
 let last = "";
 const showPlays = () => {

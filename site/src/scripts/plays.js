@@ -1,14 +1,12 @@
-// Shows how many visitors have played each icon, everyone together. This browser counts once per
-// icon, however often it is pressed. Without a database, nothing is shown.
-let counts = null, waiting = [], timer;
-const KEY = "kerincing-played", mine = new Set();
-try { for (const name of JSON.parse(localStorage.getItem(KEY)) ?? []) mine.add(name); } catch { /* starts empty */ }
+// Shows how often each icon has been played: every press by every visitor, added together.
+// Presses are gathered and sent in one go. Without a database, nothing is shown.
+let counts = null, waiting = {}, timer;
 
 const shown = new Set();
 const redraw = () => { for (const fn of shown) fn(); };
 export const onPlays = (fn) => { shown.add(fn); if (counts) fn(); };
 export const playsOf = (name) => (counts ? counts[name] ?? 0 : null);
-export const words = (n) => (n === 0 ? "No visitors have played it yet" : `Played by ${n.toLocaleString("en")} ${n === 1 ? "visitor" : "visitors"}`);
+export const words = (n) => `${n.toLocaleString("en")} total ${n === 1 ? "play" : "plays"}`;
 
 async function load() {
   try {
@@ -18,7 +16,7 @@ async function load() {
     // The answer can be a few seconds old, so a number here never goes down.
     counts = now;
     for (const k in before) counts[k] = Math.max(before[k], now[k] ?? 0);
-    if (first) for (const k of waiting) counts[k] = (counts[k] ?? 0) + 1; // pressed before the first answer came
+    if (first) for (const k in waiting) counts[k] = (counts[k] ?? 0) + waiting[k]; // pressed before the first answer came
     redraw();
   } catch { /* no counts today */ }
 }
@@ -28,16 +26,15 @@ setInterval(() => { if (counts && document.visibilityState === "visible") load()
 function send() {
   clearTimeout(timer);
   timer = undefined;
-  if (!waiting.length) return;
+  if (!Object.keys(waiting).length) return;
   navigator.sendBeacon("/api/plays", JSON.stringify(waiting));
-  waiting = [];
+  waiting = {};
+  if (counts && document.visibilityState === "visible") setTimeout(load, 1500); // and see what the others did
 }
 export function tally(name) {
-  if (navigator.webdriver || mine.has(name)) return; // an automated browser, or counted before
-  mine.add(name);
-  try { localStorage.setItem(KEY, JSON.stringify([...mine])); } catch { /* counts again next visit */ }
-  waiting.push(name);
-  timer ??= setTimeout(send, 3000);
+  if (navigator.webdriver) return; // an automated browser, not a visitor
+  waiting[name] = (waiting[name] ?? 0) + 1;
+  timer ??= setTimeout(send, 5000);
   if (counts) { counts[name] = (counts[name] ?? 0) + 1; redraw(); }
 }
 addEventListener("pagehide", send);
