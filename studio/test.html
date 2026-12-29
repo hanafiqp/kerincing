@@ -379,7 +379,7 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     const rec = (icon, motion) => {
       const ev = [];
       const on = (at) => (...x) => { const p = x[at + 1] ?? {}; ev.push({ t: x[0], f: at === 2 ? x[1] : p.f, pan: p.pan ?? 0, to: p.panTo ?? p.pan ?? 0 }); };
-      runMotion({ part: () => null, anim: () => {}, sound: { tone: on(2), noise: on(1) } }, motion, icon);
+      runMotion({ part: () => null, anim: () => {}, sound: { tone: on(2), noise: on(1), voiced: on(1) } }, motion, icon);
       return ev;
     };
     const door = [{ verb: "open", part: "a", hinge: [10, 24] }];

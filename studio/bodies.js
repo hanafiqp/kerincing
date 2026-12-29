@@ -88,6 +88,7 @@ export function objectSounds(s, o, cues = []) {
       if (hz < 9000) s.tone(t, hz, Math.max(0.015, d * o.ring * ring), { to: mat.bend ? hz * mat.bend : hz * 0.96, gain: g * gain, attack: 0.0015, pan: x });
     });
     const [tf, q, d, g] = mat.tap;
+    s.noise(t, 0.009, { filter: "highpass", f: 6500, gain: g * gain * 0.45, attack: 0.0008, pan: x }); // the very edge of the touch
     s.noise(t, d * clamp(o.size, 0.6, 1.6), { f: clamp(tf * o.pitch ** 0.5 * pitch ** 0.3, 120, 9000), q, gain: g * gain, attack: 0.001, pan: x });
   };
   const api = {
@@ -108,15 +109,23 @@ export function objectSounds(s, o, cues = []) {
     rub(t, dur, { gain = 1, x0 = 0, x1 = x0, rise = 1.7 } = {}) {
       cues.push({ t, dur, x0, x1 });
       const [f, q, g] = mat.rub, hz = clamp(f * o.pitch ** 0.6, 90, 7000);
-      s.noise(t, dur, { f: hz, f2: hz * rise, q, gain: g * gain, attack: dur * 0.4, pan: x0, panTo: x1 });
+      // Two narrow bands gliding together: moving air or a dragged edge has a pitch, static has none.
+      const n = Math.max(q, 2.4);
+      s.noise(t, dur, { f: hz, f2: hz * rise, q: n, gain: g * gain * 1.9, attack: dur * 0.4, pan: x0, panTo: x1 });
+      s.noise(t, dur * 0.9, { f: hz * 2.7, f2: hz * 2.7 * rise ** 0.7, q: n, gain: g * gain * 0.6, attack: dur * 0.45, pan: x0, panTo: x1 });
     },
-    // It is handled: paper crackles, cloth brushes, leaves whisper.
+    // It is handled: paper crackles, cloth brushes, leaves whisper. A few folds, each ringing at a
+    // pitch of its own, over a soft brush and the low flap of the sheet: hiss alone sounds like static.
     rustle(t, dur = 0.22, { gain = 1, x0 = -0.3, x1 = 0.3 } = {}) {
       cues.push({ t, dur, x0, x1 });
-      const [lo, hi, d, n, g] = mat.grain;
-      for (let i = 0; i < n; i++) {
-        const k = (i + Math.random() * 0.8) / n;
-        s.noise(t + k * dur, d * jitter(0.35), { f: lo + (hi - lo) * Math.random(), q: 0.9, gain: g * gain * (0.55 + 0.45 * Math.sin(Math.PI * k)) * jitter(0.3), attack: d * 0.2, pan: x0 + (x1 - x0) * k + (Math.random() - 0.5) * 0.35 });
+      const [lo, hi, d, n, g] = mat.grain, own = seeded(o.name + "folds"), folds = [0.12, 0.42, 0.8].map((k) => lo + (hi - lo) * clamp(k + (own() - 0.5) * 0.3, 0, 1));
+      const soft = o.body === "cloth" || o.body === "leather" || o.body === "creature", q = soft ? 1.3 : 3.2, few = Math.ceil(n * 0.7);
+      s.noise(t, dur * 1.1, { f: folds[0] * 0.8, f2: folds[1], q: 0.9, gain: g * gain * 0.4, attack: dur * 0.35, pan: x0, panTo: x1 });
+      s.tone(t + dur * 0.12, mat.f * o.pitch * 0.9, 0.09, { to: mat.f * o.pitch * 0.62, gain: 0.13 * gain, attack: 0.012, pan: x0 * 0.5 });
+      for (let i = 0; i < few; i++) {
+        const k = (i + Math.random() * 0.8) / few, f = folds[i % 3] * jitter(0.12), at = t + k * dur, pan = clamp(x0 + (x1 - x0) * k + (Math.random() - 0.5) * 0.5, -1, 1), loud = g * gain * (0.55 + 0.45 * Math.sin(Math.PI * k)) * jitter(0.35);
+        s.noise(at, d * 1.5 * jitter(0.4), { f, f2: f * (i % 2 ? 1.25 : 0.8), q, gain: loud * Math.sqrt(q) * 1.15, attack: d * 0.3, pan });
+        if (!soft) s.tone(at, f * 0.62, d * 0.9, { to: f * 0.5, gain: loud * 0.22, attack: 0.002, pan });
       }
     },
     // A struck note at a set pitch, with the overtones of the material.
@@ -175,6 +184,11 @@ export function placed(s, name, o, cues, t0, length) {
   return {
     hits,
     tone: (sec, f, d, p = {}) => s.tone(when(sec), f * tune * doppler(sec), d, { ...place(sec, d), ...p, to: p.to && p.to * tune * doppler(sec + d), gain: (p.gain ?? 0.4) * near(sec) }),
+    voiced: (sec, d, p = {}) => { // one long sound: the passing (near, doppler) is drawn into its own curves
+      const many = (v) => (Array.isArray(v) ? v : [v, v]), at = (v, k) => { const l = many(v), i = k * (l.length - 1), a = Math.min(l.length - 2, Math.floor(i)); return l[a] + (l[a + 1] - l[a]) * (i - a); };
+      const steps = passing ? 8 : 0, spreadOut = (v, f) => (steps ? Array.from({ length: steps + 1 }, (_, i) => at(v, i / steps) * f(sec + (d * i) / steps)) : many(v).map((q) => q * f(sec)));
+      s.voiced(when(sec), d, { ...place(sec, d), ...p, f: spreadOut(p.f ?? 200, (q) => tune * doppler(q)), env: spreadOut(p.env ?? [0, 1, 0.9, 0], near) });
+    },
     noise: (sec, d, p = {}) => s.noise(when(sec), d, { ...place(sec, d), ...p, f: (p.f ?? 1000) * tune * doppler(sec), f2: p.f2 && p.f2 * tune * doppler(sec + d), gain: (p.gain ?? 0.3) * near(sec) }),
   };
 }

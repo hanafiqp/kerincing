@@ -581,7 +581,7 @@ export function runMotion(ctx, motion, icon) {
 function lengthOf(name, dur) {
   let end = 0;
   const note = (d) => { end = Math.max(end, d); };
-  presets[name]({ tone: (t, _, d) => note(t + d), noise: (t, d) => note(t + d) }, 0, dur);
+  presets[name]({ tone: (t, _, d) => note(t + d), noise: (t, d) => note(t + d), voiced: (t, d) => note(t + d) }, 0, dur);
   return end;
 }
 
@@ -594,7 +594,7 @@ function landing(o, cues, len) {
 }
 
 function delayed(ctx, d) {
-  const shift = new Set(["tone", "noise"]);
+  const shift = new Set(["tone", "noise", "voiced"]);
   return {
     part: ctx.part,
     anim: (n, k, o = {}) => ctx.anim(n, k, { ...o, delay: (o.delay ?? 0) + d, stepDelay: (o.stepDelay ?? 0) + d }),
