@@ -102,7 +102,7 @@ const STICKER = `<filter id="k-sticker" x="-25%" y="-25%" width="150%" height="1
 const layerOf = (st) => (st === "color" ? "svg" : /outline|duotone|fun/.test(st) ? "line" : "glyph");
 async function cell(icon, style, px, ms, scale = dpr) {
   const layer = layerOf(style), tree = parse(icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale);
-  const vars = { "--c": icon.color, "--c2": icon.accent ?? icon.color, "--k-sw": Math.max(2, 48 / px).toFixed(2) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
+  const vars = { "--c": icon.color, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": Math.max(2, 48 / px).toFixed(2) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
   if (style === "fun") { defs = FUN; wrap = "url(#k-fun)"; }
   else if (style === "glass") { defs = glassMarkup("g", hex(rgb(icon.color)), sortGlass(body, icon), slope); wrap = "url(#g)"; }

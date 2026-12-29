@@ -95,3 +95,7 @@ test("the MCP server answers", async () => {
   assert.equal((await call("get_icon", { name: "nope" })).isError, true);
   await client.close();
 });
+test("names from other icon sets find our icon", async () => {
+  const { find } = await import("../src/catalog.js");
+  for (const [asked, name] of Object.entries({ "circle-plus": "plus-circle", "house-plus": "home-plus", "square-arrow-up": "arrow-up-square", "funnel-x": "filter-x", "image-up": "image-arrow-up", "file-cog": "file-settings", "cart-plus": "cart-add", "rotate-cw": "rotate-right" })) assert.equal(find(asked)?.name, name, asked);
+});

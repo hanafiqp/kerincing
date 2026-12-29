@@ -197,7 +197,7 @@ function add(name, group, base, kind, over = {}) {
   // The mark tells the news. Under it each family has one small sound of its own, or none.
   const under = B.under;
   if (m && under) for (const s of hit) s.sfx = under;
-  icons[name] = { name, label: over.name ?? say(name), group, story: over.story ?? (m ? `${B.noun}, ${said(off ? "off" : kind)}` : B.noun), color: B.color, ...(m && !face && { accent }), body: B.body, size: B.size,
+  icons[name] = { name, label: over.name ?? say(name), group, story: over.story ?? (m ? `${B.noun}, ${said(off ? "off" : kind)}` : B.noun), color: B.color, ...(m && !face && { accent }), ...(B.accent2 && { accent2: B.accent2 }), body: B.body, size: B.size,
     svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${put("svg")}</svg>`, glyph: put("glyph"), line: put("line"), parts,
     ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside] } }), motion: [...hit, ...then] };
 }
@@ -244,14 +244,14 @@ function draw(name, group, story, color, size, parts, motion, { body = "ui", acc
   icons[name] = { name, label: say(name), group, story, color, accent, body, size, svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${all.svg}</svg>`, glyph: all.glyph, line: all.line, parts: Object.fromEntries(parts.map((p) => [p[0], null])), ...(glass ?? (back.length && front.length) ? { glass: glass ?? { front, back } } : {}), motion };
 }
 const kit = { add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs"]) (await import(f)).default(kit);
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");
   const obj = (o) => `{ ${Object.entries(o).map(([k, v]) => `${/^\w+$/.test(k) ? k : q(k)}: ${v && typeof v === "object" && !Array.isArray(v) ? obj(v) : q(v)?.replaceAll(",", ", ")}`).join(", ")} }`;
   return `// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: ${q(i.name)}, label: ${q(i.label)}, group: ${q(i.group)}, story: ${q(i.story)}, color: ${q(i.color)}${i.accent ? `, accent: ${q(i.accent)}` : ""}${i.glowColor ? `, glowColor: ${q(i.glowColor)}` : ""},
+  name: ${q(i.name)}, label: ${q(i.label)}, group: ${q(i.group)}, story: ${q(i.story)}, color: ${q(i.color)}${i.accent ? `, accent: ${q(i.accent)}` : ""}${i.accent2 ? `, accent2: ${q(i.accent2)}` : ""}${i.glowColor ? `, glowColor: ${q(i.glowColor)}` : ""},
   body: ${q(i.body)}, size: ${i.size},${i.glass ? `\n  glass: ${obj(i.glass)},` : ""}
   svg: \`${tidy(i.svg)}\`,
   glyph: \`

@@ -28,3 +28,16 @@ test("the small SVG tree measures shapes like a browser", () => {
   assert.deepEqual(box(`<g transform="translate(4 2)"><rect x="1" y="1" width="5" height="6"/></g>`), [5, 3, 5, 6]);
   assert.throws(() => parse(`<g><path d="M0 0"/>`), /never closed/);
 });
+test("shapes that overlap become one outline, and keep their holes", async () => {
+  const { union, box, thick, oval } = await import("../family/shape.mjs");
+  const area = (d) => d.split("Z").filter((s) => s.trim()).map((s) => { const v = s.match(/-?[\d.]+/g).map(Number), p = []; for (let i = 0; i < v.length; i += 2) p.push([v[i], v[i + 1]]); return p.reduce((a, [x, y], i) => { const [u, w] = p[(i + 1) % p.length]; return a + x * w - u * y; }, 0) / 2; });
+  const cross = area(union(box(4, 20, 40, 8, 1), box(20, 4, 8, 40, 1)));
+  assert.equal(cross.length, 1); assert.ok(Math.abs(Math.abs(cross[0]) - 576) < 8, `area ${cross[0]}`);
+  const ring = area(union(thick(oval(24, 24, 14, 14), 6)));
+  assert.equal(ring.length, 2); assert.ok(Math.sign(ring[0]) !== Math.sign(ring[1]), "the hole runs the other way round");
+});
+test("what sits under a badge keeps its own second color", async () => {
+  const { default: icon } = await import("../../studio/icons/flag-check.js"), { default: flag } = await import("../../studio/icons/flag.js");
+  assert.equal(icon.accent2, flag.accent); assert.notEqual(icon.accent, icon.accent2);
+  assert.match(icon.line, /class="s a2"/); assert.match(icon.line, /class="s ac"/);
+});
