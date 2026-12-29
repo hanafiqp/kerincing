@@ -10,10 +10,10 @@
 // whole mix (low and high shelf in dB, a cutoff, and how much of the small room is heard).
 const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, low: 0, high: 0, cut: 20000, from: 30, room: 0.1 };
 export const PACKS = {
-  crisp: { ...TONE, label: "Crisp", gain: 1, decay: 0.85, low: -2, high: 4, from: 90, room: 0.08 },
+  crisp: { ...TONE, label: "Crisp", gain: 1, decay: 0.85, octave: 0.08, low: -2, high: 3, from: 80, room: 0.08 },
   soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, low: 2, high: -7, cut: 3200, room: 0.28 },
   muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, attack: 2, decay: 0.6, low: 1, high: -9, cut: 1700, room: 0.03 },
-  bright: { ...TONE, label: "Bright", gain: 0.8, decay: 1.35, octave: 0.3, low: -5, high: 8, from: 160, room: 0.2 },
+  bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, low: -8, high: 10, from: 260, room: 0.2 },
   felt: { ...TONE, label: "Felt", pitch: 0.82, gain: 1.5, attack: 3, decay: 0.8, low: 2, high: -5, cut: 2300, room: 0.12 },
   glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, low: -8, high: 3, from: 420, room: 0.34 },
   arcade: { ...TONE, label: "Arcade", gain: 0.55, type: "square", decay: 0.8, cut: 4200, room: 0 },
@@ -25,7 +25,7 @@ export function setPack(name) {
 }
 
 // The mixing desk for one audio context: every voice goes through it.
-//   voices -> low cut -> shelves -> high cut -> (dry + room) -> compressor -> out
+//   voices -> low cut -> shelves -> high cut -> (dry + room) -> compressor -> ceiling -> out
 // The room comes after each voice's own left/right position, so a sound keeps its side.
 function desk(c) {
   const input = c.createGain();
@@ -50,7 +50,13 @@ function desk(c) {
   input.connect(from).connect(low).connect(high).connect(cut);
   cut.connect(comp);
   cut.connect(send).connect(room).connect(comp);
-  comp.connect(out).connect(c.destination);
+  // The compressor lets the first instant of a hard hit through; this rounds it off below full scale.
+  const ceiling = c.createWaveShaper();
+  ceiling.curve = Float32Array.from({ length: 1025 }, (_, i) => {
+    const x = i / 512 - 1, a = Math.abs(x);
+    return Math.sign(x) * (a < 0.6 ? a : 0.6 + 0.35 * Math.tanh((a - 0.6) / 0.35));
+  });
+  comp.connect(out).connect(ceiling).connect(c.destination);
 
   const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
   const d = noise.getChannelData(0);
@@ -189,6 +195,7 @@ export class Voice {
     if (f2) f2 *= pack.pitch;
     gain *= pack.gain;
     attack *= pack.attack;
+    dur *= Math.sqrt(pack.decay); // gently: a hiss that is cut short stops sounding like the thing
     const flt = c.createBiquadFilter();
     flt.type = filter;
     flt.frequency.setValueAtTime(f, t);

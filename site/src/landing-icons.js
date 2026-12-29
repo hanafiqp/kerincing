@@ -118,4 +118,4 @@ export const folders = {
     "projector"
   ]
 };
-export const styled = ["becak", "coffee-cup", "butterfly", "bell", "camera", "kerincing"];
+export const styled = ["coffee-cup", "butterfly", "becak", "bell", "camera", "kerincing"];

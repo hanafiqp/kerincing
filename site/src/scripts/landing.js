@@ -37,14 +37,15 @@ function ring(i, { loud = true, dir = 1 } = {}) {
   v.noise(0, 0.012, { filter: "highpass", f: 5200, gain: 0.12, attack: 0.001 });
 }
 // Passing over a bell swings it. Pressing rings it, and holding the button down lets you sweep.
-let last = -1, lastX = 0;
+let last = -1, lastX = 0, pressedWith = "";
 const bellAt = (e) => bells.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest(".hang")?.firstElementChild);
 $("strap").addEventListener("pointerdown", (e) => {
   last = bellAt(e);
+  pressedWith = e.pointerType;
   e.target.releasePointerCapture?.(e.pointerId);
   if (last >= 0 && e.pointerType === "mouse") { e.preventDefault(); ring(last); }
 });
-$("strap").addEventListener("click", (e) => { if (e.pointerType !== "mouse") { const i = bellAt(e); if (i >= 0) ring(i); } });
+$("strap").addEventListener("click", (e) => { if (pressedWith !== "mouse") { const i = bellAt(e); if (i >= 0) ring(i); } });
 addEventListener("pointermove", (e) => {
   if (scrollY > innerHeight || (e.pointerType !== "mouse" && !e.buttons)) return;
   const i = bellAt(e), dir = Math.sign(e.clientX - lastX) || 1;
