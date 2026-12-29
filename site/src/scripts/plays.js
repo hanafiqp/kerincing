@@ -2,6 +2,12 @@
 // Presses are gathered and sent in one go. Without a database, nothing is shown.
 let counts = null, waiting = {}, timer;
 
+// The server's answer can be a few seconds old. So this browser remembers the totals it has shown
+// for icons pressed here, and for two minutes after a press a page never shows less.
+const KEY = "kerincing-totals", FRESH = 120000;
+const recent = () => { try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(KEY)) ?? {}).filter(([, [, at]]) => Date.now() - at < FRESH)); } catch { return {}; } };
+const keep = (name) => { try { localStorage.setItem(KEY, JSON.stringify({ ...recent(), [name]: [counts[name], Date.now()] })); } catch { /* private window */ } };
+
 const shown = new Set();
 const redraw = () => { for (const fn of shown) fn(); };
 export const onPlays = (fn) => { shown.add(fn); if (counts) fn(); };
@@ -16,6 +22,7 @@ async function load() {
     // The answer can be a few seconds old, so a number here never goes down.
     counts = now;
     for (const k in before) counts[k] = Math.max(before[k], now[k] ?? 0);
+    for (const [k, [n]] of Object.entries(recent())) counts[k] = Math.max(counts[k] ?? 0, n);
     if (first) for (const k in waiting) counts[k] = (counts[k] ?? 0) + waiting[k]; // pressed before the first answer came
     redraw();
   } catch { /* no counts today */ }
@@ -35,7 +42,7 @@ export function tally(name) {
   if (navigator.webdriver) return; // an automated browser, not a visitor
   waiting[name] = (waiting[name] ?? 0) + 1;
   timer ??= setTimeout(send, 5000);
-  if (counts) { counts[name] = (counts[name] ?? 0) + 1; redraw(); }
+  if (counts) { counts[name] = (counts[name] ?? 0) + 1; keep(name); redraw(); }
 }
 addEventListener("pagehide", send);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") send(); });

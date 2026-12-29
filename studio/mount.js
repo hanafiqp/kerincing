@@ -8,9 +8,10 @@ import { trigger, reducedMotion } from "./player.js";
 import { prepare, applyVariant } from "./variants.js";
 
 // style: a name from STYLES in variants.js. color: overrides the icon's own color.
-// sound: true, false, or a function asked on every play (for a mute button).
+// sound, motion: true, false, or a function asked on every play (for a mute button). With both off
+// the icon is a still picture. A visitor who asked their system for less motion never sees any.
 // Returns { svg, play, destroy }. destroy() empties the element and stops listening to it.
-export function mount(el, icon, { style = "fun", size = 48, color, sound = true } = {}) {
+export function mount(el, icon, { style = "fun", size = 48, color, sound = true, motion = true } = {}) {
   el.innerHTML = icon.svg;
   const svg = el.querySelector("svg");
   prepare(svg);
@@ -22,10 +23,11 @@ export function mount(el, icon, { style = "fun", size = 48, color, sound = true 
   el.title ||= icon.label;
   if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-hidden")) el.setAttribute("aria-label", icon.label);
 
+  const wanted = (v) => (typeof v === "function" ? v() : v);
   const play = () => {
     const r = svg.getBoundingClientRect();
     const pan = innerWidth ? ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8 : 0;
-    trigger(svg, icon, { pan, sound: typeof sound === "function" ? sound() : sound, reduced: reducedMotion.matches });
+    trigger(svg, icon, { pan, sound: wanted(sound), reduced: reducedMotion.matches || !wanted(motion) });
   };
   // Mouse plays on pointerdown, so it feels instant. Touch, pen and keyboard play
   // on click: browsers only let audio start from a tap that completes.

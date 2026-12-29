@@ -67,12 +67,17 @@ for (const set of document.querySelectorAll("[data-codes]")) {
 }
 
 // Fill every snippet on the page with what was chosen.
-export function codesFor({ name }, { style, size, color, tone }) {
-  const pack = tone === "crisp" ? null : ['import { setPack } from "./kerincing/audio.js";', `setPack("${tone}"); // once, for every icon`];
+export function codesFor({ name }, { style, size, color, tone, sound, motion }) {
+  const pack = tone === "crisp" || !sound ? null : ['import { setPack } from "./kerincing/audio.js";', `setPack("${tone}"); // once, for every icon`];
+  const off = [["sound", sound], ["motion", motion]].filter(([, on]) => !on).map(([key]) => key);
+  const does = motion ? (sound ? "Moves and sounds" : "Moves, no sound") : sound ? "Sounds, no motion" : "A still picture";
   const now = {
-    name, id: name.replace(/-(.)/g, (_, c) => c.toUpperCase()), snake: name.replaceAll("-", "_"), look: style, size,
+    name, id: name === "package" ? "packageIcon" : name.replace(/-(.)/g, (_, c) => c.toUpperCase()) /* package is a word JavaScript keeps for itself */, snake: name.replaceAll("-", "_"), look: style, size,
     color: color ? ` color="${color}"` : "", colorJs: color ? `, color: "${color}"` : "",
+    offJsx: off.map((k) => ` ${k}={false}`).join(""), offVue: off.map((k) => ` :${k}="false"`).join(""), offJs: off.map((k) => `, ${k}: false`).join(""),
+    ask: motion ? (sound ? "It should move and ring when it is pressed." : "It should move when it is pressed, without sound.") : sound ? "It should ring when it is pressed, without moving." : "Keep it still and silent.",
     tone: pack ? `\n${pack.join("\n")}` : "", toneIn: pack ? `\n  ${pack.join("\n  ")}` : "",
   };
   for (const el of document.querySelectorAll("[data-codes] [data-k]")) el.textContent = now[el.dataset.k];
+  for (const el of document.querySelectorAll("[data-gets]")) el.textContent = does;
 }
