@@ -17,7 +17,7 @@ const BOTTOM = "M6 35 H42 V37 A5 5 0 0 1 37 42 H11 A5 5 0 0 1 6 37 Z";
 const PATTY_L = "M8 25.5 H40 A2 2 0 0 1 42 27.5 V35 H6 V27.5 A2 2 0 0 1 8 25.5 Z";
 const SEEDS = [[17, 12], [24, 10], [31, 12]];
 export default {
-  name: "burger", label: "Burger", group: "Food", story: "Top bun lifts, the patty sizzles", color: C.base,
+  name: "burger", label: "Burger", group: "Food", story: "Top bun lifts, the patty sizzles", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(BOTTOM, C, 1.4)}
   ${solid(PATTY, P, 1.2)}
@@ -35,7 +35,7 @@ export default {
   line: `
   <path class="s" d="${PATTY_L}"/>
   <path class="s" d="${BOTTOM}"/>
-  <path class="s lt" d="${LEAF}"/>
+  <path class="s ac" d="${LEAF}"/>
   <g data-part="bun"><path class="s" d="${TOP}"/>
     ${SEEDS.map(([x, y]) => `<circle class="dot dt" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`,
   parts: { bun: null },

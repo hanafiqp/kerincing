@@ -8,7 +8,7 @@ const FRONT = [29, 26.5];
 const LOW = [24, 36];
 const LEAF = "M25.5 9.5 Q30 3.5 38.5 5 Q35 12 25.5 9.5 Z";
 export default {
-  name: "grapes", label: "Grapes", group: "Fruits & vegetables", story: "Bunch sways on its stem, a grape pops", color: C.base,
+  name: "grapes", label: "Grapes", group: "Fruits & vegetables", story: "Bunch sways on its stem, a grape pops", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="bunch">
     <path d="M24 4.5 V12" fill="none" stroke="${C.leafShade}" stroke-width="2.6" stroke-linecap="round"/>
@@ -24,7 +24,7 @@ export default {
     <path class="gap" d="${disc(...FRONT, R)}"/><path d="${disc(...FRONT, R)}"/>
     <g data-part="grape"><path class="gap" d="${disc(...LOW, R)}"/><path d="${disc(...LOW, R)}"/></g></g>`,
   line: `
-  <g data-part="bunch"><path d="M24 5 V11.5"/><path class="s lt" d="${LEAF}"/>
+  <g data-part="bunch"><path d="M24 5 V11.5"/><path class="s ac" d="${LEAF}"/>
     ${BACK.map(([x, y]) => `<path class="s" d="${disc(x, y, R)}"/>`).join("")}
     <path class="s" d="${disc(...FRONT, R)}"/>
     <g data-part="grape"><path class="s" d="${disc(...LOW, R)}"/></g></g>`,

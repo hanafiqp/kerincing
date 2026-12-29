@@ -17,7 +17,7 @@ export default {
   <g data-part="pit"><path d="${PIT}"/><circle class="ko dt" cx="21.5" cy="28" r="1.6"/></g>`,
   line: `
   <path class="s" d="${SKIN}"/><path class="s lt" d="${FLESH}"/>
-  <path d="M18.5 33.5 A6.5 6.5 0 0 0 29.5 33.5"/>
+  <path d="${disc(24, 30.5, 6)}"/>
   <g data-part="pit"><path class="s" d="${PIT}"/></g>`,
   parts: { pit: null },
   motion: [{ verb: "slide", sfx: "pop", part: "pit", by: [0, -7], hold: 260, material: "none" }],

@@ -10,7 +10,7 @@ const STEM_L_G = "M25 5.2 Q16.6 13.6 14.2 26.8 L16.8 27.2 Q19.4 14.4 27 6.8 Z";
 const STEM_R_G = "M24.8 6.4 Q29.2 18.2 31.2 28.6 L33.8 28.4 Q31.8 17.8 27.2 5.6 Z";
 const LEAF = "M26.5 6.5 Q33 1 41 4.5 Q35 11.5 26.5 6.5 Z";
 export default {
-  name: "cherry", label: "Cherry", group: "Fruits & vegetables", story: "Cherry pair swings on its stems", color: C.base,
+  name: "cherry", label: "Cherry", group: "Fruits & vegetables", story: "Cherry pair swings on its stems", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="pair">
     <path d="${LEAF}" fill="${C.leaf}"/>
@@ -23,7 +23,7 @@ export default {
   <g data-part="pair"><path d="${LEAF}"/><path d="${STEM_L_G}"/><path d="${L}"/>
     <g data-part="right"><path d="${STEM_R_G}"/><path class="gap" d="${R}"/><path d="${R}"/></g></g>`,
   line: `
-  <g data-part="pair"><path class="s lt" d="${LEAF}"/><path d="${STEM_L}"/><path class="s" d="${L}"/>
+  <g data-part="pair"><path class="s ac" d="${LEAF}"/><path d="${STEM_L}"/><path class="s" d="${L}"/>
     <g data-part="right"><path d="${STEM_R}"/><path class="s" d="${R}"/></g></g>`,
   parts: { pair: null, right: "pair" },
   motion: [{ verb: "ring", sfx: "boing", part: "pair", pivot: [26, 6], amp: 9, cycles: 3, tone: "none", lag: { part: "right", pivot: [26, 6], amp: 12 } }],

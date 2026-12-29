@@ -7,7 +7,7 @@ const LID = "M10.5 11.5 H37.5 A1.5 1.5 0 0 1 39 13 V14.5 A1.5 1.5 0 0 1 37.5 16 
 const STRAW = `x="23" y="1.5" width="4.6" height="30" rx="1.6" transform="rotate(14 25.3 16)"`;
 const PEARLS = [[19, 38.2], [24, 39.4], [29, 38.2]];
 export default {
-  name: "bubble-tea", label: "Bubble tea", group: "Drinks", story: "Straw stabs the lid, pearls bob", color: C.base,
+  name: "bubble-tea", label: "Bubble tea", group: "Drinks", story: "Straw stabs the lid, pearls bob", color: C.base, accent: C.straw,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="straw"><rect ${STRAW} fill="${C.straw}"/></g>
   ${solid(CUP, C, 1.6)}
@@ -21,7 +21,7 @@ export default {
   <g data-part="pearls">${PEARLS.map(([x, y]) => `<circle class="ko" cx="${x}" cy="${y}" r="2"/>`).join("")}</g>
   <g data-part="film"><path class="gap" d="${LID}"/><path d="${LID}"/></g>`,
   line: `
-  <g data-part="straw"><rect class="s lt" ${STRAW}/></g>
+  <g data-part="straw"><rect class="s ac" ${STRAW}/></g>
   <path class="s" d="${CUP}"/>
   <g data-part="pearls">${PEARLS.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="1.6"/>`).join("")}</g>
   <g data-part="film"><path class="s" d="${LID}"/></g>`,

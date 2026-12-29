@@ -1,7 +1,7 @@
 import { solid } from "./kit.js";
-const C = { base: "#D9822B", shade: "#A95F16", light: "#FCE6C4", pole: "#E9C47E", poleShade: "#BE9448" };
+const C = { base: "#4C72D9", shade: "#2F51AE", light: "#F3E6CC", pole: "#E9C47E", poleShade: "#BE9448" };
 // A batik cloth hung over a bamboo pole to dry, with one big kawung motif:
-// four oval petals around a centre, the oldest Javanese batik pattern.
+// four oval petals around a centre, the oldest Javanese batik pattern, in indigo (nila) and cream.
 const CLOTH = "M11 8.5 H37 V39 A2.5 2.5 0 0 1 34.5 41.5 H13.5 A2.5 2.5 0 0 1 11 39 Z";
 const POLE = `x="4" y="6" width="40" height="4.5" rx="2.25"`;
 // One lens-shaped petal from r0 to r1 out of the centre, along angle a.

@@ -5,7 +5,7 @@ const BERRY = "M24 44 C16 42 8 32 8.5 22 C9 16 14 13 19 14 Q24 15.5 29 14 C34 13
 const CAP = "M24 11 L13.5 13.5 Q16.5 17.5 21 16.2 L19 21.5 Q23.5 20 24 17 Q24.5 20 29 21.5 L27 16.2 Q31.5 17.5 34.5 13.5 Z";
 const SEEDS = [[24, 23.5], [16.5, 27], [31.5, 27], [24, 34.5], [19, 20.5], [29, 20.5]];
 export default {
-  name: "strawberry", label: "Strawberry", group: "Fruits & vegetables", story: "Strawberry plumps up, leaves flutter", color: C.base,
+  name: "strawberry", label: "Strawberry", group: "Fruits & vegetables", story: "Strawberry plumps up, leaves flutter", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="berry">${solid(BERRY, C, 1.6)}
     ${SEEDS.map(([x, y]) => `<ellipse class="dt" cx="${x}" cy="${y}" rx="1" ry="1.5" fill="${C.light}"/>`).join("")}
@@ -21,7 +21,7 @@ export default {
   line: `
   <g data-part="berry"><path class="s" d="${BERRY}"/>
     <circle class="dot" cx="24" cy="24"/><circle class="dot" cx="16.5" cy="27.5"/><circle class="dot" cx="31.5" cy="27.5"/><circle class="dot" cx="24" cy="35"/>
-    <g data-part="cap"><path d="M24 5 V12"/><path class="s lt" d="${CAP}"/></g></g>`,
+    <g data-part="cap"><path d="M24 5 V12"/><path class="s ac" d="${CAP}"/></g></g>`,
   parts: { berry: null, cap: "berry" },
   motion: [
     { verb: "pop", part: "berry", scale: 1.14, origin: "50% 100%", tone: "pop" },

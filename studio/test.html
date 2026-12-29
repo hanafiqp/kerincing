@@ -168,11 +168,34 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("pop end covers its last frame", !!a && end >= (a.opts.delay ?? 0) + a.opts.duration - 0.5, `end ${end}`);
   }
 
+  // Fun accent: shapes marked `ac` fill with the icon's accent color (leaves, stems), and with the look color when a look is set.
+  {
+    const { applyVariant, prepare } = await import("./variants.js");
+    const icon = { name: "t", color: "#ff0000", accent: "#00aa00", svg: `<svg viewBox="0 0 48 48"><rect width="10" height="10"/></svg>`,
+      line: `<path class="s" d="M4 4H20V20H4Z"/><path class="s ac" d="M24 4H40V20H24Z"/>`, glyph: `<path d="M4 4H20V20H4Z"/>` };
+    const host = document.createElement("div");
+    host.innerHTML = icon.svg;
+    document.body.append(host);
+    const svg = host.querySelector("svg");
+    prepare(svg);
+    applyVariant(svg, "fun", icon, { size: 48 });
+    const [body, leaf] = svg.querySelectorAll(".k-v path");
+    const fill = (el) => getComputedStyle(el).fill;
+    check("fun fills an ac shape with the accent color", fill(leaf) === "rgb(0, 170, 0)" && fill(body) === "rgb(255, 0, 0)", `body ${fill(body)}, leaf ${fill(leaf)}`);
+    applyVariant(svg, "fun", icon, { size: 48, color: "#2f6feb" });
+    check("with a look color, ac follows the look", fill(leaf) !== "rgb(0, 170, 0)", fill(leaf));
+    const noAccent = { ...icon, accent: undefined };
+    applyVariant(svg, "fun", noAccent, { size: 48 });
+    check("without an accent, ac falls back to the icon color", fill(svg.querySelectorAll(".k-v path")[1]) === "rgb(255, 0, 0)", fill(svg.querySelectorAll(".k-v path")[1]));
+    host.remove();
+  }
+
   // sfx presets: an object's own sound replaces the verb's default sound.
   {
     const { runMotion } = await import("./verbs.js");
     const sounds = await import("./sounds.js").catch(() => ({}));
     const presets = sounds.presets ?? {};
+    check("food and texture presets exist (crunch, crack, slurp, squish)", ["crunch", "crack", "slurp", "squish"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
     check("sound presets exist (engine, music, beep, squeak, thunder)", ["engine", "music", "beep", "squeak", "thunder"].every((n) => typeof presets[n] === "function"), Object.keys(presets).join(","));
     const calls = [];
     const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push([m, ...a]) }) };

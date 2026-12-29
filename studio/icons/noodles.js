@@ -46,7 +46,7 @@ export default {
   <path class="s" d="${BOWL}"/>`,
   parts: { steam: null, lift: null },
   motion: [
-    { verb: "slide", sfx: "swoosh", part: "lift", by: [0, -7], hold: 520, material: "none" },
+    { verb: "slide", sfx: "slurp", part: "lift", by: [0, -7], hold: 520, material: "none" },
     { verb: "light", glow: "steam", hold: 600, tone: "none", delay: 150 },
   ],
 };

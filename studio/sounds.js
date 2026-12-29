@@ -110,6 +110,26 @@ export const presets = {
   heartbeat(s, t) { [0, 0.18].forEach((d, i) => s.tone(t + d, 90, 0.16, { to: 50, gain: i ? 0.45 : 0.6 })); },
   boing(s, t) { s.tone(t, 180, 0.4, { to: 620, type: "triangle", gain: 0.18 }); },
   whistle(s, t) { for (let i = 0; i < 6; i++) s.tone(t + i * 0.05, i % 2 ? 2700 : 2950, 0.05, { gain: 0.1 }); },
+  // ---- food & textures ----
+  crunch(s, t) {
+    // Three dry bites: short bright noise bursts, each a little different.
+    for (let i = 0; i < 3; i++) s.noise(t + i * rnd(0.07, 0.09), 0.05, { filter: "highpass", f: rnd(1800, 2600), gain: 0.2, attack: 0.002 });
+  },
+  crack(s, t) {
+    // A sharp snap with a small low knock, then a smaller second snap.
+    s.noise(t, 0.035, { f: 3200, q: 1.2, gain: 0.3, attack: 0.001 }); s.tone(t, 180, 0.08, { to: 90, gain: 0.18, attack: 0.002 });
+    s.noise(t + 0.11, 0.025, { f: 2600, q: 1.2, gain: 0.16, attack: 0.001 });
+  },
+  slurp(s, t) {
+    // Air pulled through liquid: a rising wet sweep with a wobbling tone under it.
+    s.noise(t, 0.32, { f: 400, f2: 1500, q: 2.5, gain: 0.16, attack: 0.03 });
+    s.tone(t, 260, 0.3, { to: 620, type: "triangle", gain: 0.08, attack: 0.03, detune: 30 });
+  },
+  squish(s, t) {
+    // Something soft pressed flat: a falling muffled squelch.
+    s.noise(t, 0.2, { filter: "lowpass", f: 900, f2: 200, gain: 0.24, attack: 0.01 });
+    s.tone(t, 320, 0.18, { to: 120, gain: 0.14, attack: 0.01 });
+  },
   pop(s, t) { s.tone(t, 520, 0.09, { to: 980, gain: 0.3 }); },
   // Silent: the step moves without any sound (for a second flap, a quiet part).
   none() {},

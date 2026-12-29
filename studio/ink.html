@@ -22,6 +22,8 @@ const q = new URLSearchParams(location.search);
 const style = q.get("style") ?? "fun";
 const size = +(q.get("size") ?? 32);
 const only = q.get("only")?.split(",");
+const cellPx = +(q.get("cell") ?? 64);   // ?cell=160 for a close look; the ink tool uses the 64 default
+document.getElementById("grid").style.cssText = `grid-template-columns: repeat(10, ${cellPx}px); grid-auto-rows: ${cellPx}px`;
 const list = only ? all.filter((i) => only.includes(i.name)) : all;
 const grid = document.getElementById("grid");
 for (const icon of list) {

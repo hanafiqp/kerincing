@@ -61,6 +61,7 @@ function ensureDefs() {
     svg[data-layer=line][data-variant=fun] .k-v * { stroke: var(--k-ink, #1b2340); stroke-width: calc(var(--k-sw) * var(--k-fun-w, 1)); }
     svg[data-layer=line][data-variant=fun] .k-v .s { fill: var(--c); }
     svg[data-layer=line][data-variant=fun] .k-v .s .s, svg[data-layer=line][data-variant=fun] .k-v .lt { fill: var(--k-cream, #fff8e8); }
+    svg[data-layer=line][data-variant=fun] .k-v .ac { fill: var(--c2, var(--c)); }
     svg[data-layer=line][data-variant=fun] .k-v .dot { fill: var(--k-ink, #1b2340); }
     /* Lit parts glow warm in fun; navy made a light turning on read as switching off. */
     svg[data-layer=line][data-variant=fun] .k-v .lit { fill: var(--k-glow, #ffd65c); }
@@ -154,6 +155,8 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   // Line weight: 2 grid units (1px at 24, 2px at 48), never under 1px on screen.
   svg.style.setProperty("--k-sw", `${px > 0 ? Math.max(2, 48 / px).toFixed(2) : 2}px`);
   svg.style.setProperty("--c", color ?? icon.color);
+  // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
+  svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
   w.style.filter = "";
   w.removeAttribute("mask");
   svg.querySelectorAll(".k-face").forEach((f) => f.remove());

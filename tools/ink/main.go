@@ -1,34 +1,64 @@
-// Command ink measures the share of each icon's painted pixels that are navy ink.
+// Command ink measures the share of each icon's painted pixels that are navy
+// outline ink, from screenshots of studio/ink.html.
+//
+// usage: ink names.txt shot1.png [shot2.png ...]
+// Each shot is the same grid (10 cells of 64 CSS px per row) at a different
+// icon size. An icon's ink is the mean over all shots, so one lucky pixel
+// alignment cannot pass or fail an icon.
 package main
 
 import (
 	"fmt"
+	"image"
 	"image/png"
 	"os"
 	"sort"
 	"strings"
 )
 
+type row struct {
+	name string
+	ink  float64
+}
+
 func main() {
-	f, err := os.Open(os.Args[1])
+	raw, err := os.ReadFile(os.Args[1])
 	if err != nil {
 		panic(err)
 	}
-	img, err := png.Decode(f)
-	if err != nil {
-		panic(err)
-	}
-	raw, _ := os.ReadFile(os.Args[2])
 	names := strings.Fields(string(raw))
-	scale := img.Bounds().Dx() / 640 // device pixels per CSS px (cells are 64px, 10 per row)
+	total := map[string]float64{}
+	count := map[string]int{}
+	for _, path := range os.Args[2:] {
+		f, err := os.Open(path)
+		if err != nil {
+			panic(err)
+		}
+		img, err := png.Decode(f)
+		f.Close()
+		if err != nil {
+			panic(err)
+		}
+		for n, v := range measure(img, names) {
+			total[n] += v
+			count[n]++
+		}
+	}
+	var rows []row
+	for _, n := range names {
+		if count[n] > 0 {
+			rows = append(rows, row{n, total[n] / float64(count[n])})
+		}
+	}
+	report(rows)
+}
+
+func measure(img image.Image, names []string) map[string]float64 {
+	out := map[string]float64{}
+	scale := img.Bounds().Dx() / 640 // device pixels per CSS px
 	if scale < 1 {
 		scale = 1
 	}
-	type row struct {
-		name string
-		ink  float64
-	}
-	var rows []row
 	cell := 64 * scale
 	for i, n := range names {
 		x0, y0 := (i%10)*cell, (i/10)*cell
@@ -48,9 +78,13 @@ func main() {
 			}
 		}
 		if painted > 0 {
-			rows = append(rows, row{n, float64(ink) / float64(painted)})
+			out[n] = float64(ink) / float64(painted)
 		}
 	}
+	return out
+}
+
+func report(rows []row) {
 	sort.Slice(rows, func(a, b int) bool { return rows[a].ink > rows[b].ink })
 	sum := 0.0
 	for _, r := range rows {

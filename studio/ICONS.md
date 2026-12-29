@@ -17,6 +17,7 @@ export default {
   group: "Room",               // one of the groups in app.js ORDER; new groups come from studio/plan/manifest.json
   story: "Lid lifts, a heart pops out",   // the motion as a 3-7 word story
   color: C.base,               // main color; outline/duotone/tonal use it
+  accent: "#5bbf5a",           // optional second color for fun `class="s ac"` shapes (leaves, stems, a strap)
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"> ... </svg>`,
   parts: { body: null, lid: null, latch: "lid" },   // every data-part -> the part it is attached to (null = none)
   motion: [{ verb: "open", part: "lid", hinge: [6, 22], ... }],
@@ -53,10 +54,12 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
   - Keep 1-3 inner details. Shapes closer than 3 units merge; leave room.
   - Style "fun" (the default, cartoon look) is drawn from this layer: `s` shapes are filled with the icon color, outlined in navy ink.
     Mark light inner shapes (clock face, screen, page, paper, label, window) `class="s lt"`: they fill cream instead.
+    Mark a second-material shape (leaf, stem, husk, cap, strap) `class="s ac"`: it fills with the icon's `accent`
+    (falls back to `color`; a user-picked color paints both the same). One accent per icon at most.
     Pick icon colors that stay bright under a navy outline (no near-black bodies).
     **Ink budget:** from a distance a fun icon must read as its color, not as navy. Every outline and open line is navy,
     so many small shapes or many detail lines turn the icon dark. Keep navy at or below 45% of painted pixels at 32px:
-    `tools/ink/run.sh fun 32 <name1>,<name2>` prints the share per icon. To get under budget: merge small pieces into one
+    `tools/ink/run.sh fun 32 <name1>,<name2>` prints the share per icon (mean of 30, 32 and 34px, so do not tune to one size). To get under budget: merge small pieces into one
     bigger shape, drop detail lines (rays, spokes, sparks: 3 at most, short), and let color fill do the work.
 - `class="dt"` works in every layer: hidden at 24px and under.
 
@@ -96,7 +99,7 @@ All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several 
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
 Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
 `strum` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; nature `thunder` `rain` `wind` `rustle` `fire` `water`
-`bubble` `sizzle` `steam` `ice`; creatures & toys `squeak` `chirp` `meow` `woof` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
+`bubble` `sizzle` `steam` `ice`; food & textures `crunch` `crack` `slurp` `squish`; creatures & toys `squeak` `chirp` `meow` `woof` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 `sfx: "none"` makes a step silent (a second flap, a quiet part). Rule: a car never sounds like a bell. If no preset fits and the default verb sound is wrong, say so in your report.
 
 Pick the verb that tells the story. If none fits well, combine two (e.g. `press` a button + `light` a glow, `slide` a drawer + `reveal`).

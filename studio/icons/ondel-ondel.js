@@ -6,7 +6,7 @@ const CROWN = "M17 16 L8 12.5 A3.6 3.6 0 0 1 13 7.8 A4 4 0 0 1 20 4.8 A4.2 4.2 0
 const ROBE = "M18 24.5 H30 C34 24.5 36.5 26.5 37 29.5 L39.5 42 A2 2 0 0 1 37.5 44 H10.5 A2 2 0 0 1 8.5 42 L11 29.5 C11.5 26.5 14 24.5 18 24.5 Z";
 const COLLAR = "M17.5 25 H30.5 C29.5 29.5 18.5 29.5 17.5 25 Z";
 export default {
-  name: "ondel-ondel", label: "Ondel-ondel", group: "Indonesia", story: "The big puppet sways, its crown bobbing", color: C.base,
+  name: "ondel-ondel", label: "Ondel-ondel", group: "Indonesia", story: "The big puppet sways, its crown bobbing", color: C.base, accent: C.crown,
   face: { part: "figure", x: 24, y: 18.6, s: 0.8 },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="figure">
@@ -30,10 +30,10 @@ export default {
     <path class="ko dt" d="M22 22.3 H26 A2 1.4 0 0 1 22 22.3 Z"/></g>`,
   line: `
   <g data-part="figure"><path class="s" d="${ROBE}"/><path class="s lt" d="${COLLAR}"/>
-    <g data-part="crown"><path class="s" d="${CROWN}"/></g>
+    <g data-part="crown"><path class="s ac" d="${CROWN}"/><path d="M14.5 10 L17.5 13 M24 8 V12 M33.5 10 L30.5 13"/></g>
     <ellipse class="s lt" cx="24" cy="19" rx="6.6" ry="7.6"/>
-    <circle class="dot" cx="21.3" cy="18.6" r="1"/><circle class="dot" cx="26.7" cy="18.6" r="1"/>
-    <path class="dt" d="M22.4 22.8 Q24 23.8 25.6 22.8"/></g>`,
+    <path d="M20.2 18.8 Q21.3 17.6 22.4 18.8 M25.6 18.8 Q26.7 17.6 27.8 18.8"/>
+    <path d="M22.6 22.6 Q24 23.6 25.4 22.6"/></g>`,
   parts: { figure: null, crown: "figure" },
   motion: [{ verb: "ring", sfx: "music", part: "figure", pivot: [24, 44], amp: 7, cycles: 2, tone: "none", lag: { part: "crown", pivot: [24, 15], amp: 9 } }],
 };

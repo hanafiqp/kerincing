@@ -1,6 +1,6 @@
 import { solid, gloss } from "./kit.js";
-const C = { base: "#4DA8FF", shade: "#2B7FD6", light: "#D6EBFF" };
-const F = { base: "#FFE1EC", shade: "#F2B3CB" }; // frosting
+const C = { base: "#FF6FA3", shade: "#D9477F", light: "#FFDCEA" };
+const F = { base: "#FFF4E2", shade: "#EBD3AE" }; // vanilla frosting
 const CHERRY = { base: "#FF4D5E", shade: "#D12F40" };
 // Pleated paper cup, a three-tier swirl of frosting, a cherry on top.
 const WRAP = "M10 26 H38 L35.2 41 A2.5 2.5 0 0 1 32.7 43 H15.3 A2.5 2.5 0 0 1 12.8 41 Z";
@@ -16,7 +16,7 @@ export default {
   <path class="dt" d="M15 29 L16 40 M24 29 V40 M33 29 L32 40" fill="none" stroke="${C.light}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
   <g data-part="frost">${solid(FROST, F, 1.2)}
     <path class="dt" d="M13.5 20.5 Q24 23 34.5 20.5 M18 14.5 Q24 16.5 30 14.5" fill="none" stroke="${F.shade}" stroke-width="1.6" stroke-linecap="round"/>
-    <g data-part="cherry">${solid(BERRY, CHERRY, 1)}<circle cx="22.8" cy="6" r=".9" fill="#fff" opacity=".7"/></g></g>
+    <g data-part="cherry">${solid(BERRY, CHERRY, 1)}<circle class="hl" cx="22.8" cy="6" r=".9" fill="#fff" opacity=".7"/></g></g>
 </svg>`,
   glyph: `
   <path d="${WRAP}"/>

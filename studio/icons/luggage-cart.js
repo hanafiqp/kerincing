@@ -46,7 +46,7 @@ export default {
   <path class="s" d="${DECK_L}"/>`,
   parts: { bags: null, wheelB: null, wheelF: null },
   motion: [
-    { verb: "spin", sfx: "engine", part: "wheelB", pivot: [12, 41], turns: 2, duration: 1000, sound: "whoosh" },
+    { verb: "spin", sfx: "skate", part: "wheelB", pivot: [12, 41], turns: 2, duration: 1000, sound: "whoosh" },
     { verb: "spin", part: "wheelF", pivot: [36, 41], turns: 2, duration: 1000, sound: "none" },
     { verb: "ring", part: "bags", pivot: [24, 32], style: "rattle", amp: 3, tone: "none", delay: 80 },
   ],

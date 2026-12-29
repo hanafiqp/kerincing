@@ -8,7 +8,7 @@ const bar = (x1, y1, x2, y2, w = 1.8) => { const L = Math.hypot(x2 - x1, y2 - y1
 const HATCH_KO = [[15, 27, 27, 39], [21, 22, 33, 34], [33, 27, 21, 39], [27, 22, 15, 34]].map((l) => bar(...l)).join(" ");
 const HATCH = "M15 27 L27 39 M21 22 L33 34 M33 27 L21 39 M27 22 L15 34";
 export default {
-  name: "pineapple", label: "Pineapple", group: "Fruits & vegetables", story: "Pineapple sways, its crown flutters", color: C.base,
+  name: "pineapple", label: "Pineapple", group: "Fruits & vegetables", story: "Pineapple sways, its crown flutters", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="fruit">
     <g data-part="crown"><path d="${CROWN}" fill="${C.leaf}" stroke="${C.leaf}" stroke-width="1.6" stroke-linejoin="round"/>
@@ -24,7 +24,7 @@ export default {
     <path class="ko dt" d="${HATCH_KO}"/></g>`,
   line: `
   <g data-part="fruit">
-    <g data-part="crown"><path class="s lt" d="${CROWN}"/></g>
+    <g data-part="crown"><path class="s ac" d="${CROWN}"/></g>
     <path class="s" d="${BODY}"/><path d="M15 27 L27 39 M21 22 L33 34 M33 27 L21 39 M27 22 L15 34"/></g>`,
   parts: { fruit: null, crown: "fruit" },
   motion: [{ verb: "ring", sfx: "rustle", part: "fruit", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "crown", pivot: [24, 20], amp: 13 } }],

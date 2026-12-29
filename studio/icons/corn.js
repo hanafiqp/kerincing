@@ -6,7 +6,7 @@ const HUSK_L = "M25 44 C15 43 8.5 33 9 17 C14.5 22.5 19.5 28.5 23.5 36 Z";
 const HUSK_R = "M23 44 C33 43 39.5 33 39 17 C33.5 22.5 28.5 28.5 24.5 36 Z";
 const ROWS = [10, 15, 20, 25, 30].map((y) => `<path class="dt" d="M18 ${y} H30" fill="none" stroke="${C.shade}" stroke-width="1.2" stroke-linecap="round"/>`).join("");
 export default {
-  name: "corn", label: "Corn", group: "Fruits & vegetables", story: "Husks peel open to show the cob", color: C.base,
+  name: "corn", label: "Corn", group: "Fruits & vegetables", story: "Husks peel open to show the cob", color: C.base, accent: "#6cc24a",
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   ${solid(COB, C, 1.2)}${ROWS}
   <path class="dt" d="M21 7 V34 M27 7 V34" fill="none" stroke="${C.shade}" stroke-width="1.2" stroke-linecap="round"/>
@@ -20,11 +20,11 @@ export default {
   <g data-part="huskR"><path class="gap" d="${HUSK_R}"/><path d="${HUSK_R}"/></g>`,
   line: `
   <path class="s" d="${COB}"/><path d="M20 13 H28 M20 20 H28"/>
-  <g data-part="huskL"><path class="s lt" d="${HUSK_L}"/></g>
-  <g data-part="huskR"><path class="s lt" d="${HUSK_R}"/></g>`,
+  <g data-part="huskL"><path class="s ac" d="${HUSK_L}"/></g>
+  <g data-part="huskR"><path class="s ac" d="${HUSK_R}"/></g>`,
   parts: { huskL: null, huskR: null },
   motion: [
-    { verb: "open", sfx: "rustle", part: "huskL", hinge: [22, 43], angle: -22, hold: 420, material: "soft" },
-    { verb: "open", part: "huskR", hinge: [26, 43], angle: 22, hold: 420, material: "soft", delay: 40 },
+    { verb: "open", sfx: "rustle", part: "huskL", hinge: [22, 43], angle: -13, hold: 420, material: "soft" },
+    { verb: "open", part: "huskR", hinge: [26, 43], angle: 13, hold: 420, material: "soft", delay: 40 },
   ],
 };
