@@ -7,7 +7,8 @@
 import { Voice } from "./audio.js";
 import { spring } from "./easing.js";
 
-export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Guarded so icon files can also be imported outside a browser (site build, CLI, MCP server).
+export const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") ?? { matches: false, addEventListener() {} };
 
 export { spring, ease } from "./easing.js";
 import { runMotion } from "./verbs.js";
