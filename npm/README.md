@@ -19,6 +19,39 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 Styles: fun, solid, outline, duotone, tonal, glass, dots, sticker, alive, color.
 Other options: `color` (a CSS color) and `sound` (`true` or `false`). Motion follows `prefers-reduced-motion`.
 
+## React, Vue, Svelte
+
+```sh
+npx kerincing add bell --for react   # or vue, or svelte: also writes a small component
+```
+
+```jsx
+import bell from "./kerincing/icons/bell.js";
+import { Kerincing } from "./kerincing/Kerincing.jsx";
+
+<Kerincing icon={bell} look="fun" size={48} />
+```
+
+## Tones
+
+One tone for the whole page: crisp (the default), soft, muted, bright, felt, glass or arcade.
+
+```js
+import { setPack } from "./kerincing/audio.js";
+setPack("soft");
+```
+
+A few icons, such as `cloud` and `share`, are silent on purpose.
+
+## Updating
+
+`add` never replaces a file that differs from its own, so files from an older version stay as they are.
+To move to a new version, add your icons again with `--force`. This also replaces changes you made yourself.
+
+```sh
+npx kerincing@latest add bell coffee-cup --force
+```
+
 ## For coding agents (MCP)
 
 ```sh

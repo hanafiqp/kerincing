@@ -1,6 +1,7 @@
-import { icons, wheel, styled } from "../landing-icons.js";
-import { prefs, sound, onTone, radios, moveOnHover, playIcon } from "./shared.js";
-import { wavePath } from "./wave.js";
+import { icons, styled } from "../landing-icons.js";
+import { prefs, sound, onTone, onSound, onWake, radios, moveOnHover, playIcon } from "./shared.js";
+import { chime } from "./chime.js";
+import { Line, linePath, shape } from "./line.js";
 import { PACKS, Voice, render, playBuffer } from "../../../studio/audio.js";
 import { presets } from "../../../studio/sounds.js";
 import { reducedMotion, trigger, renderSound } from "../../../studio/player.js";
@@ -15,46 +16,14 @@ const live = (el, icon) => { // an icon drawn at build time: make it play
   return svg;
 };
 
-// ---- the ring of icons and the strap of bells ----
-for (const el of document.querySelectorAll(".rim")) live(el, icons[el.dataset.icon]);
-
-const bells = [...document.querySelectorAll(".jingle")];
-const swing = (svg, amount) => {
-  if (reducedMotion.matches) return;
-  const a = [1, -0.7, 0.45, -0.25, 0.1, 0].map((k) => ({ transform: `rotate(${k * amount}deg)`, easing: "ease-in-out" }));
-  svg.animate([{ transform: "none" }, ...a], { duration: 900 });
-};
-function ring(i, { loud = true, dir = 1 } = {}) {
-  swing(bells[i], 26 * dir);
-  for (const n of [i - 1, i + 1]) if (bells[n]) swing(bells[n], 9 * dir);
-  if (!loud || !sound()) return;
-  // Lower on the left, higher on the right. The partials do not line up, as in a real small bell.
-  const r = bells[i].getBoundingClientRect(), f = 1500 * 2 ** ((i / (bells.length - 1)) * 1.4);
-  const v = new Voice(((r.left + r.width / 2) / innerWidth) * 1.8 - 0.9);
-  v.tone(0, f, 0.7, { gain: 0.16, attack: 0.001 });
-  v.tone(0, f * 2.32, 0.4, { gain: 0.07, attack: 0.001 });
-  v.tone(0.004, f * 3.85, 0.18, { gain: 0.04, attack: 0.001 });
-  v.noise(0, 0.012, { filter: "highpass", f: 5200, gain: 0.12, attack: 0.001 });
-}
-// Passing over a bell swings it. Pressing rings it, and holding the button down lets you sweep.
-let last = -1, lastX = 0, pressedWith = "";
-const bellAt = (e) => bells.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest(".hang")?.firstElementChild);
-$("strap").addEventListener("pointerdown", (e) => {
-  last = bellAt(e);
-  pressedWith = e.pointerType;
-  e.target.releasePointerCapture?.(e.pointerId);
-  if (last >= 0 && e.pointerType === "mouse") { e.preventDefault(); ring(last); }
+// ---- the strings ----
+const strum = chime($("hero"), icons);
+$("wake").addEventListener("click", () => {
+  if (prefs.muted) $("mute").click();
+  onSound(strum);
 });
-$("strap").addEventListener("click", (e) => { if (pressedWith !== "mouse") { const i = bellAt(e); if (i >= 0) ring(i); } });
-addEventListener("pointermove", (e) => {
-  if (scrollY > innerHeight || (e.pointerType !== "mouse" && !e.buttons)) return;
-  const i = bellAt(e), dir = Math.sign(e.clientX - lastX) || 1;
-  lastX = e.clientX;
-  if (i === last) return;
-  last = i;
-  if (i >= 0) ring(i, { loud: e.buttons > 0, dir: -dir });
-}, { passive: true });
-bells.forEach((_, i) => setTimeout(() => swing(bells[i], 16), 250 + i * 55)); // once, on arrival
+const named = () => { $("wake").querySelector("span").textContent = "Strum the strings"; };
+onWake(named);
 
 // ---- folders ----
 for (const folder of document.querySelectorAll(".folder")) {
@@ -127,14 +96,14 @@ for (const folder of document.querySelectorAll(".folder")) {
 
 // ---- a sound in layers ----
 {
-  const SECONDS = 1.3, icon = icons.kerincing, svg = $("again").querySelector("svg"), path = $("wave").firstElementChild, head = $("playhead");
+  const SECONDS = 1.3, icon = icons.kerincing, svg = $("again").querySelector("svg"), line = new Line($("wave"));
   const buttons = [...$("layers").children], on = new Set(buttons.map((b) => b.dataset.layer));
   const parts = {
     strike: (v) => { v.noise(0, 0.02, { filter: "highpass", f: 3600, gain: 0.6, attack: 0.001 }); v.noise(0.21, 0.015, { filter: "highpass", f: 3600, gain: 0.35, attack: 0.001 }); },
     ring: (v) => { v.tone(0, 2093, 0.9, { gain: 0.2, attack: 0.001 }); v.tone(0, 4856, 0.5, { gain: 0.08, attack: 0.001 }); },
     crowd: (v) => presets.jingle(v, 0.02),
   };
-  let buffer, stop, turn = 0;
+  let buffer, stop, seconds = 1, turn = 0;
   const build = async () => {
     const mine = ++turn;
     const tone = { ...PACKS[prefs.tone] };
@@ -142,16 +111,16 @@ for (const folder of document.querySelectorAll(".folder")) {
     const made = await render((v) => { for (const k in parts) if (on.has(k)) parts[k](v); }, { tone, seconds: SECONDS });
     if (mine !== turn) return false;
     buffer = made;
-    // One fixed scale, so taking a layer away makes the picture smaller too.
-    path.setAttribute("d", wavePath(buffer, 640, 140, { scale: 0.62 }));
+    const s = shape(buffer);
+    seconds = s.seconds;
+    line.set(s, { scale: 0.72 }); // one fixed scale, so taking a layer away makes the line quieter too
     return true;
   };
   const play = () => {
     stop?.();
     stop = sound() ? playBuffer(buffer) : null;
     trigger(svg, icon, { sound: false });
-    head.getAnimations().forEach((a) => a.cancel());
-    head.animate([{ left: "0%", opacity: 1 }, { left: "100%", opacity: 1, offset: 0.98 }, { left: "100%", opacity: 0 }], { duration: SECONDS * 1000 });
+    line.play(seconds);
   };
   for (const b of buttons) b.addEventListener("click", async () => {
     const k = b.dataset.layer;
@@ -167,7 +136,7 @@ for (const folder of document.querySelectorAll(".folder")) {
     io.disconnect();
     await build();
     for (const b of document.querySelectorAll(".tones.detailed button")) {
-      b.querySelector("path").setAttribute("d", wavePath(await renderSound(icon, { tone: b.dataset.value, seconds: 1 }), 160, 32));
+      b.querySelector("path").setAttribute("d", linePath(shape(await renderSound(icon, { tone: b.dataset.value, seconds: 1.4 })), 160, 32));
     }
   }, { rootMargin: "600px" });
   io.observe($("wave"));

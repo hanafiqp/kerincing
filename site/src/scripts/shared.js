@@ -1,6 +1,7 @@
 // What both pages share: the chosen tone, the mute button, copy buttons, the moving logo.
-import { PACKS, setPack } from "../../../studio/audio.js";
-import { trigger, stopAllSounds } from "../../../studio/player.js";
+import { PACKS, setPack, audioReady, unlockAudio } from "../../../studio/audio.js";
+import { trigger, stopAllSounds, sounding } from "../../../studio/player.js";
+import { glass } from "./glass.js";
 import mark from "../../../studio/icons/kerincing.js";
 
 // Kept in the browser, so the choice made on one page holds on the other.
@@ -19,12 +20,35 @@ export const panOf = (el) => {
 };
 export const playIcon = (svg, icon, options) => trigger(svg, icon, { pan: panOf(svg), sound: sound(), ...options });
 
-// Move an icon, silently, when a mouse comes over it. Left alone while it is already playing.
+// ---- sound on hover ----
+// A browser gives no sound before the first click, tap or key press on the page. canRing() says
+// whether a hover may be heard now; onSound(fn) runs fn from a click, once sound is on.
+export const canRing = () => sound() && audioReady();
+export async function onSound(fn) {
+  if (sound() && !audioReady()) { await unlockAudio(); woke(); }
+  fn();
+}
+const waking = [];
+export const onWake = (fn) => { waking.push(fn); };
+const woke = () => { if (audioReady()) for (const fn of waking.splice(0)) fn(); };
+for (const type of ["pointerup", "keydown"]) addEventListener(type, async () => {
+  if (!sound() || audioReady()) return;
+  await unlockAudio();
+  woke();
+}, { capture: true });
+
+// Play an icon when a mouse comes over it and stays a moment: softer than a press, and never
+// while it is already playing, or while many others are.
 const canHover = matchMedia("(hover: hover)");
-export function moveOnHover(el, svg, icon) {
+export function moveOnHover(el, svg, icon, { wait = 45, volume = 0.45 } = {}) {
+  let timer;
   el.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse" && canHover.matches && !svg.getAnimations({ subtree: true }).length) trigger(svg, icon, { sound: false });
+    if (e.pointerType !== "mouse" || !canHover.matches) return;
+    timer = setTimeout(() => {
+      if (!svg.getAnimations({ subtree: true }).length) trigger(svg, icon, { sound: canRing() && sounding() < 8, volume, pan: panOf(svg) });
+    }, wait);
   });
+  el.addEventListener("pointerleave", () => clearTimeout(timer));
 }
 
 // A row of buttons where one is chosen, with the keyboard behaviour of radio buttons.
@@ -76,16 +100,9 @@ mute.setAttribute("aria-pressed", String(prefs.muted));
 setPack(prefs.tone);
 for (const show of pickers) show(prefs.tone);
 
-// ---- copy buttons: each copies the <code> next to it ----
-for (const b of document.querySelectorAll("[data-copy]")) {
-  b.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(b.previousElementSibling.textContent);
-      b.textContent = "Copied";
-    } catch {
-      getSelection().selectAllChildren(b.previousElementSibling);
-      b.textContent = "Selected";
-    }
-    setTimeout(() => (b.textContent = "Copy"), 1500);
-  });
-}
+// ---- the menu bar: plain at the top of the page, a floating piece of glass once it scrolls ----
+const bar = document.querySelector(".top .bar");
+const lift = () => bar.parentElement.classList.toggle("up", scrollY > 24);
+addEventListener("scroll", lift, { passive: true });
+lift();
+glass(bar);

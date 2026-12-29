@@ -39,7 +39,7 @@ go test ./...
 
 ## Site
 
-`site/` is an Astro project: one page with the icon browser and the install steps. It reads the
+`site/` is an Astro project with two pages: the landing page and the studio. It reads the
 icons and their runtime from `studio/`. The page in `studio/index.html` is the local tool for drawing and reviewing icons. Needs Node 22+.
 
 ```sh
@@ -71,7 +71,7 @@ in the package settings on npmjs.com. A new version can take a few minutes to sh
 
 ## Not yet
 
-shadcn registry, framework components.
+shadcn registry. Motion on Flutter, SwiftUI and Compose: they get the picture and the sound only.
 
 ## License
 

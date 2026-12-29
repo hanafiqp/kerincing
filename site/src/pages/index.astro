@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import Command from "../components/Command.astro";
+import CodeTabs from "../components/CodeTabs.astro";
 import Tones from "../components/Tones.astro";
 import { icons, wheel, folders, styled } from "../landing-icons.js";
 import { all } from "../../../studio/icons/index.js";
@@ -8,34 +8,20 @@ import { STYLES } from "../../../studio/variants.js";
 
 const inGroup = (g) => all.filter((i) => i.group === g).length;
 const groups = new Set(all.map((i) => i.group)).size;
-// The strap's bells: one every 4.4 degrees of the ring, hanging from its lower edge.
-const bells = Array.from({ length: 19 }, (_, i) => (i - 9) * 4.4);
 const tints = ["#d9464d", "#f2a922", "#3aa76d", "#8e5bd0", "#3f7fe0", "#e0703a"];
 const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One small bell"], ["crowd", "Crowd", "Many more, not quite in tune"], ["room", "Room", "A short echo"]];
-const usage = `import bell from "./kerincing/icons/bell.js";
-import { mount } from "./kerincing/mount.js";
-
-mount(document.querySelector("#bell"), bell);`;
 ---
 <Base page="landing" title="Kerincing Icons: icons that move and make a sound" description={`${all.length} animated SVG icons with sound, in ten styles. Free, MIT licensed. By hanafiqp.`}>
 <main>
-  <section class="hero">
-    <div class="sky" aria-hidden="true">
-      <div class="wheel">
-        {wheel.map((name, i) => <span class="rim" data-icon={name} style={`--a:${(i * 360) / wheel.length}deg`} set:html={icons[name].svg} />)}
-      </div>
-      <div class="strap" id="strap">
-        {bells.map((a) => (
-          <span class="hang" style={`--a:${a}deg`}><svg class="jingle" viewBox="0 0 44 48"><path d="M22 2 V10" stroke="#8F1F28" stroke-width="5" /><circle cx="22" cy="27.5" r="17.5" fill="#C57A0C" /><circle cx="22" cy="26" r="17.5" fill="#F2A922" /><path d="M5 28 H39" stroke="#C57A0C" stroke-width="2.4" /><path d="M22 31 V41" stroke="#6E3F06" stroke-width="3" stroke-linecap="round" /><circle cx="22" cy="32" r="3" fill="#6E3F06" /><circle cx="15" cy="18" r="3.4" fill="#fff" opacity=".7" /></svg></span>
-        ))}
-      </div>
-    </div>
+  <section class="hero" id="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hangers" aria-hidden="true">{wheel.slice(0, 26).map((name) => <span class="hung" data-icon={name} set:html={icons[name].svg} />)}</div>
+    <h1 aria-label="Icons that move and jingle">{["Icons that", "move and jingle"].map((line, n) => <span aria-hidden="true">{n ? <> </> : null}{line.split(" ").map((w, i) => <>{i ? " " : ""}<b>{[...w].map((c) => <i>{c}</i>)}</b></>)}</span>)}</h1>
     <div class="pitch">
-      <h1>Icons that move and&nbsp;jingle</h1>
-      <p>{all.length} icons that move when you press them, almost all with a sound. Ten styles, seven tones, free to use.</p>
+      <p>{all.length} icons that move when you touch them, almost all with a sound. Ten styles, seven tones, free to use.</p>
       <div class="go">
-        <a class="button" href="/studio/">Open the studio</a>
-        <Command text="npx kerincing add bell" />
+        <button type="button" class="button" id="wake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" fill="currentColor" /><path d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /></svg><span>Turn the sound on</span></button>
+        <a class="button plain" href="/studio/">Open the studio</a>
       </div>
     </div>
   </section>
@@ -73,8 +59,7 @@ mount(document.querySelector("#bell"), bell);`;
       <div class="build">
         <div class="scope">
           <button type="button" class="again" id="again" aria-label="Play the kerincing" set:html={icons.kerincing.svg} />
-          <svg id="wave" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
-          <span class="head-line" id="playhead"></span>
+          <canvas id="wave" aria-hidden="true"></canvas>
         </div>
         <div class="layers" id="layers" role="group" aria-label="Layers of the sound">
           {layers.map(([key, name, what]) => <button type="button" data-layer={key} aria-pressed="true"><b>{name}</b><small>{what}</small></button>)}
@@ -97,12 +82,8 @@ mount(document.querySelector("#bell"), bell);`;
   </section>
 
   <section class="block" id="code">
-    <div class="head"><h2>One command puts it in your project</h2><p>You get the icon and the small runtime it needs, as files that are yours to change.</p></div>
-    <div class="code">
-      <div><h3>Terminal</h3><Command text="npx kerincing add bell" /></div>
-      <div><h3>Coding agent</h3><Command text="claude mcp add kerincing -- npx -y kerincing mcp" /><p>Then ask for “a bell that rings in the header”. The agent searches the set and adds the icon.</p></div>
-      <div><h3>JavaScript</h3><pre>{usage}</pre><p>Plain JavaScript and SVG, no framework. Motion follows the visitor's reduced-motion setting.</p></div>
-    </div>
+    <div class="head"><h2>One command puts it in your project</h2><p>Pick your platform. On the web you get the icon and its small runtime as files that are yours to change.</p></div>
+    <CodeTabs />
   </section>
 </main>
 </Base>

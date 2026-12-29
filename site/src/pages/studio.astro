@@ -1,46 +1,67 @@
 ---
 import Base from "../layouts/Base.astro";
-import Command from "../components/Command.astro";
+import CodeTabs from "../components/CodeTabs.astro";
 import Tones from "../components/Tones.astro";
 import { all } from "../../../studio/icons/index.js";
 
-const counts = new Map();
-for (const i of all) counts.set(i.group, (counts.get(i.group) ?? 0) + 1);
-const groups = [...counts].sort((a, b) => a[0].localeCompare(b[0]));
+const groups = new Map();
+for (const i of all) groups.set(i.group, [...(groups.get(i.group) ?? []), i]);
+const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
 ---
-<Base page="studio" title="Studio · Kerincing Icons" description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the command.`}>
+<Base page="studio" title="Studio · Kerincing Icons" description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the code for your platform.`}>
 <main class="app" id="app">
   <h1 class="sr">Studio</h1>
   <nav class="groups" id="groups" aria-label="Groups">
+    <span class="slide" aria-hidden="true"></span>
     <button type="button" data-group="" aria-pressed="true">All <span>{all.length}</span></button>
-    {groups.map(([g, n]) => <button type="button" data-group={g} aria-pressed="false">{g} <span>{n}</span></button>)}
+    {sorted.map(([g, list]) => <button type="button" data-group={g} aria-pressed="false">{g} <span>{list.length}</span></button>)}
   </nav>
 
   <div class="center">
-    <div class="controls">
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15 L20 20" /></svg>
-        <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off" spellcheck="false">
-        <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
-      </div>
-      <div class="sizes" id="sizes" role="radiogroup" aria-label="Icon size in pixels">
-        {[24, 32, 40, 48, 64].map((n) => <button type="button" role="radio" aria-checked="false" data-value={n}>{n}</button>)}
-      </div>
+    <div class="search">
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder={`Search ${all.length} icons`} aria-label="Search icons" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
+      <canvas id="under" aria-hidden="true"></canvas>
     </div>
-    <div id="stage"></div>
+    <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
     <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.</p>
   </div>
 
   <aside class="detail" id="detail" aria-label="Chosen icon">
-    <button type="button" class="preview" id="preview"></button>
+    <div class="show" id="show">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <button type="button" class="preview" id="preview"></button>
+      <canvas id="wave" aria-hidden="true"></canvas>
+    </div>
     <div class="what"><h2 id="name"></h2><p id="story"></p></div>
-    <Command text="npx kerincing add bell" id="cmd" />
-    <div class="part"><h3>Style</h3><div class="looks" id="looks" role="radiogroup" aria-label="Style"></div></div>
-    <div class="part"><h3>Color</h3><div class="colors" id="colors" role="radiogroup" aria-label="Color"></div></div>
-    <div class="part"><h3>Tone</h3><svg id="wave" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true"><path /></svg><Tones /></div>
+    <button type="button" class="button plain more" id="more" aria-expanded="false" aria-controls="codes">Code</button>
+    <div id="codes"><CodeTabs files /></div>
   </aside>
+
+  <div class="dock" id="dock">
+    <div class="looks" id="looks" role="radiogroup" aria-label="Style"></div>
+    <i class="rule"></i>
+    <div class="pop">
+      <button type="button" class="tool" id="color-open" aria-expanded="false" aria-controls="color-pop"><span class="dab" id="dab"></span><small>Color</small></button>
+      <div class="tray" id="color-pop" hidden><div class="colors" id="colors" role="radiogroup" aria-label="Color"></div></div>
+    </div>
+    <div class="pop">
+      <button type="button" class="tool" id="tone-open" aria-expanded="false" aria-controls="tone-pop"><svg viewBox="0 0 48 24" aria-hidden="true"><path id="tone-line" /></svg><small id="tone-name">Tone</small></button>
+      <div class="tray wide" id="tone-pop" hidden><Tones detailed /></div>
+    </div>
+    <div class="tool sizer"><div class="track" id="track"><button type="button" id="size" role="slider" aria-label="Icon size" aria-valuemin="24" aria-valuemax="72" aria-valuenow="40"></button></div><small id="size-name">40 px</small></div>
+    <button type="button" class="tool" id="any"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H7.5 C12 7 12 17 16.5 17 H20 M17.5 14.5 L20 17 L17.5 19.5 M4 17 H7.5 C9 17 10 16 10.7 14.8 M13.3 9.2 C14 8 15 7 16.5 7 H20 M17.5 4.5 L20 7 L17.5 9.5" /></svg><small>Any</small></button>
+  </div>
 </main>
 <div class="tip" id="tip" aria-hidden="true"></div>
+<script is:inline>
+  // If the icons cannot load, say so instead of leaving the page empty.
+  addEventListener("error", (e) => {
+    const p = document.getElementById("boot");
+    if (p && e.target.tagName === "SCRIPT") p.textContent = "The icons could not load. Reload the page; if it stays like this, a content blocker may be stopping a file.";
+  }, true);
+</script>
 </Base>
 <script>
   import "../scripts/studio.js";
