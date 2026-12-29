@@ -295,5 +295,7 @@ if (lost.length) throw new Error(`no such icon in these families: ${lost.join(",
 let count = 0;
 for (const i of Object.values(icons)) if (!only || only.includes(i.name)) { writeFileSync(new URL(`../../studio/icons/${i.name}.js`, import.meta.url), file(i)); count++; }
 // A full run also takes away the files of icons that were renamed or dropped here.
-if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); }
+const gone = [];
+if (!only) for (const f of readdirSync(new URL("../../studio/icons/", import.meta.url))) { const name = f.replace(/\.js$/, ""); if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js" && !icons[name] && mine(name)) { gone.push(name); unlinkSync(new URL(`../../studio/icons/${f}`, import.meta.url)); } }
 console.log(`${count} icons written`);
+if (gone.length) console.log(`taken away: ${gone.join(", ")}\nnow run: go run ./cmd/kerincing index`);

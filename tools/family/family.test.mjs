@@ -21,7 +21,7 @@ test("one run from the hand-drawn icons gives the files in the repo", (t) => {
   const { icons, make } = copy(t), want = generated(join(root, "studio/icons"));
   for (const f of generated(icons)) rmSync(join(icons, f));
   writeFileSync(join(icons, "old-name.js"), `${HEADER}/make.mjs.\nexport default {};`); // left over from an icon that was renamed
-  make();
+  assert.match(make(), /old-name.*kerincing index/s); // the index still names it
   assert.deepEqual(generated(icons), want);
   for (const f of want) assert.equal(readFileSync(join(icons, f), "utf8"), readFileSync(join(root, "studio/icons", f), "utf8"), f);
 });
@@ -40,4 +40,10 @@ test("every icon has a drawing of its own", async () => {
   const { all } = await import("../../studio/icons/index.js"), seen = new Map(), twins = [];
   for (const i of all) { const d = [...i.glyph.matchAll(/class="([^"]+)"|\sd="([^"]+)"|<(circle|rect|ellipse)([^>]*)/g)].map((m) => (m[1] ?? m[2] ?? m[3] + m[4].replace(/\s?data-part="[^"]*"/, "")).replace(/\s+/g, " ")).join("|"); if (seen.has(d)) twins.push(`${seen.get(d)} = ${i.name}`); else seen.set(d, i.name); }
   assert.deepEqual(twins, []);
+});
+
+test("no two icons have the same label", async () => {
+  const { all } = await import("../../studio/icons/index.js"), by = new Map();
+  for (const i of all) by.set(i.label.toLowerCase(), [...(by.get(i.label.toLowerCase()) ?? []), i.name]);
+  assert.deepEqual([...by.values()].filter((v) => v.length > 1), []);
 });

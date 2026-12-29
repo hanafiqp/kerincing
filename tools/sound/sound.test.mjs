@@ -42,7 +42,7 @@ test("animals do not sound as if a hand covers the microphone", async () => {
   const { throat } = await import("../../studio/throat.js");
   let seed = 7;
   const dice = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (const name of ["meow", "woof", "roar", "growl", "howl", "moo", "baa", "bleat", "oink", "neigh", "quack", "cluck", "croak", "trumpet"]) {
+  for (const name of ["meow", "woof", "roar", "growl", "howl", "arr", "moo", "baa", "bleat", "oink", "neigh", "quack", "cluck", "croak", "trumpet"]) {
     const calls = [];
     presets[name]({ voiced: (t, d, p) => calls.push([d, p]), tone() {}, noise() {} }, 0, 1, { object: { size: 1, seed: () => () => 0.5 }, hits: [] });
     for (const [d, p] of calls) {
@@ -50,6 +50,8 @@ test("animals do not sound as if a hand covers the microphone", async () => {
       const x = throat(44100, d, p, dice), peak = Math.max(...x.map(Math.abs));
       assert.ok(x.every(Number.isFinite) && peak > 0.1 && peak < 3, `${name}: peak ${peak}`);
       assert.equal(Math.abs(x[0]) + Math.abs(x.at(-1)), 0, `${name} clicks at an end`);
+      const chip = throat(44100, d, { ...p, square: true }, dice); // the arcade tone
+      assert.ok(chip.every(Number.isFinite) && Math.max(...chip.map(Math.abs)) > 0.1, `${name}: arcade`);
       assert.ok(above(x, 3000, 44100) > 0.02, `${name}: too little above 3 kHz (${above(x, 3000, 44100).toFixed(4)})`);
     }
   }
