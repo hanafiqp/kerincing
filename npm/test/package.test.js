@@ -38,6 +38,14 @@ test("add copies files whose imports all resolve", () => {
   }
 });
 
+test("a recording comes along with its icon only", () => {
+  run("add", "lion", "--dir", "zoo");
+  const lion = readFileSync(join(dir, "zoo/icons/lion.js"), "utf8"), [, sample] = lion.match(/from "\.\.\/(samples\/[^"]+)"/);
+  assert.match(readFileSync(join(dir, "zoo", sample), "utf8"), /CC0/);
+  run("add", "bell", "tiger", "--dir", "quiet");
+  assert.ok(!readdirSync(join(dir, "quiet")).includes("samples"));
+});
+
 test("add keeps a file you changed, unless forced", () => {
   run("add", "bell", "--dir", "keep");
   const f = join(dir, "keep/icons/bell.js");

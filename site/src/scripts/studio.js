@@ -10,6 +10,7 @@ import { wordsOf, matches } from "../../../studio/aliases.js";
 import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
 import { codesFor } from "./codes.js";
 import { Line, linePath, shape } from "./line.js";
+import { chooser, getter } from "./late.js";
 import { calm, underline } from "./string.js";
 import { dots } from "./dots.js";
 import { onPlays, playsOf, tally, words } from "./plays.js";
@@ -78,17 +79,7 @@ function wake(t) {
   };
   requestAnimationFrame(settle);
 }
-// Waits for the drawing of a tile's icon, and gives its whole group theirs.
-async function ready(t) {
-  if (t.icon.svg) return t.icon;
-  const own = new Map((await load(t.icon.group)).map((i) => [i.name, i]));
-  for (const x of tiles) if (own.has(x.icon.name)) x.icon = own.get(x.icon.name);
-  return t.icon;
-}
-const failed = () => {
-  $("empty").textContent = "Some icons could not load. Check your connection and reload the page.";
-  $("empty").hidden = false;
-};
+const ready = getter({ tiles, load, came: (list) => list.forEach(show), lost: (yes) => { $("lost").hidden = !yes; } });
 function show(t) {
   if (t.svg || !near.has(t)) return;
   const still = state.style === "glass";
@@ -106,7 +97,7 @@ const watch = new IntersectionObserver((entries) => {
     near.add(t);
     if (t.svg) dress(t);
     else if (t.icon.svg) show(t);
-    else ready(t).then(() => show(t), failed);
+    else ready(t).catch(() => {}); // it says so itself, and shows the tiles when they come
   }
 }, { rootMargin: "400px" });
 // Fetch a group well before it scrolls into view.
@@ -128,7 +119,11 @@ const sections = groups.map((group) => {
     button.setAttribute("aria-label", icon.label);
     grid.append(button);
     const t = { icon, button, words: wordsOf(icon) };
-    button.addEventListener("click", () => { choose(t); tally(icon.name); });
+    button.addEventListener("click", async () => {
+      const late = !t.svg; // no drawing yet, so nothing on the tile that could play
+      tally(icon.name);
+      if ((await choose(t)) && late) onSound(() => mounted?.play());
+    });
     tiles.push(t);
     watch.observe(button);
     return t;
@@ -237,7 +232,7 @@ onPlays(showPlays);
 const playChosen = () => onSound(() => { mounted?.play(); showPlay(); });
 async function drawLine() {
   if (!state.icon.svg) return; // still on its way
-  const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
+  const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 2.4 });
   if (mine !== turn) return;
   const s = shape(buffer);
   seconds = s.seconds;
@@ -272,21 +267,23 @@ function fly(from) {
   ], { duration: 420, easing: "cubic-bezier(.2, .9, .25, 1.12)" });
 }
 const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
-let choice = 0;
+const mark = (name) => { for (const x of tiles) x.button.setAttribute("aria-pressed", String(x.icon.name === name)); };
+const settle = chooser({ ready, put, stay: (t) => mark(t.icon.name) });
 async function choose(t, { quiet = false } = {}) {
-  const mine = ++choice;
-  for (const x of tiles) x.button.setAttribute("aria-pressed", String(x === t));
-  try { await ready(t); } catch { return failed(); }
-  if (mine !== choice) return; // another one was chosen while this one was on its way
+  mark(t.icon.name);
+  if (!(await settle(t))) return false;
+  if (quiet) return true;
+  if (t.svg) fly(t.svg);
+  showPlay();
+  return true;
+}
+function put(t) {
   state.icon = t.icon;
   drawChosen();
   drawLooks();
   fillCode();
   drawLine();
   remember();
-  if (quiet) return;
-  if (t.svg) fly(t.svg);
-  showPlay();
 }
 // The stage leans toward the pointer.
 $("show").addEventListener("pointermove", (e) => {
@@ -376,7 +373,7 @@ async function drawTones() {
   const icon = state.icon;
   if (!icon.svg) return;
   for (const b of $("tone-pop").querySelectorAll("button")) {
-    const s = shape(await renderSound(icon, { tone: b.dataset.value, seconds: 1.6 }));
+    const s = shape(await renderSound(icon, { tone: b.dataset.value, seconds: 2.4 }));
     if (icon !== state.icon) return;
     b.querySelector("path").setAttribute("d", linePath(s, 160, 32));
   }
@@ -434,7 +431,7 @@ $("any").addEventListener("click", () => {
   const shown = tiles.filter((t) => !t.button.hidden && !t.button.closest("[hidden]") && t.icon.name !== state.icon.name), t = shown[Math.floor(Math.random() * shown.length)];
   if (!t) return;
   t.button.scrollIntoView({ block: "center", behavior: "instant" });
-  requestAnimationFrame(() => requestAnimationFrame(async () => { await choose(t); onSound(() => mounted?.play()); }));
+  requestAnimationFrame(() => requestAnimationFrame(async () => { if (await choose(t)) onSound(() => mounted?.play()); }));
 });
 
 // ---- groups and search ----
@@ -507,7 +504,7 @@ $("more").addEventListener("click", () => {
 glass($("dock"), { bend: 40, depth: 26 });
 filter();
 choose(tiles.find((t) => t.icon.name === state.icon.name), { quiet: true });
-drawTone().catch(failed);
+drawTone().catch(() => {});
 const start = markGroup();
 $("groups").scrollTo({ top: start.offsetTop - 160, left: start.offsetLeft - 40 });
 document.fonts?.ready.then(markGroup);

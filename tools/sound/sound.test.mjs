@@ -56,3 +56,32 @@ test("animals do not sound as if a hand covers the microphone", async () => {
     }
   }
 });
+
+// A stand-in for the browser's audio that keeps every source it makes.
+const desk = () => {
+  const sources = [], node = () => { const own = {}; return new Proxy(function () {}, { get: (_, k) => (k in own ? own[k] : k === Symbol.toPrimitive ? () => 0 : (own[k] = node())), set: (_, k, v) => { own[k] = v; return true; }, apply: () => node() }); };
+  const make = { createBufferSource: () => { const n = { connect: (to) => to, playbackRate: {}, start(t) { n.at = t; }, stop(t) { n.stopped = t; } }; sources.push(n); return n; }, createBuffer: (_, length, rate) => ({ length, rate, copyToChannel(x) { this.x = x; } }) };
+  const c = new Proxy({ currentTime: 0, sampleRate: 48000 }, { get: (o, k) => (k in o ? o[k] : make[k] ?? (() => node())) });
+  return { sources, to: { c, input: node(), noise: {}, waves: {}, scope: node() } };
+};
+test("the lion plays its recording, other roars are made", async () => {
+  const { runMotion } = await import("../../studio/verbs.js"), { unpack } = await import("../../studio/sample.js"), { PACKS } = await import("../../studio/audio.js");
+  const icon = async (name) => (await import(`../../studio/icons/${name}.js`)).default;
+  const lion = await icon("lion"), x = unpack(lion.sample), len = x.length / lion.sample.rate;
+  assert.ok(len > 1.5 && len < 3, `${len} s`);
+  assert.ok(x.every((v) => v >= -1 && v <= 1) && Math.max(...x) > 0.5);
+  assert.ok(Math.abs(x[0]) < 0.01 && Math.abs(x.at(-1)) < 0.01, "clicks at an end");
+  assert.ok(x.slice(0, lion.sample.rate * 0.06).some((v) => Math.abs(v) > 0.1), "late after the press");
+
+  const play = (i, pack) => { const d = desk(), v = new Voice(0, d.to, PACKS[pack]); runMotion({ part: () => null, anim() {}, sound: v }, i.motion, i); return { ...d, v }; };
+  for (const pack of Object.keys(PACKS)) {
+    const { sources, v } = play(lion, pack);
+    assert.equal(sources.length, 1, pack);
+    assert.equal(sources[0].buffer.length, x.length);
+    assert.ok(sources[0].buffer.x.every(Number.isFinite) && sources[0].playbackRate.value > 0.7 && sources[0].playbackRate.value < 1.3, pack);
+    assert.ok(v.end - v.t0 >= len / 1.3, `${pack}: ends too soon`);
+    v.stop(); // pressed again
+    assert.ok(sources[0].stopped < 0.1, `${pack}: rings on after a new press`);
+  }
+  for (const name of ["tiger", "dragon", "zodiac-leo"]) { const i = await icon(name); assert.ok(!i.sample && play(i, "crisp").sources.every((s) => s.buffer.length !== x.length), name); }
+});

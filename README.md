@@ -13,7 +13,7 @@
 </div>
 
 - **Every icon has its own motion and its own sound.** A cup steams, a gong rings, a cat meows.
-- **No audio files.** Each sound is made in the browser as it plays.
+- **Sounds made on the spot.** The browser makes each one as it plays, with no audio files. Only the lion is a recording of a real one.
 - **You own the code.** The icon and its small runtime are copied into your project. Nothing to load from a server.
 - **Free.** MIT license, also for commercial work.
 
