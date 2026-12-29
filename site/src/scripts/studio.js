@@ -233,7 +233,7 @@ function fly(from) {
 }
 const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
 const mark = (name) => { for (const x of tiles) x.button.setAttribute("aria-pressed", String(x.icon.name === name)); };
-const settle = chooser({ ready, put, stay: () => mark(state.icon.name) });
+const settle = chooser({ ready, put, stay: (t) => mark(t.icon.name) });
 async function choose(t, { quiet = false } = {}) {
   mark(t.icon.name);
   if (!(await settle(t))) return false;
