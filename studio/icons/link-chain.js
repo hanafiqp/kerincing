@@ -24,7 +24,7 @@ export default {
   <g data-part="link2"><path class="s" d="${LINK2}"/><path class="s lt" d="${HOLE2}"/></g>`,
   parts: { link1: null, link2: null },
   motion: [
-    { verb: "slide", part: "link2", by: [4, -4], hold: 140, material: "none" },
+    { verb: "slide", part: "link2", by: [5, -5], hold: 140, material: "none" },
     // The clink lands as the pulled link springs back into the other one.
     { verb: "pop", sfx: "clink", part: "link1", scale: 1.07, delay: 470, tone: "none" },
   ],

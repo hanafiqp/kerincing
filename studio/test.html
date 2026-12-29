@@ -158,6 +158,9 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     const ctx = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (...a) => calls.push(m) }) };
     verbs.light.run(ctx, { verb: "light", sequence: ["a", "b", "c"], tone: "none" });
     check("light sequence with tone none makes no sound", calls.length === 0, calls.join(","));
+    calls.length = 0;
+    verbs.light.run(ctx, { verb: "light", sequence: ["a", "b", "c"], tone: "beep" });
+    check("light sequence with tone beep plays only the 3 step beeps", calls.length === 3 && calls.every((m) => m === "tone"), calls.join(","));
   }
 
   // pop scales a part from its own centre, once per beat, and returns to rest.

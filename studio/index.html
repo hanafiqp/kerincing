@@ -6,14 +6,16 @@
 <title>Kerincing studio</title>
 <style>
   :root {
-    --bg: #ffffff; --fg: #16181d; --muted: #737680; --line: #ececf0; --panel: #f3f3f6; --card: #ffffff; --tile: #f3f3f6; --tile-hover: #e9e9ee;
+    /* light-dark() follows color-scheme: the system by default, or the sidebar's Theme pick. */
     color-scheme: light dark;
+    --bg: light-dark(#ffffff, #111216); --fg: light-dark(#16181d, #f2f2f4); --muted: light-dark(#737680, #9a9ca6);
+    --line: light-dark(#ececf0, #24262d); --panel: light-dark(#f3f3f6, #1a1c22); --card: light-dark(#ffffff, #22252c);
+    --tile: light-dark(#f3f3f6, #1a1c22); --tile-hover: light-dark(#e9e9ee, #23262e);
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #111216; --fg: #f2f2f4; --muted: #9a9ca6; --line: #24262d; --panel: #1a1c22; --card: #22252c; --tile: #1a1c22; --tile-hover: #23262e; }
-    /* Fun icons are drawn in navy ink, which vanishes on a dark tile: keep their tiles light, a little dimmed to avoid glare. */
-    #stage[data-style=fun] { --tile: #e6e6ec; --tile-hover: #dadae2; }
-  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  /* Fun icons are drawn in navy ink, which vanishes on a dark tile: keep their tiles light, a little dimmed to avoid glare. */
+  #stage[data-style=fun] { --tile: light-dark(#f3f3f6, #e6e6ec); --tile-hover: light-dark(#e9e9ee, #dadae2); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -84,6 +86,7 @@
       <button id="smaller" aria-label="Smaller">−</button><output id="size"></output><button id="bigger" aria-label="Bigger">+</button>
     </div>
     <div class="card"><div class="row"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#d6409f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#d6409f"/><circle cx="17.5" cy="16" r="3" fill="#d6409f"/></svg><b>Sound</b><button class="pick" id="pack" aria-label="Sound pack: click to change"></button></div></div>
+    <div class="card"><div class="row"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="#f0a500"/></svg><b>Theme</b><button class="pick" id="theme" aria-label="Theme: click to change"></button></div></div>
     <div class="card"><div class="row"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#6e56cf"/></svg><b>Magnify</b><input type="checkbox" class="switch" id="magnify" aria-label="Magnify"></div></div>
     <div class="card"><div class="row"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#1f9d55" stroke-width="2.4"/><path d="M12 8v4l3 2" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linecap="round"/></svg><b>Reduce motion</b><input type="checkbox" class="switch" id="reduce" aria-label="Reduce motion"></div></div>
     <p class="foot">Click an icon, or click fast: each click cuts the old sound and starts clean. <a href="review.html">Review sheet →</a></p>

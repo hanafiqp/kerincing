@@ -4,8 +4,8 @@ const C = { base: "#FF8A3D", shade: "#D9661E", light: "#FFE6D2", water: "#3BB4F2
 // The leaves lift on hinges at the towers to let a ship through.
 const TL = "M4 42 V14 A4.5 4.5 0 0 1 13 14 V42 Z";
 const TR = "M35 42 V14 A4.5 4.5 0 0 1 44 14 V42 Z";
-const LEAF_L = "M13 24 H24 V28.5 H15 A2 2 0 0 1 13 26.5 Z";
-const LEAF_R = "M24 24 H35 V26.5 A2 2 0 0 1 33 28.5 H24 Z";
+const LEAF_L = "M13 23 H24 V29 H15.5 A2.5 2.5 0 0 1 13 26.5 Z";
+const LEAF_R = "M24 23 H35 V26.5 A2.5 2.5 0 0 1 32.5 29 H24 Z";
 const WATER = "M4 38 C8 36 12 36 16 38 C20 40 28 40 32 38 C36 36 40 36 44 38 V42 A2 2 0 0 1 42 44 H6 A2 2 0 0 1 4 42 Z";
 export default {
   name: "bridge", label: "Bridge", group: "Maps & places", story: "Drawbridge leaves lift for a ship", color: C.base, accent: C.water,

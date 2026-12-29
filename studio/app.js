@@ -19,9 +19,9 @@ const LOOKS = [
   ["#1f9d55", "Green"], ["#2f6feb", "Blue"], ["#8e4ec6", "Purple"], ["#d6409f", "Pink"],
 ];
 const SIZES = [16, 20, 24, 32, 40, 48, 64];
-const state = { style: "fun", look: "own", size: 48, pack: "crisp", magnify: false, reduce: reducedMotion.matches, group: "All", q: "" };
+const state = { style: "fun", look: "own", size: 48, pack: "crisp", theme: "system", magnify: false, reduce: reducedMotion.matches, group: "All", q: "" };
 try { Object.assign(state, JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}")); } catch {}
-const save = () => history.replaceState(null, "", `#${encodeURIComponent(JSON.stringify({ style: state.style, look: state.look, size: state.size, pack: state.pack, magnify: state.magnify }))}`);
+const save = () => history.replaceState(null, "", `#${encodeURIComponent(JSON.stringify({ style: state.style, look: state.look, size: state.size, pack: state.pack, theme: state.theme, magnify: state.magnify }))}`);
 
 const iconOf = new WeakMap(); // svg -> icon
 const lookColor = () => (state.look === "own" ? undefined : state.look);
@@ -85,6 +85,13 @@ $("pack").onclick = () => {
   state.pack = packNames[(packNames.indexOf(state.pack) + 1) % packNames.length];
   if (state.pack === "off") stopAllSounds();
   else setPack(state.pack);
+  restyle();
+};
+
+// ---- theme: system follows the OS; light and dark override it ----
+const THEMES = ["system", "light", "dark"];
+$("theme").onclick = () => {
+  state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
   restyle();
 };
 
@@ -152,6 +159,9 @@ function restyle() {
   $("lookName").textContent = state.style[0].toUpperCase() + state.style.slice(1);
   $("size").innerHTML = `${state.size}<small>px</small>`;
   $("pack").textContent = state.pack === "off" ? "Off" : PACKS[state.pack].label;
+  if (state.theme === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = state.theme;
+  $("theme").textContent = state.theme[0].toUpperCase() + state.theme.slice(1);
   save();
 }
 

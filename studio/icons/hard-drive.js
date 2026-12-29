@@ -18,7 +18,7 @@ export default {
     <path d="${GLINT}" fill="none" stroke="${C.base}" stroke-width="2.2" stroke-linecap="round"/>
     <circle ${HUB} fill="${C.shade}"/></g>
   <g data-part="arm">
-    <rect ${ARM} fill="${C.accent}"/><circle ${PIVOT} fill="${C.accent}"/><circle cx="32" cy="37.5" r="1.3" fill="${C.accentShade}"/></g>
+    <rect ${ARM} fill="${C.accent}"/><circle ${PIVOT} fill="${C.accent}"/><circle class="dt" cx="32" cy="37.5" r="1.3" fill="${C.accentShade}"/></g>
   ${gloss(11, 5.6, 6)}
 </svg>`,
   glyph: `
@@ -26,7 +26,7 @@ export default {
   <circle class="ko dt" cx="12.5" cy="39.5" r="1.4"/><circle class="ko dt" cx="35.5" cy="8.5" r="1.4"/>
   <g data-part="platter"><circle class="ko" ${PLATTER}/>
     <path d="M15.6 17 A9 9 0 0 1 21 11.6 L21.6 13.9 A6.8 6.8 0 0 0 17.9 17.6 Z"/><circle ${HUB}/></g>
-  <g data-part="arm"><rect class="gap" ${ARM}/><circle class="gap" ${PIVOT}/><rect ${ARM}/><circle ${PIVOT}/><circle class="ko" cx="32" cy="37.5" r="1.2"/></g>`,
+  <g data-part="arm"><rect class="gap" ${ARM}/><circle class="gap" ${PIVOT}/><rect ${ARM}/><circle ${PIVOT}/><circle class="ko dt" cx="32" cy="37.5" r="1.2"/></g>`,
   line: `
   <path class="s" d="${BODY}"/>
   <circle class="dot dt" cx="12.5" cy="39.5" r="1.2"/>

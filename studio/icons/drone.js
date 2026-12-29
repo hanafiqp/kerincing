@@ -20,7 +20,7 @@ export default {
     ${gloss(18, 16.6, 7)}
     ${Object.keys(HUBS).map((n) => {
       const [x, y, a] = HUBS[n];
-      return `<g data-part="${n}"><ellipse cx="${x}" cy="${y}" rx="8.5" ry="3" fill="${C.accent}" transform="rotate(${a} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="1.8" fill="${C.accentShade}"/></g>`;
+      return `<g data-part="${n}"><ellipse cx="${x}" cy="${y}" rx="8.5" ry="3" fill="${C.accent}" transform="rotate(${a} ${x} ${y})"/><circle class="dt" cx="${x}" cy="${y}" r="1.8" fill="${C.accentShade}"/></g>`;
     }).join("")}
   </g>
 </svg>`,

@@ -22,7 +22,7 @@ export default {
   <rect ${NECK}/><rect ${FOOT}/>
   <g data-part="head"><path class="gap" d="${HEAD}"/><path d="${HEAD}"/><circle class="ko" ${LENS}/><circle ${EYE}/>
     <circle class="ko dt" cx="12.5" cy="18" r="1.2"/>
-    <circle class="ko" cx="35.5" cy="18" r="1.6"/><circle data-part="led" class="lit" cx="35.5" cy="18" r="1.6" opacity="0"/></g>`,
+    <circle class="ko" cx="35.5" cy="18" r="1.6"/><circle data-part="led" cx="35.5" cy="18" r="2.4" opacity="0"/></g>`,
   line: `
   <rect class="s" ${NECK}/><rect class="s" ${FOOT}/>
   <g data-part="head"><path class="s" d="${HEAD}"/><circle class="s lt" ${LENS}/><circle class="s" ${EYE}/>

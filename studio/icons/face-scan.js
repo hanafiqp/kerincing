@@ -4,7 +4,7 @@ const C = { base: "#EC4899", shade: "#C42A7A", light: "#FCE0EF", face: "#FFC94D"
 // The corners snap in on the face with a beep, then the face pops: recognised.
 const disc = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy} Z`;
 // Top-left corner; the other three are mirrors of it.
-const CORNER = "M4 16 V9.5 A5.5 5.5 0 0 1 9.5 4 H16 V8.5 H10.5 A2 2 0 0 0 8.5 10.5 V16 Z";
+const CORNER = "M4 16.5 V10 A6 6 0 0 1 10 4 H16.5 V9.5 H11.5 A2 2 0 0 0 9.5 11.5 V16.5 Z";
 const MIRRORS = ["", "translate(48 0) scale(-1 1)", "translate(0 48) scale(1 -1)", "translate(48 48) scale(-1 -1)"];
 const FACE = disc(24, 24, 10);
 const SMILE = "M19.5 27 Q24 31.5 28.5 27";

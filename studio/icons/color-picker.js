@@ -1,13 +1,13 @@
 const C = { base: "#0EA5E9", shade: "#0A7DB3", light: "#D2EEFB" };
 const BULB = { base: "#FF6B9A", shade: "#DB4777" };
 // An eyedropper drawn upright, tilted 45deg (tip down-left) and lifted up-right to leave room for the drop.
-const TILT = `transform="translate(3 -3) rotate(45 24 24)"`;
+const TILT = `transform="translate(3.5 -4.5) rotate(45 24 24)"`;
 const SQUEEZE = "M18 15 V8 A6 6 0 0 1 30 8 V15 Z";
 const COLLAR = "M15.5 14.5 H32.5 A1.5 1.5 0 0 1 34 16 V18.5 A1.5 1.5 0 0 1 32.5 20 H15.5 A1.5 1.5 0 0 1 14 18.5 V16 A1.5 1.5 0 0 1 15.5 14.5 Z";
 const TUBE = "M19 20 H29 V34 L25.6 42.6 Q24 45.4 22.4 42.6 L19 34 Z";
 const LIQUID = "M21.5 28 H26.5 V34.5 L24 40.8 L21.5 34.5 Z";
-// The picked color, falling from the tip (tip rests near x 11, y 39).
-const DROP = "M11.2 39.5 C12.6 41.6 13.8 43 13.8 44.2 A2.6 2.6 0 0 1 8.6 44.2 C8.6 43 9.8 41.6 11.2 39.5 Z";
+// The picked color, falling from the tip (tip rests near x 12.4, y 34.6).
+const DROP = "M12.4 36 C14 38.4 15.2 39.8 15.2 41.2 A2.8 2.8 0 0 1 9.6 41.2 C9.6 39.8 10.8 38.4 12.4 36 Z";
 export default {
   name: "color-picker", label: "Color picker", group: "Editing & text", story: "Bulb squeezes, a drop of color falls", color: C.base, accent: BULB.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -36,6 +36,6 @@ export default {
     // A squeeze is a pop that shrinks: the bulb pinches in and springs back.
     { verb: "pop", sfx: "squish", part: "bulb", scale: 0.8, origin: "50% 100%" , tone: "none" },
     { verb: "light", glow: "drop", delay: 140, hold: 260, tone: "none" },
-    { verb: "slide", part: "drop", by: [0, 3], hold: 200, material: "none", delay: 140 },
+    { verb: "slide", part: "drop", by: [0, 2.5], hold: 200, material: "none", delay: 140 },
   ],
 };

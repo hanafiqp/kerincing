@@ -26,7 +26,7 @@ export default {
   <rect class="s lt" ${STRIP}/>${leds(' class="s ac"')}`,
   parts: { bolt: null, led1: null, led2: null, led3: null },
   motion: [
-    { verb: "light", sequence: ["led1", "led2", "led3"], fill: true, hold: 500, tone: "none" },
+    { verb: "light", sequence: ["led1", "led2", "led3"], fill: true, hold: 500, tone: "beep" },
     { verb: "pop", sfx: "success", part: "bolt", scale: 1.2, delay: 1100 },
   ],
 };

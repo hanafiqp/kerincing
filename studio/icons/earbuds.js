@@ -14,19 +14,19 @@ export default {
   <g data-part="buds"><rect ${BUD_L} fill="#FFF8EE"/><rect ${BUD_R} fill="#FFF8EE"/>
     <rect class="dt" x="16" y="16.5" width="3" height="3" rx="1.5" fill="${C.light}"/><rect class="dt" x="29" y="16.5" width="3" height="3" rx="1.5" fill="${C.light}"/></g>
   ${solid(BODY, C, 1.6)}
-  <circle class="dt" ${LED} fill="${C.shade}"/>
+  <circle ${LED} fill="${C.shade}"/>
   <circle data-part="led" ${LED} fill="#7CFF8A" opacity="0"/>
   ${gloss(10, 24.5, 8)}
 </svg>`,
   glyph: `
   <path d="${LID}"/>
   <g data-part="buds"><rect class="ko" ${BUD_L}/><rect class="ko" ${BUD_R}/></g>
-  <path class="gap" d="${BODY}"/><path d="${BODY}"/><circle class="ko dt" ${LED}/>
-  <circle data-part="led" class="lit" ${LED} opacity="0"/>`,
+  <path class="gap" d="${BODY}"/><path d="${BODY}"/><circle class="ko" ${LED}/>
+  <circle data-part="led" cx="24" cy="31" r="2.6" opacity="0"/>`,
   line: `
   <path class="s" d="${LID}"/>
   <g data-part="buds"><rect class="s lt" ${BUD_L}/><rect class="s lt" ${BUD_R}/></g>
-  <path class="s" d="${BODY}"/><circle class="dot dt" ${LED}/>
+  <path class="s" d="${BODY}"/><circle class="dot" ${LED}/>
   <circle data-part="led" class="lit" cx="24" cy="31" r="2.4" opacity="0"/>`,
   parts: { buds: null, led: null },
   motion: [

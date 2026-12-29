@@ -475,7 +475,7 @@ const light = {
     if (tone === "ping") sfx.chime(s, t0 / 1000 + 0.04, 2093, 0.5);
     if (tone === "hum") s.tone(t0 / 1000, 120, hold / 1000 + 0.3, { gain: 0.06, attack: 0.05 });
     if (flicker) on.forEach(([t]) => s.noise(t / 1000, 0.012, { filter: "highpass", f: 3000, gain: 0.12 }));
-    if (!list(p.press).length && tone !== "none") sfx.click(s, 0, 1.1, 0.6);
+    if (!list(p.press).length && tone !== "none" && tone !== "beep") sfx.click(s, 0, 1.1, 0.6);
     return end;
   },
 };
