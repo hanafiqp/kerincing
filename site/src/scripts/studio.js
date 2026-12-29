@@ -11,6 +11,7 @@ import { codesFor } from "./codes.js";
 import { Line, linePath, shape } from "./line.js";
 import { calm, underline } from "./string.js";
 import { dots } from "./dots.js";
+import { onPlays, playsOf, tally, words } from "./plays.js";
 import { glass } from "./glass.js";
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +68,7 @@ const sections = groups.map((group) => {
     button.setAttribute("aria-label", icon.label);
     grid.append(button);
     const t = { icon, button, words: wordsOf(icon) };
-    button.addEventListener("click", () => choose(t));
+    button.addEventListener("click", () => { choose(t); tally(icon.name); });
     tiles.push(t);
     watch.observe(button);
     return t;
@@ -121,7 +122,8 @@ const label = (e) => {
   const b = e.target.closest?.(".grid button");
   if (!b || (e.type === "focusin" && !b.matches(":focus-visible"))) return tip.classList.remove("on");
   const r = b.getBoundingClientRect();
-  tip.textContent = b.getAttribute("aria-label");
+  const n = playsOf(tiles[b.dataset.i].icon.name);
+  tip.textContent = b.getAttribute("aria-label") + (n ? ` · ${n.toLocaleString("en")}` : "");
   tip.style.left = `${r.left + r.width / 2}px`;
   tip.style.top = `${r.bottom}px`;
   tip.classList.add("on");
@@ -156,7 +158,20 @@ const button = (value, text) => {
   return b;
 };
 const showPlay = () => { floor.ring(); line.play(seconds); };
-$("preview").addEventListener("click", showPlay);
+$("preview").addEventListener("click", () => { showPlay(); tally(state.icon.name); });
+// How often visitors pressed the chosen icon. The number rolls up when it grows.
+const plays = $("plays");
+let last = "";
+const showPlays = () => {
+  const n = playsOf(state.icon.name);
+  if (n === null) return;
+  const same = last === state.icon.name, before = plays.textContent;
+  last = state.icon.name;
+  plays.hidden = false;
+  plays.textContent = words(n);
+  if (same && before !== plays.textContent && !calm.matches) plays.animate([{ transform: "translateY(7px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
+};
+onPlays(showPlays);
 const playChosen = () => onSound(() => { mounted.play(); showPlay(); });
 async function drawLine() {
   const mine = ++turn, buffer = await renderSound(state.icon, { seconds: 1.8 });
@@ -176,6 +191,7 @@ function drawChosen() {
   $("preview").setAttribute("aria-label", `Play ${icon.label}`);
   $("name").textContent = icon.label;
   $("story").textContent = icon.story;
+  showPlays();
 }
 function drawLooks() {
   for (const b of $("looks").children) {
