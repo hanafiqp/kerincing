@@ -34,11 +34,16 @@ export function trigger(svg, icon, { pan = 0, sound = true, reduced = reducedMot
   const anims = [];
   const ctx = {
     part: (name) => svg.querySelector(`[data-part="${name}"]`),
-    // Animate a part. delay/duration in ms. Holds its first frame during the delay.
-    anim(name, keyframes, opts) {
+    // Animate a part. delay/duration in ms.
+    // Fill: the first frame is held only through the verb's own delay (a stagger inside
+    // one step), never through a step's `delay` (stepDelay) and never after the end.
+    // Every motion ends at rest (test: "every animation ends at its part's rest"), and
+    // holding would freeze a part that another step on the same part is still moving.
+    anim(name, keyframes, opts = {}) {
       const el = typeof name === "string" ? ctx.part(name) : name;
       if (!el || reduced) return;
-      anims.push(el.animate(keyframes, { fill: "both", ...opts }));
+      const { stepDelay = 0, ...o } = opts;
+      anims.push(el.animate(keyframes, { fill: (o.delay ?? 0) - stepDelay > 0 ? "backwards" : "none", ...o }));
     },
     sound: voice ?? silent,
   };

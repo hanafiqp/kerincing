@@ -168,6 +168,71 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     check("pop end covers its last frame", !!a && end >= (a.opts.delay ?? 0) + a.opts.duration - 0.5, `end ${end}`);
   }
 
+  // Two steps on one part: a later step must not freeze the part at rest while it
+  // waits for its delay, nor after it has finished (agents hit this in 3 groups).
+  {
+    const { trigger } = await import("./player.js");
+    const mount = (motion) => {
+      const host = document.createElement("div");
+      host.innerHTML = `<svg viewBox="0 0 48 48" width="96" height="96"><g data-part="p"><rect x="14" y="14" width="20" height="20"/></g></svg>`;
+      document.body.append(host);
+      const svg = host.querySelector("svg");
+      trigger(svg, { name: "t", parts: { p: null }, motion }, { sound: false, reduced: false });
+      return { host, svg, p: svg.querySelector('[data-part="p"]') };
+    };
+    const at = (svg, t) => { for (const a of svg.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t; } };
+    const ty = (el) => new DOMMatrix(getComputedStyle(el).transform).f;
+    const slide = { verb: "slide", part: "p", by: [0, -10], hold: 2000, material: "none" };
+    const ring = { verb: "ring", part: "p", pivot: [24, 24], style: "rattle", amp: 4, tone: "none" };
+    {
+      const m = mount([slide, { ...ring, delay: 900 }]);
+      at(m.svg, 600);
+      check("an earlier step shows while a later step on the same part waits for its delay", ty(m.p) < -3, `ty ${ty(m.p)}`);
+      m.host.remove();
+    }
+    {
+      const m = mount([slide, ring]);
+      const ringEnd = Math.max(...m.p.getAnimations().map((a) => a.effect.getComputedTiming()).filter((ti) => ti.endTime < 2000).map((ti) => ti.endTime));
+      at(m.svg, ringEnd + 100);
+      check("an earlier step shows again after a shorter later step on the same part ends", ty(m.p) < -3, `ty ${ty(m.p)} at ${ringEnd + 100}`);
+      m.host.remove();
+    }
+  }
+
+  // Every animation of every icon ends where its part rests, so nothing has to be held after it ends.
+  {
+    const { trigger } = await import("./player.js");
+    const { prepare, applyVariant } = await import("./variants.js");
+    const { all } = await import("./icons/index.js");
+    const look = (el) => { const cs = getComputedStyle(el); const m = new DOMMatrix(cs.transform === "none" ? undefined : cs.transform); return [m.a, m.b, m.c, m.d, m.e, m.f, +cs.opacity]; };
+    // Translate in px, scale/rotate and opacity weighted x10. A part invisible both at rest and at the end may differ in transform.
+    const off = (x, y) => (x[6] < 0.02 && y[6] < 0.02 ? 0 : Math.max(...x.map((v, i) => Math.abs(v - y[i]) * (i >= 4 && i < 6 ? 1 : 10))));
+    const bad = [];
+    for (const style of ["color", "fun"]) for (const icon of all) {
+      if (icon.play) continue; // hero icons run their own code
+      const host = document.createElement("div");
+      host.innerHTML = icon.svg;
+      document.body.append(host);
+      const svg = host.querySelector("svg");
+      prepare(svg);
+      applyVariant(svg, style, icon, { size: 48 });
+      trigger(svg, icon, { sound: false, reduced: false });
+      const anims = svg.getAnimations({ subtree: true });
+      for (const a of anims) a.cancel();
+      for (const a of anims) {
+        // A partial spin may end on a symmetric angle (a quarter turn of a 4-ray sun); symmetry is the author's job.
+        if (/^rotate\(/.test(a.effect.getKeyframes().at(-1).transform ?? "")) continue;
+        const el = a.effect.target, base = look(el);
+        a.currentTime = Math.max(0, a.effect.getComputedTiming().endTime - 0.01);
+        const d = off(look(el), base);
+        a.cancel();
+        if (d > 0.6) bad.push(`${style}/${icon.name}/${el.dataset.part ?? el.getAttribute("class")}(${d.toFixed(1)})`);
+      }
+      host.remove();
+    }
+    check("every animation ends at its part's rest", bad.length === 0, `${bad.length}: ${bad.join(" ")}`);
+  }
+
   // Fun accent: shapes marked `ac` fill with the icon's accent color (leaves, stems), and with the look color when a look is set.
   {
     const { applyVariant, prepare } = await import("./variants.js");

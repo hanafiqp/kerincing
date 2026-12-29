@@ -442,8 +442,12 @@ const light = {
       tOn += 160;
     }
     const tOff = tOn + hold;
+    // Glow parts are usually hidden at rest (opacity="0"). One that is visible at rest
+    // (steam that is always there) dips out, lights up, and ends visible again.
+    const rest = (name) => { const el = ctx.part(name); const o = el?.getAttribute?.("opacity"); return el?.getAttribute ? (o == null ? 1 : +o) : 0; };
     for (const g of list(p.glow)) {
-      timeline(ctx, g, [[0, { opacity: 0 }], ...on.map(([t, o]) => [t, { opacity: o }]), ...blinks.map(([t, o]) => [t, { opacity: o }]), [tOff, { opacity: 1 }, ease.inOut], [tOff + 350, { opacity: 0 }]]);
+      const r = rest(g);
+      timeline(ctx, g, [[0, { opacity: r }], ...on.map(([t, o]) => [t, { opacity: o }]), ...blinks.map(([t, o]) => [t, { opacity: o }]), [tOff, { opacity: 1 }, ease.inOut], [tOff + 350, { opacity: r }]]);
     }
     for (const r of list(p.rays)) {
       originAt(ctx, r, "50% 50%");
@@ -452,7 +456,7 @@ const light = {
       timeline(ctx, r, [
         [0, { opacity: 0, transform: "scale(.7)" }], [Math.max(0, tOn - 60), { opacity: 0, transform: "scale(.7)" }, ease.out],
         [tFull, { opacity: 1, transform: "scale(1)" }], [tOff, { opacity: 1, transform: "scale(1.04)" }, ease.in],
-        [tOff + 300, { opacity: 0, transform: "scale(1.1)" }],
+        rest(r) > 0 ? [tOff + 300, { opacity: rest(r), transform: "none" }] : [tOff + 300, { opacity: 0, transform: "scale(1.1)" }],
       ]);
     }
     let end = tOff + 350;
@@ -463,7 +467,8 @@ const light = {
       // With fill, each stays lit as the next comes on (battery charging).
       const a = i * 380, last = i === seq.length - 1;
       const off = last || p.fill ? allOff : a + 380;
-      timeline(ctx, part, [[0, { opacity: 0 }], [a, { opacity: 0 }], [a + 60, { opacity: 1 }], [off, { opacity: 1 }], [off + 120, { opacity: 0 }]]);
+      const r = rest(part);
+      timeline(ctx, part, [[0, { opacity: r }], [a, { opacity: r }], [a + 60, { opacity: 1 }], [off, { opacity: 1 }], [off + 120, { opacity: r }]]);
       s.tone(a / 1000, 880 + i * 220, 0.08, { gain: 0.12 });
       end = Math.max(end, off + 120);
     });
@@ -560,7 +565,7 @@ function delayed(ctx, d) {
   const shift = new Set(["tone", "noise"]);
   return {
     part: ctx.part,
-    anim: (n, k, o = {}) => ctx.anim(n, k, { ...o, delay: (o.delay ?? 0) + d }),
+    anim: (n, k, o = {}) => ctx.anim(n, k, { ...o, delay: (o.delay ?? 0) + d, stepDelay: (o.stepDelay ?? 0) + d }),
     sound: new Proxy(ctx.sound, {
       get: (t, m) => (shift.has(m) ? (sec, ...rest) => t[m](sec + d / 1000, ...rest) : t[m]),
     }),

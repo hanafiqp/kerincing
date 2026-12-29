@@ -82,6 +82,8 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
 ## Verbs
 
 All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several steps can be combined in `motion`.
+Two steps may move the same part: while a step waits for its `delay`, and after it ends, the part follows the other step
+(no inner-group workaround needed). Every animation must end at the part's rest pose (the test page checks this).
 
 | verb | required | options |
 |---|---|---|
@@ -91,7 +93,7 @@ All points are `[x, y]` on the 48 grid. Any step can take `delay` (ms). Several 
 | `ring` | `part`, `pivot` | `style` swing\|rattle, `amp` deg, `cycles`, `tone` bell\|phone\|tick\|none, `pitch` Hz, `lag` {part, pivot, amp} (clapper), `waves` [waveL, waveR] (from `waves()` in kit) |
 | `spin` | `part`, `pivot` | `turns`, `dir` 1\|-1, `style` spin\|tick, `step` deg + `steps` (tick: clock hands), `duration` ms, `sound` whirr\|whoosh\|none |
 | `pour` | `part`, `pivot` | `angle` deg, `hold` ms, `stream` (part, drawn as a falling column below the spout, grows from its top), `fill` (part that rises, grows from its bottom) |
-| `light` | `glow` or `sequence` | `rays` (part), `fill` (sequence parts stay lit as the next comes on, like a battery), `press` (switch part), `flicker`, `blink` n, `hold` ms, `tone` ping\|hum\|none |
+| `light` | `glow` or `sequence` | `rays` (part), `fill` (sequence parts stay lit as the next comes on, like a battery), `press` (switch part), `flicker`, `blink` n, `hold` ms, `tone` ping\|hum\|none. Glow parts are normally hidden at rest (`opacity="0"`); one visible at rest (steam) dips, lights, and ends visible again |
 | `slide` | `part`, `by` [dx,dy] | `grow` (scale at the end), `hold` ms, `material` drawer\|zip\|switch\|whoosh\|none (whoosh = soft air, for wind, waves, rising suns; none = silent) |
 | `pop` | `part` | `scale` (peak, default 1.25), `beats` (default 1), `gap` ms between beats, `origin` (default "50% 50%", the part's centre), `tone`: "pop" / "beat" / "none". Use for hearts, badges, stickers, bubbles instead of `slide` with `grow`. |
 
