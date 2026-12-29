@@ -1,6 +1,9 @@
 # Kerincing
 
-Icons that move and make a sound when pressed. No audio files: every sound is made as it plays.
+3,000+ icons that move and make a sound when pressed. No audio files: every sound is made as it plays.
+[Try them in the studio](https://kerincing.vercel.app/studio/).
+
+[![Kerincing icons moving one after another](https://raw.githubusercontent.com/hanafiqp/kerincing/pilot/.github/media/icons.webp)](https://kerincing.vercel.app/studio/)
 
 ```sh
 npx kerincing search coffee
