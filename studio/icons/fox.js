@@ -1,7 +1,7 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
   name: "fox", label: "Fox", group: "Wild animals", story: "Sneaks a look", color: "#FF8A3D", accent: "#D9571E",
-  body: "creature", size: 1.2,
+  body: "creature", size: 0.55,
   glass: { front: ["head"], back: ["ears"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">

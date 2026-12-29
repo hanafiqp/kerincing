@@ -45,7 +45,7 @@ export default {
     </g>`,
   parts: { body: null, wheels: null },
   motion: [
-    { verb: "slide", part: "body", by: [5, 0], hold: 50, sfx: "roar" },
+    { verb: "slide", part: "body", by: [5, 0], hold: 50, sfx: "engine" },
     { verb: "slide", part: "wheels", by: [5, 0], hold: 50, sfx: "none" },
   ],
 };

@@ -54,6 +54,6 @@ export default {
     </g>`,
   parts: { all: null, ears: "all", head: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 44], amp: 12, cycles: 1, tone: "none", sfx: "wind" },
+    { verb: "ring", part: "all", pivot: [24, 44], amp: 12, cycles: 1, tone: "none", sfx: "howl" },
   ],
 };
