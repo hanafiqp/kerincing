@@ -57,7 +57,7 @@ export const presets = {
   touch(s, t, dur, i = plain) { if (i.obj) i.obj.tap(t, { gain: 1.1, pitch: 0.6 }); else tick(s, t); }, // a finger on the thing: its own material
   key(s, t) { tick(s, t, { f: 250, gain: 0.3 }); tick(s, t + 0.075, { f: 390, gain: 0.08 }); }, // one key down, and up again
   erase(s, t) { tick(s, t, { f: 235, gain: 0.32, pan: 0.2 }); s.noise(t + 0.05, 0.13, { f: 2100, f2: 700, q: 1.8, gain: 0.16, attack: 0.03, pan: 0.3, panTo: -0.6 }); }, // one key, and the letter is swept off to the left
-  pair(s, t, dur, i = plain) { const f = choose(i.object.seed(), [294, 330, 392, 440]); tick(s, t, { f, gain: 0.24, ...L }); tick(s, t + 0.085, { f: f * 0.84, gain: 0.24, ...R }); }, // open on the left, close on the right
+  pair(s, t, dur, i = plain) { const f = { braces: 294, brackets: 370, parentheses: 440 }[i.object.name] ?? 330; tick(s, t, { f, gain: 0.24, ...L }); tick(s, t + 0.085, { f: f * 0.84, gain: 0.24, ...R }); }, // open on the left, close on the right
   same(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 523, { d: 0.18, ...R }); }, // twice the very same
   clash(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 370, { d: 0.22, ...R }); s.tone(t + 0.11, 392, 0.22, { gain: 0.18, attack: 0.002, ...R }); }, // the second does not fit the first
   split(s, t) { mallet(s, t, 392, { d: 0.1, gain: 0.24 }); mallet(s, t + 0.1, 784, { d: 0.18, gain: 0.15, pan: -0.8 }); mallet(s, t + 0.125, 784, { d: 0.18, gain: 0.15, pan: 0.8 }); }, // one becomes two
@@ -188,7 +188,7 @@ export const presets = {
   },
   coin(s, t, dur, i = plain) {
     const b = beats(i, t, [0], 1)[0]; // it lands once, on the drop
-    s.tone(b.t, 1900, 0.12, { gain: 0.16, ...at(b) }); s.tone(b.t + 0.08, 2850, 0.45, { gain: 0.16, ...at(b) });
+    s.tone(b.t, 1900, 0.12, { gain: 0.16, ...at(b) }); s.tone(b.t + 0.08, 2850, 0.3, { gain: 0.16, ...at(b) });
   },
   sparkle(s, t) { for (let i = 0; i < 5; i++) s.tone(t + i * 0.06, rnd(2400, 4200), 0.18, { gain: 0.06 }); },
   success(s, t) { [587, 740, 1175].forEach((f, k) => mallet(s, t + k * 0.065, f, { d: k === 2 ? 0.2 : 0.1, gain: 0.17 + k * 0.02, pan: k * 0.35 - 0.35 })); }, // done, always the same three notes
@@ -414,6 +414,6 @@ export const presets = {
 export const LAYERED = new Set(["swoosh", "boing", "squeak", "squish", "pop", "crunch", "rasp", "sparkle", "water", "steam"]);
 
 // The signs and answers: always exactly the same, whatever the icon is called, so a meaning can be learned.
-export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop"]);
+export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop", "coin"]);
 
 export const presetNames = Object.keys(presets);

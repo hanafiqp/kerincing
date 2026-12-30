@@ -586,6 +586,16 @@ export function runMotion(ctx, motion, icon) {
   return whole * pace;
 }
 
+// Plays any icon within its time: one that describes its motion, or one of the few with a play() of its own.
+export function runIcon(ctx, icon) {
+  if (icon.motion) return runMotion(ctx, icon.motion, icon);
+  let whole = 1;
+  icon.play({ part: () => null, sound: silent, anim: (_, __, o = {}) => { whole = Math.max(whole, (o.delay ?? 0) + (o.duration ?? 0)); } });
+  const most = timeFor(icon), pace = Math.min(1, most / whole);
+  icon.play({ part: ctx.part, ...paced(ctx.anim, within(ctx.sound, most / 1000), 0, pace) });
+  return whole * pace;
+}
+
 // How long a preset sounds: run it once without sound.
 function lengthOf(name, dur) {
   let end = 0;
@@ -615,11 +625,13 @@ const later = (s, d, pace = 1) => ({
   voiced: (sec, dur, p) => s.voiced(sec * pace + d, dur * pace, p),
 });
 // Nothing sounds longer than the icon may take: a note that would, dies away sooner. A recording is never cut.
+// Some tones let a note ring longer than asked (Voice in audio.js), so that is counted in.
 function within(s, end) {
-  const fit = (sec, dur, play) => { if (sec < end - 0.03) play(Math.min(dur, end - sec)); };
+  const ring = Math.max(1, s.pack?.decay ?? 1);
+  const fit = (sec, dur, play, longer = 1) => { if (sec < end - 0.03) play(Math.min(dur, (end - sec) / longer)); };
   return {
-    tone: (sec, f, dur, p) => fit(sec, dur, (d) => s.tone(sec, f, d, p)),
-    noise: (sec, dur, p) => fit(sec, dur, (d) => s.noise(sec, d, p)),
+    tone: (sec, f, dur, p) => fit(sec, dur, (d) => s.tone(sec, f, d, p), ring),
+    noise: (sec, dur, p) => fit(sec, dur, (d) => s.noise(sec, d, p), Math.sqrt(ring)),
     voiced: (sec, dur, p) => (p?.sample ? s.voiced(sec, dur, p) : fit(sec, dur, (d) => s.voiced(sec, d, p))),
   };
 }

@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const args = process.argv.slice(2), dir = resolve(args.find((a) => !a.startsWith("--")) ?? "studio");
 const load = (f) => import(pathToFileURL(`${dir}/${f}`));
-const { runMotion } = await load("verbs.js"), { EXACT } = await load("sounds.js");
+const { runIcon } = await load("verbs.js"), { EXACT } = await load("sounds.js");
 const sign = (i) => i.motion?.some((m) => EXACT.has(m.sfx));
 let seed = 1;
 Math.random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -30,7 +30,7 @@ const print = (icon) => {
     noise: (t, d, p = {}) => ev.push({ t, f: p.f ?? 1000, d, g: p.gain ?? 0.3, k: "n" + (p.filter ?? ""), a: p.pan ?? 0, b: p.panTo ?? p.pan ?? 0 }),
   };
   const ctx = { part: () => null, anim() {}, sound };
-  icon.motion ? runMotion(ctx, icon.motion, icon) : icon.play(ctx);
+  runIcon(ctx, icon);
   const loud = ev.filter((e) => e.g > 0.02);
   return {
     key: loud.map((e) => [e.k, semitone(e.f), Math.round(e.t * 50)]).sort().join("|"), // time to 20 ms

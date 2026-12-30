@@ -365,7 +365,7 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
       const c4 = [];
       const ctx4 = { part: () => ({ style: {} }), anim: () => {}, sound: new Proxy({}, { get: (_, m) => (sec, ...a) => c4.push(sec) }) };
       runMotion(ctx4, [{ verb: "slide", part: "car", by: [4, 0], sfx: "pop", sfxAt: 300 }]);
-      check("sfxAt starts the object sound that many ms into the step", c4.length > 0 && Math.abs(Math.min(...c4) - 0.3) < 0.001, c4.join(","));
+      check("sfxAt starts the object sound that many ms into the step", c4.some((t) => Math.abs(t - 0.3) < 0.001) && !c4.some((t) => t > 0.02 && t < 0.299), c4.join(","));
       const badAt = checkIcon({ group: "x", motion: [{ verb: "slide", part: "body", by: [1, 0], sfx: "pop", sfxAt: -5 }], parts: { body: null } }, mk(`<svg viewBox="0 0 48 48"><g data-part="body"/></svg>`));
       check("checker rejects a negative sfxAt", badAt.some((e) => e.includes("sfxAt")), JSON.stringify(badAt));
     }
@@ -391,7 +391,7 @@ for (const [k, c] of [[260, 16], [420, 14], [300, 13], [180, 12]]) {
     const car = rec({ name: "car", group: "Vehicles" }, [{ verb: "spin", part: "w", pivot: [14, 34], duration: 1000, sfx: "engine" }]).sort((x, y) => x.t - y.t);
     check("a vehicle passes from left to right", car[0].pan < -0.5 && car[car.length - 1].to > 0.3, `${car[0].pan} -> ${car[car.length - 1].to}`);
     const hit = rec({ name: "x", body: "metal" }, [{ verb: "open", part: "a", hinge: [10, 24], sfx: "clink" }]);
-    check("a named sound lands when the part lands", Math.abs(Math.min(...hit.map((e) => e.t)) - 0.54 * 1) < 0.08, Math.min(...hit.map((e) => e.t)));
+    check("a named sound lands when the part lands", Math.abs(Math.min(...hit.map((e) => e.t).filter((t) => t > 0.02)) - 0.54) < 0.08, hit.map((e) => e.t).join(",")); // the touch at 0 answers the press
   }
   // Glass: one filter reads depth from the drawing, and blurs what is behind the sheet.
   {
