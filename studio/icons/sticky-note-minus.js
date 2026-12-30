@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { note: null, mark: null },
   motion: [
-    { verb: "open", part: "note", hinge: [24, 5], mode: "fold", fold: 0.86, hold: 60, material: "paper" },
+    { verb: "open", part: "note", hinge: [24, 5], mode: "fold", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

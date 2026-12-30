@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url)), HEADER = "// Wri
 // A copy of the repo's drawings to run the generator in.
 const copy = (t) => {
   const dir = mkdtempSync(join(tmpdir(), "kerincing-family-")); t.after(() => rmSync(dir, { recursive: true, force: true }));
-  cpSync(join(root, "tools/family"), join(dir, "tools/family"), { recursive: true }); cpSync(join(root, "studio"), join(dir, "studio"), { recursive: true });
+  for (const d of ["tools/family", "tools/sound"]) cpSync(join(root, d), join(dir, d), { recursive: true }); cpSync(join(root, "studio"), join(dir, "studio"), { recursive: true });
   writeFileSync(join(dir, "package.json"), '{"type":"module"}');
   return { dir, icons: join(dir, "studio/icons"), make: (...a) => execFileSync(process.execPath, [join(dir, "tools/family/make.mjs"), ...a], { encoding: "utf8", stdio: "pipe" }) };
 };

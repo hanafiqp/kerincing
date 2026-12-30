@@ -33,7 +33,7 @@ export default {
     </g>`,
   parts: { bubble: null, mark: "bubble" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.18, sfx: "typing", beats: 2, gap: 190, delay: 150 },
   ],
 };

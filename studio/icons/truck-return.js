@@ -78,6 +78,6 @@ export default {
   parts: { base: null, lamp: "base", wheelB: "base", wheelF: "base", mark: null },
   motion: [
     { verb: "slide", by: [-3, 0], hold: 50, sfx: "engine", part: "base" },
-    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, material: "whoosh", delay: 150 },
+    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, sfx: "glide", delay: 150 },
   ],
 };

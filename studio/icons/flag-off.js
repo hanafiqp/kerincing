@@ -48,7 +48,7 @@ export default {
     </g>`,
   parts: { base: null, cloth: "base", pole: "base", mark: null },
   motion: [
-    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 7, cycles: 2, tone: "none", sfx: "rustle" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 7, cycles: 2, tone: "none", sfx: "touch" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

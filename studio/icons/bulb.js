@@ -27,6 +27,6 @@ export default {
     </g>`,
   parts: { bulb: null },
   motion: [
-    { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },
+    { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "ping" },
   ],
 };

@@ -50,7 +50,7 @@ export default {
     </g>`,
   parts: { base: null, face0: "base", hands0: "face0", mark: null },
   motion: [
-    { verb: "spin", part: "hands0", pivot: [24, 24], style: "tick", step: 90, steps: 4 },
+    { verb: "spin", part: "hands0", pivot: [24, 24], style: "tick", step: 90, steps: 4, sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

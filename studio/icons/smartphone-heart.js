@@ -82,7 +82,7 @@ export default {
     </g>`,
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "buzz", part: "base" },
+    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", part: "base" },
     { verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150 },
   ],
 };

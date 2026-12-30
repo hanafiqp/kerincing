@@ -30,6 +30,6 @@ export default {
     </g>`,
   parts: { all: null, screw: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "cog" },
   ],
 };

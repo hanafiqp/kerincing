@@ -53,6 +53,6 @@ export default {
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

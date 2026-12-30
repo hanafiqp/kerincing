@@ -61,7 +61,7 @@ export default {
     </g>`,
   parts: { base: null, land: "base", mark: null },
   motion: [
-    { verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 600, sound: "whoosh" },
+    { verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 600, sound: "whoosh", sfx: "touch" },
     { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 520, sfx: "add", delay: 150 },
   ],
 };

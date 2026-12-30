@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { dot: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3.4], hold: 60, sfx: "drop" },
-    { verb: "pop", part: "dot", scale: 1.25, delay: 190, tone: "pop" },
+    { verb: "slide", part: "arrow", by: [0, 3.4], hold: 60, sfx: "fall" },
+    { verb: "pop", part: "dot", scale: 1.25, delay: 190, tone: "pop", sfx: "none" },
   ],
 };

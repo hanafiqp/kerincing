@@ -72,7 +72,7 @@ export default {
     </g>`,
   parts: { base: null, plug: "base", sparks: "plug", mark: null },
   motion: [
-    { verb: "slide", by: [0, -3.4], hold: 50, material: "switch", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "slide", by: [0, -3.4], hold: 50, material: "switch", part: "base", sfx: "touch" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

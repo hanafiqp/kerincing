@@ -30,7 +30,7 @@ export default {
     </g>`,
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { verb: "pop", part: "mark", scale: 1.2, sfx: "add", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { verb: "pop", part: "mark", scale: 1.2, sfx: "ping", delay: 150 },
   ],
 };

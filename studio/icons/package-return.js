@@ -60,6 +60,6 @@ export default {
   parts: { base: null, box: "base", lid: "box", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "chop", part: "base" },
-    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, material: "whoosh", delay: 150 },
+    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, sfx: "glide", delay: 150 },
   ],
 };

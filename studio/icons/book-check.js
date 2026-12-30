@@ -53,7 +53,7 @@ export default {
     </g>`,
   parts: { pages: null, cover: null, mark: null },
   motion: [
-    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper" },
+    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

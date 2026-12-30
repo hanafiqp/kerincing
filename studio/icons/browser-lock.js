@@ -49,6 +49,6 @@ export default {
   parts: { window: null, mark: "window", shackle: "mark" },
   motion: [
     { verb: "press", part: "window", depth: 1.6, sfx: "click" },
-    { verb: "slide", part: "shackle", by: [0, -3.354], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3.354], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

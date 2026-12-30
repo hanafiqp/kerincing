@@ -34,7 +34,7 @@ export default {
     </g>`,
   parts: { all: null, moon: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.08, sfx: "howl" },
+    { verb: "pop", part: "all", scale: 1.08, sfx: "sparkle" },
     { verb: "ring", part: "all", pivot: [24, 24], amp: 6, cycles: 2, tone: "none", sfx: "none" },
   ],
 };

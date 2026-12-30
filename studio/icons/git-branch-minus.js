@@ -71,7 +71,7 @@ export default {
     </g>`,
   parts: { base: null, branch: "base", trunk: "base", end: "trunk", mark: null },
   motion: [
-    { verb: "pop", part: "branch", scale: 0.6, origin: "8% 85%", tone: "pop" },
+    { verb: "pop", part: "branch", scale: 0.6, origin: "8% 85%", tone: "pop", sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

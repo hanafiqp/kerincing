@@ -88,6 +88,6 @@ export default {
   parts: { base: null, screen: "base", glare: "screen", deck: "base", shell: "base", mark: null, shackle: "mark" },
   motion: [
     { verb: "slide", by: [0, -2.4], hold: 50, sfx: "typing", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

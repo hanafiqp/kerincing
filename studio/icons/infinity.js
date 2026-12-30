@@ -25,6 +25,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { verb: "ring", part: "sign", pivot: [24, 24], amp: 14, cycles: 3, tone: "none", sfx: "whistle" },
+    { verb: "ring", part: "sign", pivot: [24, 24], amp: 14, cycles: 3, tone: "none", sfx: "loop" },
   ],
 };

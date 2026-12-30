@@ -64,6 +64,6 @@ export default {
   parts: { base: null, keyA: "base", keyB: "base", keyC: "base", space: "base", mark: null, shackle: "mark" },
   motion: [
     { verb: "slide", by: [0, 1.6], hold: 50, sfx: "typing", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

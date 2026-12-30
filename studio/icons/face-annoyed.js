@@ -44,6 +44,6 @@ export default {
     </g>`,
   parts: { head: null, eyes: null, mouth: null },
   motion: [
-    { verb: "slide", part: "eyes", by: [2.6, 0], hold: 300, sfx: "buzz" },
+    { verb: "slide", part: "eyes", by: [2.6, 0], hold: 300, sfx: "shrink" },
   ],
 };

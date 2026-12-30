@@ -17,8 +17,8 @@
 // Every verb returns its end time in ms. All points are in the 48x48 grid.
 
 import { spring, ease } from "./easing.js";
-import { LAYERED, presets } from "./sounds.js";
-import { objectOf, objectSounds, placed } from "./bodies.js";
+import { EXACT, LAYERED, presets } from "./sounds.js";
+import { objectOf, objectSounds, placed, timeFor } from "./bodies.js";
 
 const silent = new Proxy({}, { get: () => () => {} });
 
@@ -528,19 +528,21 @@ const pop = {
     const beats = Math.max(1, Math.round(+p.beats || 1)), gap = Math.max(0, +p.gap || (p.gap === 0 ? 0 : 180));
     originAt(ctx, part, p.origin ?? "50% 50%");
     const up = 110, settle = spring({ stiffness: 420, damping: 13 });
-    const frames = [[0, "none", ease.out]];
+    const frames = [[0, "none", ease.out]], starts = [];
     let t = 0;
     for (let i = 0; i < beats; i++) {
-      const start = i ? t + gap : 0;
-      if (i) frames.push([start, "none", ease.out]);
-      frames.push([start + up, `scale(${scale})`, settle.easing]);
-      t = start + up + settle.duration;
-      frames.push([t, "none"]);
+      // Only the last beat rings out; the others are down again in time for the next one.
+      const start = i ? t + gap * 0.4 : 0, last = i === beats - 1;
+      starts.push(start);
+      if (i && gap) frames.push([start, "none", ease.out]);
+      frames.push([start + up, `scale(${scale})`, last ? settle.easing : ease.out]);
+      t = start + up + (last ? settle.duration : 140);
+      frames.push([t, "none", ...(last ? [] : [ease.out])]);
     }
     const end = timeline(ctx, part, frames);
     const s = ctx.sound, o = objSounds(ctx);
     for (let i = 0; i < beats; i++) {
-      const at = (i * (up + settle.duration + gap)) / 1000;
+      const at = starts[i] / 1000;
       const tune = ctx.object?.tune ?? 1;
       if (tone === "pop") { s.tone(at, 520 * tune, 0.09, { to: 980 * tune, gain: 0.26 }); o.tap(at, { gain: 0.5 }); }
       else if (tone === "beat") { o.cue({ hit: true, t: at, x: 0, gain: 1 }); s.tone(at, 125, 0.2, { to: 78, gain: i % 2 ? 0.42 : 0.56, attack: 0.006 }); s.noise(at, 0.06, { filter: "lowpass", f: 420, gain: 0.22 }); }
@@ -552,29 +554,36 @@ const pop = {
 
 export const verbs = { open, press, tear, ring, spin, pour, light, slide, pop };
 
-// Run every step; `delay` shifts a step's motion and sound together.
-// `icon` tells what the object is made of (body, size, group, name); see bodies.js.
+// Run every step; `delay` shifts a step's motion and sound together. Returns when the last one ends (ms).
+// `icon` tells what the object is made of (body, size, group, name) and how long it may take; see bodies.js.
 export function runMotion(ctx, motion, icon) {
-  let end = 0;
-  const object = objectOf(icon);
+  const object = objectOf(icon), most = timeFor(icon);
+  const still = { part: () => null, anim() {}, sound: silent, object, obj: objectSounds(silent, object) };
+  const whole = Math.max(0, ...motion.map((step) => (step.delay ?? 0) + verbs[step.verb].run({ ...still }, step)));
+  const pace = Math.min(1, most / whole); // everything moves this much closer together
+  const heard = within(ctx.sound, most / 1000);
+  let first = Infinity; // when the first sound is heard
+  const told = Object.fromEntries(Object.entries(heard).map(([kind, play]) => [kind, (sec, ...rest) => { first = Math.min(first, sec); play(sec, ...rest); }]));
   for (const step of motion) {
-    const d = step.delay ?? 0;
-    const c = { ...(d ? delayed(ctx, d) : ctx), object };
+    const c = { part: ctx.part, object, ...paced(ctx.anim, told, (step.delay ?? 0) * pace, pace) };
     if (step.sfx && presets[step.sfx]) {
       // The object's own sound replaces the verb's default sound, but follows its motion:
       // the verb runs silently and leaves cues (what lands when, what moves where).
-      const cues = [];
-      const e = verbs[step.verb].run({ ...c, sound: silent, obj: objectSounds(silent, object, cues) }, step);
-      const t = (step.sfxAt ?? 0) / 1000; // sfxAt: land the sound on a moment in the motion
+      // The sound itself is not played faster, it only starts and lands where the quicker motion does.
+      const cues = [], run = verbs[step.verb].run({ ...c, sound: silent, obj: objectSounds(silent, object, cues) }, step);
+      const e = (run * pace) / 1000, t = ((step.sfxAt ?? 0) * pace) / 1000; // sfxAt: land the sound on a moment in the motion
+      for (const q of cues) { q.t *= pace; if (q.dur) q.dur *= pace; }
       cues.sort((a, b) => a.t - b.t);
-      const s = placed(c.sound, step.sfx, object, cues, t, lengthOf(step.sfx, e / 1000));
+      const out = later(told, ((step.delay ?? 0) * pace) / 1000);
+      const s = placed(out, step.sfx, object, cues, t, lengthOf(step.sfx, e), EXACT.has(step.sfx));
       // hits: where to land, unless the icon has set the moment itself.
-      presets[step.sfx](s, t, e / 1000, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
-      if (LAYERED.has(step.sfx)) landing(objectSounds(c.sound, object), cues, e / 1000);
-      end = Math.max(end, d + e);
-    } else end = Math.max(end, d + verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step));
+      presets[step.sfx](s, t, e, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
+      if (LAYERED.has(step.sfx)) landing(objectSounds(out, object), cues, e);
+    } else verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step);
   }
-  return end;
+  // A press is answered at once: when the story is only heard later (a coin on its way down), the thing is touched first.
+  if (first > 0.2 && first < Infinity) objectSounds(heard, object).tap(0, { gain: 0.8, pitch: 0.7 });
+  return whole * pace;
 }
 
 // How long a preset sounds: run it once without sound.
@@ -593,14 +602,25 @@ function landing(o, cues, len) {
   else if (last) o.tap(Math.min(len, last.t + last.dur), { x: last.x1, pitch: 0.7, gain: 0.6 });
 }
 
-function delayed(ctx, d) {
-  const shift = new Set(["tone", "noise", "voiced"]);
+// A step that starts d ms later and runs `pace` times as long: its motion, and the sounds the verb makes itself.
+function paced(anim, sound, d, pace) {
   return {
-    part: ctx.part,
-    anim: (n, k, o = {}) => ctx.anim(n, k, { ...o, delay: (o.delay ?? 0) + d, stepDelay: (o.stepDelay ?? 0) + d }),
-    sound: new Proxy(ctx.sound, {
-      get: (t, m) => (shift.has(m) ? (sec, ...rest) => t[m](sec + d / 1000, ...rest) : t[m]),
-    }),
+    anim: (n, k, o = {}) => anim(n, k, { ...o, ...(o.duration != null && { duration: o.duration * pace }), delay: (o.delay ?? 0) * pace + d, stepDelay: d }),
+    sound: later(sound, d / 1000, pace),
+  };
+}
+const later = (s, d, pace = 1) => ({
+  tone: (sec, f, dur, p) => s.tone(sec * pace + d, f, dur, p), // a note keeps its length, or it turns into a click
+  noise: (sec, dur, p) => s.noise(sec * pace + d, dur * pace, p),
+  voiced: (sec, dur, p) => s.voiced(sec * pace + d, dur * pace, p),
+});
+// Nothing sounds longer than the icon may take: a note that would, dies away sooner. A recording is never cut.
+function within(s, end) {
+  const fit = (sec, dur, play) => { if (sec < end - 0.03) play(Math.min(dur, end - sec)); };
+  return {
+    tone: (sec, f, dur, p) => fit(sec, dur, (d) => s.tone(sec, f, d, p)),
+    noise: (sec, dur, p) => fit(sec, dur, (d) => s.noise(sec, d, p)),
+    voiced: (sec, dur, p) => (p?.sample ? s.voiced(sec, dur, p) : fit(sec, dur, (d) => s.voiced(sec, d, p))),
   };
 }
 

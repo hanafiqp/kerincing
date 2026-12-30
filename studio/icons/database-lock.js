@@ -60,6 +60,6 @@ export default {
   parts: { can: null, top: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

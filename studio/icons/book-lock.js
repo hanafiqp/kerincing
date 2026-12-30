@@ -62,7 +62,7 @@ export default {
     </g>`,
   parts: { pages: null, cover: null, mark: null, shackle: "mark" },
   motion: [
-    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

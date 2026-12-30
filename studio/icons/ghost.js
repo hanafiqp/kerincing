@@ -34,6 +34,6 @@ export default {
     </g>`,
   parts: { all: null, ghost: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, -4], hold: 200, sfx: "hoot" },
+    { verb: "slide", part: "all", by: [0, -4], hold: 200, sfx: "wind" },
   ],
 };

@@ -47,6 +47,6 @@ export default {
   parts: { base: null, thermo: "base", mercury: "thermo", mark: null },
   motion: [
     { verb: "slide", by: [0, -2.4], hold: 50, sfx: "bubble", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

@@ -28,6 +28,6 @@ export default {
     </g>`,
   parts: { all: null, hand: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "chirp" },
+    { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "rise" },
   ],
 };

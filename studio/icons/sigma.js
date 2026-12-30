@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "pop", scale: 1.14, sfx: "add" },
+    { part: "sign", verb: "pop", scale: 1.14, sfx: "count" },
   ],
 };

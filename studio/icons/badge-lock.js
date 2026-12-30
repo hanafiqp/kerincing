@@ -39,7 +39,7 @@ export default {
     </g>`,
   parts: { face1: null, mark: "face1", shackle: "mark" },
   motion: [
-    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "clink" },
-    { verb: "slide", part: "shackle", by: [0, -3.55008], hold: 320, material: "switch", delay: 150 },
+    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },
+    { verb: "slide", part: "shackle", by: [0, -3.55008], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

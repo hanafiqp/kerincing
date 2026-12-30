@@ -32,6 +32,6 @@ export default {
   parts: { heart: null, mark: null },
   motion: [
     { verb: "pop", part: "heart", scale: 1.12, tone: "beat", beats: 2, gap: 190 },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

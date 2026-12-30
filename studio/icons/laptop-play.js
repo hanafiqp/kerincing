@@ -77,6 +77,6 @@ export default {
   parts: { base: null, screen: "base", glare: "screen", deck: "base", shell: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, -2.4], hold: 50, sfx: "typing", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, sfx: "chirp", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, sfx: "play", delay: 150 },
   ],
 };

@@ -56,6 +56,6 @@ export default {
     </g>`,
   parts: { sun: null, sea: null },
   motion: [
-    { verb: "slide", part: "sun", by: [0, -3.4], hold: 300, sfx: "chirp" },
+    { verb: "slide", part: "sun", by: [0, -3.4], hold: 300, sfx: "grow" },
   ],
 };

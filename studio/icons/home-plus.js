@@ -66,7 +66,7 @@ export default {
     </g>`,
   parts: { base: null, door: "base", glow: "base", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 3, cycles: 1, tone: "none", sfx: "chop", part: "base" },
+    { verb: "ring", pivot: [24, 42], amp: 3, cycles: 1, tone: "none", sfx: "touch", part: "base" },
     { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 520, sfx: "add", delay: 150 },
   ],
 };

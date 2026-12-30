@@ -52,7 +52,7 @@ export default {
     </g>`,
   parts: { base: null, copy: "base", mark: null },
   motion: [
-    { verb: "slide", by: [-3, -3], hold: 50, sfx: "rustle", part: "copy" },
+    { verb: "slide", by: [-3, -3], hold: 50, sfx: "touch", part: "copy" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

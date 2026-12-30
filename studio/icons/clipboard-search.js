@@ -73,7 +73,7 @@ export default {
     </g>`,
   parts: { base: null, sheet: "base", clip: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip", sfx: "touch" },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

@@ -1,0 +1,62 @@
+// node --test tools/sound/scheme.test.mjs    The sound scheme (scheme.mjs), checked on every icon.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
+import { CREATURES, FOR_SIGNS, SOUNDS, STEPS } from "./scheme.mjs";
+import { isSign, timeFor } from "../../studio/bodies.js";
+import { EXACT, presets } from "../../studio/sounds.js";
+globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
+const { runMotion } = await import("../../studio/verbs.js");
+
+const dir = new URL("../../studio/icons/", import.meta.url), icons = {};
+for (const f of readdirSync(dir)) if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js") { const i = (await import(new URL(f, dir))).default; if (i.motion) icons[i.name] = i; }
+const sounds = (name) => icons[name].motion.map((m) => m.sfx).filter((s) => s && s !== "none");
+// Everything an icon does: when each part starts and stops moving, and every sound with its time.
+function played(icon) {
+  let moves = 0, rings = 0;
+  const heard = [], note = (kind) => (t, a, b) => { const d = kind === "tone" ? b : a; rings = Math.max(rings, t + d); heard.push([kind, +t.toFixed(3), kind === "tone" ? Math.round(a) : 0]); };
+  const end = runMotion({ part: () => null, anim: (_, __, o) => { moves = Math.max(moves, (o.delay ?? 0) + (o.duration ?? 0)); }, sound: { tone: note("tone"), noise: note("noise"), voiced: note("voiced") } }, icon.motion, icon);
+  return { moves, rings: rings * 1000, end, heard };
+}
+
+test("every icon is quick, in motion and in sound", () => {
+  for (const i of Object.values(icons)) {
+    const p = played(i), most = timeFor(i);
+    assert.ok(p.moves <= most + 1 && p.end <= most + 1, `${i.name} moves ${Math.round(p.moves)} ms, may take ${most}`);
+    if (!i.sample) assert.ok(p.rings <= most + 1, `${i.name} sounds ${Math.round(p.rings)} ms, may take ${most}`);
+  }
+  assert.ok(Object.values(icons).filter((i) => i.time).length <= 3, "a time of its own is for a rare icon");
+});
+test("a pressed icon answers at once", () => {
+  const late = Object.values(icons).filter((i) => { const h = played(i).heard; return h.length && Math.min(...h.map((e) => e[1])) > 0.2; }).map((i) => i.name);
+  assert.deepEqual(late, []);
+});
+test("an animal is heard only where the animal is", () => {
+  for (const i of Object.values(icons)) for (const s of sounds(i.name)) if (CREATURES[s]) assert.ok(CREATURES[s].split(" ").includes(i.name), `${i.name} sounds like ${s}`);
+});
+test("the icons sound as the table says", () => {
+  for (const [name, want] of Object.entries(SOUNDS)) { assert.ok(icons[name], `no icon ${name}`); assert.ok(presets[want], `no sound ${want}`); assert.deepEqual(sounds(name), [want], name); }
+  for (const [name, want] of Object.entries(STEPS)) assert.deepEqual(sounds(name), want, name);
+});
+test("basic signs use the sounds made for signs", () => {
+  for (const s of FOR_SIGNS) assert.ok(presets[s], `no sound ${s}`);
+  for (const i of Object.values(icons)) if (i.group.startsWith("Basic")) for (const s of sounds(i.name)) assert.ok(FOR_SIGNS.has(s), `${i.name} (${i.group}) sounds like ${s}`);
+});
+test("a sign has one length and one pitch, short, on every icon", () => {
+  for (const s of EXACT) {
+    let end = 0;
+    const note = (t, d) => { end = Math.max(end, t + d); };
+    presets[s]({ tone: (t, _, d) => note(t, d), noise: note, voiced: note }, 0, 0.6);
+    assert.ok(end > 0.03 && end <= 0.36, `${s} lasts ${end.toFixed(2)} s`);
+  }
+});
+test("same meaning, same sound; another meaning, another sound", () => {
+  const of = (n) => JSON.stringify(sounds(n));
+  for (const sign of ["plus", "minus", "x", "check", "equal", "divide", "slash", "more", "percent"]) for (const on of ["square", "circle"]) if (icons[sign] && icons[`${sign}-${on}`]) assert.equal(of(`${sign}-${on}`), of(sign), `${sign} on a ${on}`);
+  const five = ["backspace", "braces", "divide", "not-equal", "plus-minus", "plus", "minus", "equal", "x", "check"].map(of);
+  assert.equal(new Set(five).size, five.length, five.join(" "));
+  // Not only by name: what is played differs too.
+  const print = (n) => JSON.stringify(played(icons[n]).heard);
+  assert.notEqual(print("backspace"), print("braces"));
+});
+test("signs know they are signs", () => { assert.ok(isSign("Basic arrows") && isSign("Math") && !isSign("Animals")); });

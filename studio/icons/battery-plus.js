@@ -48,7 +48,7 @@ export default {
     </g>`,
   parts: { base: null, cell1: "base", cell2: "base", cell3: "base", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "clink", part: "base" },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
     { verb: "spin", part: "mark", pivot: [36, 34], turns: 1, duration: 520, sfx: "add", delay: 150 },
   ],
 };

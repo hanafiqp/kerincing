@@ -46,6 +46,6 @@ export default {
   parts: { frame: null, sun: null, mark: null },
   motion: [
     { verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter" },
-    { verb: "ring", part: "mark", pivot: [41.8, 28.4], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "ring", part: "mark", pivot: [41.8, 28.4], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

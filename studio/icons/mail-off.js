@@ -41,6 +41,6 @@ export default {
   parts: { mail: null, flap: null, mark: null },
   motion: [
     { verb: "open", part: "flap", hinge: [24, 11], mode: "fold", fold: 0.45, hold: 160, material: "paper" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

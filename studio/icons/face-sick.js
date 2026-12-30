@@ -46,6 +46,6 @@ export default {
     </g>`,
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "croak" },
+    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "bubble" },
   ],
 };

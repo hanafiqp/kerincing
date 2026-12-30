@@ -44,6 +44,6 @@ export default {
   parts: { page: null, band: null },
   motion: [
     { verb: "press", part: "page", depth: 1.4, sfx: "none" },
-    { verb: "pop", part: "band", scale: 1.07, sfx: "chirp" },
+    { verb: "pop", part: "band", scale: 1.07, sfx: "loop" },
   ],
 };

@@ -53,7 +53,7 @@ export default {
     </g>`,
   parts: { base: null, cloth: "base", pole: "base", mark: null },
   motion: [
-    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 7, cycles: 2, tone: "none", sfx: "rustle" },
+    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 7, cycles: 2, tone: "none", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [36, 34], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

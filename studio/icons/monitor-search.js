@@ -73,6 +73,6 @@ export default {
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "beep", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

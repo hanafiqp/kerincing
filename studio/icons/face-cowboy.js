@@ -52,6 +52,6 @@ export default {
     </g>`,
   parts: { head: null, eyes: null, mouth: null, hat: null },
   motion: [
-    { verb: "slide", part: "hat", by: [0, -3], hold: 160, sfx: "neigh" },
+    { verb: "slide", part: "hat", by: [0, -3], hold: 160, sfx: "swoosh" },
   ],
 };

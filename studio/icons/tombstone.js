@@ -36,6 +36,6 @@ export default {
     </g>`,
   parts: { stone: null, grass: null },
   motion: [
-    { verb: "press", part: "stone", depth: 1.6, sfx: "hoot" },
+    { verb: "press", part: "stone", depth: 1.6, sfx: "touch" },
   ],
 };

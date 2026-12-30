@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cpu-settings", label: "Cpu settings", group: "Device actions", story: "Chip hums, gear turns", color: "#22B07D", accent: "#B98CFF",
+  name: "cpu-settings", label: "Cpu settings", group: "Device actions", story: "Chip clicks, gear turns", color: "#22B07D", accent: "#B98CFF",
   body: "metal", size: 0.3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@ export default {
     </g>`,
   parts: { base: null, chip: "base", glow: "chip", mark: null },
   motion: [
-    { verb: "press", depth: 1.4, sfx: "buzz", part: "base" },
-    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "press", depth: 1.4, sfx: "click", part: "base" },
+    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

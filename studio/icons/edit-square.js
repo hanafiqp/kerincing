@@ -29,7 +29,7 @@ export default {
     </g>`,
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { verb: "ring", part: "mark", pivot: [31.83, 16.17], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { verb: "ring", part: "mark", pivot: [31.83, 16.17], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

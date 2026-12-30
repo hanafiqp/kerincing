@@ -57,7 +57,7 @@ export default {
     </g>`,
   parts: { base: null, spot: "base", pin: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, -4], hold: 50, sfx: "boing", part: "pin" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", by: [0, -4], hold: 50, sfx: "touch", part: "pin" },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

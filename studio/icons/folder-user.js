@@ -54,6 +54,6 @@ export default {
   parts: { back: null, front: null, mark: null, face: "mark" },
   motion: [
     { verb: "open", part: "front", hinge: [23, 41], mode: "fold", fold: 0.72, hold: 260, material: "paper" },
-    { verb: "ring", part: "face", pivot: [36, 34.4], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "ring", part: "face", pivot: [36, 34.4], amp: 16, cycles: 2, tone: "none", sfx: "ping", delay: 150 },
   ],
 };

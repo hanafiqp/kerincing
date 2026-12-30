@@ -57,6 +57,6 @@ export default {
     </g>`,
   parts: { head: null, eyes: null, mouth: null, specs: null },
   motion: [
-    { verb: "slide", part: "specs", by: [0, -2.4], hold: 160, sfx: "squeak" },
+    { verb: "slide", part: "specs", by: [0, -2.4], hold: 160, sfx: "step" },
   ],
 };

@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { can: null, top: null },
   motion: [
-    { verb: "press", part: "top", depth: 2, sfx: "clink" },
+    { verb: "press", part: "top", depth: 2, sfx: "round" },
   ],
 };

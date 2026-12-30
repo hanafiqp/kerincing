@@ -71,7 +71,7 @@ export default {
     </g>`,
   parts: { sun: null, cloud: null },
   motion: [
-    { verb: "spin", part: "sun", pivot: [16.4, 15.6], turns: 0.25, duration: 620, sfx: "chirp" },
+    { verb: "spin", part: "sun", pivot: [16.4, 15.6], turns: 0.25, duration: 620, sfx: "sparkle" },
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 180, sfx: "none" },
   ],
 };

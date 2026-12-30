@@ -37,6 +37,6 @@ export default {
   parts: { handset: null, mark: null },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },
-    { part: "mark", verb: "slide", by: [2.4, -2.4], hold: 70, sfx: "sent", delay: 150 },
+    { part: "mark", verb: "slide", by: [2.4, -2.4], hold: 70, sfx: "rise", delay: 150 },
   ],
 };

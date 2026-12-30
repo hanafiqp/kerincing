@@ -32,6 +32,6 @@ export default {
     </g>`,
   parts: { frame: null, sun: null },
   motion: [
-    { verb: "slide", part: "sun", by: [17, 0], hold: 160, sfx: "shutter" },
+    { verb: "slide", part: "sun", by: [17, 0], hold: 160, sfx: "round" },
   ],
 };

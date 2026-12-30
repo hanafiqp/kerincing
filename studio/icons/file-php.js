@@ -44,6 +44,6 @@ export default {
   parts: { page: null, band: null },
   motion: [
     { verb: "press", part: "page", depth: 1.4, sfx: "none" },
-    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "typing" },
   ],
 };

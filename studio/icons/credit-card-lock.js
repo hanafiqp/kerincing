@@ -80,7 +80,7 @@ export default {
     </g>`,
   parts: { base: null, front: "base", back: "base", mark: null, shackle: "mark" },
   motion: [
-    { verb: "slide", by: [5, 0], hold: 50, material: "zip", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", by: [5, 0], hold: 50, material: "zip", part: "base", sfx: "touch" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

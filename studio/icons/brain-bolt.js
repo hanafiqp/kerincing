@@ -57,6 +57,6 @@ export default {
   parts: { base: null, left: "base", right: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "squish", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.35, sfx: "beep", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.35, sfx: "zap", delay: 150 },
   ],
 };

@@ -43,6 +43,6 @@ export default {
   parts: { mail: null, flap: null, mark: null },
   motion: [
     { verb: "open", part: "flap", hinge: [24, 7.5], mode: "fold", fold: 0.45, hold: 160, material: "paper" },
-    { verb: "ring", part: "mark", pivot: [42.6, 27.799999999999997], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "ring", part: "mark", pivot: [42.6, 27.799999999999997], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

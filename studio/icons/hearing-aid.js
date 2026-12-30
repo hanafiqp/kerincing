@@ -48,6 +48,6 @@ export default {
     </g>`,
   parts: { all: null, tube: "all", body: "all", bud: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.12, sfx: "chirp" },
+    { verb: "pop", part: "all", scale: 1.12, sfx: "signal" },
   ],
 };

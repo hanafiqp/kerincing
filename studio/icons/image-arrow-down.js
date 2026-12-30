@@ -49,6 +49,6 @@ export default {
   parts: { frame: null, sun: null, mark: null },
   motion: [
     { verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter" },
-    { part: "mark", verb: "slide", by: [0, 3.4], hold: 70, sfx: "drop", delay: 150 },
+    { part: "mark", verb: "slide", by: [0, 3.4], hold: 70, sfx: "fall", delay: 150 },
   ],
 };

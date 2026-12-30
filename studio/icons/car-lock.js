@@ -86,6 +86,6 @@ export default {
   parts: { base: null, lamp: "base", wheelB: "base", wheelF: "base", mark: null, shackle: "mark" },
   motion: [
     { verb: "slide", by: [-2.4, 0], hold: 50, sfx: "engine", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

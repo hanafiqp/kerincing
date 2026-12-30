@@ -70,7 +70,7 @@ export default {
     </g>`,
   parts: { base: null, far: "base", mid: "base", dot: "base", mark: null, shackle: "mark" },
   motion: [
-    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "beep", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "touch", part: "base" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

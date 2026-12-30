@@ -79,6 +79,6 @@ export default {
   parts: { base: null, rays: "base", shutter: "base", flashGlow: "base", mark: null, shackle: "mark" },
   motion: [
     { verb: "press", depth: 1.6, sfx: "shutter", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

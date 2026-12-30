@@ -55,6 +55,6 @@ export default {
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },
-    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 760, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 760, sfx: "loop", delay: 150 },
   ],
 };

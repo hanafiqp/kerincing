@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { two: null, one: null },
   motion: [
-    { verb: "pop", part: "one", scale: 1.2, sfx: "click" },
+    { verb: "pop", part: "one", scale: 1.2, sfx: "step" },
     { verb: "pop", part: "two", scale: 1.2, delay: 190, sfx: "success" },
   ],
 };

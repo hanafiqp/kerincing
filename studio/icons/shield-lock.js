@@ -40,6 +40,6 @@ export default {
   parts: { shield: null, mark: "shield", shackle: "mark" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { verb: "slide", part: "shackle", by: [0, -3.87], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3.87], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

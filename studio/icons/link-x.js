@@ -59,7 +59,7 @@ export default {
     </g>`,
   parts: { base: null, link1: "base", link2: "base", mark: null },
   motion: [
-    { verb: "slide", by: [3, -3], hold: 50, sfx: "clink", part: "link2" },
+    { verb: "slide", by: [3, -3], hold: 50, sfx: "touch", part: "link2" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

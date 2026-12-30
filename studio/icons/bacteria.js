@@ -71,6 +71,6 @@ export default {
     </g>`,
   parts: { all: null, hairs: "all", cell: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 3, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 3, tone: "none", sfx: "squish" },
   ],
 };

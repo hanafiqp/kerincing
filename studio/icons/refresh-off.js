@@ -38,7 +38,7 @@ export default {
     </g>`,
   parts: { base: null, arrows: "base", mark: null },
   motion: [
-    { verb: "spin", pivot: [24, 24], turns: 1, duration: 520, sound: "whoosh", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "spin", pivot: [24, 24], turns: 1, duration: 520, sound: "whoosh", part: "base", sfx: "touch" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

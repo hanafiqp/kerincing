@@ -63,7 +63,7 @@ export default {
     </g>`,
   parts: { base: null, mark0: "base", pencil: "base", mark: null },
   motion: [
-    { verb: "slide", by: [4, 0], hold: 50, sfx: "rasp", part: "pencil" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "slide", by: [4, 0], hold: 50, sfx: "touch", part: "pencil" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

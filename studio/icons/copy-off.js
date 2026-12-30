@@ -49,7 +49,7 @@ export default {
     </g>`,
   parts: { base: null, copy: "base", mark: null },
   motion: [
-    { verb: "slide", by: [-3, -3], hold: 50, sfx: "rustle", part: "copy" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "slide", by: [-3, -3], hold: 50, sfx: "touch", part: "copy" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

@@ -42,6 +42,6 @@ export default {
     </g>`,
   parts: { all: null, tip: "all", cell: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 2, sfx: "buzz" },
+    { verb: "press", part: "all", depth: 2, sfx: "hum" },
   ],
 };

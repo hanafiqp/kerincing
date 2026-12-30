@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "spin", pivot: [24, 24], turns: 1, duration: 700, sfx: "jingle" },
+    { part: "sign", verb: "spin", pivot: [24, 24], turns: 1, duration: 700, sfx: "coin" },
   ],
 };

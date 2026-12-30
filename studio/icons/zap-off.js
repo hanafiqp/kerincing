@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { bolt: null, mark: null },
   motion: [
-    { verb: "slide", part: "bolt", by: [0, 3], hold: 30, sfx: "buzz" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "slide", part: "bolt", by: [0, 3], hold: 30, sfx: "touch" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

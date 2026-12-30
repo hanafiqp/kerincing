@@ -62,6 +62,6 @@ export default {
   parts: { base: null, floor1: "base", floor2: "base", floor3: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.4, sfx: "chop", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

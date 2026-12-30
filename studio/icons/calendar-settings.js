@@ -63,6 +63,6 @@ export default {
   parts: { board: null, page: null, pins: null, mark: null },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },
-    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

@@ -48,6 +48,6 @@ export default {
   parts: { bow: null, lock: null, mark: "lock", face: "mark" },
   motion: [
     { verb: "slide", part: "bow", by: [0, -3.6], hold: 260, material: "switch" },
-    { verb: "ring", part: "face", pivot: [24, 32], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "ring", part: "face", pivot: [24, 32], amp: 16, cycles: 2, tone: "none", sfx: "ping", delay: 150 },
   ],
 };

@@ -12,7 +12,7 @@ export function spring({ stiffness = 180, damping = 12, points = 48 } = {}) {
   // envelope, not the value: an underdamped curve crosses 1 mid-swing.
   const envelope = (t) => (z < 1 ? Math.exp(-z * w * t) / Math.sqrt(1 - z * z) : Math.abs(1 - f(t)));
   let end = 0.05;
-  while (end < 4 && envelope(end) > 0.001) end += 0.01;
+  while (end < 4 && envelope(end) > 0.005) end += 0.01; // half a percent of the way: nobody sees the rest
   const out = [];
   for (let i = 0; i <= points; i++) out.push(f((end * i) / points).toFixed(4));
   out[points] = "1";

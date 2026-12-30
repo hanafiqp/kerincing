@@ -30,7 +30,7 @@ export default {
     </g>`,
   parts: { ring: null, letter: null },
   motion: [
-    { verb: "press", part: "letter", depth: 1.6, sfx: "chop" },
+    { verb: "press", part: "letter", depth: 1.6, sfx: "stamp" },
     { verb: "pop", part: "ring", scale: 1.06, delay: 60, sfx: "none" },
   ],
 };

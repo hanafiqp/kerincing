@@ -40,6 +40,6 @@ export default {
   parts: { window: null, mark: "window" },
   motion: [
     { verb: "press", part: "window", depth: 1.6, sfx: "click" },
-    { verb: "spin", part: "mark", pivot: [24, 28.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [24, 28.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

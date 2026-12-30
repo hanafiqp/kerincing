@@ -28,6 +28,6 @@ export default {
     </g>`,
   parts: { all: null, ear: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 40], amp: 9, cycles: 2, tone: "none", sfx: "chirp" },
+    { verb: "ring", part: "all", pivot: [24, 40], amp: 9, cycles: 2, tone: "none", sfx: "ping" },
   ],
 };

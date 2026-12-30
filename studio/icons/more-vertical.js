@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { dot1: null, dot2: null, dot3: null },
   motion: [
-    { verb: "slide", part: "dot1", by: [4, 0], hold: 20, delay: 0, sfx: "beep" },
+    { verb: "slide", part: "dot1", by: [4, 0], hold: 20, delay: 0, sfx: "dots" },
     { verb: "slide", part: "dot2", by: [4, 0], hold: 20, delay: 90, sfx: "none" },
     { verb: "slide", part: "dot3", by: [4, 0], hold: 20, delay: 180, sfx: "none" },
   ],

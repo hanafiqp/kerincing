@@ -68,6 +68,6 @@ export default {
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none" },
     { verb: "pop", part: "led2", scale: 1.45, delay: 130, sfx: "none" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

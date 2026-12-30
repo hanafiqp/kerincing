@@ -47,7 +47,7 @@ export default {
     </g>`,
   parts: { lens: null, body: null, mark: null },
   motion: [
-    { verb: "slide", part: "lens", by: [-3, 0], hold: 80, material: "switch" },
+    { verb: "slide", part: "lens", by: [-3, 0], hold: 80, material: "switch", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

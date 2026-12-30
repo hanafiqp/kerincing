@@ -19,7 +19,7 @@ export default {
     </g>`,
   parts: { arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3.4], hold: 40, sfx: "swoosh" },
+    { verb: "slide", part: "arrow", by: [0, 3.4], hold: 40, sfx: "look" },
     { verb: "slide", part: "arrow", by: [0, -3.4], hold: 40, delay: 320, sfx: "none" },
   ],
 };

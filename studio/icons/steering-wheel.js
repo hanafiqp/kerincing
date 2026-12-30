@@ -40,6 +40,6 @@ export default {
     </g>`,
   parts: { all: null, rim: "all", spokes: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 26, cycles: 1, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 26, cycles: 1, tone: "none", sfx: "swoosh" },
   ],
 };

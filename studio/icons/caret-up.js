@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { caret: null },
   motion: [
-    { verb: "slide", part: "caret", by: [0, -3.4], hold: 50, sfx: "chirp" },
+    { verb: "slide", part: "caret", by: [0, -3.4], hold: 50, sfx: "stepup" },
   ],
 };

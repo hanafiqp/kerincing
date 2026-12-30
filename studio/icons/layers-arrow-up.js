@@ -58,7 +58,7 @@ export default {
     </g>`,
   parts: { base: null, middle: "base", top: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, -4], hold: 50, sfx: "swoosh", part: "top" },
-    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "whistle", delay: 150 },
+    { verb: "slide", by: [0, -4], hold: 50, sfx: "touch", part: "top" },
+    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "rise", delay: 150 },
   ],
 };

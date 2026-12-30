@@ -79,6 +79,6 @@ export default {
   parts: { base: null, door: "base", wheelB: "base", wheelF: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, -1.6], hold: 50, sfx: "horn", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

@@ -27,7 +27,7 @@ export default {
     </g>`,
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "clink" },
-    { verb: "pop", part: "mark", scale: 1.25, sfx: "beep", delay: 150 },
+    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },
+    { verb: "pop", part: "mark", scale: 1.25, sfx: "zap", delay: 150 },
   ],
 };

@@ -40,6 +40,6 @@ export default {
   parts: { face1: null, mark: "face1", shackle: "mark" },
   motion: [
     { verb: "pop", part: "face1", scale: 1.06, tone: "none", sfx: "none" },
-    { verb: "slide", part: "shackle", by: [0, -4.128], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -4.128], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

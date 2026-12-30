@@ -18,6 +18,6 @@ export default {
     </g>`,
   parts: { face1: null },
   motion: [
-    { verb: "ring", part: "face1", pivot: [24, 24], style: "rattle", amp: 5, cycles: 2, tone: "none", sfx: "clink" },
+    { verb: "ring", part: "face1", pivot: [24, 24], style: "rattle", amp: 5, cycles: 2, tone: "none", sfx: "corners" },
   ],
 };

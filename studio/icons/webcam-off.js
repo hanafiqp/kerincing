@@ -60,6 +60,6 @@ export default {
   parts: { base: null, head: "base", led: "head", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 24], amp: 6, cycles: 1, tone: "none", sfx: "shutter", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

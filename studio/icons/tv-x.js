@@ -60,7 +60,7 @@ export default {
     </g>`,
   parts: { base: null, screenOn: "base", power: "base", mark: null },
   motion: [
-    { verb: "press", depth: 1.4, sfx: "buzz", part: "base" },
+    { verb: "press", depth: 1.4, sfx: "click", part: "base" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { cone: null, rim: null },
   motion: [
-    { verb: "ring", part: "cone", pivot: [24, 42], amp: 7, cycles: 3, tone: "none", sfx: "rattle", lag: { part: "rim", pivot: [24, 42], amp: 7 } },
+    { verb: "ring", part: "cone", pivot: [24, 42], amp: 7, cycles: 3, tone: "none", sfx: "corners", lag: { part: "rim", pivot: [24, 42], amp: 7 } },
   ],
 };

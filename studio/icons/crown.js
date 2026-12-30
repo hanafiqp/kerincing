@@ -50,6 +50,6 @@ export default {
     </g>`,
   parts: { all: null, gems: "all", crown: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, 3], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "all", by: [0, 3], hold: 50, sfx: "brass" },
   ],
 };

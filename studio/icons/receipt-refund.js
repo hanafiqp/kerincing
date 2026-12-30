@@ -86,6 +86,6 @@ export default {
   parts: { base: null, receipt: "base", top: "receipt", stub: "receipt", mark: null },
   motion: [
     { verb: "slide", by: [0, 2.4], hold: 50, sfx: "rustle", part: "base" },
-    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, material: "whoosh", delay: 150 },
+    { part: "mark", verb: "slide", by: [-3.4, 0], hold: 70, sfx: "glide", delay: 150 },
   ],
 };

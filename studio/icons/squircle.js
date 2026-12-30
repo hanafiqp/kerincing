@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { shape: null },
   motion: [
-    { verb: "pop", part: "shape", scale: 1.13, sfx: "squish" },
+    { verb: "pop", part: "shape", scale: 1.13, sfx: "round" },
   ],
 };

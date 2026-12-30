@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { moon: null, cloud: null },
   motion: [
-    { verb: "ring", part: "moon", pivot: [16, 15], amp: 10, cycles: 2, tone: "none", sfx: "hoot" },
+    { verb: "ring", part: "moon", pivot: [16, 15], amp: 10, cycles: 2, tone: "none", sfx: "wind" },
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 180, sfx: "none" },
   ],
 };

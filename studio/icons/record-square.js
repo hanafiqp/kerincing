@@ -27,7 +27,7 @@ export default {
     </g>`,
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { part: "mark", verb: "pop", scale: 1.2, beats: 2, gap: 200, sfx: "beep", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { part: "mark", verb: "pop", scale: 1.2, beats: 2, gap: 200, sfx: "ping", delay: 150 },
   ],
 };

@@ -37,6 +37,6 @@ export default {
   parts: { base: null, prompt: "base", cursor: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "typing", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

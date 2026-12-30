@@ -109,6 +109,7 @@ for (const folder of document.querySelectorAll(".folder")) {
     const mine = ++turn;
     const tone = { ...PACKS[prefs.tone] };
     tone.room = on.has("room") ? Math.max(0.5, tone.room * 2) : 0; // more than usual, so the layer can be heard
+    if (!on.has("room")) tone.wide = 0;
     const made = await render((v) => { for (const k in parts) if (on.has(k)) parts[k](v); }, { tone, seconds: SECONDS });
     if (mine !== turn) return false;
     buffer = made;

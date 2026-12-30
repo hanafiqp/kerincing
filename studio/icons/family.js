@@ -57,7 +57,7 @@ export default {
     </g>`,
   parts: { a: null, b: null, child: null },
   motion: [
-    { verb: "slide", part: "a", by: [1.4, 0], hold: 50, sfx: "chirp" },
+    { verb: "slide", part: "a", by: [1.4, 0], hold: 50, sfx: "count" },
     { verb: "slide", part: "b", by: [-1.4, 0], hold: 50, sfx: "none" },
     { verb: "slide", part: "child", by: [0, -3], hold: 50, sfx: "none", delay: 110 },
   ],

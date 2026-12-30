@@ -53,6 +53,6 @@ export default {
     </g>`,
   parts: { bar1: null, bar2: null, bar3: null, bar4: null },
   motion: [
-    { verb: "pop", part: "bar1", scale: 1.14, origin: "50% 100%", delay: 0, sfx: "beep" },
+    { verb: "pop", part: "bar1", scale: 1.14, origin: "50% 100%", delay: 0, sfx: "level" },
   ],
 };

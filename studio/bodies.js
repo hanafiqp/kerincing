@@ -155,14 +155,15 @@ const PASSING = new Set(["engine", "train", "jet", "siren", "horn", "ship-horn",
 // Made of many small things: spread around the listener.
 const AROUND = { rain: 0.9, cheer: 0.9, sparkle: 0.7, wind: 0.5, fire: 0.45, ice: 0.4, bubble: 0.35, water: 0.35, sizzle: 0.3, thunder: 0.3, typing: 0.35 };
 // Shift the pitch by whole musical steps, so tunes stay tunes.
-const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "reed", "flute", "bow", "add", "remove", "query", "alert"]);
+const TUNES = new Set(["music", "boot", "success", "strum", "coin", "brass", "reed", "flute", "bow"]);
 const STEPS = [-5, -3, 0, 2, 4, 7].map((n) => 2 ** (n / 12));
 
 // Wraps a sound output so a preset plays with this object's character, along its motion.
 // length: how long the preset itself sounds, so a passing car crosses over while it is heard.
-export function placed(s, name, o, cues, t0, length) {
+// exact: a sign or an answer, played the same on every icon.
+export function placed(s, name, o, cues, t0, length, exact = false) {
   const next = o.seed();
-  const tune = TUNES.has(name) ? STEPS[Math.floor(next() * STEPS.length)] : o.tune * (o.size ** -0.12);
+  const tune = exact ? 1 : TUNES.has(name) ? STEPS[Math.floor(next() * STEPS.length)] : o.tune * (o.size ** -0.12);
   const passing = PASSING.has(name), spread = AROUND[name] ?? 0;
   const len = Math.max(0.3, length);
   const moves = cues.filter((c) => c.dur), hits = cues.filter((c) => c.hit);
@@ -179,7 +180,7 @@ export function placed(s, name, o, cues, t0, length) {
   const doppler = (sec) => (passing ? 1.055 - 0.11 * along(sec) ** 1.5 : 1);
   // Its own tempo, counted from the last landing, so a sound meant for a landing falls right on it.
   const lands = hits.map((h) => h.t + t0);
-  const when = (sec) => { const from0 = lands.filter((h) => h <= sec + 1e-4).pop() ?? t0; return from0 + (sec - from0) * (passing ? 1 : o.tempo); };
+  const when = (sec) => { const from0 = lands.filter((h) => h <= sec + 1e-4).pop() ?? t0; return from0 + (sec - from0) * (passing || exact ? 1 : o.tempo); };
   const place = (sec, d) => {
     const w = spread ? (Math.random() * 2 - 1) * spread : 0;
     return { pan: clamp(x(sec) + w, -1, 1), panTo: clamp(x(sec + d) + w * 0.6, -1, 1) };
@@ -197,3 +198,11 @@ export function placed(s, name, o, cues, t0, length) {
     noise: (sec, d, p = {}) => s.noise(when(sec), d, { ...spot(sec, d, p), f: (p.f ?? 1000) * tune * doppler(sec), f2: p.f2 && p.f2 * tune * doppler(sec + d), gain: (p.gain ?? 0.3) * near(sec) }),
   };
 }
+
+// ---------- how long an icon may take ----------
+
+// An icon answers a press, so it is quick: signs on a screen in 0.8 s, things in 1.2 s, sound included.
+// A longer motion is played faster until it fits. An icon can ask for its own time with `time` (ms).
+const SIGNS = new Set(["Align & arrange", "Arrows & navigation", "Browser & web", "Charts", "Chevrons & corners", "Code & git", "Cursors & actions", "Form controls", "Interface", "Layout", "Letters", "Math", "Tables", "Text & lists", "Text format"]);
+export const isSign = (group = "") => group.startsWith("Basic") || SIGNS.has(group);
+export const timeFor = (icon) => icon?.time ?? (isSign(icon?.group) ? 800 : 1200);

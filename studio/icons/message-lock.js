@@ -40,6 +40,6 @@ export default {
   parts: { bubble: null, mark: "bubble", shackle: "mark" },
   motion: [
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "pop" },
-    { verb: "slide", part: "shackle", by: [0, -4.1796], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -4.1796], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

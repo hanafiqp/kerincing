@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { left: null, right: null },
   motion: [
-    { verb: "slide", part: "right", by: [2, 1.4], hold: 160, material: "drawer" },
+    { verb: "slide", part: "right", by: [2, 1.4], hold: 160, material: "drawer", sfx: "corners" },
   ],
 };
