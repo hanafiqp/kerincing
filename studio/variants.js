@@ -3,13 +3,14 @@
 // An icon can carry three hand-drawn layers, all with the same data-parts at
 // the same places, so every verb animates every layer:
 //   glyph  one-color silhouette with knockout details  -> solid, tonal, glass, dots, sticker, alive
-//   line   strokes; closed main shapes have class "s"  -> outline, duotone
+//   line   strokes; closed main shapes have class "s"  -> fun, outline, line, duotone
 //   svg    the full-color illustration                 -> color
 // The shown layer is swapped in when the style changes. An icon without
 // glyph/line falls back to deriving those styles from its color drawing:
 //
 //   solid    the icon as drawn
 //   outline  silhouette and key shapes become lines in the icon color
+//   line     the same drawing with a pen half as heavy: light and airy
 //   duotone  light fill + line, in the icon color
 //   tonal    one color: the drawing mapped onto shades of the icon color
 //   glass    frosted: the main shape is a pale sheet, what is behind it is dark and blurred through it (glass.js)
@@ -28,20 +29,27 @@
 import { GLASS_CSS, cutAt, edgeSlope, glassFilter, sortGlass } from "./glass.js";
 
 const NS = "http://www.w3.org/2000/svg";
-export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
-const layerFor = (style) => (style === "color" ? "svg" : style === "outline" || style === "duotone" || style === "fun" ? "line" : "glyph");
+export const STYLES = ["fun", "solid", "outline", "line", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
+const layerFor = (style) => (style === "color" ? "svg" : ["fun", "outline", "line", "duotone"].includes(style) ? "line" : "glyph");
+
+// Line weight in grid units. 2 (1px at 24, 2px at 48), never under 1px on screen. The line style is
+// lighter at every size: 1.25, never under three quarters of a pixel.
+export const weight = (style, px) => (style === "line" ? Math.max(1.25, px > 0 ? 36 / px : 0) : Math.max(2, px > 0 ? 48 / px : 0)).toFixed(2);
 
 // Every style as CSS. Also read by tools/draw, which draws icons without a browser.
 export const STYLE_CSS = `
   svg[data-variant=outline] .sh, svg[data-variant=outline] .hl,
+  svg[data-variant=line] .sh, svg[data-variant=line] .hl,
   svg[data-variant=duotone] .sh, svg[data-variant=duotone] .hl,
   svg[data-small] .dt, svg[data-small] .hl { display: none; }
   svg[data-missing] { opacity: .28; filter: grayscale(1); }
   svg[data-variant=outline] .k-v [fill]:not([fill=none]) { fill: var(--k-paper, #fff); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
   svg[data-variant=outline] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
+  svg[data-variant=line]:not([data-layer]) .k-v [fill]:not([fill=none]) { fill: var(--k-paper, #fff); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
+  svg[data-variant=line]:not([data-layer]) .k-v [stroke]:not([stroke=none]) { stroke: var(--c); stroke-width: var(--k-sw); }
   svg[data-variant=duotone] .k-v [fill]:not([fill=none]) { fill: color-mix(in srgb, var(--c) 28%, var(--k-paper, #fff)); stroke: var(--c); stroke-width: var(--k-sw); stroke-linejoin: round; }
   svg[data-variant=duotone] .k-v [stroke]:not([stroke=none]) { stroke: var(--c); }
-  svg[data-variant=outline] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
+  svg[data-variant=outline] .k-v .k-thin, svg[data-variant=line] .k-v .k-thin, svg[data-variant=duotone] .k-v .k-thin { fill: var(--c); fill-opacity: 1; stroke: none; }
 
   /* Hand-drawn layers. Paint comes from here, never from the drawing. */
   svg[data-layer=glyph] .k-v *:not(.k-face *) { fill: var(--c); stroke: none; }
@@ -53,6 +61,7 @@ export const STYLE_CSS = `
   svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
   /* Detail dots are sized from the line weight, so they stay small and even across icons. */
   svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
+  svg[data-layer=line][data-variant=line] .k-v .dot { r: calc(var(--k-sw) * 1.1); }
   svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
   svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
   /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
@@ -210,8 +219,7 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from;
   else delete svg.dataset.layer;
   svg.toggleAttribute("data-small", px > 0 && px <= 24);
-  // Line weight: 2 grid units (1px at 24, 2px at 48), never under 1px on screen.
-  svg.style.setProperty("--k-sw", `${px > 0 ? Math.max(2, 48 / px).toFixed(2) : 2}px`);
+  svg.style.setProperty("--k-sw", `${weight(style, px)}px`);
   svg.style.setProperty("--c", color ?? icon.color);
   // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
   svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
@@ -223,7 +231,7 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   w.style.filter = "";
   w.removeAttribute("mask");
   svg.querySelectorAll(".k-face").forEach((f) => f.remove());
-  if ((style === "outline" || style === "duotone") && !svg.dataset.layer) markThin(w);
+  if (["outline", "line", "duotone"].includes(style) && !svg.dataset.layer) markThin(w);
   // Hand-drawn glyphs get tonal from CSS; the filter is only for icons still drawn in color alone.
   if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(hex())})`;
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.

@@ -32,7 +32,7 @@ export function chime(root, icons) {
       for (let i = 0; i < count && n < hung.length; i++, n++) {
         const el = hung[n], t = s.from + (i / (count - 1)) * (1 - 2 * s.from), long = [0.15, 0.8, 0.45, 1, 0.3, 0.65][i % 6];
         el.style.width = el.style.height = `${s.size}px`;
-        el.hidden = false;
+        el.hidden = false; // hidden in the page itself: without a size and a place they would all lie on one big heap
         items.push({ el, svg: el.firstElementChild, icon: icons[el.dataset.icon], s, t, len: s.short + (s.long - s.short) * long, size: s.size, a: calm.matches ? 0 : (i % 2 ? 0.5 : -0.5), w: 0, phase: n * 1.7, rang: 0, hit: 0 });
       }
     });

@@ -20,7 +20,7 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 </script>
 ```
 
-Styles: fun, solid, outline, duotone, tonal, glass, dots, sticker, alive, color.
+Styles: fun, solid, outline, line, duotone, tonal, glass, dots, sticker, alive, color.
 Other option: `color` (a CSS color).
 
 ## Without sound or motion

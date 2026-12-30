@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 export const version = JSON.parse(readFileSync(new URL("package.json", root), "utf8")).version;
 export const icons = JSON.parse(readFileSync(new URL("icons.json", root), "utf8"));
-export const STYLES = ["fun", "solid", "outline", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
+export const STYLES = ["fun", "solid", "outline", "line", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
 
 // By its name, or by another name for it: find("trash") is the trash-can.
 export const find = (name) => icons.find((i) => i.name === name) ?? icons.find((i) => i.also?.includes(name));

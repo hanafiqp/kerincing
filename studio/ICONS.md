@@ -16,7 +16,7 @@ export default {
   label: "Gift box",           // shown under the tile
   group: "Room",               // one of the groups in app.js ORDER; new groups come from studio/plan/manifest.json
   story: "Lid lifts, a heart pops out",   // the motion as a 3-7 word story
-  color: C.base,               // main color; outline/duotone/tonal use it
+  color: C.base,               // main color; outline/line/duotone/tonal use it
   accent: "#5bbf5a",           // optional second color for fun `class="s ac"` shapes (leaves, stems, a strap)
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"> ... </svg>`,
   parts: { body: null, lid: null, latch: "lid" },   // every data-part -> the part it is attached to (null = none)
@@ -46,7 +46,7 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
     `class="gap"` (a 2.5-unit background-colored edge), then the shape. Example: wallet flap, chest latch, laptop deck.
   - `class="t2"`: secondary areas shown in the full color in tonal style (optional).
   - `class="lit"`: glow/flash parts (start `opacity="0"`).
-- `line`: strokes only, thin and even: the style sets 2 grid units (1px at 24px, 2px at 48px). No fill/stroke attributes.
+- `line`: strokes only, thin and even: the style sets 2 grid units (1px at 24px, 2px at 48px); style "line" sets 1.25. No fill/stroke attributes.
   Never draw two parallel lines closer than 3 units (that reads as a double line); one line per edge.
   - Closed main shapes get `class="s"`: they hide what is behind them, and get the tint in duotone.
   - Inner details are short open paths (`d="M10 18.5 H21"`); tiny solid dots (headlights, rivets, a keyhole) use `class="dot"`:

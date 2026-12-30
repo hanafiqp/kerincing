@@ -9,7 +9,7 @@
 import { createRequire } from "node:module";
 import { readdirSync } from "node:fs";
 import { parse, matrix, mul } from "./tree.mjs";
-import { STYLE_CSS, softMarkup } from "../../studio/variants.js";
+import { STYLE_CSS, softMarkup, weight } from "../../studio/variants.js";
 import { edgeSlope, glassMarkup, sortGlass } from "../../studio/glass.js";
 import { checkIcon, runMotion } from "../../studio/verbs.js";
 import { spring } from "../../studio/easing.js";
@@ -99,10 +99,10 @@ function moment(tree, icon, ms) {
 // ---- one icon in one style ----
 const FUN = `<filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%"><feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/><feFlood flood-color="#1b2340"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 const STICKER = `<filter id="k-sticker" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-const layerOf = (st) => (st === "color" ? "svg" : /outline|duotone|fun/.test(st) ? "line" : "glyph");
+const layerOf = (st) => (st === "color" ? "svg" : /outline|^line$|duotone|fun/.test(st) ? "line" : "glyph");
 async function cell(icon, style, px, ms, scale = dpr) {
   const layer = layerOf(style), tree = parse(icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale);
-  const vars = { "--c": icon.color, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": Math.max(2, 48 / px).toFixed(2) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
+  const vars = { "--c": icon.color, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
   if (style === "fun") { defs = FUN; wrap = "url(#k-fun)"; }
   else if (style === "glass") { defs = glassMarkup("g", hex(rgb(icon.color)), sortGlass(body, icon), slope); wrap = "url(#g)"; }
@@ -177,7 +177,7 @@ if (out && wall) {
   console.log(`${out}  ${S(W)}x${S(h)}`);
 } else if (out) {
   const cols = one ? [[one, 24], [one, 40], [one, 72], ...[80, 200, 350, 550, 800, 1200].map((t) => [one, 72, t])]
-    : [["fun", 72], ["solid", 56], ["outline", 56], ["duotone", 56], ["tonal", 56], ["glass", 56], ["sticker", 56], ["color", 56], ["fun", 24], ["solid", 24], ["outline", 24], ...[120, 250, 400, 600, 900, 1300].map((t) => ["fun", 56, t])];
+    : [["fun", 72], ["solid", 56], ["outline", 56], ["line", 56], ["duotone", 56], ["tonal", 56], ["glass", 56], ["sticker", 56], ["color", 56], ["fun", 24], ["solid", 24], ["outline", 24], ["line", 24], ...[120, 250, 400, 600, 900, 1300].map((t) => ["fun", 56, t])];
   const H = 100, L = 120, xs = []; let x = L;
   for (const [, px] of cols) { xs.push(x + px / 2 + 9); x += px + 18; }
   const W = x, S = (v) => Math.round(v * dpr), layers = [], text = [];

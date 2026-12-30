@@ -26,3 +26,11 @@ test("an icon styled while hidden is styled again when it shows, once", () => {
   el.shown = true; fire(); fire(); assert.equal(runs, 1);
   V.whenShown(el, () => runs++); assert.equal(watched.size, 0);
 });
+test("line is lighter than outline at every size, and never fades away", () => {
+  for (const px of [12, 16, 20, 24, 32, 40, 48, 64, 200]) {
+    const line = V.weight("line", px), outline = V.weight("outline", px);
+    assert.ok(line <= outline * 0.76, `${px}px: ${line} and ${outline}`);
+    assert.ok((line * px) / 48 >= 0.74, `${px}px: ${((line * px) / 48).toFixed(2)}px on screen`);
+  }
+  assert.equal(V.weight("line", 0), "1.25");
+});
