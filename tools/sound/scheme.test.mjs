@@ -64,7 +64,7 @@ test("family members sound alike, opposites do not", () => {
   const heard = (n) => JSON.stringify(played(icons[n]).heard), same = (...names) => { for (const n of names) assert.deepEqual(sounds(n), sounds(names[0]), `${n} and ${names[0]}`); };
   same("align-left", "align-center", "align-right", "align-justify");
   same("hash-tag", "hash-square", "hash-circle"); same("code-slash", "code-square", "code-circle"); same("move-drag", "move-circle");
-  for (const [a, b] of [["undo", "redo"], ["rotate-left", "rotate-right"], ["panel-left-open", "panel-left-close"], ["zoom-in", "zoom-out"], ["toggle-on", "toggle-off"], ["bring-to-front", "send-to-back"], ["chart-up", "chart-down"]]) assert.notEqual(heard(a), heard(b), `${a} and ${b}`);
+  for (const [a, b] of [["greater-than", "less-than"], ["undo", "redo"], ["rotate-left", "rotate-right"], ["panel-left-open", "panel-left-close"], ["zoom-in", "zoom-out"], ["toggle-on", "toggle-off"], ["bring-to-front", "send-to-back"], ["chart-up", "chart-down"]]) assert.notEqual(heard(a), heard(b), `${a} and ${b}`);
 });
 test("in Basic, signs that mean something else share no sound", () => {
   // Not one note more or less: none of the sounds of the one is in the other.
@@ -72,14 +72,23 @@ test("in Basic, signs that mean something else share no sound", () => {
   apart("check", "check-double"); apart("chevron-up", "chevrons-up"); apart("chevron-down", "chevrons-down"); apart("chevron-left", "chevrons-left");
   apart("info-square", "record-square", "user-square", "bulb"); apart("key-square", "lock-square", "arrows-merge", "ampersand"); apart("power", "battery-charging");
   apart("chevron-up", "superscript"); apart("chevron-down", "subscript", "square-root", "bookmark"); apart("refresh", "infinity", "pi", "circle-dashed"); apart("search", "move-horizontal");
-  apart("sort", "plus-minus"); apart("sort-ascending", "sort-descending"); apart("sigma", "hash-square"); apart("percent", "quote"); apart("wifi", "bluetooth"); apart("home-square", "circle"); apart("flag", "mail-square"); apart("star", "asterisk");
+  apart("sort", "plus-minus"); apart("sort-ascending", "sort-descending"); apart("sigma", "hash-square", "sort-ascending"); apart("share-square", "upload-square"); apart("asterisk", "ampersand", "pilcrow"); apart("pi", "info-square"); apart("image", "camera-square"); apart("kanban-square", "menu-square"); apart("battery-empty", "x"); apart("percent", "quote"); apart("wifi", "bluetooth"); apart("home-square", "circle"); apart("flag", "mail-square"); apart("star", "asterisk");
   apart("greater-than", "arrows-out"); apart("less-than", "arrows-in"); apart("arrow-down", "arrow-down-to-dot", "arrow-down-from-line", "corner-left-down", "u-turn-down", "teardrop");
 });
-test("arrows and shapes that share a sound still have their own notes", () => {
-  const heard = (n) => JSON.stringify(played(icons[n]).heard), differ = (...names) => assert.equal(new Set(names.map(heard)).size, names.length, names.join(" "));
-  differ("arrow-up-from-line", "arrow-down-from-line", "arrow-left-from-line"); differ("arrow-down-to-dot", "arrow-left-to-line"); differ("u-turn-up", "u-turn-down", "u-turn-left");
-  differ("corner-left-up", "corner-left-down", "corner-down-left", "corner-up-right"); differ("square", "triangle", "pentagon", "hexagon", "octagon");
-  const shapes = ["square", "rectangle", "rectangle-vertical", "rhombus", "trapezoid", "parallelogram", "square-dashed", "cube"]; assert.ok(new Set(shapes.map(heard)).size >= 5, "four corners, one note");
+test("no two Basic signs play the same notes, unless they say the same", () => {
+  const family = ["approximate arrow-wave tilde", "arrow-down arrow-down-left arrow-down-right", "arrow-up arrow-up-left arrow-up-right", "arrow-left arrow-right", "arrow-left-from-line arrow-right-from-line", "arrow-up-from-dot arrow-up-from-line",
+    "arrow-left-to-line arrow-right-to-line chevron-first chevron-last", "corner-left-down corner-right-down", "corner-left-up corner-right-up", "u-turn-left u-turn-right", "chevrons-left chevrons-right", "caret-down chevron-down", "caret-up chevron-up", "caret-left caret-right chevron-left chevron-right",
+    "arrows-in chevrons-down-up chevrons-right-left minimize", "arrows-out chevrons-left-right maximize move", "battery-full signal-full", "battery-high signal-high", "battery-medium signal-medium", "battery-low battery-warning exclamation-mark warning", "question question-mark",
+    "bitcoin-sign cent-sign dollar dollar-sign euro euro-sign pound pound-sign rupiah-sign yen-sign", "bolt zap", "chart sort-ascending", "copyright registered", "heart heart-half", "more more-vertical", "refresh rotate-right"].map((f) => new Set(f.split(" ")));
+  const luck = Math.random, same = {}; Math.random = () => 0.5; // no two sparkles are alike by luck only
+  try {
+    for (const i of Object.values(icons)) if (i.group.startsWith("Basic")) {
+      const notes = [], sound = { fade() {}, pack: PACKS.crisp, tone: (_, f) => notes.push(Math.round(f)), noise: (_, d, p) => notes.push(`n${Math.round(p.f)}`), voiced: (_, d, p) => notes.push(`v${p.f}`) };
+      runIcon({ part: () => null, anim() {}, sound }, i);
+      (same[notes.join()] ??= new Set()).add(i.name.replace(/-(square|circle|octagon)$/, ""));
+    }
+  } finally { Math.random = luck; }
+  assert.deepEqual(Object.values(same).filter((s) => s.size > 1 && !family.some((f) => [...s].every((n) => f.has(n)))).map((s) => [...s].join(" ")), []);
 });
 test("a sign has one length and one pitch, short, on every icon", () => {
   for (const s of EXACT) {

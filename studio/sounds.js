@@ -50,8 +50,13 @@ const L = { pan: -0.5 }, R = { pan: 0.5 };
 // How many corners a shape has: one tap for each.
 const CORNERS = { shapes: 3, triangle: 3, "cone": 3, "pyramid-shape": 3, pentagon: 5, hexagon: 6, octagon: 8, badge: 6, "star-four": 4, "star-six": 6, burst: 7 };
 
-// Shapes are one family, but a square is no rhombus: each has its own note on a short scale.
-const own = (i) => [1, 1.122, 1.26, 1.335, 1.498, 0.891, 0.794][[...(i.object.name ?? "")].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7) % 7];
+// Shapes are one family, but a square is no rhombus: each has its own note, in half steps from the square or the circle.
+const HALF = {
+  square: 0, rectangle: 3, "rectangle-vertical": 5, "square-dashed": 7, rhombus: -2, trapezoid: 2, parallelogram: -4, cube: -5, "cross-shape": 9, triangle: 4, cone: 7, "pyramid-shape": -3, badge: 5,
+  circle: 0, oval: 3, capsule: 1, squircle: 5, semicircle: 7, "quarter-circle": 11, "circle-half": -4, "ring-shape": -5, crescent: 12, cylinder: -7, "flower-shape": 8,
+  alpha: 0, beta: 2, delta: 4, theta: 5, lambda: 7, mu: 9, pi: -2, sigma: -7, phi: 11, omega: -5, partial: -1, spade: 3, kanban: -4, "kanban-square": -4, "layout-kanban": -4, // letters and cards too
+};
+const own = (i) => 2 ** ((HALF[i.object.name] ?? 0) / 12);
 // Where an arrow goes, read from its name: corner-left-down goes left, then down.
 const ways = (i) => (i.object.name ?? "").split("-").filter((w) => ["up", "down", "left", "right"].includes(w));
 const NOTE = { up: 659, down: 330, left: 494, right: 494 }, SIDE = { left: -0.6, right: 0.6 };
@@ -118,13 +123,23 @@ export const presets = {
   root(s, t) { tick(s, t, { f: 392, gain: 0.18 }); tick(s, t + 0.05, { f: 262, gain: 0.28 }); mallet(s, t + 0.11, 784, { d: 0.24, gain: 0.17 }); }, // down, up, and a long roof
   percent(s, t) { mallet(s, t, 784, { d: 0.08, gain: 0.17, pan: -0.6 }); s.noise(t + 0.05, 0.1, { f: 3600, f2: 1300, q: 1.6, gain: 0.26, attack: 0.03, pan: 0 }); mallet(s, t + 0.16, 392, { d: 0.14, gain: 0.22, pan: 0.6 }); }, // dot, stroke, dot
   hash(s, t) { [[0, 330, -0.2], [0.045, 330, 0.2], [0.12, 494, -0.2], [0.165, 494, 0.2]].forEach(([d, f, pan]) => tick(s, t + d, { f, gain: 0.23, pan })); }, // two strokes down, two across
-  greater(s, t) { mallet(s, t, 440, { d: 0.14, gain: 0.3, pan: -0.5 }); mallet(s, t + 0.13, 440, { d: 0.12, gain: 0.08, pan: 0.5 }); }, // the big one is on the left
-  lesser(s, t) { mallet(s, t, 440, { d: 0.12, gain: 0.08, pan: -0.5 }); mallet(s, t + 0.13, 440, { d: 0.16, gain: 0.3, pan: 0.5 }); },
+  greater(s, t) { mallet(s, t, 330, { d: 0.14, gain: 0.3, pan: -0.5 }); mallet(s, t + 0.12, 659, { d: 0.13, gain: 0.11, pan: 0.5 }); }, // the big one is on the left
+  lesser(s, t) { mallet(s, t, 659, { d: 0.1, gain: 0.11, pan: -0.5 }); mallet(s, t + 0.12, 330, { d: 0.18, gain: 0.3, pan: 0.5 }); },
+  spread(s, t) { mallet(s, t, 523, { d: 0.1, gain: 0.24, pan: -0.6 }); mallet(s, t + 0.09, 659, { d: 0.18, gain: 0.16, pan: 0.5 }); mallet(s, t + 0.13, 784, { d: 0.2, gain: 0.16, pan: 0.8 }); }, // one tells the others
   countdown(s, t) { [587, 494, 440, 392].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.14 + k * 0.025, pan: 0.45 - k * 0.3 })); }, // count, from the top
   swap(s, t) { s.tone(t, 392, 0.17, { to: 659, gain: 0.17, attack: 0.012, pan: -0.5, panTo: 0.5 }); s.tone(t + 0.12, 659, 0.17, { to: 392, gain: 0.17, attack: 0.012, pan: 0.5, panTo: -0.5 }); }, // one goes up while the other comes down
   endless(s, t) { [[440, 659, -0.7, 0], [659, 440, 0, 0.7], [440, 659, 0.7, 0], [659, 440, 0, -0.7]].forEach(([f, to, pan, panTo], k) => s.tone(t + k * 0.075, f, 0.12, { to, gain: 0.15, attack: 0.02, pan, panTo })); }, // round one side, round the other
   merge(s, t) { mallet(s, t, 659, { d: 0.09, gain: 0.15, pan: -0.8 }); mallet(s, t + 0.03, 784, { d: 0.09, gain: 0.15, pan: 0.8 }); mallet(s, t + 0.13, 392, { d: 0.22, gain: 0.26, pan: 0 }); }, // two become one
-  nudge(s, t) { tick(s, t, { f: 494, gain: 0.22, pan: -0.8 }); s.noise(t + 0.03, 0.12, { f: 900, f2: 1500, q: 1.6, gain: 0.24, attack: 0.04, pan: -0.6, panTo: 0.6 }); tick(s, t + 0.15, { f: 494, gain: 0.22, pan: 0.8 }); }, // from edge to edge
+  nudge(s, t, dur, i = plain) { // from edge to edge: across, up and down, or both
+    const n = i.object.name ?? "", across = /vertical/.test(n) ? 0 : 0.8, [a, b] = /vertical/.test(n) ? [587, 392] : /diagonal-2/.test(n) ? [330, 659] : /diagonal/.test(n) ? [659, 330] : [494, 494];
+    tick(s, t, { f: a, gain: 0.22, pan: -across }); s.noise(t + 0.03, 0.12, { f: 900, f2: 1500, q: 1.6, gain: 0.24, attack: 0.04, pan: -across * 0.75, panTo: across * 0.75 }); tick(s, t + 0.15, { f: b, gain: 0.22, pan: across });
+  },
+  greek(s, t, dur, i = plain) { const k = own(i); s.tone(t, 523 * k, 0.3, { gain: 0.17, attack: 0.006 }); s.tone(t + 0.05, 784 * k, 0.26, { gain: 0.12, attack: 0.01 }); }, // a letter from an old book: an open fifth
+  twirl(s, t) { [659, 784, 988].forEach((f, k) => tick(s, t + k * 0.05, { f, gain: 0.2, pan: [-0.5, 0.5, 0][k] })); }, // three arms of an asterisk
+  tie(s, t) { s.tone(t, 330, 0.24, { to: 494, gain: 0.18, attack: 0.015, pan: -0.7, panTo: 0 }); s.tone(t, 740, 0.24, { to: 494, gain: 0.15, attack: 0.015, pan: 0.7, panTo: 0 }); tick(s, t + 0.2, { f: 494, gain: 0.2 }); }, // this and that
+  dashes(s, t) { for (let k = 0; k < 6; k++) tick(s, t + k * 0.045, { f: 523, gain: 0.15, pan: 0.7 * Math.sin((k / 6) * 2 * Math.PI) }); }, // dash by dash round the ring
+  drip(s, t) { s.tone(t, 1319, 0.06, { to: 740, gain: 0.14, attack: 0.004 }); s.tone(t + 0.09, 466, 0.13, { to: 1109, gain: 0.26, attack: 0.004 }); }, // plop
+  view(s, t) { s.tone(t, 392, 0.17, { to: 784, gain: 0.17, attack: 0.02, pan: -0.5, panTo: 0 }); s.tone(t + 0.15, 784, 0.2, { to: 587, gain: 0.17, attack: 0.02, pan: 0, panTo: 0.5 }); }, // the sun hops over the hills
   // Arrows with a story: off from a line, up against a line, round a corner, and back
   depart(s, t, dur, i = plain) { const [w] = ways(i), f = { up: 392, down: 587 }[w] ?? 494, to = { up: 784, down: 294 }[w] ?? 587, pan = SIDE[w] ?? 0; tick(s, t, { f: 262, gain: 0.3 }); s.noise(t + 0.03, 0.16, { f: w === "down" ? 2200 : 800, f2: w === "down" ? 700 : 2400, q: 2, gain: 0.2, attack: 0.03, pan: 0, panTo: pan }); s.tone(t + 0.04, f, 0.2, { to, gain: 0.16, attack: 0.012, pan: 0, panTo: pan }); },
   arrive(s, t, dur, i = plain) { const w = ways(i)[0] ?? { first: "left", last: "right", top: "up", bottom: "down" }[(i.object.name ?? "").split("-").pop()], pan = SIDE[w] ?? 0; s.noise(t, 0.12, { f: w === "down" ? 2200 : 900, f2: w === "down" ? 800 : 2200, q: 2, gain: 0.2, attack: 0.05, pan: -pan, panTo: pan }); tick(s, t + 0.11, { f: { up: 440, down: 262 }[w] ?? 330, gain: 0.36, pan }); s.tone(t + 0.11, 1570, 0.05, { gain: 0.05, attack: 0.001, pan }); },
@@ -139,7 +154,7 @@ export const presets = {
   knock(s, t) { [0, 0.12].forEach((d) => { s.tone(t + d, 262, 0.09, { to: 208, gain: 0.34, attack: 0.0015 }); s.tone(t + d, 690, 0.04, { gain: 0.12, attack: 0.001 }); s.noise(t + d, 0.02, { f: 1800, q: 0.8, gain: 0.2 }); }); }, // somebody at the door
   flap(s, t) { [0, 0.09, 0.18].forEach((d, k) => s.noise(t + d, 0.1, { f: 520 + k * 60, f2: 1100, q: 1.1, gain: 0.42 - k * 0.07, attack: 0.03, pan: k * 0.35 - 0.35 })); }, // cloth in the wind
   tuck(s, t) { s.noise(t, 0.11, { f: 3000, f2: 1200, q: 1.1, gain: 0.24, attack: 0.02 }); tick(s, t + 0.1, { f: 294, gain: 0.3 }); }, // a ribbon slides between the pages
-  card(s, t) { s.noise(t, 0.05, { f: 3400, q: 0.8, gain: 0.3, attack: 0.004, pan: -0.3 }); tick(s, t + 0.06, { f: 415, gain: 0.26, pan: 0.2 }); }, // a playing card snaps down
+  card(s, t, dur, i = plain) { s.noise(t, 0.05, { f: 3400, q: 0.8, gain: 0.3, attack: 0.004, pan: -0.3 }); tick(s, t + 0.06, { f: 349 * own(i), gain: 0.26, pan: 0.2 }); }, // a playing card snaps down
   tune(s, t) { [[0, 392, -0.6], [0.075, 587, 0], [0.15, 466, 0.6]].forEach(([d, f, pan]) => { s.tone(t + d, f * 0.9, 0.09, { to: f, gain: 0.17, attack: 0.008, pan }); tick(s, t + d + 0.03, { f, gain: 0.12, pan }); }); }, // every knob to its own height
   connect(s, t) { s.tone(t, 988, 0.09, { gain: 0.14, attack: 0.005, pan: -0.6 }); s.tone(t + 0.08, 659, 0.09, { gain: 0.15, attack: 0.005, pan: 0.6 }); s.tone(t + 0.17, 988, 0.18, { gain: 0.13, attack: 0.005, pan: 0 }); s.tone(t + 0.17, 659, 0.18, { gain: 0.13, attack: 0.005, pan: 0 }); }, // one calls, the other answers, then both
   // ---- vehicles ----
@@ -455,6 +470,6 @@ export const presets = {
 export const LAYERED = new Set(["swoosh", "boing", "squeak", "squish", "pop", "crunch", "rasp", "sparkle", "water", "steam"]);
 
 // The signs and answers: always exactly the same, whatever the icon is called, so a meaning can be learned.
-export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop", "coin", "checks", "leapup", "leapdown", "leap", "sup", "sub", "root", "percent", "hash", "greater", "lesser", "countdown", "swap", "endless", "merge", "nudge", "depart", "arrive", "bend", "uturn", "on", "rec", "glow", "greet", "turn", "knock", "flap", "tuck", "card", "tune", "connect"]);
+export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop", "coin", "checks", "leapup", "leapdown", "leap", "sup", "sub", "root", "percent", "hash", "greater", "lesser", "countdown", "swap", "endless", "merge", "nudge", "depart", "arrive", "bend", "uturn", "on", "rec", "glow", "greet", "turn", "knock", "flap", "tuck", "card", "tune", "connect", "greek", "twirl", "tie", "dashes", "drip", "view", "spread"]);
 
 export const presetNames = Object.keys(presets);

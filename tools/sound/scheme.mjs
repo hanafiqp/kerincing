@@ -12,7 +12,7 @@ const say = (sound, names) => Object.fromEntries(names.trim().split(/\s+/).map((
 // Icons by name: the sound of the step that tells the story. The other steps are silent.
 export const SOUNDS = {
   // Basics
-  // Each with a sound of its own. Two of a thing (check-double, chevrons) never sound like one.
+  // Two of a thing (check-double, chevrons) never sound like one. scheme.test.mjs compares every Basic sign with every other.
   ...say("checks", "check-double"),
   ...say("leapup", "chevrons-up"),
   ...say("leapdown", "chevrons-down"),
@@ -21,38 +21,38 @@ export const SOUNDS = {
   ...say("sub", "subscript"),
   ...say("root", "square-root"),
   ...say("tuck", "bookmark"),
-  ...say("card", "club spade"),
-  ...say("ping", "pi omega"),
+  ...say("card", "club spade layout-kanban"),
+  ...say("greek", "pi omega sigma alpha beta delta lambda mu phi theta partial"),
   ...say("endless", "infinity"),
   ...say("round", "flower-shape"),
-  ...say("dots", "circle-dashed"),
+  ...say("dashes", "circle-dashed"),
   ...say("percent", "percent"),
   ...say("rec", "record"),
   ...say("glow", "bulb"),
   ...say("greet", "user"),
   ...say("nudge", "move-horizontal move-vertical move-diagonal move-diagonal-2"),
   ...say("merge", "arrows-merge git-merge shapes-unite table-merge union-set"),
-  ...say("key", "ampersand asterisk"),
+  ...say("tie", "ampersand"), ...say("twirl", "asterisk"),
   ...say("countdown", "sort-descending sort-9-1 sort-z-a"),
   ...say("hash", "hash-tag"),
   ...say("tune", "sliders slider-control"),
-  ...say("shutter", "image"),
+  ...say("view", "image"), ...say("off", "battery-empty"), ...say("spread", "share"),
   ...say("flap", "flag"),
   ...say("depart", "arrow-up-from-line arrow-up-from-dot arrow-down-from-line arrow-left-from-line arrow-right-from-line"),
   ...say("arrive", "arrow-down-to-dot arrow-left-to-line arrow-right-to-line chevron-first chevron-last arrow-to-top arrow-to-bottom"),
   ...say("bend", "corner-left-up corner-right-up corner-left-down corner-right-down corner-down-left corner-up-right corner-down-right corner-up-left arrow-elbow-left arrow-elbow-right"),
   ...say("uturn", "u-turn-up u-turn-down u-turn-left u-turn-right"),
-  ...say("drop", "teardrop"),
+  ...say("drip", "teardrop"),
   ...say("greater", "greater-than greater-equal"),
   ...say("lesser", "less-than less-equal"),
   ...say("corners", "shapes"),
   ...say("on", "power"),
   ...say("connect", "bluetooth"),
-  ...say("swap", "sort swap-vertical arrow-left-right chevron-expand git-compare list-reorder"),
+  ...say("swap", "sort swap-vertical arrow-left-right git-compare list-reorder"),
   ...say("erase", "backspace"), ...say("key", "pilcrow"), ...say("pair", "braces brackets parentheses"),
   ...say("same", "equal"), ...say("clash", "not-equal"), ...say("split", "divide"), ...say("updown", "plus-minus"), ...say("near", "approximate tilde arrow-wave"),
-  ...say("grow", "arrows-out chevrons-left-right"), ...say("shrink", "arrows-in chevrons-down-up chevrons-right-left"),
-  ...say("count", "sigma sort-ascending"), ...say("dots", "more-vertical"),
+  ...say("grow", "arrows-out chevrons-left-right chevron-expand"), ...say("shrink", "arrows-in chevrons-down-up chevrons-right-left"),
+  ...say("count", "sort-ascending"), ...say("dots", "more-vertical"),
   ...say("loop", "rotate-left rotate-right"), ...say("stamp", "copyright registered"),
   ...say("coin", "bitcoin-sign cent-sign dollar-sign euro-sign pound-sign rupiah-sign yen-sign"),
   ...say("swipe", "slash"), ...say("charge", "battery-charging"), ...say("stepup", "caret-up"), ...say("stepdown", "caret-down"),
@@ -73,7 +73,7 @@ export const SOUNDS = {
   // Layout: a panel locks into place, opens or closes; lines and blocks are counted out
   ...say("latch", "layout-header layout-footer layout-sidebar layout-navbar layout-center panel-left panel-right panel-top panel-bottom split-view"),
   ...say("grow", "panel-left-open panel-right-open panel-top-open panel-bottom-open"), ...say("shrink", "panel-left-close panel-right-close panel-top-close panel-bottom-close"),
-  ...say("rows", "layout-columns layout-rows layout-list layout-timeline layout-kanban layout-three-columns columns-2 columns-3 columns-4 rows-2 rows-3 rows-4"),
+  ...say("rows", "layout-columns layout-rows layout-list layout-timeline layout-three-columns columns-2 columns-3 columns-4 rows-2 rows-3 rows-4"),
   ...say("dots", "layout-grid layout-bento layout-masonry layout-dashboard grid-2x2 grid-2x3 grid-3x2 grid-3x3 grid-dots"),
   ...say("count", "layout-cards"), ...say("stepdown", "accordion-ui dropdown-select"), ...say("glide", "carousel"), ...say("ping", "layout-hero"), ...say("pop", "modal-window browser-window"), ...say("write", "wireframe"),
   // Charts: bars stack up, a pen draws the line, a circle goes round
@@ -94,7 +94,7 @@ export const SOUNDS = {
   ...say("split", "shapes-exclude ungroup-objects"), ...say("near", "shapes-intersect"), ...say("dots", "distribute-horizontal distribute-vertical"), ...say("same", "flip-horizontal flip-vertical"),
   ...say("rise", "bring-to-front"), ...say("fall", "send-to-back"), ...say("grow", "margin aspect-ratio"), ...say("shrink", "padding"),
   // Math: a Greek letter is one clear note
-  ...say("ping", "beta delta lambda mu phi theta partial function-sign function-fx variable-x"), ...say("near", "intersect-set"),
+  ...say("ping", "function-sign function-fx variable-x"), ...say("near", "intersect-set"),
   ...say("latch", "element-of subset-of"), ...say("swipe", "empty-set"), ...say("write", "integral"),
   // Arrows
   ...say("rise", "arrow-big-up arrow-curve-up external-link"), ...say("fall", "arrow-big-down arrow-curve-down"),
@@ -113,7 +113,7 @@ export const SOUNDS = {
   ...say("zap", "car-battery defibrillator high-voltage"), ...say("hum", "battery-cell light-tube magnet-field power-line"), ...say("sizzle", "tv-retro"),
   ...say("wind", "cave cloud-moon ghost"), ...say("fire", "jack-o-lantern"), ...say("sparkle", "moon-full witch-hat cloud-sun"), ...say("round", "moon-new border-radius"), ...say("touch", "tombstone"),
   ...say("deny", "face-angry"), ...say("bubble", "face-sick"), ...say("swoosh", "face-cowboy steering-wheel"), ...say("success", "face-smile tic-tac-toe"), ...say("step", "face-nerd"), ...say("shrink", "face-annoyed text-lowercase"),
-  ...say("loop", "face-dizzy file-gif lollipop chart-sunburst"), ...say("typing", "file-php"), ...say("grow", "sunrise progress-75"), ...say("ping", "ear alpha"), ...say("signal", "hearing-aid"), ...say("count", "family"), ...say("rise", "hand-point-up"),
+  ...say("loop", "face-dizzy file-gif lollipop chart-sunburst"), ...say("typing", "file-php"), ...say("grow", "sunrise progress-75"), ...say("ping", "ear"), ...say("signal", "hearing-aid"), ...say("count", "family"), ...say("rise", "hand-point-up"),
   ...say("rustle", "nurse-cap"), ...say("dots", "vector-embedding"), ...say("same", "zodiac-gemini"), ...say("stepdown", "footnote"), ...say("updown", "gender-intersex"), ...say("latch", "periodic-element"),
   ...say("squish", "bacteria cheese-wheel"), ...say("pop", "lips olive"), ...say("boing", "person-stretching"), ...say("cog", "screw telescope"),
 };
@@ -138,7 +138,7 @@ export const CREATURES = {
 };
 
 // What the signs of an interface may use: the sounds made for signs, and a few things that everybody knows by ear.
-export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor checks leapup leapdown leap sup sub root percent hash greater lesser countdown swap endless merge nudge depart arrive bend uturn on rec glow greet turn knock flap tuck card tune connect".split(" "));
+export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor checks leapup leapdown leap sup sub root percent hash greater lesser countdown swap endless merge nudge depart arrive bend uturn on rec glow greet turn knock flap tuck card tune connect greek twirl tie dashes drip view spread".split(" "));
 
 const basic = (icon) => icon.group.startsWith("Basic");
 // Gives a made icon its sounds. Returns the motion.
