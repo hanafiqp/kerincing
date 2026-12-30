@@ -29,6 +29,7 @@ export default {
     <g data-part="rock">
     <path class="s ac" d="M9 45 C10 39 16 37 24 37 C32 37 38 39 39 45 Z"/>
     </g>`,
+  pen: { 0: "M24 44.8 L24 6.2 M25.28 32.79 L9.72 23.21 M11 25.5 L11 10.5 M22.7 26.76 L37.3 18.24 M36 20.5 L36 6.5 M35.15 18.01 L42.85 26.99 M11.96 23.29 L4.64 28.71", 1: [26, 6.2] },
   parts: { coral: null, rock: null },
   motion: [
     { verb: "ring", part: "coral", pivot: [24, 44], amp: 6, cycles: 2, tone: "none", sfx: "water" },

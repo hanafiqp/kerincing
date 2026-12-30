@@ -31,4 +31,5 @@ export default {
     <path class="s" d="${WHEEL}"/><circle class="dot" cx="11" cy="36.5" r="1.5"/></g>`,
   parts: { barrow: null },
   motion: [{ verb: "pour", sfx: "squeak", sfxAt: 150, part: "barrow", pivot: [11, 36.5], angle: -14, hold: 480 }],
+  pen: { 3: [11, 6.2] },
 };

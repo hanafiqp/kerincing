@@ -27,9 +27,10 @@ export default {
     <path d="M16.6 18.2 L22.4 24 L16.6 29.8 M25.4 30 L31.8 30"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
     { part: "mark", verb: "slide", by: [3.4, 0], hold: 70, sfx: "typing", delay: 150 },
   ],
 };

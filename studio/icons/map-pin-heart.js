@@ -48,9 +48,10 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M36 41.2 C31.58 38.08 26.9 34.44 26.9 30.28 C26.9 24.82 33.66 23.78 36 28.72 C38.34 23.78 45.1 24.82 45.1 30.28 C45.1 34.44 40.42 38.08 36 41.2 Z"/>
     </g>`,
+  pen: { 0: "M14.8 40.96 L33.2 40.96", 1: [55.4, 6.5] },
   parts: { base: null, spot: "base", pin: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, -4], hold: 50, sfx: "boing", part: "pin" },
+    { verb: "slide", by: [0, -4], hold: 50, sfx: "touch", part: "pin" },
     { verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150 },
   ],
 };

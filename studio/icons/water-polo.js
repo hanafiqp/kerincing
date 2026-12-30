@@ -33,6 +33,7 @@ export default {
     <g data-part="water">
     <path class="s ac" d="M3 35 C10 31 17 37 24 34 C31 31 38 37 45 34 V42 A2.4 2.4 0 0 1 42.6 44.4 H5.4 A2.4 2.4 0 0 1 3 42 Z"/>
     </g>`,
+  pen: { 0: [44.6, 6.5], 2: "M3.96 39.69 L6.44 39.34 Q8.92 38.99 11.43 39.12 L18.95 39.52 Q22.17 39.69 25.36 39.23 Q28.55 38.77 31.75 39.05 L34.21 39.26 Q37.38 39.54 40.56 39.6 L43.74 39.66" },
   parts: { ball: null, water: null },
   motion: [
     { verb: "slide", part: "ball", by: [0, 4], hold: 50, sfx: "water" },

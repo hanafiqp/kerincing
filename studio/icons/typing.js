@@ -28,4 +28,5 @@ export default {
     { verb: "press", sfx: "none", part: "k2", depth: 1.6, delay: 260 },
     { verb: "press", sfx: "none", part: "space", depth: 1.4, delay: 420 },
   ],
+  pen: { 0: [39.8, 7.4], 4: "M14.3 30.25 L33.7 30.25" },
 };

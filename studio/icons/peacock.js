@@ -83,6 +83,7 @@ export default {
     <path class="s" d="M24 14.6 A4.8 4.8 0 0 1 28.6 20 C28 25 33 28 33 35 C33 41 29 44.6 24 44.6 C19 44.6 15 41 15 35 C15 28 20 25 19.4 20 A4.8 4.8 0 0 1 24 14.6 Z"/>
     <circle class="dot" cx="24" cy="19.4" r="1.53"/>
     </g>`,
+  pen: { 14: [32.6, 6.2] },
   parts: { fan: null, body: null },
   motion: [
     { verb: "pop", part: "fan", scale: 1.1, sfx: "rustle" },

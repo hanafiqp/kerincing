@@ -34,6 +34,7 @@ export default {
     <path class="s" d="M31.18 3.17 A2 2 0 0 1 34.82 4.83 L21.22 34.83 A2 2 0 0 1 17.58 33.17 Z"/>
     <path class="s" d="M22 32 L16 44 H8 C3 44 3 37 8 36 L17.4 30.4 Z"/>
     </g>`,
+  pen: { 1: "M33.21 3.54 L19.19 34.46", 2: [36.2, 6.2] },
   parts: { ball: null, club: null },
   motion: [
     { verb: "ring", part: "club", pivot: [33, 5], amp: 12, cycles: 1, tone: "none", sfx: "click" },

@@ -45,9 +45,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M32.7 31.7 L38.5 37.5 M38.5 31.7 L32.7 37.5"/>
     </g>`,
+  pen: { 0: [29, 7.4] },
   parts: { gem: null, mark: null },
   motion: [
-    { verb: "ring", part: "gem", pivot: [24, 42], amp: 8, cycles: 1, tone: "none", sfx: "sparkle" },
+    { verb: "ring", part: "gem", pivot: [24, 42], amp: 8, cycles: 1, tone: "none", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

@@ -50,4 +50,5 @@ export default {
     { verb: "ring", sfx: "thunder", part: "cloud", pivot: [24, 23], style: "rattle", amp: 2.5, tone: "none" },
     { verb: "light", glow: "sparks", flicker: true, hold: 500, tone: "none", delay: 60 },
   ],
+  pen: { 0: [27.8, 6.2], 2: [35, 6.4] },
 };

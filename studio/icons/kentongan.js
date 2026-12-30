@@ -37,4 +37,5 @@ export default {
     { verb: "press", sfx: "chop", part: "stick", hinge: [44, 29], angle: -30, material: "stapler" },
     { verb: "ring", part: "drum", pivot: [24, 4.5], amp: 4, cycles: 2, tone: "none", delay: 90 },
   ],
+  pen: { 1: [14, 6.2], 2: "M24 19.97 L24 35.03", 3: "M33.61 25 L45.88 25" },
 };

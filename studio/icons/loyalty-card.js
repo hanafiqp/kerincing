@@ -42,4 +42,5 @@ export default {
     { verb: "light", sfx: "success", glow: "stamp3", hold: 700, tone: "none" },
     { verb: "pop", sfx: "none", part: "spot3", scale: 1.35, delay: 60 },
   ],
+  pen: { 0: [39.8, 7.4] },
 };

@@ -28,4 +28,5 @@ export default {
     { verb: "open", part: "knight", hinge: [38.5, 43], angle: 12, hold: 300, material: "hard" },
     { verb: "pop", part: "eye", scale: 1.6, tone: "none", sfx: "neigh", delay: 60 },
   ],
+  pen: { 0: [18.2, 6.9], 2: "M33.2 34.5 L14.8 34.5", 3: "M37.2 39.75 L10.8 39.75" },
 };

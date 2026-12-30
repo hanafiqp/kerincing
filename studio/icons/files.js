@@ -36,6 +36,7 @@ export default {
     <path class="s lt" d="M21 12.2 V17.6 A2.6 2.6 0 0 0 23.6 20.2 H29 Z"/>
     <path d="M12 28 H22 M12 34.6 H18.6"/>
     </g>`,
+  pen: { 0: [14, 7.1], 1: [50.6, 7.1] },
   parts: { back: null, front: null },
   motion: [
     { verb: "slide", part: "back", by: [3.4, -1.4], hold: 160, material: "paper" },

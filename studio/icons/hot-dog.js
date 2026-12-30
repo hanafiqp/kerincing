@@ -36,4 +36,5 @@ export default {
     { verb: "slide", sfx: "sizzle", part: "sausage", by: [0, -2.5], hold: 260, material: "none" },
     { verb: "light", glow: "mustard", hold: 600, tone: "none", delay: 380 },
   ],
+  pen: { 0: [12.2, 6.3], 3: [48.2, 6.2] },
 };

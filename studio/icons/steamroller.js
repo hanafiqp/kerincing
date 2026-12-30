@@ -46,6 +46,7 @@ export default {
     <g data-part="wheel">
     <path class="s ac" d="M4 36.4 A7 7 0 1 0 18 36.4 A7 7 0 1 0 4 36.4 Z"/>
     </g>`,
+  pen: { 0: [33.8, 6.2], 2: [9.8, 7.4] },
   parts: { drum: null, body: null, wheel: null },
   motion: [
     { verb: "slide", part: "body", by: [3, 0], hold: 50, sfx: "motor" },

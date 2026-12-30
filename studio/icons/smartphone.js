@@ -43,4 +43,5 @@ export default {
     { verb: "ring", sfx: "beep", part: "phone", pivot: [24, 24], style: "rattle", amp: 5, waves: ["waveL", "waveR"], tone: "bell", pitch: 1760 },
     { verb: "light", glow: "glow", hold: 900, tone: "none" },
   ],
+  pen: { 4: [3.2, 7.4] },
 };

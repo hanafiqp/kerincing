@@ -22,4 +22,5 @@ export default {
     { verb: "ring", part: "sign", pivot: [24, 42], style: "swing", amp: 7, cycles: 2, tone: "none" },
     { verb: "pop", sfx: "beep", part: "mark", scale: 1.3, beats: 2, gap: 40 },
   ],
+  pen: { 0: [15.2, 7.4] },
 };

@@ -37,6 +37,7 @@ export default {
     <path class="s ac" d="M25.6 8 A6 6 0 0 1 35.4 10 A6.6 6.6 0 0 1 41.4 18 A7 7 0 0 1 43 28.6 A7 7 0 0 1 37.4 37 A6.6 6.6 0 0 1 25.6 39.4 Z"/>
     <path d="M35 19 L31 19.6 L30.4 23.6 M36.6 29.4 L32 30"/>
     </g>`,
+  pen: { 0: [24.8, 6.7], 2: [24.8, 6.7] },
   parts: { left: null, right: null },
   motion: [
     { verb: "pop", part: "left", scale: 1.08, sfx: "bubble" },

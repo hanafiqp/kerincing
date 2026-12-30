@@ -39,6 +39,7 @@ export default {
     <path d="M24 22.4 L24 36.6 M15.4 29.4 L32.6 29.4"/>
     </g>
     </g>`,
+  pen: { 0: [21.8, 7.4] },
   parts: { all: null, card: "all", chip: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, 4], hold: 50, sfx: "click" },

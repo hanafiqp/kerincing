@@ -34,4 +34,5 @@ export default {
     // The driver pushes the screw along its own axis for the whole turn.
     { verb: "slide", part: "driver", by: [-2, 2], material: "none", hold: 780 },
   ],
+  pen: { 0: [11.6, 6.2], 2: [9.8, 6.2] },
 };

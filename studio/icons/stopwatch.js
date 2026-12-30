@@ -37,4 +37,5 @@ export default {
     { verb: "press", part: "crown", depth: 2.2 },
     { verb: "spin", part: "hand", pivot: [24, 27.5], turns: 1, duration: 950, sound: "whirr", delay: 120 },
   ],
+  pen: { 2: "M30.2 6.5 L17.8 6.5", 3: [42.8, 6.7], 4: 0 },
 };

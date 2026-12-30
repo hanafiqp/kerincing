@@ -28,4 +28,5 @@ export default {
     { verb: "slide", part: "knob", by: [-9, 0], hold: 260, material: "switch" },
     { verb: "ring", part: "flag", pivot: [8, 19], amp: 4, cycles: 1, tone: "none", sfx: "none", delay: 380 },
   ],
+  pen: { 0: [39.2, 7.4], 3: "M8 42.2 L8 5.8" },
 };

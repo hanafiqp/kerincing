@@ -23,6 +23,7 @@ export default {
     <path class="s" d="M9 5 L12 18 C17 18 22 21 24 27 C26 21 31 18 36 18 L39 5 H42.4 L41 20 L44 26 C44 36 39 40 33 40 C28 40 25 38 24 35 C23 38 20 40 15 40 C9 40 4 36 4 26 L7 20 L5.6 5 Z"/>
     </g>
     </g>`,
+  pen: { 0: [66.8, 7.4] },
   parts: { all: null, bra: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, material: "soft" },

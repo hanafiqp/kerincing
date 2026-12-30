@@ -30,4 +30,5 @@ export default {
   <circle class="s lt" cx="24" cy="34" r="5.8"/><path class="dot" d="M24 36.4 L26.8 32.4 H21.2 Z"/>`,
   parts: { up: null, upGlow: "up" },
   motion: [{ verb: "press", part: "up", depth: 1.5, glow: "upGlow", ding: 1318 }],
+  pen: { 0: [24.8, 7.4] },
 };

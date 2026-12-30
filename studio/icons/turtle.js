@@ -33,4 +33,5 @@ export default {
   parts: { head: null },
   face: { part: "head", x: 40.5, y: 23, s: 0.6 },
   motion: [{ verb: "slide", sfx: "pop", part: "head", by: [-7, 2], hold: 380, material: "none" }],
+  pen: { 3: [28.4, 7] },
 };

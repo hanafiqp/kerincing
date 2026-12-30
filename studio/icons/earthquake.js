@@ -29,6 +29,7 @@ export default {
     <g data-part="ground">
     <path class="s ac" d="M4.6 36 H18 L22 40.6 L26 35.4 L30 41 L32.6 36 H43.4 A2 2 0 0 1 45.4 38 V42 A2 2 0 0 1 43.4 44 H4.6 A2 2 0 0 1 2.6 42 V38 A2 2 0 0 1 4.6 36 Z"/>
     </g>`,
+  pen: { 0: [11, 6.9], 1: "M44.1 40 L33.85 40 L16.84 40 L3.9 40" },
   parts: { house: null, ground: null },
   motion: [
     { verb: "ring", part: "house", pivot: [24, 31], style: "rattle", amp: 6, cycles: 3, tone: "none", sfx: "crack" },

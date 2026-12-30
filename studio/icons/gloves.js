@@ -24,4 +24,5 @@ export default {
   <g data-part="front"><g ${F}><path class="s" d="${HAND}"/><path d="${SLITS}"/><path class="s ac" d="${CUFF}"/></g></g>`,
   parts: { back: null, front: null },
   motion: [{ verb: "ring", part: "front", pivot: [26, 41], amp: 12, cycles: 2, tone: "none", sfx: "rustle", lag: { part: "back", pivot: [22, 41], amp: 10 } }],
+  pen: { 0: [56, 7.4] },
 };

@@ -40,4 +40,5 @@ export default {
     { verb: "ring", part: "bag", pivot: [24, 9.5], style: "swing", amp: 12, cycles: 2, tone: "none" },
     { verb: "light", sfx: "water", glow: "drip", hold: 260, tone: "none", delay: 760 },
   ],
+  pen: { 2: [26.6, 6.2] },
 };

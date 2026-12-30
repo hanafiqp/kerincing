@@ -34,4 +34,5 @@ export default {
     { verb: "pop", sfx: "heartbeat", part: "heart", scale: 1.08, beats: 2, gap: 140, tone: "none" },
     { verb: "pop", part: "spike", scale: 1.45, beats: 2, gap: 140, origin: "50% 62%", tone: "none" },
   ],
+  pen: { 0: [73.4, 7.4] },
 };

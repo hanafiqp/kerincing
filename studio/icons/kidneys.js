@@ -45,6 +45,7 @@ export default {
     <g data-part="right">
     <path class="s" d="M35 6 C29 6 27 11 28.6 15.6 C30 19.4 30 22 28.6 26 C27 31 29.6 36 35 36 C41.6 36 44.6 28.6 44.6 21 C44.6 13.4 41.6 6 35 6 Z"/>
     </g>`,
+  pen: { 0: "M18 25 L21 27 L21.3 30 Q21.6 33 21.6 36.01 L21.6 43", 1: "M30 25 L27 27 L26.7 30 Q26.4 33 26.4 36.01 L26.4 43", 2: [8, 6.2], 3: [63.2, 6.2] },
   parts: { tubes: null, left: null, right: null },
   motion: [
     { verb: "pop", part: "left", scale: 1.08, sfx: "bubble" },

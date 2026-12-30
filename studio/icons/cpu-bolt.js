@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cpu-bolt", label: "Cpu bolt", group: "Device actions", story: "Chip hums, bolt zaps", color: "#22B07D", accent: "#FFC83D",
+  name: "cpu-bolt", label: "Cpu bolt", group: "Device actions", story: "Chip clicks, bolt zaps", color: "#22B07D", accent: "#FFC83D",
   body: "metal", size: 0.3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -60,9 +60,10 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M38.1 25.85 L29.35 36.35 H34.85 L33.1 43.35 L41.85 32.6 H36.6 Z"/>
     </g>`,
+  pen: { 2: [13.4, 6.2] },
   parts: { base: null, chip: "base", glow: "chip", mark: null },
   motion: [
-    { verb: "press", depth: 1.4, sfx: "buzz", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.35, sfx: "beep", delay: 150 },
+    { verb: "press", depth: 1.4, sfx: "click", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.35, sfx: "zap", delay: 150 },
   ],
 };

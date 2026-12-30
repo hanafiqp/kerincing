@@ -56,9 +56,10 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 0: "M10.5 9.3 L10.5 27.7", 1: "M37.5 9.3 L37.5 27.7", 5: [32.6, 6.7], 8: "M6.45 5.42 L41.55 42.58" },
   parts: { base: null, sig1: "base", sig2: "base", sig3: "base", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "beep", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

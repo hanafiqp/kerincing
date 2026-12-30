@@ -63,6 +63,7 @@ export default {
     <path class="s ac" d="M6 25 H11 A2 2 0 0 1 13 27 V42.4 A2 2 0 0 1 11 44.4 H6 A2 2 0 0 1 4 42.4 V27 A2 2 0 0 1 6 25 Z"/>
     <path class="s ac" d="M37 20 H42 A2 2 0 0 1 44 22 V42.4 A2 2 0 0 1 42 44.4 H37 A2 2 0 0 1 35 42.4 V22 A2 2 0 0 1 37 20 Z"/>
     </g>`,
+  pen: { 0: [54.8, 7.2], 9: "M24 11.3 L24 2.7" },
   parts: { body: null, top: null },
   motion: [
     { verb: "pop", part: "body", scale: 1.05, sfx: "beep" },

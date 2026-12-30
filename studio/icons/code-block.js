@@ -16,8 +16,9 @@ export default {
   <g data-part="block"><path class="s" d="${TILE}"/><path data-part="lt" class="s lt" d="${LT}"/><path data-part="gt" class="s lt" d="${GT}"/></g>`,
   parts: { block: null, lt: "block", gt: "block" },
   motion: [
-    { verb: "press", part: "block", depth: 2 },
+    { verb: "press", part: "block", depth: 2, sfx: "pair" },
     { verb: "slide", part: "lt", by: [-2.5, 0], hold: 220, material: "none", sfx: "none", delay: 90 },
     { verb: "slide", part: "gt", by: [2.5, 0], hold: 220, material: "none", sfx: "none", delay: 90 },
   ],
+  pen: { 0: [38.6, 7.4], 1: "M18.94 31.67 L12.8 24 L18.94 16.33", 2: "M29.06 16.33 L35.2 24 L29.06 31.67" },
 };

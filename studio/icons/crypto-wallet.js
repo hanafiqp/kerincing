@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M31 23 H44.6 V33 H31 A5 5 0 0 1 31 23 Z"/>
     <circle class="dot" cx="33" cy="28" r="1.44"/>
     </g>`,
+  pen: { 1: [73.4, 7.4] },
   parts: { coin: null, wallet: null },
   motion: [
     { verb: "slide", part: "coin", by: [0, 4], hold: 50, sfx: "coin" },

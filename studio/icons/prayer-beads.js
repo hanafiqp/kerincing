@@ -84,6 +84,7 @@ export default {
     <g data-part="tassel">
     <path class="s ac" d="M21.6 34 H26.4 L29 45 H19 Z"/>
     </g>`,
+  pen: { 12: [18.2, 6.2] },
   parts: { beads: null, tassel: null },
   motion: [
     { verb: "spin", part: "beads", pivot: [24, 19], turns: 0.15, duration: 800, sfx: "rattle" },

@@ -34,4 +34,5 @@ export default {
     { verb: "slide", sfx: "squeak", part: "pen", by: [13, 0], hold: 380, material: "none" },
     { verb: "light", glow: "band", delay: 80, hold: 700, tone: "none" },
   ],
+  pen: { 1: [8.6, 6.2], 2: "M18.8 36.75 L29.2 36.75", 4: "M17.3 32.25 L30.7 32.25" },
 };

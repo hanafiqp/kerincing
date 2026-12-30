@@ -46,9 +46,10 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.6 42.8 C31.18 39.68 26.5 36.04 26.5 31.88 C26.5 26.42 33.26 25.38 35.6 30.32 C37.94 25.38 44.7 26.42 44.7 31.88 C44.7 36.04 40.02 39.68 35.6 42.8 Z"/>
     </g>`,
+  pen: { 1: "M38.7 37.5 L12.3 37.5", 2: [32.6, 7.4] },
   parts: { pages: null, cover: null, mark: null },
   motion: [
-    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper" },
+    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150 },
   ],
 };

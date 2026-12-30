@@ -31,4 +31,5 @@ export default {
     { verb: "open", part: "cardR", hinge: FAN, angle: 11, hold: 420, material: "paper", sfx: "none" },
     { verb: "pop", part: "heart", scale: 1.35, delay: 220 },
   ],
+  pen: { 0: [75.2, 6.4], 1: [19.4, 6.4] },
 };

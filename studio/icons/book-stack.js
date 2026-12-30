@@ -49,6 +49,7 @@ export default {
     <path class="s ac" d="M8 10.2 H36 A3 3 0 0 1 39 13.2 V17.6 A3 3 0 0 1 36 20.6 H8 A3 3 0 0 1 5 17.6 V13.2 A3 3 0 0 1 8 10.2 Z"/>
     <path d="M12 15.4 L32 15.4"/>
     </g>`,
+  pen: { 0: [45.2, 6.4], 4: [20, 6.2] },
   parts: { a: null, b: null, c: null },
   motion: [
     { verb: "slide", part: "c", by: [0, -4], hold: 50, sfx: "chop" },

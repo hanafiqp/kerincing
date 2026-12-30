@@ -59,9 +59,10 @@ export default {
     <path class="s ac" d="M32.71 32.58 A4.29 4.29 0 1 0 41.29 32.58 A4.29 4.29 0 1 0 32.71 32.58 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M42.4 42.4 L25.6 25.6", 1: [45.2, 6.2], 2: 0 },
   parts: { base: null, glass: "base", glint: "glass", mark: null, face: "mark" },
   motion: [
-    { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base" },
-    { verb: "ring", part: "face", pivot: [37, 37], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base", sfx: "touch" },
+    { verb: "ring", part: "face", pivot: [37, 37], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

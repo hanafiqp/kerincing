@@ -53,6 +53,7 @@ export default {
     <path class="s ac" d="M25.2 18 A6.4 6.4 0 1 0 38 18 A6.4 6.4 0 1 0 25.2 18 Z"/>
     <path d="M16.4 15 L16.4 21 M31.6 15 L31.6 21"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null, coins: null },
   motion: [
     { verb: "pop", part: "coins", scale: 1.2, sfx: "coin", beats: 2, gap: 190 },

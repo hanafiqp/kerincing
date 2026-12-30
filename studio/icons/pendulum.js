@@ -34,6 +34,7 @@ export default {
     <path class="s" d="M21.7 9 A2.3 2.3 0 0 1 26.3 9 L26.3 32 A2.3 2.3 0 0 1 21.7 32 Z"/>
     <path class="s" d="M14.4 35 A9.6 9.6 0 1 0 33.6 35 A9.6 9.6 0 1 0 14.4 35 Z"/>
     </g>`,
+  pen: { 0: "M6.3 6.9 L41.7 6.9", 1: "M24 8.2 L24 32.8", 2: [31.4, 6.2] },
   parts: { frame: null, bob: null },
   motion: [
     { verb: "ring", part: "bob", pivot: [24, 7], amp: 22, cycles: 3, tone: "none", sfx: "clink" },

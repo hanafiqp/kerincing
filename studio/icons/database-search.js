@@ -50,9 +50,10 @@ export default {
     <path class="s ac" d="M38.34 39.97 A2 2 0 0 1 41.17 37.14 L44.41 40.39 A2 2 0 0 1 41.59 43.21 Z"/>
     <circle class="s lt" cx="34.2" cy="33" r="6.6"/>
     </g>`,
+  pen: { 0: [42.8, 7.4], 3: "M39.4 38.2 L43.35 42.15" },
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

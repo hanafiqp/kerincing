@@ -35,4 +35,5 @@ export default {
     { verb: "press", part: "lever", depth: 8 },
     { verb: "slide", part: "toast", by: [0, -9], hold: 420, material: "switch", delay: 160 },
   ],
+  pen: { 2: [51.2, 7.4] },
 };

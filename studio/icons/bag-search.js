@@ -61,9 +61,10 @@ export default {
     <path class="s ac" d="M38.14 39.97 A2 2 0 0 1 40.97 37.14 L44.21 40.39 A2 2 0 0 1 41.39 43.21 Z"/>
     <circle class="s lt" cx="34" cy="33" r="6.6"/>
     </g>`,
+  pen: { 2: [55.4, 7.4], 4: "M39.2 38.2 L43.15 42.15" },
   parts: { base: null, bag: "base", item: "bag", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "rustle", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "touch", part: "base" },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

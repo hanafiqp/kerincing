@@ -29,4 +29,5 @@ export default {
     { verb: "slide", part: "toss", by: [0, -6], material: "switch", hold: 520 },
     { verb: "spin", part: "die", pivot: [24, 24], turns: 1, duration: 600, sfx: "rattle" },
   ],
+  pen: { 0: [33.8, 7.4] },
 };

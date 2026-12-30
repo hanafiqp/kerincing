@@ -58,9 +58,10 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4], 1: "M35.7 13 L22.8 13", 3: "M31.7 24 L22.8 24", 5: "M35.7 35 L22.8 35" },
   parts: { base: null, row1: "base", row2: "base", row3: "base", dot1: "base", dot2: "base", dot3: "base", mark: null, hands: "mark" },
   motion: [
-    { verb: "slide", by: [2.5, 0], hold: 50, material: "switch", part: "row1" },
+    { verb: "slide", by: [2.5, 0], hold: 50, material: "switch", part: "row1", sfx: "touch" },
     { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
   ],
 };

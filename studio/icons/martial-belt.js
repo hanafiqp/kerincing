@@ -39,6 +39,7 @@ export default {
     <g data-part="knot">
     <path class="s ac" d="M20.6 12 H27.4 A3.6 3.6 0 0 1 31 15.6 V21.4 A3.6 3.6 0 0 1 27.4 25 H20.6 A3.6 3.6 0 0 1 17 21.4 V15.6 A3.6 3.6 0 0 1 20.6 12 Z"/>
     </g>`,
+  pen: { 0: [32.6, 7.1], 1: [17, 6.2] },
   parts: { belt: null, knot: null },
   motion: [
     { verb: "press", part: "knot", depth: 2.4, sfx: "snip" },

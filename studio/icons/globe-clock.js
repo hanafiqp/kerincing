@@ -65,9 +65,10 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 2: [70.4, 6.2], 5: [50, 6.2] },
   parts: { base: null, land: "base", mark: null, hands: "mark" },
   motion: [
-    { verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 600, sound: "whoosh" },
+    { verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 600, sound: "whoosh", sfx: "touch" },
     { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
   ],
 };

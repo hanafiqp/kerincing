@@ -41,8 +41,9 @@ export default {
     <g data-part="wedge">
     <path class="s ac" d="M29.4 20.4 L42.4 10 A20 20 0 0 1 45.4 22.4 Z"/>
     </g>`,
+  pen: { 0: [27.8, 7.4] },
   parts: { wheel: null, wedge: null },
   motion: [
-    { verb: "slide", part: "wedge", by: [3, -1], hold: 120, sfx: "squeak" },
+    { verb: "slide", part: "wedge", by: [3, -1], hold: 120, sfx: "squish" },
   ],
 };

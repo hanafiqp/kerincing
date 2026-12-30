@@ -36,6 +36,7 @@ export default {
     <path class="s ac" d="M13.8 25 H34.2 A1.8 1.8 0 0 1 36 26.8 V42.2 A1.8 1.8 0 0 1 34.2 44 H13.8 A1.8 1.8 0 0 1 12 42.2 V26.8 A1.8 1.8 0 0 1 13.8 25 Z"/>
     <path d="M14 31 L34 31 M14 37.4 L34 37.4"/>
     </g>`,
+  pen: { 0: [37.4, 7.4] },
   parts: { body: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 160, sfx: "shutter" },

@@ -48,6 +48,7 @@ export default {
     <circle class="s ac" cx="35.8" cy="34.6" r="8.7"/>
     <path d="M31.9 34.6 L39.7 34.6 M35.8 30.7 L35.8 38.5"/>
     </g>`,
+  pen: { 0: [39.8, 7.4] },
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },

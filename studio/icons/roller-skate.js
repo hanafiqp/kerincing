@@ -55,6 +55,7 @@ export default {
     <path d="M18 10.6 L24 10.6 M18 16.6 L25 16.6"/>
     </g>
     </g>`,
+  pen: { 2: "M5.3 32.9 L42.7 32.9", 3: [34.4, 7.4] },
   parts: { all: null, wheels: "all", plate: "all", boot: "all" },
   motion: [
     { verb: "slide", part: "all", by: [5, 0], hold: 50, sfx: "skate" },

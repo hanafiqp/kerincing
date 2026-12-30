@@ -34,4 +34,5 @@ export default {
     { verb: "pop", part: "snapA", scale: 1.35, delay: 110, tone: "none" },
     { verb: "pop", part: "snapB", scale: 1.35, delay: 110, tone: "none" },
   ],
+  pen: { 2: [15.2, 6.2], 4: [13.4, 6.2] },
 };

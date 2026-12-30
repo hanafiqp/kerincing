@@ -45,4 +45,5 @@ export default {
     { verb: "slide", sfx: "rasp", part: "pencil", by: [10, 0], hold: 380, material: "none" },
     { verb: "light", glow: "mark", delay: 80, hold: 700, tone: "none" },
   ],
+  pen: { 2: [15.8, 6.2], 5: "M18.8 13.5 L29.2 13.5" },
 };

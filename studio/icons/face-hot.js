@@ -48,6 +48,7 @@ export default {
     <g data-part="sweat">
     <path class="s ac" d="M38.8 5.6 A1.4 1.4 0 0 1 41.2 5.6 C43.6 9 45.2 11 45.2 13.6 A5.2 5.2 0 0 1 34.8 13.6 C34.8 11 36.4 9 38.8 5.6 Z"/>
     </g>`,
+  pen: { 0: [55.4, 7.4] },
   parts: { head: null, eyes: null, mouth: null, sweat: null },
   motion: [
     { verb: "slide", part: "mouth", by: [0, 2], hold: 160, sfx: "slurp" },

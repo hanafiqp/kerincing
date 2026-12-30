@@ -23,8 +23,9 @@ export default {
   parts: { row2: null, row3: null, arrow: null },
   // Arrow and lines wind up the other way, then spring left together; the lines follow a touch later.
   motion: [
-    { verb: "slide", part: "arrow", by: [3, 0], hold: 90, material: "switch" },
+    { verb: "slide", part: "arrow", by: [3, 0], hold: 90, material: "switch", sfx: "glide" },
     { verb: "slide", part: "row2", by: [3, 0], hold: 120, material: "none", delay: 40 },
-    { verb: "slide", part: "row3", by: [3, 0], hold: 120, material: "none", delay: 90, sfx: "swoosh", sfxAt: 380 },
+    { verb: "slide", part: "row3", by: [3, 0], hold: 120, material: "none", delay: 90, sfx: "none" },
   ],
+  pen: { 0: [35.6, 7.4], 1: "M35.7 11.75 L12.3 11.75 M35.7 37.25 L12.3 37.25", 2: "M35.7 20.25 L25.3 20.25", 3: "M35.7 28.75 L25.3 28.75" },
 };

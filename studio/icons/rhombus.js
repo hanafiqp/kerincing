@@ -17,8 +17,9 @@ export default {
     <g data-part="sign">
     <path class="s" d="M41.76 19.76 Q46 24 41.76 28.24 L28.24 41.76 Q24 46 19.76 41.76 L6.24 28.24 Q2 24 6.24 19.76 L19.76 6.24 Q24 2 28.24 6.24 Z"/>
     </g>`,
+  pen: { 0: [104.6, 7.4] },
   parts: { sign: null },
   motion: [
-    { verb: "pop", part: "sign", scale: 1.14, sfx: "clink" },
+    { verb: "pop", part: "sign", scale: 1.14, sfx: "corners" },
   ],
 };

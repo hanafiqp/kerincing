@@ -42,9 +42,10 @@ export default {
     <g data-part="tip">
     <path class="s" d="M19.93 18.53 Q18.4 16.94 16.82 18.47 L11.81 23.31 Q11.09 24 11.81 24.69 L16.82 29.53 Q18.4 31.06 19.93 29.47 L20.07 29.33 Q21.6 27.74 20.01 26.22 L18.43 24.69 Q17.71 24 18.43 23.31 L20.01 21.78 Q21.6 20.26 20.07 18.67 Z"/>
     </g>`,
+  pen: { 2: [10.4, 6.2], 3: "M20 18.6 L14.4 24 L20 29.4" },
   parts: { frame: null, bar: null, tip: null },
   motion: [
-    { verb: "slide", part: "bar", by: [1.8, 0], hold: 50, material: "drawer" },
+    { verb: "slide", part: "bar", by: [1.8, 0], hold: 50, material: "drawer", sfx: "grow" },
     { verb: "slide", part: "tip", by: [-1.6, 0], hold: 120, sfx: "none" },
   ],
 };

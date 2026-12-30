@@ -30,4 +30,5 @@ export default {
     { verb: "ring", part: "top", pivot: [24, 42.6], style: "swing", amp: 7, cycles: 4, tone: "none" },
     { verb: "light", glow: "whirl", hold: 900, tone: "hum" },
   ],
+  pen: { 3: [29.6, 6.8], 4: "M40.12 22.34 L32.77 24.03 Q29.93 24.69 27.03 24.92 Q24.13 25.15 21.22 24.93 L21.1 24.92 Q18.07 24.69 15.11 24.01 L7.88 22.34" },
 };

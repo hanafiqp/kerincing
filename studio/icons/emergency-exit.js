@@ -35,6 +35,7 @@ export default {
     <path d="M19 19 L15.4 27 L21 31 L19 37.6 M15.4 27 L12 33 L8.4 33 M19 19 L12 20 L9.6 24 M19 19 L24 24"/>
     <circle class="dot" cx="19.6" cy="12.6" r="2.55"/>
     </g>`,
+  pen: { 0: [39.2, 7.4] },
   parts: { door: null, person: null },
   motion: [
     { verb: "slide", part: "person", by: [4, 0], hold: 90, sfx: "alert" },

@@ -17,4 +17,5 @@ export default {
   <g data-part="drop"><path class="s" d="${DROP}"/><path class="s lt" d="${PLUS}"/></g>`,
   parts: { drop: null },
   motion: [{ verb: "pop", sfx: "water", part: "drop", scale: 1.12, beats: 2, gap: 60, origin: "50% 100%", tone: "none" }],
+  pen: { 0: [9.8, 6.8], 1: "M24 25.38 L24 34.63 M19.38 30 L28.63 30" },
 };

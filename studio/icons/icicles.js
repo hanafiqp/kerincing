@@ -39,6 +39,7 @@ export default {
     <path class="s" d="M17.4 13 H28 L24 43 A1.3 1.3 0 0 1 21.4 43 Z"/>
     <path class="s" d="M30.4 13 H41 L37 33.6 A1.3 1.3 0 0 1 34.4 33.6 Z"/>
     </g>`,
+  pen: { 0: [26.6, 6.7], 2: [17, 6.2] },
   parts: { roof: null, ice: null },
   motion: [
     { verb: "ring", part: "ice", pivot: [24, 8], style: "rattle", amp: 2, cycles: 3, tone: "none", sfx: "ice" },

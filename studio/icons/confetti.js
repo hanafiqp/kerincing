@@ -68,4 +68,5 @@ export default {
     { verb: "open", part: "halfR", hinge: [24, 10], angle: -32, hold: 650, material: "paper" },
     { verb: "light", glow: "bits", hold: 450, tone: "ping", delay: 200 },
   ],
+  pen: { 3: "M36.62 37.5 L38.38 37.5", 8: [9.2, 6.2], 9: "M16.54 19 L18.46 19", 10: "M16.54 30 L18.46 30", 11: [11, 6.2], 12: "M29.54 24.5 L31.46 24.5" },
 };

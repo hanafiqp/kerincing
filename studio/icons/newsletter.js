@@ -28,4 +28,5 @@ export default {
   <path class="s" d="${POCKET}"/>`,
   parts: { sheet: null },
   motion: [{ verb: "slide", sfx: "rustle", part: "sheet", by: [0, -6], hold: 650, material: "none" }],
+  pen: { 2: "M15.3 15 L32.7 15", 4: [24.8, 7.4] },
 };

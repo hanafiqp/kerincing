@@ -40,4 +40,5 @@ export default {
     { verb: "open", part: "hemL", hinge: [15, 36], mode: "fold", fold: -1, back: "cuffL", hold: 520, material: "soft", sfx: "rustle" },
     { verb: "open", part: "hemR", hinge: [33, 36], mode: "fold", fold: -1, back: "cuffR", hold: 520, material: "soft", sfx: "rustle", delay: 160 },
   ],
+  pen: { 0: [32.6, 7.4] },
 };

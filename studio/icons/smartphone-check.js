@@ -85,9 +85,10 @@ export default {
     <circle class="s ac" cx="35" cy="34.6" r="8.7"/>
     <path d="M31.1 34.9 L33.7 37.5 L38.9 31.8"/>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "buzz", style: "rattle", part: "base" },
+    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", style: "rattle", part: "base" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

@@ -53,6 +53,7 @@ export default {
     <path class="s" d="M3.6 29 C3.6 24.6 12 22 24 22 C36 22 44.4 24.6 44.4 29 C44.4 33.6 36 36 24 36 C12 36 3.6 33.6 3.6 29 Z"/>
     <path d="M13 29 L35 29"/>
     </g>`,
+  pen: { 0: "M24 4.5 L24 18.7 M31.52 11.55 L24 4.5 L16.48 11.55", 1: "M10.13 32.31 L7.87 44.69", 2: "M37.87 32.31 L40.13 44.69", 3: "M24 33.3 L24 44.7", 4: [34.4, 6.6] },
   parts: { arrow: null, legs: null, bed: null },
   motion: [
     { verb: "slide", part: "arrow", by: [0, -4], hold: 50, sfx: "boing" },

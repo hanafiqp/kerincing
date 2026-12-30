@@ -30,9 +30,10 @@ export default {
   <g data-part="now"><path class="s" d="${NOW}"/></g>`,
   parts: { prev: null, next: null, slide: null, now: null },
   motion: [
-    { verb: "slide", part: "slide", by: [-12.5, -3], grow: 0.65, hold: 360, material: "whoosh" },
+    { verb: "slide", part: "slide", by: [-12.5, -3], grow: 0.65, hold: 360, material: "whoosh", sfx: "glide" },
     { verb: "slide", part: "next", by: [-12.5, 3], grow: 1.5, hold: 360, material: "none" },
     { verb: "slide", part: "prev", by: [6, 0], grow: 0.7, hold: 360, material: "none" },
-    { verb: "slide", part: "now", by: [9.5, 0], hold: 360, material: "switch" },
+    { verb: "slide", part: "now", by: [9.5, 0], hold: 360, material: "switch", sfx: "none" },
   ],
+  pen: { 0: [46.4, 6.2], 2: [25.4, 6.4] },
 };

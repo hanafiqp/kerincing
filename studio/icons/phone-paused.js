@@ -35,9 +35,10 @@ export default {
     <path class="s lt" d="M32.9 9.1 H33.8 A.9 .9 0 0 1 34.7 10 V16 A.9 .9 0 0 1 33.8 16.9 H32.9 A.9 .9 0 0 1 32 16 V10 A.9 .9 0 0 1 32.9 9.1 Z"/>
     <path class="s lt" d="M37.4 9.1 H38.3 A.9 .9 0 0 1 39.2 10 V16 A.9 .9 0 0 1 38.3 16.9 H37.4 A.9 .9 0 0 1 36.5 16 V10 A.9 .9 0 0 1 37.4 9.1 Z"/>
     </g>`,
+  pen: { 0: [50, 7.4] },
   parts: { handset: null, mark: null },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },
-    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pop", delay: 150 },
+    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pause", delay: 150 },
   ],
 };

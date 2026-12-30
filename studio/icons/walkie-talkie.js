@@ -50,4 +50,5 @@ export default {
     { verb: "ring", sfx: "beep", part: "radio", pivot: [24.5, 44], style: "rattle", amp: 2.5, tone: "none", delay: 120 },
     { verb: "light", sfx: "none", sequence: ["w1", "w2"], fill: true, hold: 420, tone: "none", delay: 160 },
   ],
+  pen: { 2: "M29.8 5.3 L29.8 14.7", 4: "M12 22.3 L12 29.7", 5: [22.4, 6.9] },
 };

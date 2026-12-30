@@ -50,9 +50,10 @@ export default {
     <g data-part="c4">
     <path class="s" d="M38.6 5 H41 A3 3 0 0 1 44 8 V40 A3 3 0 0 1 41 43 H38.6 A3 3 0 0 1 35.6 40 V8 A3 3 0 0 1 38.6 5 Z"/>
     </g>`,
+  pen: { 0: [74.6, 6.4], 3: [9.2, 6.4] },
   parts: { c1: null, c2: null, c3: null, c4: null },
   motion: [
-    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "snip", delay: 0 },
+    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "rows", delay: 0 },
     { verb: "slide", part: "c2", by: [0, -3], hold: 40, sfx: "none", delay: 90 },
     { verb: "slide", part: "c3", by: [0, -3], hold: 40, sfx: "none", delay: 180 },
     { verb: "slide", part: "c4", by: [0, -3], hold: 40, sfx: "none", delay: 270 },

@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M3.6 17 A10.4 10.4 0 1 0 24.4 17 A10.4 10.4 0 1 0 3.6 17 Z"/>
     <path class="s lt" d="M10 17 A4 4 0 1 0 18 17 A4 4 0 1 0 10 17 Z"/>
     </g>`,
+  pen: { 0: [26, 6.9], 1: [60.8, 6.5] },
   parts: { roll: null, sheet: null, end: null },
   motion: [
     { verb: "slide", part: "sheet", by: [0, 3], hold: 50, sfx: "rustle" },

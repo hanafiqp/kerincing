@@ -40,8 +40,9 @@ export default {
     <g data-part="both">
     <path class="s" d="M19.4 17 H28.6 A2.4 2.4 0 0 1 31 19.4 V28.6 A2.4 2.4 0 0 1 28.6 31 H19.4 A2.4 2.4 0 0 1 17 28.6 V19.4 A2.4 2.4 0 0 1 19.4 17 Z"/>
     </g>`,
+  pen: { 0: [8, 7], 1: [26.6, 7] },
   parts: { a: null, b: null, both: null },
   motion: [
-    { verb: "pop", part: "both", scale: 1.3, sfx: "bubble" },
+    { verb: "pop", part: "both", scale: 1.3, sfx: "near" },
   ],
 };

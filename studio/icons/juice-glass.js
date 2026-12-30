@@ -34,4 +34,5 @@ export default {
     { verb: "press", sfx: "none", part: "squeeze", depth: 2, hold: 900 },
     { verb: "pour", part: "orange", pivot: [24, 16], angle: 0, stream: "stream", fill: "juice", hold: 750, delay: 60 },
   ],
+  pen: { 0: [12.8, 6.2], 2: "M24 17.8 L24 25.2" },
 };

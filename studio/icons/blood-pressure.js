@@ -46,6 +46,7 @@ export default {
     <g data-part="bulb">
     <path class="s ac" d="M37 20 C42 20 45 25 45 30 C45 35 42 38 37 38 C32 38 30 35 30 30 C30 25 32 20 37 20 Z"/>
     </g>`,
+  pen: { 0: "M20 28 L20 33 Q20 38 24.64 39.86 L25.72 40.29 Q30 42 33.5 39 L37 36", 1: [50.6, 6.5] },
   parts: { tube: null, gauge: null, bulb: null },
   motion: [
     { verb: "press", part: "bulb", depth: 2.6, sfx: "steam" },

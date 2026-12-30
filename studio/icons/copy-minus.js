@@ -50,9 +50,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.6 L39.5 34.6"/>
     </g>`,
+  pen: { 0: [9.2, 7.1], 1: [87.8, 7.1] },
   parts: { base: null, copy: "base", mark: null },
   motion: [
-    { verb: "slide", by: [-3, -3], hold: 50, sfx: "rustle", part: "copy" },
+    { verb: "slide", by: [-3, -3], hold: 50, sfx: "touch", part: "copy" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

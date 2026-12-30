@@ -24,4 +24,5 @@ export default {
     { verb: "ring", part: "fork", pivot: [17, 43], amp: 4, cycles: 2, tone: "bell", pitch: 2794 },
     { verb: "ring", part: "knife", pivot: [32, 43], amp: -4, cycles: 2, tone: "none" },
   ],
+  pen: { 0: [15.8, 6.6], 2: [8, 6.3] },
 };

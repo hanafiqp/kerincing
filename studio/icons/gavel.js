@@ -38,6 +38,7 @@ export default {
     <path class="s" d="M28.03 19.42 A2.5 2.5 40 0 1 31.24 15.59 L45.8 27.8 A2.5 2.5 40 0 1 42.58 31.64 Z"/>
     <path d="M12.9 14.49 L19.97 22.92 M23.63 5.5 L30.7 13.92"/>
     </g>`,
+  pen: { 0: "M5.3 40.7 L28.7 40.7", 1: [26, 6.2], 2: "M28.87 16.86 L44.96 30.36" },
   parts: { base: null, gavel: null },
   motion: [
     { verb: "ring", part: "gavel", pivot: [42, 36], amp: 14, cycles: 1, tone: "none", sfx: "chop" },

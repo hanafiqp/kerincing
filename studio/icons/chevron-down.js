@@ -40,6 +40,7 @@ export default {
   <g data-part="chevron"><path class="s" d="${CHEVRON}"/></g>`,
   parts: { chevron: null },
   motion: [
-    { verb: "slide", part: "chevron", by: [0, 4], hold: 200, material: "switch" },
+    { verb: "slide", sfx: "stepdown", part: "chevron", by: [0, 4], hold: 200, material: "switch" },
   ],
+  pen: { 0: "M9.95 16.29 L24 29.4 L38.05 16.29" },
 };

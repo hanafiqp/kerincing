@@ -44,7 +44,8 @@ export default {
   <g data-part="lead"><path class="s" d="${LEAD}"/></g>`,
   parts: { tail: null, lead: null },
   motion: [
-    { verb: "slide", part: "lead", by: [3.6, 0], hold: 330, material: "switch" },
-    { verb: "slide", part: "tail", by: [3.6, 0], hold: 110, material: "switch", delay: 110 },
+    { verb: "slide", part: "lead", by: [3.6, 0], hold: 330, material: "switch", sfx: "leap" },
+    { verb: "slide", sfx: "none", part: "tail", by: [3.6, 0], hold: 110, material: "switch", delay: 110 },
   ],
+  pen: { 0: "M10.45 38.54 L20.69 24 L10.45 9.46", 1: "M26.45 38.54 L36.69 24 L26.45 9.46" },
 };

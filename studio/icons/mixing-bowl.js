@@ -27,4 +27,5 @@ export default {
   parts: { spoon: null },
   // The spoon pivots where it dips into the batter surface.
   motion: [{ verb: "ring", part: "spoon", pivot: [24, 21.5], style: "swing", amp: 16, cycles: 2, tone: "none", sfx: "swoosh" }],
+  pen: { 0: "M18.3 40.5 L29.7 40.5", 1: [49.4, 7.2], 2: [68, 6.2], 3: "M24.81 20.49 L37.25 5.07" },
 };

@@ -66,6 +66,7 @@ export default {
     <g data-part="out">
     <path class="s" d="M35 24 A5 5 0 1 0 45 24 A5 5 0 1 0 35 24 Z"/>
     </g>`,
+  pen: { 0: "M9 14 L24 10 M9 14 L24 24 M9 14 L24 38 M9 34 L24 10 M9 34 L24 24 M9 34 L24 38 M24 10 L40 24 M24 24 L40 24 M24 38 L40 24" },
   parts: { lines: null, in: null, mid: null, out: null },
   motion: [
     { verb: "pop", part: "in", scale: 1.2, sfx: "beep" },

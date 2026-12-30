@@ -39,10 +39,11 @@ export default {
     <g data-part="right">
     <path class="s" d="M23.08 27.92 Q20.96 30.04 23.08 32.16 L33.84 42.92 Q35.96 45.04 38.08 42.92 L39.92 41.08 Q42.04 38.96 39.92 36.84 L29.16 26.08 Q27.04 23.96 24.92 26.08 Z"/>
     </g>`,
+  pen: { 0: "M24 30 L24 5.6 M36.48 18.08 L24 5.6 L11.52 18.08", 1: "M24 27 L9 42", 2: "M24 27 L39 42" },
   parts: { arrow: null, left: null, right: null },
   motion: [
-    { verb: "slide", part: "left", by: [1.6, -1.6], hold: 60, material: "zip" },
+    { verb: "slide", part: "left", by: [1.6, -1.6], hold: 60, material: "zip", sfx: "merge" },
     { verb: "slide", part: "right", by: [-1.6, -1.6], hold: 60, sfx: "none" },
-    { verb: "slide", part: "arrow", by: [0, -3], hold: 90, delay: 130, sfx: "swoosh" },
+    { verb: "slide", part: "arrow", by: [0, -3], hold: 90, delay: 130, sfx: "none" },
   ],
 };

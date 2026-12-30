@@ -38,4 +38,5 @@ export default {
     { verb: "spin", sfx: "squeak", part: "wheelB", pivot: [12.5, 39.5], turns: 1, duration: 800, sound: "none" },
     { verb: "spin", part: "wheelF", pivot: [31.5, 39.5], turns: 1, duration: 800, sound: "none" },
   ],
+  pen: { 1: [2, 6.2], 2: [23, 6.2] },
 };

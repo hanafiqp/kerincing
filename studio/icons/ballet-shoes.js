@@ -56,6 +56,7 @@ export default {
     <path class="s lt" d="M36 14 H29.6 C29 18 29.4 21 32 21.4 C35 21.4 36 18 36 14 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M16 16 L24 8 L32 16", 1: "M20 4.4 L32 14", 2: "M28 4.4 L16 14", 3: [20, 6.2], 4: [59, 6.2] },
   parts: { all: null, ribbon: "all", shoes: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "music" },

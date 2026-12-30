@@ -41,6 +41,7 @@ export default {
     <path class="s lt" d="M27.2 21.6 A4.8 4.8 0 1 0 36.8 21.6 A4.8 4.8 0 1 0 27.2 21.6 Z"/>
     <path class="s lt" d="M24 26.4 L26.8 31.4 H21.2 Z"/>
     </g>`,
+  pen: { 2: [14, 7.4] },
   parts: { jaw: null, skull: null },
   motion: [
     { verb: "slide", part: "jaw", by: [0, 2.4], hold: 60, sfx: "rattle" },

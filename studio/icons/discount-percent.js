@@ -21,4 +21,5 @@ export default {
     <path class="s lt" d="${ring(18.5, 18.5, 2.6)}"/><path class="s lt" d="${ring(29.5, 29.5, 2.6)}"/><path d="M30 17 L18 31"/></g>`,
   parts: { seal: null },
   motion: [{ verb: "spin", part: "seal", pivot: [24, 24], turns: 1, duration: 950, sound: "whoosh" }],
+  pen: {},
 };

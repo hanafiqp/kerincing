@@ -40,6 +40,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M36.4 24.8 L39.46 30.99 L46.29 31.99 L41.35 36.81 L42.51 43.61 L36.4 40.4 L30.29 43.61 L31.45 36.81 L26.51 31.99 L33.34 30.99 Z"/>
     </g>`,
+  pen: { 0: [30.2, 6.3], 1: [29, 6.2] },
   parts: { body: null, head: null, mark: null },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 9, cycles: 1, tone: "none", sfx: "rustle" },

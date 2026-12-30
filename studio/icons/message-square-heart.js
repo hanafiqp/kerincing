@@ -25,9 +25,10 @@ export default {
     <path class="s lt" d="M24 30.1 C18.39 26.14 12.45 21.52 12.45 16.24 C12.45 9.31 21.03 7.99 24 14.26 C26.97 7.99 35.55 9.31 35.55 16.24 C35.55 21.52 29.61 26.14 24 30.1 Z"/>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { bubble: null, mark: "bubble" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150 },
   ],
 };

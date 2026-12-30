@@ -28,4 +28,5 @@ export default {
   <g data-part="cheese"><path class="s ac" d="${CHEESE}"/></g>`,
   parts: { cheese: null },
   motion: [{ verb: "slide", sfx: "rasp", part: "cheese", by: [0, 12], hold: 220, material: "zip" }],
+  pen: { 1: [41, 7.4], 2: "M18.3 17.7 L29.7 17.7", 3: "M17.3 25.7 L30.7 25.7", 4: "M16.3 33.7 L31.7 33.7" },
 };

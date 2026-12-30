@@ -39,6 +39,7 @@ export default {
     <path d="M13 19 L35 19 M13 36 L35 36"/>
     </g>
     </g>`,
+  pen: { 0: "M24 2.6 L24 13.4 M13.5 3.6 L34.5 3.6", 1: [27.8, 7.1] },
   parts: { all: null, chain: "all", bag: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 4], amp: 13, cycles: 3, tone: "none", sfx: "boot" },

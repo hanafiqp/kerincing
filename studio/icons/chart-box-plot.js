@@ -42,8 +42,9 @@ export default {
     <path class="s" d="M15 13 H33 A4 4 0 0 1 37 17 V30 A4 4 0 0 1 33 34 H15 A4 4 0 0 1 11 30 V17 A4 4 0 0 1 15 13 Z"/>
     <path d="M14 25 L34 25"/>
     </g>`,
+  pen: { 0: "M24 4.1 L24 43.9", 1: "M15.3 5 L32.7 5", 2: "M15.3 43 L32.7 43", 3: [20, 6.4] },
   parts: { line: null, box: null },
   motion: [
-    { verb: "pop", part: "box", scale: 1.08, sfx: "rasp" },
+    { verb: "pop", part: "box", scale: 1.08, sfx: "write" },
   ],
 };

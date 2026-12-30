@@ -33,6 +33,7 @@ export default {
   <g data-part="card"><path class="s ac" d="${CARD}"/></g>`,
   parts: { card: null },
   motion: [
-    { verb: "slide", part: "card", by: [9.75, 0], hold: 380, material: "switch" },
+    { verb: "slide", part: "card", by: [9.75, 0], hold: 380, material: "switch", sfx: "card" },
   ],
+  pen: { 0: [37.4, 7.4], 1: "M14.25 14.3 L14.25 33.7" },
 };

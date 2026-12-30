@@ -45,4 +45,5 @@ export default {
     { verb: "press", sfx: "coin", part: "button", depth: 1.2, glow: "glow" },
     { verb: "slide", part: "can", by: [0, 10.5], hold: 520, delay: 260, material: "none" },
   ],
+  pen: { 0: [32, 7.4] },
 };

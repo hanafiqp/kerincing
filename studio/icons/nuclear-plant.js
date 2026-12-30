@@ -46,6 +46,7 @@ export default {
     <path class="s ac" d="M34 27 H42.2 A2.4 2.4 0 0 1 44.6 29.4 V42 A2.4 2.4 0 0 1 42.2 44.4 H34 A2.4 2.4 0 0 1 31.6 42 V29.4 A2.4 2.4 0 0 1 34 27 Z"/>
     <circle class="dot" cx="38" cy="34" r="1.7"/>
     </g>`,
+  pen: { 1: [54.8, 7.2] },
   parts: { steam: null, towers: null, hall: null },
   motion: [
     { verb: "slide", part: "steam", by: [0, -3], hold: 200, sfx: "steam" },

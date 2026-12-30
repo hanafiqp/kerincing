@@ -42,9 +42,10 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [0.8, 7.4] },
   parts: { page: null, mark: "page", face: "mark" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "ring", part: "face", pivot: [34.8, 34.6], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "ring", part: "face", pivot: [34.8, 34.6], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

@@ -15,11 +15,13 @@ export const sound = () => !prefs.muted;
 const changed = [];
 export const onTone = (fn) => { changed.push(fn); };
 
+// For sounds of the page itself (a copy button, the folder). Icons are not placed by where they stand:
+// that would drown the left and right of their own motion. Only the strings (chime.js) and the bajaj are.
 export const panOf = (el) => {
   const r = el.getBoundingClientRect();
   return ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8;
 };
-export const playIcon = (svg, icon, options) => trigger(svg, icon, { pan: panOf(svg), sound: sound(), ...options });
+export const playIcon = (svg, icon, options) => trigger(svg, icon, { sound: sound(), ...options });
 
 // ---- sound on hover ----
 // A browser gives no sound before the first click, tap or key press on the page. canRing() says
@@ -48,7 +50,7 @@ export function moveOnHover(el, svg, icon, { wait = 45, volume = 0.45, wants } =
     timer = setTimeout(() => {
       if (!svg.getAnimations({ subtree: true }).length) {
         const { sound = true, motion = true } = wants?.() ?? {}; // the switches in the studio
-        trigger(svg, icon, { sound: sound && canRing() && sounding() < 8, volume, pan: panOf(svg), ...(motion ? {} : { reduced: true }) });
+        trigger(svg, icon, { sound: sound && canRing() && sounding() < 8, volume, ...(motion ? {} : { reduced: true }) });
       }
     }, wait);
   });

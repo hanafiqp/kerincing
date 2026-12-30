@@ -55,6 +55,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M32.7 31.7 L38.5 37.5 M38.5 31.7 L32.7 37.5"/>
     </g>`,
+  pen: { 0: [21.2, 7.1], 3: [10.4, 7.1] },
   parts: { unit1: null, led1: "unit1", unit2: null, led2: "unit2", mark: null },
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none" },

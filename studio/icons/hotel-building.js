@@ -40,4 +40,5 @@ export default {
     { verb: "pop", part: "sign", scale: 1.3, beats: 2, sfx: "sparkle" },
     { verb: "light", glow: "rooms", hold: 500, tone: "none", delay: 250 },
   ],
+  pen: { 0: [30.8, 7.4], 6: "M39.7 34.25 L8.3 34.25" },
 };

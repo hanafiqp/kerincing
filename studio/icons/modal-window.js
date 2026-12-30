@@ -27,7 +27,8 @@ export default {
     <g data-part="ok"><path class="s ac" d="${OK}"/></g></g>`,
   parts: { dialog: null, ok: "dialog" },
   motion: [
-    { verb: "pop", part: "dialog", scale: 0.3 },
-    { verb: "pop", part: "ok", scale: 1.3, delay: 520, tone: "none", sfx: "click" },
+    { verb: "pop", part: "dialog", scale: 0.3, sfx: "pop" },
+    { verb: "pop", part: "ok", scale: 1.3, delay: 520, tone: "none", sfx: "none" },
   ],
+  pen: { 0: [37.4, 7.4] },
 };

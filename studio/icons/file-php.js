@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "file-php", label: "File PHP", group: "File types", story: "Trumpets", color: "#7A82C9", accent: "#B9C7E2",
+  name: "file-php", label: "File PHP", group: "File types", story: "Types a line of PHP", color: "#7A82C9", accent: "#B9C7E2",
   body: "paper", size: 0.25,
   glass: { front: ["band"], back: ["page"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -41,9 +41,10 @@ export default {
     <path class="s" d="M6.2 20.6 H41.8 A4.6 4.6 0 0 1 46.4 25.2 V34.4 A4.6 4.6 0 0 1 41.8 39 H6.2 A4.6 4.6 0 0 1 1.6 34.4 V25.2 A4.6 4.6 0 0 1 6.2 20.6 Z"/>
     <path d="M7.31 35.96 L7.31 23.64 M7.31 23.64 L11.69 23.64 L12.31 23.7 L13.35 24.05 L14.23 24.71 L14.87 25.61 L15.21 26.66 L15.21 27.76 L14.87 28.81 L14.23 29.7 L13.35 30.36 L12.31 30.72 L7.31 30.77 M19.63 23.64 L19.63 35.96 M28.37 23.64 L28.37 35.96 M19.63 29.8 L28.37 29.8 M33.23 35.96 L33.23 23.64 M33.23 23.64 L37.61 23.64 L38.23 23.7 L39.27 24.05 L40.15 24.71 L40.79 25.61 L41.13 26.66 L41.13 27.76 L40.79 28.81 L40.15 29.7 L39.27 30.36 L38.23 30.72 L33.23 30.77"/>
     </g>`,
+  pen: { 0: [5, 7.4], 2: [42.8, 7.4] },
   parts: { page: null, band: null },
   motion: [
     { verb: "press", part: "page", depth: 1.4, sfx: "none" },
-    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "typing" },
   ],
 };

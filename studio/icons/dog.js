@@ -36,4 +36,5 @@ export default {
     { verb: "ring", part: "tail", pivot: [10, 33], style: "swing", amp: 24, cycles: 4, tone: "none", sfx: "none" },
     { verb: "ring", sfx: "woof", part: "head", pivot: [28, 24], style: "swing", amp: 6, cycles: 1 },
   ],
+  pen: { 0: "M10.4 32.98 L9.18 32.05 Q8.24 31.33 7.54 30.38 Q6.84 29.43 6.42 28.35 Q6 27.26 5.86 26.11 L5.57 23.86", 1: [39.8, 6.2], 3: [15.8, 6.2], 4: "M23.05 10.55 L21.56 14.88 Q20.99 16.54 21.13 18.29 L21.27 20.04" },
 };

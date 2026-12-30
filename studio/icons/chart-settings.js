@@ -35,7 +35,8 @@ export default {
   parts: { bar1: null, bar2: null, bar3: null, gear: null },
   glass: { front: ["gear"] },
   motion: [
-    { verb: "spin", part: "gear", pivot: [CX, CY], turns: 1, duration: 800, sound: "whirr" },
+    { verb: "spin", part: "gear", pivot: [CX, CY], turns: 1, duration: 800, sound: "whirr", sfx: "cog" },
     ...BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 32], mode: "fold", fold: [1.5, 0.5, 0.6][i], hold: 200, delay: 60 + i * 80, sfx: "none" })),
   ],
+  pen: { 0: [35, 7.4], 1: "M11.5 22.3 L11.5 30.7", 2: "M19.5 16.3 L19.5 30.7", 3: "M27.5 10.3 L27.5 30.7" },
 };

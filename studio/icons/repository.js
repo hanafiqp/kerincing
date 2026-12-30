@@ -33,6 +33,7 @@ export default {
     <path class="s" d="M12 3.6 H38 A3 3 0 0 1 41 6.6 V37.4 A3 3 0 0 1 38 40.4 H12 A5 5 0 0 1 7 35.4 V8.6 A5 5 0 0 1 12 3.6 Z"/>
     <path d="M13 11 L13 24 M8.4 32 L40 32"/>
     </g>`,
+  pen: { 1: [32.6, 7.4] },
   parts: { ribbon: null, book: null },
   motion: [
     { verb: "slide", part: "book", by: [0, -3], hold: 50, sfx: "rustle" },

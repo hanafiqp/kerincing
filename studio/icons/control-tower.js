@@ -30,4 +30,5 @@ export default {
   <g data-part="rays" opacity="0"><path d="M15.5 8 L17 9 M32.5 8 L31 9"/></g>`,
   parts: { beacon: null, rays: null },
   motion: [{ verb: "light", sfx: "beep", glow: "beacon", rays: "rays", blink: 2, hold: 380 }],
+  pen: { 0: [20, 6.2], 1: [23, 6.4], 2: "M15.8 19.25 L32.2 19.25" },
 };

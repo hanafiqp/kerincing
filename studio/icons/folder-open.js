@@ -20,4 +20,5 @@ export default {
   <g data-part="front"><path class="s" d="${FRONT}"/></g>`,
   parts: { sheet: null, front: null },
   motion: [{ verb: "open", part: "front", hinge: [24, 43], mode: "fold", axis: "y", fold: 0.55, hold: 420, reveal: "sheet", revealBy: -6, material: "paper" }],
+  pen: { 0: [1.4, 7.4], 3: [9.2, 7.4] },
 };

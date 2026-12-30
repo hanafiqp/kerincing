@@ -41,4 +41,5 @@ export default {
     { verb: "spin", part: "minute", pivot: [24, 35], style: "tick", step: 30, steps: 3 },
     { verb: "ring", part: "bell", pivot: [24, 18.5], style: "swing", amp: 22, cycles: 3, tone: "bell", pitch: 660, delay: 800 },
   ],
+  pen: { 0: [24.2, 6.5], 2: [4.4, 6.2] },
 };

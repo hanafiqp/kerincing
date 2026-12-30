@@ -26,8 +26,9 @@ export default {
   <g data-part="two"><path class="s ac" d="${TWO}"/></g>`,
   parts: { one: null, three: null, two: null },
   motion: [
-    { verb: "open", part: "two", hinge: [24, 24], mode: "fold", axis: "x", fold: 1.7, hold: 240 },
+    { verb: "open", part: "two", hinge: [24, 24], mode: "fold", axis: "x", fold: 1.7, hold: 240, sfx: "rows" },
     { verb: "open", part: "one", hinge: [5, 24], mode: "fold", axis: "x", fold: 0.65, hold: 240, sfx: "none" },
     { verb: "open", part: "three", hinge: [43, 24], mode: "fold", axis: "x", fold: 0.65, hold: 240, sfx: "none" },
   ],
+  pen: { 0: [72.8, 6.5], 1: [17, 6.5] },
 };

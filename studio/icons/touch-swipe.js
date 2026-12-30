@@ -34,6 +34,7 @@ export default {
     <g data-part="finger">
     <path class="s" d="M17 19 A4.2 4.2 0 0 1 25.4 19 V28 L36 31 A4.6 4.6 0 0 1 39.4 36.4 L38 45 H21 L11 35 A3.2 3.2 0 0 1 15.6 31 L17 32 Z"/>
     </g>`,
+  pen: { 0: "M7.2 9 L38.8 9", 1: "M38.8 9 L43.84 8.87 M36.79 13.32 L43.84 8.87 L36.91 4.57", 2: [24.2, 7.1] },
   parts: { arrow: null, finger: null },
   motion: [
     { verb: "slide", part: "finger", by: [5, 0], hold: 50, sfx: "swoosh" },

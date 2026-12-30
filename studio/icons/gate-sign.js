@@ -31,4 +31,5 @@ export default {
     { verb: "ring", part: "sign", pivot: [24, 4], style: "swing", amp: 5, cycles: 2, tone: "none" },
     { verb: "slide", sfx: "success", part: "arrow", by: [2.5, 0], hold: 360, material: "none", delay: 80 },
   ],
+  pen: { 1: [39.8, 7.4], 2: "M9.8 23 L22 23 M16.36 29.11 L22 23 L16.36 16.89" },
 };

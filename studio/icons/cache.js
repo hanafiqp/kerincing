@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M4 30 C4 27 13 25 24 25 C35 25 44 27 44 30 V38 C44 42 35 44.4 24 44.4 C13 44.4 4 42 4 38 Z"/>
     <path d="M35.66 36.66 L32.95 38.1 L30.06 39.15 L27.06 39.79 L24 40 L20.94 39.79 L17.94 39.15 L15.05 38.1 L12.34 36.66"/>
     </g>`,
+  pen: { 0: [90.2, 7], 1: [36.8, 7.2] },
   parts: { bolt: null, disks: null },
   motion: [
     { verb: "pop", part: "bolt", scale: 1.16, sfx: "snip" },

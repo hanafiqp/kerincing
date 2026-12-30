@@ -1,6 +1,6 @@
 {
   "name": "kerincing",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Icons that move and make a sound: copy them into your project, or let your coding agent pick them over MCP.",
   "license": "MIT",
   "type": "module",

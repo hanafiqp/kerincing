@@ -46,9 +46,10 @@ export default {
     <path class="s ac" d="M27.2 35 A8.4 8.4 0 1 0 44 35 A8.4 8.4 0 1 0 27.2 35 Z"/>
     <path class="s lt" d="M32.6 35 A3 3 0 1 0 38.6 35 A3 3 0 1 0 32.6 35 Z"/>
     </g>`,
+  pen: { 0: "M11 40 L37 8", 1: [27.8, 6.2], 3: [27.8, 6.2] },
   parts: { slash: null, ringA: null, ringB: null },
   motion: [
-    { verb: "pop", part: "ringA", scale: 1.22, sfx: "coin" },
+    { verb: "pop", part: "ringA", scale: 1.22, sfx: "percent" },
     { verb: "pop", part: "ringB", scale: 1.22, delay: 140, sfx: "none" },
   ],
 };

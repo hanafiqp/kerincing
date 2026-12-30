@@ -17,8 +17,9 @@ export default {
     <g data-part="caret">
     <path class="s" d="M35.93 21.1 Q40 24 35.93 26.9 L14.88 41.92 Q10 45.4 10 39.4 L10 8.6 Q10 2.6 14.88 6.08 Z"/>
     </g>`,
+  pen: { 0: [95.6, 7.3] },
   parts: { caret: null },
   motion: [
-    { verb: "slide", part: "caret", by: [3.4, 0], hold: 50, sfx: "click" },
+    { verb: "slide", part: "caret", by: [3.4, 0], hold: 50, sfx: "step" },
   ],
 };

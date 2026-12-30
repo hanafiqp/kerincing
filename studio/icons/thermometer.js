@@ -25,4 +25,5 @@ export default {
     <path class="s" d="${BULB}"/><path class="dt" d="${TICKS}"/></g>`,
   parts: { thermo: null, mercury: "thermo" },
   motion: [{ verb: "pour", part: "thermo", pivot: [24, 44], angle: 0, hold: 700, fill: "mercury" }],
+  pen: { 0: [40.4, 6.9], 1: "M24 15.3 L24 31.7" },
 };

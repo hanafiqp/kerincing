@@ -39,4 +39,5 @@ export default {
     { verb: "open", part: "lid", hinge: [32, 17.5], angle: 32, lift: [0, -1.5], hold: 650, material: "hard", sfx: "success" },
     { verb: "light", glow: "dish", hold: 500, tone: "none", delay: 120 },
   ],
+  pen: { 0: [58.4, 7.4], 6: "M34.2 19 L13.8 19" },
 };

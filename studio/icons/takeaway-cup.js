@@ -36,4 +36,5 @@ export default {
     { verb: "press", part: "lid", depth: 2.2 },
     { verb: "light", sfx: "steam", glow: "steam", rays: "puffs", hold: 700, tone: "none", delay: 220 },
   ],
+  pen: { 1: [53, 6.6], 3: [1.4, 6.2] },
 };

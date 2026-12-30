@@ -22,4 +22,5 @@ export default {
   <g data-part="back" opacity="0"><path class="s" d="${PAGE}"/></g>`,
   parts: { front: null, back: null },
   motion: [{ verb: "open", sfx: "rustle", part: "front", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, back: "back", hold: 500, material: "paper" }],
+  pen: { 0: [33.8, 7.4] },
 };

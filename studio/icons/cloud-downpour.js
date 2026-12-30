@@ -44,6 +44,7 @@ export default {
     <path class="s ac" d="M28.37 32.18 A1.9 1.9 0 0 1 31.79 33.82 L28.43 40.82 A1.9 1.9 0 0 1 25.01 39.18 Z"/>
     <path class="s ac" d="M36.17 35.18 A1.9 1.9 0 0 1 39.59 36.82 L36.23 43.82 A1.9 1.9 0 0 1 32.81 42.18 Z"/>
     </g>`,
+  pen: { 0: [70.4, 7.4], 1: "M14.45 32.64 L10.75 40.36", 2: "M22.25 35.64 L18.55 43.36", 3: "M30.25 32.64 L26.55 40.36", 4: "M38.05 35.64 L34.35 43.36" },
   parts: { cloud: null, drops: null },
   motion: [
     { verb: "ring", part: "cloud", pivot: [24, 24], style: "rattle", amp: 2.4, cycles: 3, tone: "none", sfx: "rain" },

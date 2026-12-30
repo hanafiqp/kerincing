@@ -26,6 +26,7 @@ export default {
     <path class="s lt" d="M14 23 H34 V37 A3 3 0 0 1 31 40 H17 A3 3 0 0 1 14 37 Z"/>
     </g>
     </g>`,
+  pen: { 0: [41, 7.4] },
   parts: { all: null, glass: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], amp: 9, cycles: 1, tone: "none", sfx: "water" },

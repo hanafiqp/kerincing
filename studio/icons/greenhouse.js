@@ -39,4 +39,5 @@ export default {
     { verb: "pop", sfx: "rustle", part: "plantL", scale: 1.18, origin: "50% 100%", delay: 260 },
     { verb: "pop", part: "plantR", scale: 1.18, origin: "50% 100%", tone: "none", delay: 380 },
   ],
+  pen: { 0: [12.8, 7.4], 2: "M10.86 30.11 L16.2 35.79 L21.54 30.11", 3: "M26.46 30.11 L31.8 35.79 L37.14 30.11", 4: "M26.24 13.49 L33.18 18.23" },
 };

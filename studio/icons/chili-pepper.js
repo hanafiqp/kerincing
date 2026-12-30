@@ -29,4 +29,5 @@ export default {
     { verb: "ring", sfx: "sizzle", part: "chili", pivot: [34, 8], style: "rattle", amp: 7, cycles: 4, tone: "none" },
     { verb: "light", glow: "heat", flicker: true, hold: 500, tone: "none", delay: 120 },
   ],
+  pen: { 1: [82.4, 7.1] },
 };

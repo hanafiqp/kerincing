@@ -38,6 +38,7 @@ export default {
     <circle class="dot" cx="15.4" cy="30" r="1.44"/>
     <circle class="dot" cx="22.6" cy="34" r="1.44"/>
     </g>`,
+  pen: { 0: "M36.07 3.69 L34.57 5.4 Q33.07 7.12 30.92 7.85 L25.88 9.56", 1: [59, 7.3] },
   parts: { leaf: null, fruit: null },
   motion: [
     { verb: "spin", part: "fruit", pivot: [23, 27.4], turns: 0.3, duration: 800, sfx: "squish" },

@@ -34,4 +34,5 @@ export default {
   <path class="dt" d="M12.5 35.5 Q15 34 18.5 33.8"/>`,
   parts: { top: null, sprig: "top" },
   motion: [{ verb: "ring", part: "top", pivot: [25, 23.5], amp: 7, cycles: 3, tone: "tick", lag: { part: "sprig", pivot: [25, 16], amp: 14 } }],
+  pen: { 0: [28.4, 6.2], 1: [32, 6.2], 2: "M23.67 14.79 L19.61 8.66", 3: "M26.25 14.72 L31.02 9.37", 4: "M17.91 18.62 L21.45 19.06 Q25 19.5 28.55 19.06 L32.09 18.62" },
 };

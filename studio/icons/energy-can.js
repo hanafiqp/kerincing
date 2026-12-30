@@ -32,6 +32,7 @@ export default {
     <g data-part="tab">
     <path class="s ac" d="M19 6.2 A1.8 1.8 0 0 1 19 2.6 L29 2.6 A1.8 1.8 0 0 1 29 6.2 Z"/>
     </g>`,
+  pen: { 0: [27.8, 7.4], 2: "M18.7 4.4 L29.3 4.4" },
   parts: { can: null, tab: null },
   motion: [
     { verb: "open", hinge: [10, 8], angle: -14, hold: 120, material: "soft", sfx: "snip", part: "tab" },

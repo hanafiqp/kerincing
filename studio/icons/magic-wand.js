@@ -48,4 +48,5 @@ export default {
     { verb: "pop", part: "star", scale: 1.25, delay: 160, tone: "none" },
     { verb: "light", glow: "sparks", delay: 200, hold: 450, tone: "none" },
   ],
+  pen: { 1: [15.2, 6.2], 3: [6.8, 6.2] },
 };

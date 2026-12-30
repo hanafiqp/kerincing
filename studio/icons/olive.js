@@ -40,9 +40,10 @@ export default {
     <g data-part="pit">
     <path class="s ac" d="M24.6 19 A4.4 4.4 0 1 0 33.4 19 A4.4 4.4 0 1 0 24.6 19 Z"/>
     </g>`,
+  pen: { 0: "M39.56 8.44 L8.44 39.56", 1: [7.4, 6.7] },
   parts: { stick: null, olive: null, pit: null },
   motion: [
-    { verb: "spin", part: "olive", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "squeak" },
+    { verb: "spin", part: "olive", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "pop" },
     { verb: "pop", part: "pit", scale: 1.2, sfx: "none" },
   ],
 };

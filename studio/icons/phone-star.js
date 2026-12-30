@@ -29,6 +29,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.6 3.2 L38.66 9.39 L45.49 10.39 L40.55 15.21 L41.71 22.01 L35.6 18.8 L29.49 22.01 L30.65 15.21 L25.71 10.39 L32.54 9.39 Z"/>
     </g>`,
+  pen: { 0: [50, 7.4] },
   parts: { handset: null, mark: null },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },

@@ -35,4 +35,5 @@ export default {
     { verb: "ring", sfx: "water", part: "bottle", pivot: [24, 44], style: "rattle", amp: 7 },
     { verb: "light", glow: "bubbles", hold: 500, tone: "none", delay: 120 },
   ],
+  pen: { 0: [13.4, 6.8], 4: "M28.7 6.75 L19.3 6.75" },
 };

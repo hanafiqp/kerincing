@@ -17,8 +17,9 @@ export default {
     <g data-part="shape">
     <path class="s" d="M7 15 H41 A3.4 3.4 0 0 1 44.4 18.6 A20.6 20.6 0 0 1 3.6 18.6 A3.4 3.4 0 0 1 7 15 Z"/>
     </g>`,
+  pen: { 0: [25.4, 7.2] },
   parts: { shape: null },
   motion: [
-    { verb: "ring", part: "shape", pivot: [24, 18], amp: 14, cycles: 3, tone: "none", sfx: "boing" },
+    { verb: "ring", part: "shape", pivot: [24, 18], amp: 14, cycles: 3, tone: "none", sfx: "round" },
   ],
 };

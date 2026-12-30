@@ -31,4 +31,5 @@ export default {
   <path class="s" d="${HOOK}"/><path class="s" d="${PLATE}"/>`,
   parts: { robe: null },
   motion: [{ verb: "ring", part: "robe", pivot: [24, 15], style: "swing", amp: 12, cycles: 3, tone: "none", sfx: "rustle" }],
+  pen: { 1: [39.8, 6.2], 2: "M24 19 L24 26.9 M19.99 19.87 L24 26.9 L28.01 19.87", 5: "M9 5.3 L9 22.7" },
 };

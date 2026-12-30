@@ -31,4 +31,5 @@ export default {
     { verb: "slide", part: "ball", by: [13, 0.8], hold: 650, material: "none" },
     { verb: "ring", sfx: "cheer", part: "flag", pivot: [32, 10.5], style: "swing", amp: 14, cycles: 2, tone: "none", delay: 260 },
   ],
+  pen: { 0: [36.2, 6.6], 3: "M31.5 5 L32.85 5.86 M42.72 10.72 L32.85 5.86 L32.08 15.5" },
 };

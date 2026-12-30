@@ -52,10 +52,11 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [35, 7.4] },
   parts: { page: null, mark: "page", bar1: "mark", bar2: "mark", bar3: "mark" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "pop", part: "bar1", scale: 1.35, origin: "50% 100%", delay: 150, sfx: "boot" },
+    { verb: "pop", part: "bar1", scale: 1.35, origin: "50% 100%", delay: 150, sfx: "count" },
     { verb: "pop", part: "bar2", scale: 1.35, origin: "50% 100%", delay: 260, sfx: "none" },
     { verb: "pop", part: "bar3", scale: 1.35, origin: "50% 100%", delay: 370, sfx: "none" },
   ],

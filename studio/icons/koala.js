@@ -49,6 +49,7 @@ export default {
     <circle class="dot" cx="32.6" cy="23.4" r="1.7"/>
     </g>
     </g>`,
+  pen: { 2: [29.6, 7.1] },
   parts: { all: null, ears: "all", head: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 42], amp: 7, cycles: 2, tone: "none", sfx: "rasp" },

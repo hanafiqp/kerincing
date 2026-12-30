@@ -29,4 +29,5 @@ export default {
     { verb: "ring", sfx: "shaker", part: "left", pivot: [19, 42], style: "rattle", amp: 9 },
     { verb: "ring", sfx: "none", part: "right", pivot: [29, 42], style: "rattle", amp: 9, delay: 90 },
   ],
+  pen: { 0: "M19 22.8 L19 40.2", 1: [0.2, 6.2], 3: "M29 22.8 L29 40.2", 4: [0.2, 6.2] },
 };

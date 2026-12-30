@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M27.6 15 H43 L41 36 A2 2 0 0 1 39 38 H31.6 A2 2 0 0 1 29.6 36 Z"/>
     <path d="M21 24 L29 24"/>
     </g>`,
+  pen: { 2: [33.8, 6.2], 3: [22.4, 6.2] },
   parts: { skins: null, drums: null },
   motion: [
     { verb: "press", part: "skins", depth: 2, sfx: "chop" },

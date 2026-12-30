@@ -30,4 +30,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: WF, turns: 2, duration: 700, sound: "none" },
     { verb: "open", part: "board", hinge: [14, 37], angle: -14, lift: [0, -6], hold: 220, material: "hard", delay: 650 },
   ],
+  pen: { 0: [20, 6.9] },
 };

@@ -45,6 +45,7 @@ export default {
     <g data-part="pot">
     <path class="s ac" d="M9 34 H39 L36 42 A3 3 0 0 1 33.2 44 H14.8 A3 3 0 0 1 12 42 Z"/>
     </g>`,
+  pen: { 0: "M22 35 L23.5 31 Q25 27 22.52 23.52 Q20 20 22.5 16.5 L25 13", 2: [48.8, 6.2], 3: [21.8, 6.2] },
   parts: { trunk: null, crown: null, pot: null },
   motion: [
     { verb: "ring", part: "crown", pivot: [24, 35], amp: 5, cycles: 2, tone: "none", sfx: "snip" },

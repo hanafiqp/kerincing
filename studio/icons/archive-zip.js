@@ -23,4 +23,5 @@ export default {
   <g data-part="pull"><path class="s" d="${PULL}"/><circle class="dot" cx="24" cy="36" r="1.5"/></g>`,
   parts: { pull: null },
   motion: [{ verb: "slide", part: "pull", by: [0, -14], hold: 360, material: "zip" }],
+  pen: { 0: [33.8, 7.4], 2: "M24 6.3 L24 28.7" },
 };

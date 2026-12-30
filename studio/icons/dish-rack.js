@@ -28,4 +28,5 @@ export default {
   parts: { plate: null },
   // Pivot at the plate's foot in the tray; a high ceramic clink on each knock.
   motion: [{ verb: "ring", part: "plate", pivot: [17, 34], style: "swing", amp: 9, cycles: 2, tone: "bell", pitch: 2350 }],
+  pen: { 0: [49.4, 6.2], 3: [41.6, 6.7] },
 };

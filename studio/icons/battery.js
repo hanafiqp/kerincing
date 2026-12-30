@@ -21,4 +21,5 @@ export default {
   ${cells(' class="s"')}`,
   parts: { cell1: null, cell2: null, cell3: null },
   motion: [{ verb: "light", sequence: ["cell1", "cell2", "cell3"], fill: true, hold: 650, tone: "none", sfx: "boot" }],
+  pen: { 0: [17, 7.4], 1: 0 },
 };

@@ -23,4 +23,5 @@ export default {
     <path d="${STEM}"/><path class="s ac" d="${CAP}"/></g>`,
   parts: { plant: null },
   motion: [{ verb: "ring", sfx: "boing", part: "plant", pivot: [20, 44], amp: 9, cycles: 3, tone: "none" }],
+  pen: { 0: [17, 6.7] },
 };

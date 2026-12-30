@@ -22,4 +22,5 @@ export default {
     { verb: "slide", part: "pin", by: [0, -5], hold: 90, material: "none", sfx: "boing" },
     { verb: "pop", part: "spot", scale: 1.3, delay: 520, tone: "none" },
   ],
+  pen: { 0: "M14.8 40.96 L33.2 40.96", 1: [55.4, 6.5] },
 };

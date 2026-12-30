@@ -31,4 +31,5 @@ export default {
     { verb: "slide", sfx: "shutter", part: "high", by: [-2, 2], hold: 260, material: "none" },
     { verb: "slide", part: "low", by: [2, -2], hold: 260, material: "none" },
   ],
+  pen: { 0: "M42.7 33.5 L14.5 33.5 L14.5 5.3", 1: "M5.3 14.5 L33.5 14.5 L33.5 42.7" },
 };

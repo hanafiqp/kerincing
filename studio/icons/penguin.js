@@ -42,4 +42,5 @@ export default {
     { verb: "open", sfx: "none", part: "flipL", hinge: [12.5, 20], angle: 28, hold: 200, material: "soft" },
     { verb: "open", sfx: "none", part: "flipR", hinge: [35.5, 20], angle: -28, hold: 200, material: "soft" },
   ],
+  pen: { 0: "M23.19 41.5 L14.81 41.5 M33.19 41.5 L24.81 41.5", 3: [0.8, 7] },
 };

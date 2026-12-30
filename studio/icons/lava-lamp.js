@@ -43,6 +43,7 @@ export default {
     <circle class="dot" cx="21" cy="26.4" r="2.55"/>
     <circle class="dot" cx="28.4" cy="24.4" r="1.53"/>
     </g>`,
+  pen: { 1: [32.6, 6.2], 2: [18.2, 6.2] },
   parts: { ends: null, glass: null },
   motion: [
     { verb: "pop", part: "glass", scale: 1.04, sfx: "bubble", duration: 900 },

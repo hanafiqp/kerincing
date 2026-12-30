@@ -43,6 +43,7 @@ export default {
     <g data-part="nut">
     <path class="s ac" d="M38 28 A3.6 3.6 0 1 0 45.2 28 A3.6 3.6 0 1 0 38 28 Z"/>
     </g>`,
+  pen: { 0: [48.8, 7], 1: [63.2, 7.4] },
   parts: { tail: null, body: null, nut: null },
   motion: [
     { verb: "slide", part: "body", by: [1.4, -2], hold: 50, sfx: "chop" },

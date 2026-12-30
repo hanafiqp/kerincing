@@ -29,4 +29,5 @@ export default {
     { verb: "open", part: "shades", hinge: [24, 16], mode: "fold", fold: -0.62, hold: 340, sfx: "click", sfxAt: 700 },
     { verb: "light", glow: "glint", tone: "none", hold: 260, sfx: "sparkle", delay: 800 },
   ],
+  pen: { 6: [8, 6.2], 7: [5, 6.2] },
 };

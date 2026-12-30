@@ -26,4 +26,5 @@ export default {
     <g data-part="head"><path class="s" d="${HEAD}"/><path class="s lt" d="${EYE}"/></g></g>`,
   parts: { plant: null, head: "plant" },
   motion: [{ verb: "ring", sfx: "rustle", part: "plant", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "head", pivot: [24, 26], amp: 11 } }],
+  pen: { 1: "M22.92 35.76 L13.67 30.57 M25.08 32.76 L34.33 27.57", 2: [14.6, 6.2] },
 };

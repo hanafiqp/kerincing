@@ -51,10 +51,11 @@ export default {
     <g data-part="arrow">
     <path class="s" d="M10.3 5 Q7.3 5 7.3 8 L7.3 31.4 Q7.3 32 6.7 32 L4.8 32 Q2.4 32 3.88 33.89 L9.52 41.11 Q11 43 12.48 41.11 L18.12 33.89 Q19.6 32 17.2 32 L15.3 32 Q14.7 32 14.7 31.4 L14.7 8 Q14.7 5 11.7 5 Z"/>
     </g>`,
+  pen: { 0: "M23.9 9.6 H43.3", 1: "M23.9 24 H37.3", 2: "M23.9 38.4 H31.3", 3: "M11 6.3 V41.4 M3.8 34.2 L11 41.4 L18.2 34.2" },
   parts: { row1: null, row2: null, row3: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3], hold: 120, material: "whoosh" },
-    { verb: "slide", part: "row1", by: [2.6, 0], hold: 30, delay: 80, sfx: "typing" },
+    { verb: "slide", part: "arrow", by: [0, 3], hold: 120, material: "whoosh", sfx: "countdown" },
+    { verb: "slide", part: "row1", by: [2.6, 0], hold: 30, delay: 80, sfx: "none" },
     { verb: "slide", part: "row2", by: [2.6, 0], hold: 30, delay: 160, sfx: "none" },
     { verb: "slide", part: "row3", by: [2.6, 0], hold: 30, delay: 240, sfx: "none" },
   ],

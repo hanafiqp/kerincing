@@ -37,4 +37,5 @@ export default {
     { verb: "open", sfx: "swoosh", part: "blind", hinge: [14.5, 10], mode: "fold", fold: 0.15, hold: 620, material: "soft" },
     { verb: "slide", part: "cloud", by: [1.5, 0], hold: 380, material: "none", delay: 200 },
   ],
+  pen: { 0: [8.6, 6.3], 1: 0, 4: [9.2, 7.4] },
 };

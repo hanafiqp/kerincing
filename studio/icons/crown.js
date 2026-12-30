@@ -48,8 +48,9 @@ export default {
     <path d="M13 34.4 L35 34.4"/>
     </g>
     </g>`,
+  pen: { 3: [68, 7.4] },
   parts: { all: null, gems: "all", crown: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, 3], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "all", by: [0, 3], hold: 50, sfx: "brass" },
   ],
 };

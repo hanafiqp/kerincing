@@ -69,8 +69,9 @@ export default {
     <circle class="dot" cx="31" cy="34" r="2.04"/>
     </g>
     </g>`,
+  pen: { 0: "M15.04 12.09 L11.96 5.91", 1: "M23.94 20.08 L29.66 12.92", 2: "M32.92 29.05 L40.08 24.55", 3: "M9.08 22.94 L3.92 27.06", 4: "M18.06 31.92 L12.94 38.08", 5: "M27.64 38.91 L24.96 45.09" },
   parts: { all: null, hairs: "all", cell: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 3, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 3, tone: "none", sfx: "squish" },
   ],
 };

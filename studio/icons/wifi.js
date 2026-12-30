@@ -20,8 +20,9 @@ export default {
   parts: { far: null, mid: null, dot: null },
   glass: { front: ["far"], back: ["mid", "dot"] },
   motion: [
-    { verb: "pop", sfx: "beep", part: "dot", scale: 1.3, tone: "none" },
-    { verb: "pop", part: "mid", scale: 1.12, origin: "50% 100%", delay: 150, tone: "none" },
-    { verb: "pop", part: "far", scale: 1.1, origin: "50% 100%", delay: 300, tone: "pop" },
+    { verb: "pop", sfx: "signal", part: "dot", scale: 1.3, tone: "none" },
+    { verb: "pop", sfx: "none", part: "mid", scale: 1.12, origin: "50% 100%", delay: 150, tone: "none" },
+    { verb: "pop", sfx: "none", part: "far", scale: 1.1, origin: "50% 100%", delay: 300, tone: "pop" },
   ],
+  pen: { 0: "M3.81 19.35 L7.7 16.37 Q9.67 14.85 11.9 13.72 Q14.12 12.59 16.51 11.89 Q18.91 11.19 21.39 10.95 Q23.87 10.7 26.35 10.92 Q28.84 11.14 31.24 11.82 Q33.64 12.5 35.87 13.6 Q38.1 14.71 40.09 16.22 L44.2 19.34", 1: "M12.1 28.23 L15.46 25.75 Q16.51 24.97 17.69 24.4 Q18.87 23.84 20.16 23.6 L24 22.91 L27.84 23.6 Q29.13 23.84 30.31 24.4 Q31.49 24.97 32.54 25.75 L35.9 28.23" },
 };

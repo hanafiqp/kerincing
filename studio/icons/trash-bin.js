@@ -27,4 +27,5 @@ export default {
   <g data-part="lid"><path class="s" d="${LID}"/></g>`,
   parts: { ball: null, can: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [40, 16.5], angle: 20, reveal: "ball", revealBy: -5.5, squash: "can", hold: 420, material: "hard" }],
+  pen: { 1: [34.4, 7], 3: [26.6, 6.2] },
 };

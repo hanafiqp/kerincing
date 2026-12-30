@@ -60,6 +60,7 @@ export default {
     <path class="s" d="M14.4 35 A9.6 9.6 0 1 0 33.6 35 A9.6 9.6 0 1 0 14.4 35 Z"/>
     <circle class="dot" cx="24" cy="33.4" r="2.21"/>
     </g>`,
+  pen: { 0: "M35.76 4.21 L34.25 6 Q32.74 7.79 30.56 8.66 L25.82 10.54", 1: [45.2, 6.2], 3: [35.6, 6.2] },
   parts: { leaf: null, a: null, b: null, c: null },
   motion: [
     { verb: "slide", part: "a", by: [-2, 0], hold: 50, sfx: "pop" },

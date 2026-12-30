@@ -32,4 +32,5 @@ export default {
     { verb: "press", sfx: "beep", part: "pad", depth: 1, glow: "padGlow" },
     { verb: "open", sfx: "success", part: "lever", hinge: [RX, RY], angle: 34, hold: 420, delay: 380 },
   ],
+  pen: { 0: [20, 7.4] },
 };

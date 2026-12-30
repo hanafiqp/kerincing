@@ -32,8 +32,9 @@ export default {
     <path class="s" d="M9.2 18.4 A14.8 14.8 0 1 0 38.8 18.4 A14.8 14.8 0 1 0 9.2 18.4 Z"/>
     <path d="M15.92 15.46 L17.74 12.5 L20.59 10.5 L24 9.8 L27.41 10.5 L30.26 12.5 L32.08 15.46 L32.59 18.9 L31.69 22.26 L29.53 24.99 L26.47 26.64 L23 26.94 L19.7 25.85 L20.4 23.46 L19.19 22.39 L18.51 20.92 L18.46 19.31 L19.06 17.8 L20.2 16.66 L21.71 16.06"/>
     </g>`,
+  pen: { 0: "M24 29.2 L24 44.8", 1: [51.8, 6.6] },
   parts: { stick: null, pop: null },
   motion: [
-    { verb: "spin", part: "pop", pivot: [24, 18.4], turns: 1, duration: 800, sfx: "chirp" },
+    { verb: "spin", part: "pop", pivot: [24, 18.4], turns: 1, duration: 800, sfx: "loop" },
   ],
 };

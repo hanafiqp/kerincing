@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M6 21 H42 V37 A6.4 6.4 0 0 1 35.6 43.4 H12.4 A6.4 6.4 0 0 1 6 37 Z"/>
     <path d="M15 32 L33 32"/>
     </g>`,
+  pen: { 1: [38, 7.4] },
   parts: { cream: null, jar: null },
   motion: [
     { verb: "pop", part: "cream", scale: 1.12, sfx: "squish" },

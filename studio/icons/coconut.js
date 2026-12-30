@@ -29,4 +29,5 @@ export default {
     <g data-part="right"><path class="s" d="${HALF_R}"/><circle class="dot" cx="${EYES[2][0]}" cy="${EYES[2][1]}"/></g></g>`,
   parts: { nut: null, left: "nut", right: "nut" },
   motion: [{ verb: "tear", a: "left", b: "right", whole: "nut", hingeA: [24, 43], hingeB: [24, 43], angleA: -10, angleB: 12, driftB: [2, 0] }],
+  pen: { 0: [8.6, 6.9], 3: [15.2, 6.9] },
 };

@@ -38,9 +38,10 @@ export default {
     <path class="s" d="M8.6 21 H17.6 V29 A6.4 6.4 0 0 0 30.4 29 V21 H39.4 V29 A15.4 15.4 0 0 1 8.6 29 Z"/>
     <path d="M9.6 27 L16.6 27 M31.4 27 L38.4 27"/>
     </g>`,
+  pen: { 0: [49.4, 6.6], 2: [67.4, 7.4] },
   parts: { waves: null, magnet: null },
   motion: [
-    { verb: "press", part: "magnet", depth: 1.8, sfx: "buzz" },
+    { verb: "press", part: "magnet", depth: 1.8, sfx: "hum" },
     { verb: "pop", part: "waves", scale: 1.1, sfx: "none", origin: "50% 100%", beats: 2, gap: 200 },
   ],
 };

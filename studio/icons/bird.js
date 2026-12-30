@@ -33,4 +33,5 @@ export default {
     { verb: "ring", part: "bird", pivot: [24, 37], style: "swing", amp: 7, cycles: 2, tone: "none", sfx: "none" },
     { verb: "open", sfx: "chirp", part: "wing", hinge: [29, 24], angle: 30, hold: 120, material: "soft" },
   ],
+  pen: { 1: [17.6, 7], 4: "M28.35 24.07 L23.19 25.67 L14.91 23.71" },
 };

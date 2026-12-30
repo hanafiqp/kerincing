@@ -32,4 +32,5 @@ export default {
     <rect class="s" x="20.5" y="8" width="7" height="6" rx="2.5"/></g>`,
   parts: { badge: null },
   motion: [{ verb: "ring", part: "badge", pivot: [24, 4], amp: 10, cycles: 2, tone: "tick" }],
+  pen: { 1: [27.8, 7.4] },
 };

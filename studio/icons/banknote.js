@@ -24,4 +24,5 @@ export default {
     <path class="dt" d="M10 17 H12 M33 26 H35"/></g>`,
   parts: { note: null },
   motion: [{ verb: "ring", part: "note", pivot: [5, 21.5], style: "swing", amp: 9, cycles: 3, tone: "none", sfx: "rustle" }],
+  pen: { 0: [53, 7.1], 1: [20, 7.3] },
 };

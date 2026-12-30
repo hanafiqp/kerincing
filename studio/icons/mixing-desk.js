@@ -44,6 +44,7 @@ export default {
     <path class="s ac" d="M21.4 26 H26.6 A2 2 0 0 1 28.6 28 V30 A2 2 0 0 1 26.6 32 H21.4 A2 2 0 0 1 19.4 30 V28 A2 2 0 0 1 21.4 26 Z"/>
     <path class="s ac" d="M32.4 19 H37.6 A2 2 0 0 1 39.6 21 V23 A2 2 0 0 1 37.6 25 H32.4 A2 2 0 0 1 30.4 23 V21 A2 2 0 0 1 32.4 19 Z"/>
     </g>`,
+  pen: { 0: [40.4, 7.4] },
   parts: { desk: null, faders: null },
   motion: [
     { verb: "slide", part: "faders", by: [0, 4], hold: 120, sfx: "click" },

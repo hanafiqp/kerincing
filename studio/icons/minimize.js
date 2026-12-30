@@ -32,7 +32,8 @@ export default {
   <g data-part="down"><path class="s" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [-2, 2], hold: 180, material: "switch" },
-    { verb: "slide", part: "down", by: [2, -2], hold: 180, material: "switch" },
+    { verb: "slide", sfx: "shrink", part: "up", by: [-2, 2], hold: 180, material: "switch" },
+    { verb: "slide", sfx: "none", part: "down", by: [2, -2], hold: 180, material: "switch" },
   ],
+  pen: { 0: "M42.6 5.4 L29 19 M28.7 8.6 V19.3 H39.4", 1: "M5.4 42.6 L19 29 M19.3 39.4 V28.7 H8.6" },
 };

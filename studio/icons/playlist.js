@@ -25,4 +25,5 @@ export default {
     { verb: "ring", part: "note", pivot: [33, 41], style: "swing", amp: 14, cycles: 2, tone: "none", sfx: "music" },
     { verb: "pop", part: "list", scale: 1.04, beats: 2, gap: 200, origin: "0% 50%", tone: "none" },
   ],
+  pen: { 0: "M28.7 9.75 L5.3 9.75", 1: "M28.7 20.25 L5.3 20.25", 2: "M18.7 30.75 L5.3 30.75", 3: [27.2, 6.7] },
 };

@@ -31,4 +31,5 @@ export default {
     { verb: "spin", part: "swirl3", pivot: M3, turns: 1, duration: 420, sound: "none" },
     { verb: "pop", part: "pile", scale: 1.05, origin: "50% 100%", tone: "none", sfx: "clink", delay: 520 },
   ],
+  pen: { 0: [47, 6.2], 4: [30.2, 6.2] },
 };

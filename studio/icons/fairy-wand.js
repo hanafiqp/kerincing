@@ -51,6 +51,7 @@ export default {
     <path class="s" d="M14.2 40 A2.8 2.8 0 1 0 19.8 40 A2.8 2.8 0 1 0 14.2 40 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M25.38 23.22 L41.62 43.78", 1: [8, 7] },
   parts: { all: null, stick: "all", star: "all", dust: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [41, 43], amp: 12, cycles: 2, tone: "none", sfx: "sparkle" },

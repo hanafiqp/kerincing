@@ -36,5 +36,6 @@ export default {
   <path d="${GRID}"/>`,
   parts: { cells: null, hot: null, to1: null, to2: null, to3: null },
   glass: { front: ["cells"], back: ["hot"] },
-  motion: [{ verb: "light", sequence: ["to1", "to2", "to3"], fill: true, hold: 320, tone: "beep" }],
+  motion: [{ verb: "light", sequence: ["to1", "to2", "to3"], fill: true, hold: 320, tone: "beep", sfx: "dots" }],
+  pen: {},
 };

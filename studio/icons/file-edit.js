@@ -33,9 +33,10 @@ export default {
     <path class="dt" d="M28.15 36.44 L32.96 41.25"/>
     </g>
     </g>`,
+  pen: { 0: [0.8, 7.4] },
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "ring", part: "mark", pivot: [40.8, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "ring", part: "mark", pivot: [40.8, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

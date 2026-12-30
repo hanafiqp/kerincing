@@ -30,4 +30,5 @@ export default {
     <rect class="s" x="-3.5" y="-18.5" width="7" height="4.5" rx="2"/></g></g>`,
   parts: { pencil: null },
   motion: [{ verb: "ring", part: "pencil", pivot: [42.5, 13.5], style: "rattle", amp: 10, tone: "none", sfx: "rasp" }],
+  pen: { 0: [1.4, 7.4] },
 };

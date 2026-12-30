@@ -36,4 +36,5 @@ export default {
     { verb: "press", part: "seat", depth: 2, squash: "seat", hold: 250, sfx: "squeak" },
     { verb: "ring", part: "leaf", pivot: [31, 12], style: "swing", amp: 22, cycles: 2, tone: "none", delay: 120 },
   ],
+  pen: { 0: "M11.25 41.7 L11.25 31.3", 1: "M36.75 31.3 L36.75 41.7", 2: "M12 22.9 L12 24.1 M11.4 23.5 L12.6 23.5 M35.4 23.5 L36.6 23.5 M36 22.9 L36 24.1", 3: [8, 6.2], 4: "M6.3 27.75 L41.7 27.75", 5: "M36.62 6.29 L35.78 7.52 Q34.95 8.75 33.64 9.45 L30.98 10.87" },
 };

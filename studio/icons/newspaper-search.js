@@ -87,9 +87,10 @@ export default {
     <path class="s ac" d="M38.14 39.97 A2 2 0 0 1 40.97 37.14 L44.21 40.39 A2 2 0 0 1 41.39 43.21 Z"/>
     <circle class="s lt" cx="34" cy="33" r="6.6"/>
     </g>`,
+  pen: { 0: [1.4, 6.9], 1: "M19.7 13.75 L10.3 13.75", 4: [6.2, 6.9], 9: "M37.7 13.75 L28.3 13.75", 12: "M39.2 38.2 L43.15 42.15" },
   parts: { base: null, page: "base", pageBack: "base", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 5, cycles: 1, tone: "none", sfx: "rustle", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

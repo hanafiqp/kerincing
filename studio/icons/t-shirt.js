@@ -30,4 +30,5 @@ export default {
     { verb: "open", part: "sleeveR", hinge: [34, 15], mode: "fold", axis: "x", fold: -0.9, hold: 280, material: "soft", sfx: "none", delay: 140 },
     { verb: "pop", part: "star", scale: 1.3, delay: 860 },
   ],
+  pen: { 0: [42.2, 7.4] },
 };

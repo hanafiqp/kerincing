@@ -37,4 +37,5 @@ export default {
     { verb: "slide", part: "laser", by: [0, 10], hold: 120, material: "none" },
     { verb: "light", sfx: "beep", glow: "flash", hold: 160, delay: 300, tone: "none" },
   ],
+  pen: { 0: [20.6, 7.4] },
 };

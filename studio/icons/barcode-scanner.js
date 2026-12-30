@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M6 6 H24 A6 6 0 0 1 30 12 V18 A6 6 0 0 1 24 24 H19 L22 41 A3 3 0 0 1 19 44.4 H11 A3 3 0 0 1 8 42 L5 24 A3 3 0 0 1 3 21 V9 A3 3 0 0 1 6 6 Z"/>
     <path d="M19 24.4 L23 28"/>
     </g>`,
+  pen: { 0: "M32.72 9.09 L45.28 4.91", 1: "M33.7 15 L45.3 15", 2: "M32.72 20.91 L45.28 25.09", 3: [9.2, 7.4] },
   parts: { beam: null, gun: null },
   motion: [
     { verb: "pop", part: "beam", scale: 1.12, sfx: "beep" },

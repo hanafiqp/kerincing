@@ -45,6 +45,7 @@ export default {
     <path class="s" d="M22.6 3.6 H25.4 A9 9 0 0 1 34.4 12.6 V24.6 A9 9 0 0 1 25.4 33.6 H22.6 A9 9 0 0 1 13.6 24.6 V12.6 A9 9 0 0 1 22.6 3.6 Z"/>
     <path d="M18 13 L30 13 M18 19.4 L30 19.4 M18 25.8 L30 25.8"/>
     </g>`,
+  pen: { 0: "M24 33 L24 43", 1: "M13.2 43 L34.8 43", 2: [10.4, 6.3] },
   parts: { arm: null, foot: null, mic: null },
   motion: [
     { verb: "press", part: "mic", depth: 2, sfx: "beep" },

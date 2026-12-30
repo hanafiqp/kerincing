@@ -34,4 +34,5 @@ export default {
     { verb: "open", part: "hood", hinge: [24, 23], mode: "fold", fold: 0.3, flop: 0.25, hold: 420, material: "soft", sfx: "swoosh" },
     { verb: "ring", part: "strings", pivot: [24, 22.5], amp: 14, cycles: 2, tone: "none", delay: 180 },
   ],
+  pen: { 0: [34.4, 6.2], 4: [30.2, 6.8] },
 };

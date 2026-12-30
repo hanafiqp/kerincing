@@ -41,6 +41,7 @@ export default {
     <path class="s ac" d="M9.6 4 H38.4 A5.6 5.6 0 0 1 44 9.6 V10.4 A5.6 5.6 0 0 1 38.4 16 H9.6 A5.6 5.6 0 0 1 4 10.4 V9.6 A5.6 5.6 0 0 1 9.6 4 Z"/>
     <circle class="dot" cx="38" cy="10" r="1.87"/>
     </g>`,
+  pen: { 0: [31.4, 7.4], 4: [14.6, 6.7] },
   parts: { sheet: null, roll: null },
   motion: [
     { verb: "slide", part: "sheet", by: [0, 3], hold: 50, sfx: "rustle" },

@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M23.45 10.12 L35.81 16.69 L26.48 32.11 L23.03 45 A2 2 28 0 1 20.32 45.83 L7.96 39.26 A2 2 28 0 1 7.13 36.55 L15.89 26.48 Z"/>
     <circle class="dot" cx="24.94" cy="22.23" r="1.87"/>
     </g>`,
+  pen: { 1: [21.2, 6.9] },
   parts: { lever: null, body: null },
   motion: [
     { verb: "press", part: "lever", depth: 2.4, sfx: "snip" },

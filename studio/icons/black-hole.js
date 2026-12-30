@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M10.4 24 A13.6 13.6 0 1 0 37.6 24 A13.6 13.6 0 1 0 10.4 24 Z"/>
     <path class="s lt" d="M15.6 24 A8.4 8.4 0 1 0 32.4 24 A8.4 8.4 0 1 0 15.6 24 Z"/>
     </g>`,
+  pen: { 1: [57.8, 6.3] },
   parts: { disk: null, hole: null },
   motion: [
     { verb: "pop", part: "disk", scale: 0.86, sfx: "slurp" },

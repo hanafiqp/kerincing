@@ -78,9 +78,10 @@ export default {
     <path class="s ac" d="M31.6 31.4 H40.4 A2.6 2.6 0 0 1 43 34 V39.2 A2.6 2.6 0 0 1 40.4 41.8 H31.6 A2.6 2.6 0 0 1 29 39.2 V34 A2.6 2.6 0 0 1 31.6 31.4 Z"/>
     <circle class="dot" cx="36" cy="36.5" r="1.4"/>
     </g>`,
+  pen: { 0: [20.6, 7.4], 6: "M20.3 27 L37.7 27" },
   parts: { base: null, front: "base", back: "base", mark: null, shackle: "mark" },
   motion: [
-    { verb: "slide", by: [5, 0], hold: 50, material: "zip", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", by: [5, 0], hold: 50, material: "zip", part: "base", sfx: "touch" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

@@ -38,4 +38,5 @@ export default {
     { verb: "spin", part: "hourglass", pivot: [24, 24], turns: 1, duration: 1000, sound: "whoosh" },
     { verb: "light", glow: "stream", delay: 1150, hold: 700, tone: "none" },
   ],
+  pen: { 0: [11.6, 7.2], 1: "M29.52 20.65 L18.48 20.65", 2: "M33.57 35.51 L30.42 34.88 Q28.31 34.46 26.15 34.36 Q24 34.25 21.85 34.36 Q19.69 34.46 17.58 34.88 L14.43 35.51", 4: "M36.2 7.5 L11.8 7.5", 5: "M36.2 40.5 L11.8 40.5" },
 };

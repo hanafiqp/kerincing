@@ -28,9 +28,10 @@ export default {
     <path class="s lt" d="M21.66 32.26 H26.34 A2.34 2.34 0 0 1 21.66 32.26 Z"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
     { part: "mark", verb: "ring", pivot: [24, 24], amp: 18, cycles: 3, tone: "none", sfx: "bike-bell", delay: 150 },
   ],
 };

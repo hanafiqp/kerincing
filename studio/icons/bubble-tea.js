@@ -31,4 +31,5 @@ export default {
     { verb: "pop", part: "film", scale: 1.08, delay: 470 },
     { verb: "pop", part: "pearls", scale: 1.25, beats: 2, gap: 60, origin: "50% 100%", tone: "none", delay: 500 },
   ],
+  pen: { 0: "M25.3 2.8 L25.3 30.2", 1: [30.2, 6.8], 5: "M10.3 13.75 L37.7 13.75" },
 };

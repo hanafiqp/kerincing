@@ -33,4 +33,5 @@ export default {
     { verb: "ring", sfx: "rasp", part: "eraser", pivot: [22, 48], style: "rattle", amp: 6, tone: "none" },
     { verb: "light", glow: "crumbs", delay: 120, hold: 650, tone: "none" },
   ],
+  pen: { 1: [87.8, 7.1], 2: [69.8, 6.2] },
 };

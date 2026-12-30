@@ -43,6 +43,7 @@ export default {
     <path class="s ac" d="M38 9.6 H43 A2 2 0 0 1 45 11.6 V15.6 A2 2 0 0 1 43 17.6 H38 A2 2 0 0 1 36 15.6 V11.6 A2 2 0 0 1 38 9.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [17.6, 7.4] },
   parts: { all: null, diaper: "all", tabs: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "rasp" },

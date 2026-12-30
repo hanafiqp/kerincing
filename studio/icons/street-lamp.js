@@ -35,4 +35,5 @@ export default {
   <path class="s" d="${CAP}"/>`,
   parts: { rays: null, glow: null },
   motion: [{ verb: "light", glow: "glow", rays: "rays", flicker: true, hold: 700, tone: "hum" }],
+  pen: { 2: "M31.2 40 L16.8 40", 5: "M29.7 27.75 L18.3 27.75", 6: [2.6, 6.2] },
 };

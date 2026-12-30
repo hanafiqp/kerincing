@@ -26,4 +26,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "peci", by: [0, -6], hold: 380, material: "none" },
     { verb: "light", glow: "glint", hold: 200, tone: "none", delay: 250 },
   ],
+  pen: { 0: [36.2, 7.3] },
 };

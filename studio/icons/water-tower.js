@@ -42,6 +42,7 @@ export default {
     <path class="s ac" d="M30.87 28.55 A2.2 2.2 0 0 1 35.13 27.45 L39.13 43.05 A2.2 2.2 0 0 1 34.87 44.15 Z"/>
     <path class="s ac" d="M21.8 28 A2.2 2.2 0 0 1 26.2 28 L26.2 43.6 A2.2 2.2 0 0 1 21.8 43.6 Z"/>
     </g>`,
+  pen: { 0: [28.4, 6.8], 2: "M15.17 27.32 L10.83 44.28", 3: "M32.83 27.32 L37.17 44.28", 4: "M24 27.3 L24 44.3" },
   parts: { body: null, top: null },
   motion: [
     { verb: "press", part: "body", depth: 2, sfx: "water" },

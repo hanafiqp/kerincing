@@ -39,6 +39,7 @@ export default {
     <circle class="dot" cx="25" cy="31" r="3.06"/>
     <circle class="dot" cx="33" cy="31" r="3.06"/>
     </g>`,
+  pen: { 0: [40.4, 7.4] },
   parts: { frame: null, beads: null },
   motion: [
     { verb: "slide", part: "beads", by: [3, 0], hold: 50, sfx: "rattle" },

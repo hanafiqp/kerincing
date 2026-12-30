@@ -35,8 +35,9 @@ export default {
     <g data-part="main">
     <path class="s ac" d="M19 9.4 H29 A2 2 0 0 1 31 11.4 V36.6 A2 2 0 0 1 29 38.6 H19 A2 2 0 0 1 17 36.6 V11.4 A2 2 0 0 1 19 9.4 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4], 1: "M11.1 10.7 L11.1 37.3", 2: "M36.9 10.7 L36.9 37.3" },
   parts: { frame: null, main: null },
   motion: [
-    { verb: "pop", part: "main", scale: 1.07, material: "zip" },
+    { verb: "pop", part: "main", scale: 1.07, material: "zip", sfx: "rows" },
   ],
 };

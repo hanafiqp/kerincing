@@ -35,4 +35,5 @@ export default {
     { verb: "slide", sfx: "rasp", part: "rake", by: [3.5, -3.5], hold: 160 },
     { verb: "pop", part: "leaf", scale: 1.15, origin: "50% 100%", tone: "none", delay: 220 },
   ],
+  pen: { 1: [6.8, 7.4] },
 };

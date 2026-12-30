@@ -29,4 +29,5 @@ export default {
     { verb: "light", sfx: "click", glow: "ledL", blink: 1, hold: 900, tone: "none" },
     { verb: "light", sfx: "beep", glow: "ledR", blink: 4, hold: 300, delay: 200, tone: "none" },
   ],
+  pen: { 0: [37.4, 7.4] },
 };

@@ -30,4 +30,5 @@ export default {
     { verb: "spin", part: "sweep", pivot: [24, 21], turns: 1, duration: 1100, sound: "none" },
     { verb: "light", glow: "blip", blink: 2, hold: 200, delay: 600, tone: "none", sfx: "beep" },
   ],
+  pen: { 1: [56.6, 7] },
 };

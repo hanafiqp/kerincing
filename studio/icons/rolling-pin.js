@@ -25,4 +25,5 @@ export default {
     { verb: "slide", part: "pin", by: [0, 7], hold: 260, material: "drawer" },
     { verb: "pop", part: "dough", scale: 1.1, tone: "none", delay: 180 },
   ],
+  pen: { 0: [42.8, 6.4], 3: [11, 6.2] },
 };

@@ -28,7 +28,8 @@ export default {
   <g data-part="tray"><path class="s" d="${TRAY}"/></g>`,
   parts: { arrow: null, tray: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 5], hold: 240, material: "drawer" },
-    { verb: "press", part: "tray", depth: 1.4, delay: 260 },
+    { verb: "slide", sfx: "drop", part: "arrow", by: [0, 5], hold: 240, material: "drawer" },
+    { verb: "press", sfx: "none", part: "tray", depth: 1.4, delay: 260 },
   ],
+  pen: { 0: "M24 6.3 L24 28.15 M15.41 19.65 L24 28.15 L32.59 19.65", 1: [55.4, 7.4] },
 };

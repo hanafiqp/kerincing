@@ -30,4 +30,5 @@ export default {
   ${XS.map((x, i) => `<circle data-part="lamp${i + 1}" class="s lit" cx="${x}" cy="24.75" r="3.4" opacity="0"/>`).join("")}`,
   parts: { button: null, lamp1: null, lamp2: null, lamp3: null },
   motion: [{ verb: "light", press: "button", sequence: ["lamp1", "lamp2", "lamp3"], hold: 420, tone: "none" }],
+  pen: { 1: [37.4, 7.4], 2: [14, 6.2] },
 };

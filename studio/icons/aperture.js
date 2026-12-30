@@ -34,6 +34,7 @@ export default {
     <path class="s lt" d="M31.6 23.31 Q32 24 31.6 24.69 L28.4 30.24 Q28 30.93 27.2 30.93 L20.8 30.93 Q20 30.93 19.6 30.24 L16.4 24.69 Q16 24 16.4 23.31 L19.6 17.76 Q20 17.07 20.8 17.07 L27.2 17.07 Q28 17.07 28.4 17.76 Z"/>
     </g>
     </g>`,
+  pen: { 0: [75.2, 7.4] },
   parts: { all: null, ring: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 0.167, duration: 800, sfx: "shutter" },

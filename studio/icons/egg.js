@@ -28,4 +28,5 @@ export default {
   <g data-part="bits" opacity="0">${BITS.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`,
   parts: { bottom: null, top: null, bits: null },
   motion: [{ verb: "tear", sfx: "crack", a: "bottom", b: "top", hingeA: [24, 43], hingeB: [38, 23], angleA: -3, angleB: -24, driftB: [2, -4], flecks: "bits" }],
+  pen: { 1: [48.2, 6.9], 2: [50.6, 6.6] },
 };

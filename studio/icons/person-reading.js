@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M23 28 C17 25 9 25 4 27 V42.6 C9 40.6 17 40.6 23 44 Z"/>
     <path class="s ac" d="M25 28 C31 25 39 25 44 27 V42.6 C39 40.6 31 40.6 25 44 Z"/>
     </g>`,
+  pen: { 2: [42.8, 6.2], 3: [21.2, 6.2] },
   parts: { person: null, book: null },
   motion: [
     { verb: "slide", part: "book", by: [0, -2.4], hold: 50, sfx: "rustle" },

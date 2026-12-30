@@ -48,6 +48,7 @@ export default {
     <path class="s ac" d="M34.3 16 A1.7 1.7 0 0 1 37.7 16 L37.7 26 A1.7 1.7 0 0 1 34.3 26 Z"/>
     <path class="s ac" d="M32.6 25.6 H39.4 A2 2 0 0 1 41.4 27.6 V32.6 A2 2 0 0 1 39.4 34.6 H32.6 A2 2 0 0 1 30.6 32.6 V27.6 A2 2 0 0 1 32.6 25.6 Z"/>
     </g>`,
+  pen: { 0: "M17.5 12.3 L17.5 43.1", 1: "M4.9 12.2 L43.3 12.2", 2: "M8.3 41.9 L26.7 41.9", 4: "M36 15.8 L36 26.2" },
   parts: { body: null, top: null },
   motion: [
     { verb: "ring", part: "top", pivot: [36, 15], amp: 11, cycles: 2, tone: "none", sfx: "motor" },

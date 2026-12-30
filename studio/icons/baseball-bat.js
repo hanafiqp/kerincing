@@ -29,6 +29,7 @@ export default {
     <g data-part="bat">
     <path class="s" d="M38.4 6.84 A5.6 5.6 40 0 1 39.22 14.58 C30.86 24.54 23.73 28.99 15.55 37.8 L16.78 38.83 A2.4 2.4 40 0 1 13.57 42.66 L7.44 37.52 A2.4 2.4 40 0 1 10.65 33.69 L11.88 34.71 C19.13 25.14 22.28 17.34 30.64 7.38 A5.6 5.6 40 0 1 38.4 6.84 Z"/>
     </g>`,
+  pen: { 1: [10.4, 7.4] },
   parts: { ball: null, bat: null },
   motion: [
     { verb: "ring", part: "bat", pivot: [10, 42], amp: 14, cycles: 1, tone: "none", sfx: "chop" },

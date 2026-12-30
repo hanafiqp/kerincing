@@ -32,4 +32,5 @@ export default {
     { verb: "open", sfx: "swoosh", part: "curtainL", hinge: [7.5, 24], mode: "fold", axis: "x", fold: 0.28, hold: 520, material: "soft" },
     { verb: "open", sfx: "none", part: "curtainR", hinge: [40.5, 24], mode: "fold", axis: "x", fold: 0.28, hold: 520, material: "soft" },
   ],
+  pen: { 1: [86.6, 7], 3: [23.6, 7], 5: "M42.44 7.25 L5.56 7.25" },
 };

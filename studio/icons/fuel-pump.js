@@ -38,4 +38,5 @@ export default {
     { verb: "slide", sfx: "engine", part: "nozzle", by: [0, -5], hold: 750, material: "drawer" },
     { verb: "light", glow: "screen", hold: 450, tone: "hum", delay: 300 },
   ],
+  pen: { 2: [33.8, 7.4] },
 };

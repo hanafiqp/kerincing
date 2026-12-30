@@ -58,6 +58,7 @@ export default {
     <circle class="dot" cx="38.4" cy="22" r="1.44"/>
     </g>
     </g>`,
+  pen: { 0: "M20 28 L15 36 L10 38.4", 1: "M28 28 L33 36 L38 38.4", 2: "M37 18 L40 10 L44.6 9", 3: [35, 6.2], 5: [16.4, 6.2] },
   parts: { all: null, legs: "all", body: "all" },
   motion: [
     { verb: "slide", part: "all", by: [4, 0], hold: 60, sfx: "typing" },

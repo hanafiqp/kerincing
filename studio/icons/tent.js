@@ -35,4 +35,5 @@ export default {
     { verb: "open", part: "flapR", hinge: [34, 34], mode: "fold", axis: "x", fold: 0.15, hold: 800, material: "soft" },
     { verb: "light", glow: "glow", hold: 450, tone: "hum", delay: 160 },
   ],
+  pen: { 1: [13.4, 7.4] },
 };

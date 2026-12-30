@@ -39,4 +39,5 @@ export default {
   <g data-part="lid"><path class="s" d="${KNOB}"/><path class="s" d="${LID}"/></g>`,
   parts: { smoke: null, lid: null },
   motion: [{ verb: "open", sfx: "sizzle", part: "lid", hinge: [41, 23], angle: 28, lift: [2, -2], hold: 650, reveal: "smoke", revealBy: -4, material: "hard" }],
+  pen: { 3: [56.6, 6.2], 4: "M21.8 6.5 L26.2 6.5", 5: [35, 6.2] },
 };

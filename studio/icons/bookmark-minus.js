@@ -48,9 +48,10 @@ export default {
     <circle class="s ac" cx="36.4" cy="32" r="8.7"/>
     <path d="M32.5 32 L40.3 32"/>
     </g>`,
+  pen: { 1: [29, 7.4] },
   parts: { base: null, ribbon: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon" },
+    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon", sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

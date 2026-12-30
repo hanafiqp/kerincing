@@ -29,4 +29,5 @@ export default {
     { verb: "slide", sfx: "boing", part: "ball", by: [0, -7], hold: 60, material: "none" },
     { verb: "spin", part: "roll", pivot: [X, Y], turns: 1, duration: 700, sound: "none" },
   ],
+  pen: { 0: [63.8, 7.4] },
 };

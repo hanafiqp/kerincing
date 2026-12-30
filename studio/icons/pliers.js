@@ -32,4 +32,5 @@ export default {
     { verb: "press", part: "armA", hinge: P, angle: 9, hold: 220, sfx: "click", sfxAt: 60 },
     { verb: "press", part: "armB", hinge: P, angle: -9, hold: 220, sfx: "none" },
   ],
+  pen: { 1: [35, 6.2], 3: [30.8, 6.2] },
 };

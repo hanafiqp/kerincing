@@ -39,6 +39,7 @@ export default {
     <path d="M14 21 L32 38 M32 21 L14 38"/>
     </g>
     </g>`,
+  pen: {},
   parts: { all: null, cap: "all", can: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [36, 44], amp: 9, cycles: 2, tone: "none", sfx: "bubble" },

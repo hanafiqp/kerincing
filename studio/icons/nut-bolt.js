@@ -32,4 +32,5 @@ export default {
     // It seats against the head at 300 ms: the head gives a small jolt (pop peaks at 290 + 110 = 400 ms) and clinks as it lands.
     { verb: "pop", part: "head", scale: 1.06, tone: "none", sfx: "clink", delay: 290 },
   ],
+  pen: { 1: [8, 6.2] },
 };

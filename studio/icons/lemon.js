@@ -26,4 +26,5 @@ export default {
   <g data-part="lemon"><path class="s ac" d="${LEAF}"/><path class="s" d="${LEMON}"/><path d="M15 21 C16 17.5 18.6 15.2 22.5 14.6"/></g>`,
   parts: { juice: null, lemon: null },
   motion: [{ verb: "pour", sfx: "water", part: "lemon", pivot: [24, 22], angle: 35, hold: 650, stream: "juice" }],
+  pen: { 2: [35, 7] },
 };

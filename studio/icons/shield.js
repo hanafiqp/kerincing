@@ -24,4 +24,5 @@ export default {
     { verb: "press", sfx: "clink", part: "shield", depth: 2.5 },
     { verb: "light", glow: "glint", hold: 250, tone: "none", delay: 180 },
   ],
+  pen: { 0: [103.4, 7.4] },
 };

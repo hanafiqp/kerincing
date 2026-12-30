@@ -64,10 +64,11 @@ export default {
     <path class="s ac" d="M31.2 33 H40 A2.6 2.6 0 0 1 42.6 35.6 V40.8 A2.6 2.6 0 0 1 40 43.4 H31.2 A2.6 2.6 0 0 1 28.6 40.8 V35.6 A2.6 2.6 0 0 1 31.2 33 Z"/>
     <circle class="dot" cx="35.6" cy="38.1" r="1.4"/>
     </g>`,
+  pen: { 0: [21.2, 7.1], 3: [14, 7.1] },
   parts: { unit1: null, led1: "unit1", unit2: null, led2: "unit2", mark: null, shackle: "mark" },
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none" },
     { verb: "pop", part: "led2", scale: 1.45, delay: 130, sfx: "none" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

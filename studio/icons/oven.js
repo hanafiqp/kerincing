@@ -42,4 +42,5 @@ export default {
     { verb: "spin", part: "knob", pivot: [14, 11.5], style: "tick", step: 50, steps: 2 },
     { verb: "light", glow: "heat", hold: 800, tone: "hum", delay: 560 },
   ],
+  pen: { 0: [36.2, 7.4] },
 };

@@ -49,6 +49,7 @@ export default {
     <path d="M35.8 30.4 L35.8 35.3"/>
     <circle class="dot" cx="35.8" cy="38.6" r="1.4"/>
     </g>`,
+  pen: { 0: [39.8, 7.4] },
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },

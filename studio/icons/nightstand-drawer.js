@@ -26,4 +26,5 @@ export default {
   <path class="s" d="${TOP}"/>`,
   parts: { drawer: null },
   motion: [{ verb: "slide", part: "drawer", by: [0, 6], grow: 1.14, hold: 450, material: "drawer" }],
+  pen: { 0: [71.6, 7.4], 4: "M41.69 12 L6.31 12" },
 };

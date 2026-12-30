@@ -25,9 +25,10 @@ export default {
     <path d="M28.2 16.6 L21 16.6 L20.4 23 L21.86 22.63 L23.53 22.21 L25.25 22.43 L26.76 23.28 L27.85 24.62 L28.37 26.27 L28.24 27.99 L27.49 29.55 L26.21 30.72 L24.6 31.33 L22.87 31.3 L21.27 30.64 L20.03 29.44"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
     { part: "mark", verb: "ring", pivot: [24, 24], amp: 11, cycles: 1, tone: "bell", pitch: 880, delay: 150 },
   ],
 };

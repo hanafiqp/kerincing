@@ -25,4 +25,5 @@ export default {
     { verb: "pop", sfx: "typing", part: "code", scale: 1.2, tone: "none" },
     { verb: "open", sfx: "click", part: "key", hinge: [24, 24], mode: "fold", axis: "x", fold: 0.35, hold: 140, delay: 380 },
   ],
+  pen: { 1: [27.2, 7] },
 };

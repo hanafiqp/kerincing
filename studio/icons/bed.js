@@ -40,4 +40,5 @@ export default {
   <g data-part="flapBack" opacity="0"><path class="s lt" d="${FLAP}"/></g>`,
   parts: { flap: null, flapBack: null },
   motion: [{ verb: "open", part: "flap", hinge: [28, 30], mode: "fold", axis: "x", fold: -0.85, back: "flapBack", hold: 420, material: "soft" }],
+  pen: { 0: "M6.99 35 L41.02 35 M6.98 41.13 L7.03 10.31 M40.96 22.31 L41.04 41.13", 1: "M36.7 29.75 L11.3 29.75" },
 };

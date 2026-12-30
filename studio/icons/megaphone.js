@@ -50,4 +50,5 @@ export default {
     { verb: "ring", sfx: "siren", part: "mega", pivot: [17, 34], style: "rattle", amp: 3, tone: "none", delay: 120 },
     { verb: "light", sfx: "none", sequence: ["w1", "w2"], fill: true, hold: 480, tone: "none", delay: 160 },
   ],
+  pen: { 5: [9.8, 6.7] },
 };

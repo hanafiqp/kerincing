@@ -29,4 +29,5 @@ export default {
   <path class="s ac" d="${ROOF}"/>`,
   parts: { win1: null, win2: null, win3: null },
   motion: [{ verb: "light", sequence: ["win1", "win2", "win3"], fill: true, hold: 600, tone: "none", sfx: "clink" }],
+  pen: { 0: [38, 7.4], 1: "M14.3 30 L33.7 30", 5: [24.2, 7.4] },
 };

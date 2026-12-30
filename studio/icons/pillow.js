@@ -26,4 +26,5 @@ export default {
     { verb: "press", part: "puff", depth: 2.2, squash: "pillow", hold: 120 },
     { verb: "slide", part: "mint", by: [0, -6], hold: 60, material: "switch", delay: 230 },
   ],
+  pen: { 0: [39.2, 7.4] },
 };

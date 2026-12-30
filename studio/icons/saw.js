@@ -30,4 +30,5 @@ export default {
     { verb: "open", part: "saw", hinge: [38, 21], angle: -2, lift: [-5, 0], hold: 0, sfx: "rasp" },
     { verb: "open", part: "saw", hinge: [38, 21], angle: -2, lift: [-5, 0], hold: 0, sfx: "rasp", delay: 420 },
   ],
+  pen: { 1: [11.6, 7.1], 2: [20, 6.2] },
 };

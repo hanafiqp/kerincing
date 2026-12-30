@@ -28,4 +28,5 @@ export default {
   <g data-part="back" opacity="0"><path class="s" d="${TORSO}"/><path d="M24 12 V31"/></g>`,
   parts: { front: null, back: null },
   motion: [{ verb: "open", sfx: "swoosh", part: "front", hinge: [24, 20], mode: "fold", axis: "x", fold: -1, back: "back", hold: 520, material: "soft" }],
+  pen: { 3: [17, 6.5] },
 };

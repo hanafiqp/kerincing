@@ -30,9 +30,10 @@ export default {
     <circle class="s lt" cx="22.2" cy="18" r="7.8"/>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { bubble: null, mark: "bubble" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
-    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
+    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, sfx: "look", delay: 150 },
   ],
 };

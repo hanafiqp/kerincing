@@ -29,6 +29,7 @@ export default {
     <g data-part="star">
     <path class="s ac" d="M33.6 12.2 L36.07 17.2 L41.59 18 L37.59 21.9 L38.54 27.4 L33.6 24.8 L28.66 27.4 L29.61 21.9 L25.61 18 L31.13 17.2 Z"/>
     </g>`,
+  pen: { 0: [2, 7.4] },
   parts: { moon: null, star: null },
   motion: [
     { verb: "pop", part: "star", scale: 1.24, sfx: "sparkle" },

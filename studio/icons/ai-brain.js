@@ -32,4 +32,5 @@ export default {
     { verb: "pop", part: "brain", scale: 1.07, beats: 2, gap: 40, tone: "beat" },
     { verb: "light", sequence: ["n1", "n2"], fill: true, hold: 450, tone: "beep", delay: 160 },
   ],
+  pen: { 0: [90.2, 7.4] },
 };

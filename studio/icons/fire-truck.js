@@ -42,4 +42,5 @@ export default {
     { verb: "light", glow: "beam", blink: 3, hold: 300, tone: "none" },
     { verb: "open", sfx: "siren", part: "ladder", hinge: HINGE, angle: -28, hold: 650, material: "hard" },
   ],
+  pen: { 2: [102.8, 7.4], 4: "M29.7 17.5 L6.8 17.5" },
 };

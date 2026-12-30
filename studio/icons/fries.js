@@ -44,6 +44,7 @@ export default {
     <g data-part="box">
     <path class="s" d="M7 20 C13 26 35 26 41 20 L38 41.4 A3.4 3.4 0 0 1 34.6 44.4 H13.4 A3.4 3.4 0 0 1 10 41.4 Z"/>
     </g>`,
+  pen: { 0: "M10.55 6.44 L13.16 27.68", 1: "M21 4.7 L21 26.1", 2: "M28.4 7.3 L28.4 26.7", 3: "M37.62 7.46 L35.26 26.72", 4: [38, 7.4] },
   parts: { fries: null, box: null },
   motion: [
     { verb: "slide", part: "fries", by: [0, -4], hold: 50, sfx: "rustle" },

@@ -28,9 +28,10 @@ export default {
     <g data-part="c2">
     <path class="s" d="M28.6 5 H41 A3 3 0 0 1 44 8 V40 A3 3 0 0 1 41 43 H28.6 A3 3 0 0 1 25.6 40 V8 A3 3 0 0 1 28.6 5 Z"/>
     </g>`,
+  pen: { 0: [3.2, 7.4], 1: [18.8, 7.4] },
   parts: { c1: null, c2: null },
   motion: [
-    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "click", delay: 0 },
+    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "rows", delay: 0 },
     { verb: "slide", part: "c2", by: [0, -3], hold: 40, sfx: "none", delay: 90 },
   ],
 };

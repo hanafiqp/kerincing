@@ -46,4 +46,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: [27, 35], turns: 1, duration: 700, sound: "none" },
     { verb: "open", part: "door", hinge: [41, 22], mode: "fold", axis: "x", fold: 0.2, hold: 500, material: "hard", delay: 850 },
   ],
+  pen: { 0: [40.4, 7.4], 2: "M38.75 12.3 L38.75 30.7", 3: "M38.75 12.3 L38.75 30.7" },
 };

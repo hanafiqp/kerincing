@@ -57,6 +57,7 @@ export default {
     <path class="s" d="M31.99 40.12 A2.3 2.3 0 0 1 36.01 37.88 L39.01 43.28 A2.3 2.3 0 0 1 34.99 45.52 Z"/>
     <path d="M15.34 33 L14.6 31.42 L14.15 29.74 L14 28 L14.15 26.26 L14.6 24.58"/>
     </g>`,
+  pen: { 3: [36.2, 6.8], 4: "M41.7 18.3 L6.3 18.3", 5: "M14.39 38.3 L10.61 45.1", 6: "M33.61 38.3 L37.39 45.1" },
   parts: { brew: null, pot: null },
   motion: [
     { verb: "pop", part: "brew", scale: 1.2, sfx: "bubble", beats: 3, gap: 120 },

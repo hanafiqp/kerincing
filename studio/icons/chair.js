@@ -19,4 +19,5 @@ export default {
     <path class="s lt" d="${SEAT}"/></g>`,
   parts: { chair: null },
   motion: [{ verb: "open", part: "chair", hinge: [9, 43], angle: -10, hold: 320, material: "hard" }],
+  pen: { 0: "M11.98 41.7 L12.03 5.33 M11.99 28.75 L34.75 28.75 M34.75 28.75 L34.75 41.61", 1: "M17.55 21.25 L37.45 21.25" },
 };

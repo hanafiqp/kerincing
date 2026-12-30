@@ -26,4 +26,5 @@ export default {
   <g data-part="seal"><path class="s ac" d="${RIBBON}"/><circle class="s ac" cx="34" cy="33" r="7"/><circle class="dot" cx="34" cy="33" r="1.5"/></g>`,
   parts: { seal: null },
   motion: [{ verb: "pop", part: "seal", scale: 1.3, tone: "beat" }],
+  pen: { 0: [2.6, 7.4] },
 };

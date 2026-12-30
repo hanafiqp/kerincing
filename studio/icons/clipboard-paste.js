@@ -30,4 +30,5 @@ export default {
     { verb: "open", part: "clip", hinge: [24, 3.5], mode: "fold", axis: "y", fold: 0.4, hold: 420, material: "hard" },
     { verb: "slide", sfx: "rustle", part: "sheet", by: [0, -9], hold: 60, material: "none", delay: 120 },
   ],
+  pen: { 0: [32, 7.4] },
 };

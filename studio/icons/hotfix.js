@@ -29,6 +29,7 @@ export default {
     <g data-part="wrench">
     <path class="s" d="M35.01 6.92 L28.36 13.56 L30.49 21.34 L38.26 23.46 L44.91 16.82 C47.03 23.18 43.21 29.83 36.85 31.95 C34.45 32.94 30.49 32.66 27.66 31.24 L16.34 42.56 A5 5 45 0 1 9.27 35.49 L20.59 24.17 C19.17 21.34 18.89 17.38 19.88 14.98 C22 8.62 28.65 4.8 35.01 6.92 Z"/>
     </g>`,
+  pen: { 1: [124.4, 7.4] },
   parts: { flame: null, wrench: null },
   motion: [
     { verb: "ring", part: "wrench", pivot: [12, 38], amp: 11, cycles: 2, tone: "none", sfx: "fire" },

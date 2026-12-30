@@ -35,4 +35,5 @@ export default {
   <circle class="s" cx="12" cy="33" r="4"/><circle class="s" cx="35" cy="33" r="4"/>`,
   parts: { beam: null },
   motion: [{ verb: "light", sfx: "siren", glow: "beam", blink: 3, hold: 300, tone: "none" }],
+  pen: { 2: [110, 7.4], 4: "M12.3 20 L22.1 20 M17 15.3 L17 25.1 M17 14.9 L17 24.7 M21.7 20 L11.9 20" },
 };

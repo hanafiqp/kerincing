@@ -24,4 +24,5 @@ export default {
     { verb: "slide", part: "pieceR", by: [6, -5], material: "switch", hold: 380 },
     { verb: "pop", part: "pieceL", scale: 1.07, delay: 560, tone: "pop" },
   ],
+  pen: { 0: [21.2, 7.4], 1: [95.6, 7.4] },
 };

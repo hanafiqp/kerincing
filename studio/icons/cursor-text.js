@@ -25,4 +25,5 @@ export default {
   motion: [
     { verb: "light", glow: "beam", blink: 2, hold: 260, tone: "none", sfx: "typing" },
   ],
+  pen: { 0: "M12 6.5 C19 6.5 24 8 24 14 V34 C24 40 19 41.5 12 41.5 M36 6.5 C29 6.5 24 8 24 14 M24 34 C24 40 29 41.5 36 41.5" },
 };

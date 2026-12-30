@@ -40,6 +40,7 @@ export default {
     <g data-part="sock">
     <path class="s ac" d="M34 13 H42 V31 C42 38 33 42 28.6 38 C27 35 32 33 34 29 Z"/>
     </g>`,
+  pen: { 0: "M3.4 8 L8.7 9.5 Q14 11 19.51 11 L28.49 11 Q34 11 39.3 9.5 L44.6 8", 1: [38.6, 7.1], 2: "M38 14.3 L38 27.34 Q38 29.18 37.51 30.95 L37.21 32.01 Q37.01 32.71 36.54 33.28 Q36.07 33.84 35.46 34.24 L35.34 34.31 Q34.62 34.78 33.77 34.99 L29.38 36.09" },
   parts: { line: null, shirt: null, sock: null },
   motion: [
     { verb: "ring", part: "shirt", pivot: [18, 11], amp: 7, cycles: 2, tone: "none", sfx: "wind" },

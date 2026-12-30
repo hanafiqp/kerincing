@@ -49,8 +49,9 @@ export default {
     <g data-part="one">
     <path class="s ac" d="M21.47 4 H26.53 A3 3 0 0 1 29.53 7 V19.3 A3 3 0 0 1 26.53 22.3 H21.47 A3 3 0 0 1 18.47 19.3 V7 A3 3 0 0 1 21.47 4 Z"/>
     </g>`,
+  pen: { 0: [1.4, 6.2], 1: [11.6, 6.2] },
   parts: { rest: null, one: null },
   motion: [
-    { verb: "pop", part: "one", scale: 1.2, sfx: "chirp" },
+    { verb: "pop", part: "one", scale: 1.2, sfx: "dots" },
   ],
 };

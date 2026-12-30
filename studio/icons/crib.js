@@ -33,4 +33,5 @@ export default {
   <rect class="s lt" x="10" y="30.5" width="28" height="6.5"/><path class="s" fill-rule="evenodd" d="${FRAME}"/>`,
   parts: { mobile: null },
   motion: [{ verb: "ring", part: "mobile", pivot: [25, 5.3], style: "swing", amp: 10, cycles: 3, tone: "none", sfx: "music" }],
+  pen: { 4: "M15.99 10.84 L20.44 10.17 Q24.89 9.5 29.34 10.14 L34 10.8", 5: "M11.3 33.75 L36.7 33.75" },
 };

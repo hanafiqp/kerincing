@@ -28,9 +28,10 @@ export default {
     <circle class="dot" cx="24" cy="27.58" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { bubble: null, mark: "bubble" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [24, 29.52], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150 },
   ],
 };

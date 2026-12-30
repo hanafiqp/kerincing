@@ -33,4 +33,5 @@ export default {
     { verb: "slide", part: "beam", by: [0, 26], hold: 420, material: "zip" },
     { verb: "light", glow: ["f1", "f2", "f3"], hold: 420, tone: "ping", delay: 820 },
   ],
+  pen: { 0: [35.6, 7.4] },
 };

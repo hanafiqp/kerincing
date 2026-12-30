@@ -24,4 +24,5 @@ export default {
   <path d="M5.5 33 H42.5 M17 23.5 V33 M31 33 V42.5"/>`,
   parts: { flame: null },
   motion: [{ verb: "pop", sfx: "fire", part: "flame", scale: 1.16, beats: 3, gap: 30, origin: "50% 100%" }],
+  pen: { 0: [6.2, 7], 2: [72.2, 7.4] },
 };

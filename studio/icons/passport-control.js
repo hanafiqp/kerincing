@@ -38,4 +38,5 @@ export default {
     { verb: "slide", part: "flapL", by: [-7, 0], hold: 420, material: "whoosh", delay: 220 },
     { verb: "slide", part: "flapR", by: [7, 0], hold: 420, material: "none", delay: 220 },
   ],
+  pen: { 2: [41.6, 6.3], 3: [22.4, 6.3] },
 };

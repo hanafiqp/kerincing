@@ -39,4 +39,5 @@ export default {
     { verb: "ring", part: "weight", pivot: [18.5, 15], style: "rattle", amp: 14, sfx: "whistle" },
     { verb: "light", glow: "steam", hold: 650, tone: "none", delay: 150 },
   ],
+  pen: { 2: "M32.3 21 L43.2 21", 3: [32.6, 6.4], 4: "M5.79 21.2 L28.43 19.56 M8.57 19.56 L31.21 21.2 M18.5 20.28 L18.5 14.86" },
 };

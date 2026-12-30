@@ -68,9 +68,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.9 L34.3 37.5 L39.5 31.8"/>
     </g>`,
+  pen: { 1: "M33.7 40.75 L14.3 40.75", 2: [39.8, 7.4], 3: [18.2, 6.7] },
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "boot", part: "base" },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

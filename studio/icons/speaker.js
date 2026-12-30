@@ -37,4 +37,5 @@ export default {
     { verb: "ring", sfx: "music", part: "box", pivot: [24, 44], style: "rattle", amp: 2.5, waves: ["waveL", "waveR"] },
     { verb: "pop", part: "cone", scale: 1.14, beats: 4, gap: 60, tone: "none" },
   ],
+  pen: { 4: [25.4, 7.4] },
 };

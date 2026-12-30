@@ -44,7 +44,8 @@ export default {
   <g data-part="down"><path class="s" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [0, -3], hold: 260, material: "switch" },
+    { verb: "slide", part: "up", by: [0, -3], hold: 260, material: "switch", sfx: "grow" },
     { verb: "slide", part: "down", by: [0, 3], hold: 260, material: "switch", sfx: "none" },
   ],
+  pen: { 0: "M38.87 18.36 L26.14 11.21 Q25.14 10.65 24 10.65 Q22.86 10.65 21.86 11.21 L9.13 18.36", 1: "M9.13 29.64 L21.86 36.79 Q22.86 37.35 24 37.35 Q25.14 37.35 26.14 36.79 L38.87 29.64" },
 };

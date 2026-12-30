@@ -42,8 +42,9 @@ export default {
     <path class="s" d="M33 33 H44.4 V44.4 H33 Z"/>
     <path d="M24 27 L24 35"/>
     </g>`,
+  pen: { 1: [17, 6.2], 2: [2, 6.2] },
   parts: { cup: null, steps: null },
   motion: [
-    { verb: "pop", part: "cup", scale: 1.22, sfx: "trumpet" },
+    { verb: "pop", part: "cup", scale: 1.22, sfx: "brass" },
   ],
 };

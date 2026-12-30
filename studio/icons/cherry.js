@@ -27,4 +27,5 @@ export default {
     <g data-part="right"><path d="${STEM_R}"/><path class="s" d="${R}"/></g></g>`,
   parts: { pair: null, right: "pair" },
   motion: [{ verb: "ring", sfx: "boing", part: "pair", pivot: [26, 6], amp: 9, cycles: 3, tone: "none", lag: { part: "right", pivot: [26, 6], amp: 12 } }],
+  pen: { 0: "M39.75 4.97 L27.82 6.54", 2: [10.4, 6.2], 4: [22.4, 6.2] },
 };

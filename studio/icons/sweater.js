@@ -26,6 +26,7 @@ export default {
     <path d="M15.4 23 L19.6 27 L24 23 L28.4 27 L32.6 23"/>
     </g>
     </g>`,
+  pen: { 0: [26.6, 7.4] },
   parts: { all: null, sweater: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, material: "soft" },

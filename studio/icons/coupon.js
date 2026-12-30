@@ -31,4 +31,5 @@ export default {
   </g>`,
   parts: { coupon: null, main: "coupon", stub: "coupon" },
   motion: [{ verb: "tear", a: "main", b: "stub", whole: "coupon", hingeA: [33, 36], hingeB: [33, 36], angleA: -3, angleB: 14, driftB: [2, 1] }],
+  pen: { 0: [13.4, 7.1] },
 };

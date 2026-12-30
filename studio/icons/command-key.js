@@ -14,6 +14,7 @@ export default {
   <g data-part="key"><path class="s" d="${LOOP}" fill-rule="evenodd"/></g>`,
   parts: { key: null },
   motion: [
-    { verb: "press", part: "key", depth: 4, hold: 120 },
+    { verb: "press", part: "key", depth: 4, hold: 120, sfx: "key" },
   ],
+  pen: { 0: "M18 18 V12.5 A5.5 5.5 0 1 0 12.5 18 H35.5 A5.5 5.5 0 1 0 30 12.5 V35.5 A5.5 5.5 0 1 0 35.5 30 H12.5 A5.5 5.5 0 1 0 18 35.5 V18" },
 };

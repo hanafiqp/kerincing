@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M7.2 5 H40.8 A3.6 3.6 0 0 1 44.4 8.6 V21.4 A3.6 3.6 0 0 1 40.8 25 H7.2 A3.6 3.6 0 0 1 3.6 21.4 V8.6 A3.6 3.6 0 0 1 7.2 5 Z"/>
     <path class="s lt" d="M19 15 A5 5 0 1 0 29 15 A5 5 0 1 0 19 15 Z"/>
     </g>`,
+  pen: { 0: "M6.3 30.5 L41.7 30.5", 1: "M6.3 39.5 L41.7 39.5", 2: [24.2, 7.4] },
   parts: { low: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3], hold: 50, sfx: "rustle" },

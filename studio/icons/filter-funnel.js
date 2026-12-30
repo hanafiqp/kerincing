@@ -21,4 +21,5 @@ export default {
     { verb: "ring", part: "funnel", pivot: [24, 37], style: "rattle", amp: 4, tone: "none" },
     { verb: "pour", part: "body", pivot: [24, 37], angle: 0, hold: 520, stream: "stream", delay: 200 },
   ],
+  pen: { 1: [41, 7.4] },
 };

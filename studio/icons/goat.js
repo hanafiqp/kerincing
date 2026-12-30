@@ -37,4 +37,5 @@ export default {
   motion: [
     { verb: "open", sfx: "bleat", part: "goat", hinge: [12, 43.5], angle: -15, hold: 160, material: "soft" },
   ],
+  pen: { 3: [18.8, 7.4] },
 };

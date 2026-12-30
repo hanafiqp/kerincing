@@ -42,4 +42,5 @@ export default {
   <path class="s" d="${HEAD_L}"/>`,
   parts: { beam: null, switch: null, bulbGlow: null },
   motion: [{ verb: "light", glow: ["bulbGlow", "beam"], press: "switch", hold: 800, tone: "none" }],
+  pen: { 2: "M7.3 40.7 L24.7 40.7", 6: [14.6, 6.2] },
 };

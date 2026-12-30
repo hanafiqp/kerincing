@@ -34,4 +34,5 @@ export default {
     { verb: "ring", sfx: "clink", part: "bowl", pivot: [24, 41.5], style: "swing", amp: 5, cycles: 2, tone: "none" },
     { verb: "pop", sfx: "crunch", part: "kibble", scale: 1.14, beats: 2, gap: 90, origin: "50% 100%", delay: 260 },
   ],
+  pen: { 1: [32, 7], 2: "M9.3 24.5 L38.7 24.5" },
 };

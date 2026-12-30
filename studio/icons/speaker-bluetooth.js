@@ -78,9 +78,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M33.2 32.3 L37.9 36.8 L35.6 39 L35.6 30.2 L37.9 32.4 L33.2 36.9"/>
     </g>`,
+  pen: { 4: [25.4, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", box: "base", cone: "box", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "boot", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "connect", delay: 150 },
   ],
 };

@@ -77,9 +77,10 @@ export default {
     <path class="s ac" d="M38.14 39.97 A2 2 0 0 1 40.97 37.14 L44.21 40.39 A2 2 0 0 1 41.39 43.21 Z"/>
     <circle class="s lt" cx="34" cy="33" r="6.6"/>
     </g>`,
+  pen: { 0: [12.8, 7.4], 8: "M39.2 38.2 L43.15 42.15" },
   parts: { base: null, lamp: "base", wheelB: "base", wheelF: "base", mark: null },
   motion: [
     { verb: "slide", by: [-3, 0], hold: 50, sfx: "engine", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

@@ -32,6 +32,7 @@ export default {
     <g data-part="bile">
     <path class="s ac" d="M31 27.6 C35 28 37.4 31 36.6 35 C36 38.4 31.4 39 29.6 36 C28 33 28 29.6 31 27.6 Z"/>
     </g>`,
+  pen: { 0: [31.4, 7.4], 2: "M29.86 32.04 L32.17 32.3 L32.41 32.58 Q32.65 32.87 32.66 33.24 L32.75 36.64" },
   parts: { liver: null, bile: null },
   motion: [
     { verb: "pop", part: "liver", scale: 1.08, sfx: "squish" },

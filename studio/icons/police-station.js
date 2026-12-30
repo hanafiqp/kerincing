@@ -40,4 +40,5 @@ export default {
   <path class="s lt" d="${DOOR}"/>`,
   parts: { beacon: null, rays: null },
   motion: [{ verb: "light", glow: "beacon", rays: "rays", blink: 3, hold: 400, tone: "none", sfx: "siren" }],
+  pen: { 0: [34.4, 7.4], 3: "M18.3 15.25 L29.7 15.25" },
 };

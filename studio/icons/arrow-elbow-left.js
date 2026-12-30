@@ -28,8 +28,9 @@ export default {
     <path class="s" d="M3.86 29.56 Q2.8 29 3.86 28.44 L18.06 20.92 Q19.12 20.36 19.12 21.56 L19.12 36.44 Q19.12 37.64 18.06 37.08 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M39 5 L39 23 Q39 29 33 29 L14 29", 1: "M14 29 L4.96 29.13 M18.11 21.41 L4.96 29.13 L17.99 36.7" },
   parts: { all: null, arrow: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "whistle" },
+    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "bend" },
   ],
 };

@@ -35,4 +35,5 @@ export default {
     // The nail is driven in with the face on it (press bottoms out 70 ms after its delay: 420 ms).
     { verb: "press", part: "nail", depth: 1.4, hold: 120, delay: 350, sfx: "none" },
   ],
+  pen: { 0: "M11.5 27.5 L11.5 37.8 M7.19 27.5 L15.81 27.5", 1: "M5.3 39.75 L26.7 39.75", 2: "M42.7 16.8 L16.3 16.8", 3: [36.2, 6.2] },
 };

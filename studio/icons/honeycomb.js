@@ -39,6 +39,7 @@ export default {
     <g data-part="drip">
     <path class="s ac" d="M24 38.6 C26 41 27.4 42.4 27.4 43.6 A3.4 3 0 0 1 20.6 43.6 C20.6 42.4 22 41 24 38.6 Z"/>
     </g>`,
+  pen: { 1: [38.6, 6.2], 2: [15.8, 6.2] },
   parts: { cells: null, drip: null },
   motion: [
     { verb: "pop", part: "cells", scale: 1.06, sfx: "bubble" },

@@ -31,4 +31,5 @@ export default {
   <g data-part="sneaker"><path class="s ac" d="${SNEAKER}"/><path d="M25 15.4 H42"/></g>`,
   parts: { sneaker: null },
   motion: [{ verb: "slide", part: "sneaker", by: [0, -5], hold: 60, material: "none", sfx: "squeak" }],
+  pen: { 0: [44, 7.4] },
 };

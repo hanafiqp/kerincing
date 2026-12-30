@@ -28,4 +28,5 @@ export default {
   <circle data-part="power" class="dot" cx="24" cy="34" r="1.7"/>`,
   parts: { screenOn: null, power: null },
   motion: [{ verb: "light", sfx: "boot", glow: "screenOn", press: "power", hold: 900, tone: "hum" }],
+  pen: { 1: [40.4, 7.4] },
 };

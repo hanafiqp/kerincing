@@ -50,9 +50,10 @@ export default {
     <g data-part="low">
     <path class="s" d="M6 32 H42 V40 A4 4 0 0 1 38 44 H10 A4 4 0 0 1 6 40 Z"/>
     </g>`,
+  pen: { 0: [20, 6.6], 4: [27.2, 6.6] },
   parts: { top: null, dash: null, low: null },
   motion: [
-    { verb: "slide", part: "top", by: [0, -2.4], hold: 120, sfx: "crack" },
+    { verb: "slide", part: "top", by: [0, -2.4], hold: 120, sfx: "split" },
     { verb: "slide", part: "low", by: [0, 2.4], hold: 120, sfx: "none" },
   ],
 };

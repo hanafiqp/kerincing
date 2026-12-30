@@ -34,4 +34,5 @@ export default {
     { verb: "press", sfx: "coin", part: "key", depth: 1.5, ding: 1568 },
     { verb: "slide", part: "drawer", by: [0, 4], grow: 1.1, hold: 520, delay: 120, material: "drawer" },
   ],
+  pen: { 2: [29, 6.7], 5: [41, 6.9], 6: 0 },
 };

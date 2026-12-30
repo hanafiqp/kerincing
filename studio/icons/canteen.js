@@ -54,6 +54,7 @@ export default {
     <path class="s ac" d="M37.6 18 A2 2 0 0 1 41.6 18 L41.6 24 A2 2 0 0 1 37.6 24 Z"/>
     </g>
     </g>`,
+  pen: { 1: [41.6, 7.3], 3: "M8.4 17.5 L8.4 24.5", 4: "M39.6 17.5 L39.6 24.5" },
   parts: { all: null, cap: "all", flask: "all", strap: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 6], amp: 9, cycles: 2, tone: "none", sfx: "water" },

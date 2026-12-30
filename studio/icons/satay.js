@@ -42,4 +42,5 @@ export default {
     { verb: "open", part: "skewerB", hinge: [30, 14.5], mode: "fold", fold: -1, hold: 120, delay: 160, material: "soft" },
     { verb: "light", glow: "smoke", rays: "puffs", hold: 700, tone: "none", delay: 200 },
   ],
+  pen: { 2: [27.8, 6.2] },
 };

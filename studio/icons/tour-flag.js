@@ -26,4 +26,5 @@ export default {
     <g data-part="cloth"><path class="s" d="${CLOTH}"/><path class="s lt" d="${STAR}"/></g></g>`,
   parts: { flag: null, cloth: "flag" },
   motion: [{ verb: "ring", sfx: "whistle", part: "flag", pivot: [14, 42], style: "swing", amp: 9, cycles: 2, tone: "none", lag: { part: "cloth", pivot: [15.5, 14], amp: 12 } }],
+  pen: { 0: "M14 8.3 L14 32.7", 3: [15.8, 6.2] },
 };

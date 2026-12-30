@@ -29,4 +29,5 @@ export default {
     <rect class="s" ${FOOT}/><rect class="s lt" ${GRIP}/><rect class="s lt" ${PAD}/></g></g>`,
   parts: { crutch: null },
   motion: [{ verb: "ring", part: "crutch", pivot: [24, 44], style: "swing", amp: 10, cycles: 1, tone: "tick" }],
+  pen: { 0: [22.4, 6.6], 3: "M33.2 21 L14.8 21", 4: "M33.7 6 L14.3 6" },
 };

@@ -31,4 +31,5 @@ export default {
     <path class="s" d="${SIDE_L}"/><path class="s" d="${SIDE_R}"/></g>`,
   parts: { bell: null },
   motion: [{ verb: "slide", part: "bell", by: [0, -7], hold: 260, material: "drawer" }],
+  pen: { 0: "M18.3 24 L29.7 24", 1: [59.6, 6.2], 2: [59.6, 6.2] },
 };

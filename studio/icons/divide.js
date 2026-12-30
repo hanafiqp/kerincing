@@ -39,9 +39,10 @@ export default {
     <g data-part="down">
     <path class="s ac" d="M18.4 38.4 A5.6 5.6 0 1 0 29.6 38.4 A5.6 5.6 0 1 0 18.4 38.4 Z"/>
     </g>`,
+  pen: { 0: "M6 24 H42" },
   parts: { bar: null, up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [0, -4], hold: 40, sfx: "chirp" },
+    { verb: "slide", part: "up", by: [0, -4], hold: 40, sfx: "split" },
     { verb: "slide", part: "down", by: [0, 4], hold: 40, delay: 120, sfx: "none" },
   ],
 };

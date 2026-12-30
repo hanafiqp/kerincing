@@ -40,8 +40,9 @@ export default {
     <path d="M24 14.4 L24 22.4 M20 18.4 L28 18.4 M20 36 L28 36"/>
     </g>
     </g>`,
+  pen: { 1: [26, 7.4] },
   parts: { all: null, tip: "all", cell: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 2, sfx: "buzz" },
+    { verb: "press", part: "all", depth: 2, sfx: "hum" },
   ],
 };

@@ -29,9 +29,10 @@ export default {
     <path d="M26.99 19.49 L26.16 18.37 L24.94 17.69 L23.56 17.58 L22.25 18.06 L21.26 19.04 L20.77 20.34 L20.86 21.73 L21.53 22.95 L22.64 23.79 L24 24.09 L25.4 24.22 L26.54 25.08 L27.22 26.33 L27.32 27.76 L26.81 29.09 L25.8 30.1 L24.46 30.59 L23.03 30.48 L21.78 29.78 L20.94 28.63 M24 15.4 L24 17.12 M24 30.88 L24 32.6"/>
     </g>
     </g>`,
+  pen: { 0: [16.4, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "clink" },
-    { part: "mark", verb: "pop", scale: 1.2, sfx: "coin", delay: 150 },
+    { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },
+    { part: "mark", verb: "pop", scale: 1.2, sfx: "coin", delay: 150, sfxAt: 0 },
   ],
 };

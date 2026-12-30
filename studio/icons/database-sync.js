@@ -52,9 +52,10 @@ export default {
     <circle class="s ac" cx="35.8" cy="34.6" r="8.9"/>
     <path d="M31.95 33.2 A4.1 4.1 0 0 1 39.89 34.89 M39.65 36 A4.1 4.1 0 0 1 31.71 34.31 M41.83 32.17 L39.89 34.89 L37.55 33.59 M29.77 37.03 L31.71 34.31 L34.05 35.61"/>
     </g>`,
+  pen: { 0: [39.8, 7.4] },
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },
-    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 760, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.8, 34.6], turns: 1, duration: 760, sfx: "loop", delay: 150 },
   ],
 };

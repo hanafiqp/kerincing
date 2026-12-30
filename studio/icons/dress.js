@@ -27,4 +27,5 @@ export default {
   <path class="s ac" d="${SASH}"/>`,
   parts: { skirt: null, tails: null },
   motion: [{ verb: "ring", part: "skirt", pivot: [24, 20], amp: 8, cycles: 2, tone: "none", sfx: "swoosh", lag: { part: "tails", pivot: [24, 21], amp: 16 } }],
+  pen: { 0: [24.2, 7], 3: "M17.5 21.1 L30.5 21.1" },
 };

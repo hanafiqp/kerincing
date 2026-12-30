@@ -44,4 +44,5 @@ export default {
     <path class="s" d="${BOTTLE_L}"/></g>`,
   parts: { wine: null, stream: null, bottle: null },
   motion: [{ verb: "pour", part: "bottle", pivot: [22.5, 25], angle: 100, hold: 800, stream: "stream", fill: "wine" }],
+  pen: { 4: [12.8, 6.3] },
 };

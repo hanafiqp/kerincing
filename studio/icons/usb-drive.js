@@ -39,4 +39,5 @@ export default {
     { verb: "slide", part: "cap", by: [0, -6], hold: 800, material: "switch" },
     { verb: "light", glow: "led", blink: 2, delay: 300, hold: 200, tone: "none" },
   ],
+  pen: { 1: [26, 6.2], 5: [2, 6.2] },
 };

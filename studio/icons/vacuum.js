@@ -40,4 +40,5 @@ export default {
     { verb: "light", glow: "lamp", hold: 1100, tone: "hum" },
     { verb: "ring", part: "wand", pivot: [31, 16], style: "swing", amp: 7, cycles: 3, tone: "none", delay: 120 },
   ],
+  pen: { 2: "M42.7 38.75 L30.3 38.75", 3: [13.4, 6.2] },
 };

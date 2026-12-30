@@ -40,4 +40,5 @@ export default {
     { verb: "press", part: "plate", depth: 1.6, hold: 850 },
     { verb: "spin", part: "needle", pivot: [PX, PY], style: "tick", steps: 3, step: 25, delay: 60 },
   ],
+  pen: { 0: "M40.2 40.5 L7.8 40.5", 1: [34.4, 7.4] },
 };

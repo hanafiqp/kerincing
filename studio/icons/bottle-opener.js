@@ -33,4 +33,5 @@ export default {
     { verb: "open", part: "opener", hinge: [17, 19], angle: -20, hold: 280, material: "hard" },
     { verb: "slide", sfx: "pop", part: "cap", by: [-3, -9], material: "none", hold: 260, delay: 160 },
   ],
+  pen: { 0: [14.6, 6.2], 1: "M43.2 7.92 L16.3 21.08", 2: "M22.23 17.93 L26.77 15.77" },
 };

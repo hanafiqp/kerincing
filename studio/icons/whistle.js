@@ -32,4 +32,5 @@ export default {
     { verb: "light", sfx: "whistle", glow: ["waveL", "waveR"], hold: 100 },
     { verb: "light", sfx: "whistle", glow: ["waveL", "waveR"], hold: 100, delay: 580 },
   ],
+  pen: { 2: [33.8, 7.1] },
 };

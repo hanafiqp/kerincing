@@ -30,9 +30,10 @@ export default {
     <circle class="s lt" cx="22.08" cy="22.08" r="8.32"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, sfx: "look", delay: 150 },
   ],
 };

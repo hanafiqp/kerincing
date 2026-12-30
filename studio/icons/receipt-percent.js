@@ -87,9 +87,10 @@ export default {
     <circle class="s lt" cx="32.9" cy="32.2" r="1.35"/>
     <circle class="s lt" cx="38.3" cy="37" r="1.35"/>
     </g>`,
+  pen: { 0: [24.2, 6.9], 3: "M30.7 24 L17.3 24", 6: [47, 6.2] },
   parts: { base: null, receipt: "base", top: "receipt", stub: "receipt", mark: null },
   motion: [
     { verb: "slide", by: [0, 2.4], hold: 50, sfx: "rustle", part: "base" },
-    { part: "mark", verb: "ring", pivot: [35.6, 34.6], amp: 14, cycles: 2, tone: "none", sfx: "bubble", delay: 150 },
+    { part: "mark", verb: "ring", pivot: [35.6, 34.6], amp: 14, cycles: 2, tone: "none", sfx: "percent", delay: 150 },
   ],
 };

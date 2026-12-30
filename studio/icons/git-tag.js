@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M18 13 A3 3 0 0 1 21 10 H31 L44 23 A3 3 0 0 1 44 27 L34 37 A3 3 0 0 1 30 37 L18 25 Z"/>
     <circle class="dot" cx="25" cy="17" r="1.87"/>
     </g>`,
+  pen: { 0: "M8 9.2 L8 38.8", 3: [23, 6.2] },
   parts: { line: null, tag: null },
   motion: [
     { verb: "ring", part: "tag", pivot: [21, 13], amp: 12, cycles: 2, tone: "none", sfx: "rustle" },

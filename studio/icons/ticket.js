@@ -112,4 +112,5 @@ export default {
     }
     sound.noise(rejoinAt / 1000 + 0.04, 0.06, { filter: "lowpass", f: 1400, gain: 0.22 });
   },
+  pen: { 0: [9.2, 7.2], 3: [14, 6.2] },
 };

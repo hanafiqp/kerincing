@@ -38,4 +38,5 @@ export default {
     { verb: "slide", part: "toggle", by: [0, -4.5], hold: 260, material: "zip" },
     { verb: "pop", part: "bag", scale: 1.08, origin: "50% 100%", tone: "none", delay: 280, sfx: "rustle" },
   ],
+  pen: { 1: [77, 7.2], 2: "M30.19 12.5 L17.81 12.5" },
 };

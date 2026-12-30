@@ -29,9 +29,10 @@ export default {
   <g data-part="arrow"><path class="s ac" d="${ARROW}"/></g>`,
   parts: { bar1: null, bar2: null, bar3: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3.5], hold: 360, material: "none" },
-    { verb: "pop", part: "bar1", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 120 },
-    { verb: "pop", part: "bar2", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 220 },
-    { verb: "pop", part: "bar3", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 320 },
+    { verb: "slide", part: "arrow", by: [0, 3.5], hold: 360, material: "none", sfx: "swap" },
+    { verb: "pop", sfx: "none", part: "bar1", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 120 },
+    { verb: "pop", sfx: "none", part: "bar2", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 220 },
+    { verb: "pop", sfx: "none", part: "bar3", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 320 },
   ],
+  pen: { 0: "M27.7 10.7 L6.3 10.7", 1: "M21.7 24 L6.3 24", 2: "M15.7 37.3 L6.3 37.3", 3: "M37 38.97 L37 7.8 M30.51 30.22 L37 38.97 L43.49 30.22" },
 };

@@ -57,6 +57,7 @@ export default {
     <circle class="dot" cx="16" cy="36.5" r="1.95"/>
     <circle class="dot" cx="22.4" cy="36.5" r="1.95"/>
     </g>`,
+  pen: { 0: "M19 21 L27.34 8.5 Q29 6 31.23 8.01 L36.77 12.99 Q39 15 39 18 L39 26", 2: [2, 6.2], 4: [20.6, 6.2] },
   parts: { arm: null, body: null, tracks: null },
   motion: [
     { verb: "ring", part: "arm", pivot: [19, 21], amp: 9, cycles: 1, tone: "none", sfx: "crunch" },

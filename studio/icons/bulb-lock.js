@@ -51,9 +51,10 @@ export default {
     <path class="s ac" d="M31.2 33 H40 A2.6 2.6 0 0 1 42.6 35.6 V40.8 A2.6 2.6 0 0 1 40 43.4 H31.2 A2.6 2.6 0 0 1 28.6 40.8 V35.6 A2.6 2.6 0 0 1 31.2 33 Z"/>
     <circle class="dot" cx="35.6" cy="38.1" r="1.4"/>
     </g>`,
+  pen: { 1: [11.6, 6.9], 2: "M19 21 L22 24.6 L26 24.6 L29 21" },
   parts: { bulb: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

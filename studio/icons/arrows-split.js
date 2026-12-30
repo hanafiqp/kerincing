@@ -24,6 +24,7 @@ export default {
   <g data-part="fork"><path class="s" d="${FORK}"/></g>`,
   parts: { fork: null },
   motion: [
-    { verb: "pop", part: "fork", scale: 1.1, origin: "50% 100%", tone: "none", sfx: "swoosh" },
+    { verb: "pop", part: "fork", scale: 1.1, origin: "50% 100%", tone: "none", sfx: "split" },
   ],
+  pen: { 0: "M24 42.5 V28 L6.5 8 M6 19.5 V7.5 H18 M24 28 L41.5 8 M42 19.5 V7.5 H30" },
 };

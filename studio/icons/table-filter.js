@@ -40,8 +40,9 @@ export default {
     <path class="s ac" d="M10 9 H38 A2 2 0 0 1 40 11 V14 A2 2 0 0 1 38 16 H10 A2 2 0 0 1 8 14 V11 A2 2 0 0 1 10 9 Z"/>
     <path class="s ac" d="M10 32 H38 A2 2 0 0 1 40 34 V37 A2 2 0 0 1 38 39 H10 A2 2 0 0 1 8 37 V34 A2 2 0 0 1 10 32 Z"/>
     </g>`,
+  pen: { 0: [35, 7.4], 3: "M9.3 12.5 L38.7 12.5", 4: "M9.3 35.5 L38.7 35.5" },
   parts: { frame: null, main: null },
   motion: [
-    { verb: "slide", part: "main", by: [2.4, 0], hold: 50, sfx: "shaker" },
+    { verb: "slide", part: "main", by: [2.4, 0], hold: 50, sfx: "fall" },
   ],
 };

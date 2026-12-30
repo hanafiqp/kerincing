@@ -29,4 +29,5 @@ export default {
     <path d="M23 7 C17.5 10.5 14.5 16.5 14 24 M25 7 C30.5 10.5 33.5 16.5 34 24"/></g>`,
   parts: { canopy: null },
   motion: [{ verb: "open", part: "canopy", hinge: [24, 15], mode: "fold", axis: "x", fold: 0.22, hold: 260, material: "soft" }],
+  pen: { 2: [41, 7.4] },
 };

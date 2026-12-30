@@ -28,4 +28,5 @@ export default {
   <g data-part="door"><path class="s" d="${DOOR}"/><path class="dt" d="M18 14 H30"/><path d="M26.5 25 H30.5"/><circle class="dot" cx="28.5" cy="29" r="1"/></g>`,
   parts: { door: null },
   motion: [{ verb: "open", part: "door", hinge: [13, 26], mode: "fold", axis: "x", fold: 0.28, hold: 450, material: "hard" }],
+  pen: { 0: [33.2, 7.4] },
 };

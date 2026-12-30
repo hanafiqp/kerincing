@@ -23,8 +23,9 @@ export default {
     <path class="s" d="M4 8.4 Q4 4 8.4 4 L24.6 4 Q29 4 29 8.4 L29 15.6 Q29 17 30.4 17 L39.6 17 Q44 17 44 21.4 L44 39.6 Q44 44 39.6 44 L21.4 44 Q17 44 17 39.6 L17 30.4 Q17 29 15.6 29 L8.4 29 Q4 29 4 24.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [41.6, 7.4] },
   parts: { all: null, shape: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.1, sfx: "squish" },
+    { verb: "pop", part: "all", scale: 1.1, sfx: "merge" },
   ],
 };

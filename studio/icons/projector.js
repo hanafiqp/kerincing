@@ -34,4 +34,5 @@ export default {
   <circle class="s lt" ${LENS}/><circle class="s" ${EYE}/>`,
   parts: { knob: null, beam: null },
   motion: [{ verb: "light", glow: "beam", press: "knob", flicker: true, hold: 900, tone: "hum" }],
+  pen: { 1: [33.8, 7.2] },
 };

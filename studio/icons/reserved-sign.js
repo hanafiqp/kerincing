@@ -25,4 +25,5 @@ export default {
   <path class="s" d="${HOLDER}"/>`,
   parts: { card: null },
   motion: [{ verb: "ring", part: "card", pivot: [24, 39], amp: 6, cycles: 2, tone: "tick" }],
+  pen: { 0: [27.8, 7.4], 3: "M5.3 41 L42.7 41" },
 };

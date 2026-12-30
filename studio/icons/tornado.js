@@ -50,6 +50,7 @@ export default {
     <g data-part="t4">
     <path class="s" d="M25 44.1 A3.5 3.5 0 0 1 25 37.1 L27.4 37.1 A3.5 3.5 0 0 1 27.4 44.1 Z"/>
     </g>`,
+  pen: { 0: [39.2, 6.8], 1: "M11.6 20.6 L40 20.6", 2: "M15.5 31.2 L31.5 31.2", 3: "M23 40.6 L29.4 40.6" },
   parts: { t1: null, t2: null, t3: null, t4: null },
   motion: [
     { verb: "slide", part: "t1", by: [3, 0], hold: 60, sfx: "wind", delay: 60 },

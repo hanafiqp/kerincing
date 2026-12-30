@@ -21,8 +21,9 @@ export default {
     <path class="s" d="M17.6 8 H39 A5 5 0 0 1 44 13 V35 A5 5 0 0 1 39 40 H17.6 A5 5 0 0 1 13.8 38.2 L4.9 26.6 A4.2 4.2 0 0 1 4.9 21.4 L13.8 9.8 A5 5 0 0 1 17.6 8 Z"/>
     <path d="M21.6 17.6 L34 30.4 M34 17.6 L21.6 30.4"/>
     </g>`,
+  pen: { 0: [30.8, 7.4] },
   parts: { key: null },
   motion: [
-    { verb: "slide", part: "key", by: [-5, 0], hold: 30, sfx: "typing" },
+    { verb: "slide", part: "key", by: [-5, 0], hold: 30, sfx: "erase" },
   ],
 };

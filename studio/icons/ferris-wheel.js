@@ -41,4 +41,5 @@ export default {
   <rect class="s" x="9" y="39" width="30" height="5" rx="2.5"/>`,
   parts: { wheel: null },
   motion: [{ verb: "spin", part: "wheel", pivot: [24, 20], turns: 1, duration: 1800, sound: "none", sfx: "music" }],
+  pen: { 1: [81.8, 6.7], 7: "M37.7 41.5 L10.3 41.5" },
 };

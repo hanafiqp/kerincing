@@ -58,6 +58,7 @@ export default {
     <circle class="dot" cx="12.6" cy="37.4" r="1.61"/>
     <circle class="dot" cx="35.4" cy="37.4" r="1.61"/>
     </g>`,
+  pen: { 0: [58.4, 6.2], 2: [9.8, 7.4] },
   parts: { tank: null, body: null, wheels: null },
   motion: [
     { verb: "slide", part: "body", by: [3, 0], hold: 50, sfx: "water" },

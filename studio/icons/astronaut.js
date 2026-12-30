@@ -52,6 +52,7 @@ export default {
     <path class="s lt" d="M19.6 12 H28.4 A6 6 0 0 1 34.4 18 V19 A6 6 0 0 1 28.4 25 H19.6 A6 6 0 0 1 13.6 19 V18 A6 6 0 0 1 19.6 12 Z"/>
     </g>
     </g>`,
+  pen: { 0: [31.4, 7.1], 3: [51.2, 6.6] },
   parts: { all: null, pack: "all", suit: "all", helmet: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3], hold: 320, sfx: "wind" },

@@ -44,6 +44,7 @@ export default {
     <g data-part="sheet">
     <path class="s" d="M15 12 H33 A3 3 0 0 1 36 15 V33 A3 3 0 0 1 33 36 H15 A3 3 0 0 1 12 33 V15 A3 3 0 0 1 15 12 Z"/>
     </g>`,
+  pen: { 0: "M12 3.1 L12 44.9", 1: "M36 3.1 L36 44.9", 2: "M3.1 12 L44.9 12", 3: "M3.1 36 L44.9 36" },
   parts: { marks: null, sheet: null },
   motion: [
     { verb: "pop", part: "sheet", scale: 1.1, sfx: "rustle" },

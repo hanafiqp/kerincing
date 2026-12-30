@@ -33,4 +33,5 @@ export default {
     { verb: "pop", part: "puddle", scale: 1.08, tone: "beat", delay: 430 },
     { verb: "light", glow: "splash", tone: "none", hold: 220, delay: 430 },
   ],
+  pen: { 0: "M5.3 40.15 L42.7 40.15", 4: [24.8, 7.4], 6: "M10.3 9.25 L26.7 9.25" },
 };

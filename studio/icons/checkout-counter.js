@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "item", by: [13, 0], hold: 420, material: "none", sfx: "none" },
     { verb: "light", sfx: "beep", glow: "glow", hold: 260, delay: 300, tone: "none" },
   ],
+  pen: { 4: [38, 7.1], 5: "M32.2 26.5 L4.8 26.5" },
 };

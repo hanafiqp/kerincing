@@ -42,4 +42,5 @@ export default {
     { verb: "light", sequence: ["run1", "run2", "run3"], fill: true, hold: 260, tone: "none", sfx: "bubble" },
     { verb: "pop", part: "letter", scale: 1.1, origin: "50% 100%", tone: "none", delay: 760 },
   ],
+  pen: { 0: [15.8, 7.2], 2: "M41.2 40.5 L6.8 40.5" },
 };

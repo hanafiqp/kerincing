@@ -28,4 +28,5 @@ export default {
   motion: [
     { verb: "ring", sfx: "neigh", part: "head", pivot: [31, 44], style: "swing", amp: 8, cycles: 2, tone: "none", lag: { part: "mane", pivot: [27, 9], amp: 4 } },
   ],
+  pen: { 0: [119, 7.4], 3: "M27.95 7.54 L36.21 16.21 L38.01 20.15 Q38.82 21.92 39.19 23.83 Q39.57 25.74 39.75 27.68 L41.2 42.96" },
 };

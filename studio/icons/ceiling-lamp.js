@@ -34,4 +34,5 @@ export default {
     { verb: "light", glow: ["bulb", "beam"], hold: 900, tone: "none", sfx: "click" },
     { verb: "ring", part: "lamp", pivot: [24, 7], style: "swing", amp: 6, cycles: 3, tone: "none", delay: 60 },
   ],
+  pen: { 1: "M24 8.3 L24 14.7", 4: [17, 7], 5: "M15.8 6.47 L32.2 6.47" },
 };

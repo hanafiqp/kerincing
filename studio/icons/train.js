@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "steam", by: [3, -4], hold: 700, material: "none" },
     { verb: "light", glow: "puff", hold: 300, tone: "none", delay: 60 },
   ],
+  pen: { 1: [51.2, 7.4] },
 };

@@ -7,7 +7,7 @@ const bar = ([y, w]) => `M13.75 ${y} H${11 + w - 2.75} A2.75 2.75 0 0 1 ${11 + w
 const D = ROWS.map(bar);
 const rows = (fn) => D.map((d, i) => `<g data-part="row${i + 1}">${fn(d)}</g>`).join("\n  ");
 export default {
-  name: "align-left", label: "Align left", group: "Editing & text", story: "Lines drift, snap back left", color: C.base,
+  name: "align-left", label: "Align left", group: "Text format", story: "Lines drift, snap back left", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <path class="sh" d="${PAGE}" fill="${C.shade}" transform="translate(0 2)"/><path d="${PAGE}" fill="${C.base}"/>
   <rect class="hl" x="9" y="6.2" width="10" height="1.4" rx=".7" fill="#fff" opacity=".35"/>
@@ -22,7 +22,8 @@ export default {
   parts: { row1: null, row2: null, row3: null, row4: null },
   motion: ROWS.map(([, , dx], i) => ({
     verb: "slide", part: `row${i + 1}`, by: [dx, 0], hold: 120, ...(i ? { delay: i * 50 } : {}),
-    // One typing patter for the drift; the last line clicks home against the margin.
-    ...(i === 0 ? { sfx: "typing", material: "none" } : { material: i === 3 ? "switch" : "none" }),
+    // One typing patter for the drift; the last line lands without a sound.
+    ...(i === 0 ? { sfx: "typing", material: "none" } : { material: "none" }),
   })),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 11.75 L12.3 11.75", 2: "M26.7 20.25 L12.3 20.25", 3: "M31.7 28.75 L12.3 28.75", 4: "M21.7 37.25 L12.3 37.25" },
 };

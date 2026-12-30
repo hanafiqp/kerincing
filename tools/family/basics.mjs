@@ -38,7 +38,7 @@ export default ({ icons, shades, layer, stack }) => {
   one("circle", "Circle", "Pops like a bubble", "#3F9BFF", 1, disc(24, 24, 19.4), { verb: "pop", part: "sign", scale: 1.12, sfx: "boing" });
   one("square", "Square", "Tips onto a corner", "#FF8F4A", 1, box(6, 6, 36, 36, 7), { verb: "ring", part: "sign", pivot: M, amp: 14, cycles: 1, tone: "none" }, "wood");
   icons.square.motion[0].sfx = "chop";
-  one("triangle", "Triangle", "Rings like the instrument", "#FFB020", 0.6, ngon(3, 24.6, -90, 7, 28), { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760 }, "metal");
+  one("triangle", "Triangle", "Taps its three corners", "#FFB020", 0.6, ngon(3, 24.6, -90, 7, 28), { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760 }, "metal");
   one("hexagon", "Hexagon", "Turns like a nut", "#FFC021", 1.2, ngon(6, 21.4, -90, 5), { verb: "spin", part: "sign", pivot: M, turns: 1, duration: 800, sfx: "jingle" });
   one("rhombus", "Rhombus", "Glints", "#FF6FA5", 0.7, ngon(4, 22, 0, 6), { verb: "pop", part: "sign", scale: 1.14, sfx: "clink" }, "glass");
 
@@ -48,7 +48,7 @@ export default ({ icons, shades, layer, stack }) => {
     const t = layer("tracks", C, { main: rows.map(([y]) => box(4.4, y - 2.9, 39.2, 5.8, 2.9)) }), k = stack(...rows.map(([y, x], i) => tint(layer(`knob${i + 1}`, D, { main: disc(x, y, 5.9) }))));
     Object.assign(icons.sliders, { svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${t.svg}${k.svg}</svg>`, glyph: t.glyph + k.glyph, line: `<g data-part="tracks"><path d="${rows.map(([y]) => `M5 ${y} H43`).join(" ")}"/></g>${k.line}` }); }
   { const C = shades("#2FA8F0"), f = disc(24, 24, 19.6), h = [thick([[24, 26], [24, 12]], 4, 1.6), thick([[22.6, 24], [32.6, 29.4]], 4, 1.6)];
-    add("clock", "Clock", "Hands tick round", "#2FA8F0", 0.8, [["face", flat("face", f, C)]], [{ verb: "spin", part: "hands", pivot: M, style: "tick", step: 60, steps: 6 }], {}, "metal");
+    add("clock", "Clock", "Hands tick round", "#2FA8F0", 0.8, [["face", flat("face", f, C)]], [{ verb: "spin", part: "hands", pivot: M, style: "tick", step: 90, steps: 4 }], {}, "metal");
     const i = icons.clock; i.parts.hands = "face";
     i.svg = i.svg.replace("</g></svg>", `<g data-part="hands"><path d="M24 24 V12.6 M24 24 L32.4 28.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g></svg>`);
     i.glyph = i.glyph.replace(/<\/g>$/, `<g data-part="hands">${h.map((d) => `<path class="ko" d="${d}"/>`).join("")}</g></g>`);

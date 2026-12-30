@@ -29,9 +29,10 @@ export default {
     <g data-part="cuts">
     <path d="M12 34 L12 41 M20.4 22 L20.4 41 M29 18 L29 41 M37 31 L37 41"/>
     </g>`,
+  pen: { 0: [78.2, 7.4] },
   parts: { data: null, cuts: null },
   motion: [
-    { verb: "slide", part: "data", by: [0, -3.4], hold: 50, sfx: "steam" },
+    { verb: "slide", part: "data", by: [0, -3.4], hold: 50, sfx: "count" },
     { verb: "slide", part: "cuts", by: [0, -3.4], hold: 50, sfx: "none" },
   ],
 };

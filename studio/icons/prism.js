@@ -48,6 +48,7 @@ export default {
     <path class="s ac" d="M33.54 21.61 A1.7 1.7 0 0 1 32.46 18.39 L44.46 14.39 A1.7 1.7 0 0 1 45.54 17.61 Z"/>
     <path class="s ac" d="M35 27.1 A1.7 1.7 0 0 1 35 23.7 L45.4 23.7 A1.7 1.7 0 0 1 45.4 27.1 Z"/>
     </g>`,
+  pen: { 0: "M3.04 30.18 L17.36 22.82", 1: [5.6, 7.2], 3: "M32.81 20.06 L45.19 15.94", 4: "M34.8 25.4 L45.6 25.4" },
   parts: { ray: null, tri: null, out: null },
   motion: [
     { verb: "pop", part: "tri", scale: 1.08, sfx: "sparkle" },

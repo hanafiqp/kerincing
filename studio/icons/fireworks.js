@@ -52,4 +52,5 @@ export default {
     { verb: "light", glow: "core", rays: "twinkle", flicker: true, hold: 600, tone: "ping" },
     { verb: "light", sequence: ["pop"], hold: 500, tone: "none", delay: 260 },
   ],
+  pen: {},
 };

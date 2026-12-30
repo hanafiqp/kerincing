@@ -33,6 +33,7 @@ export default {
     <path class="s" d="M11 17 A13 13 0 0 1 37 17 V31 A4 4 0 0 1 33 35 H15 A4 4 0 0 1 11 31 Z"/>
     <path d="M19 16 L19 27 M29 16 L29 27"/>
     </g>`,
+  pen: { 1: [30.2, 7] },
   parts: { stick: null, pop: null },
   motion: [
     { verb: "slide", part: "pop", by: [0, 2.4], hold: 50, sfx: "ice" },

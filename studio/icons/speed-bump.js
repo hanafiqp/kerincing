@@ -36,6 +36,7 @@ export default {
     <path class="s" d="M3 44 C8 44 12 34.6 24 34.6 C36 34.6 40 44 45 44 Z"/>
     <path d="M18 37.4 L16 42.4 M30 37.4 L32 42.4"/>
     </g>`,
+  pen: { 0: [26.6, 6.4], 1: "M28.3 18.3 L15.3 18.3", 2: "M4.03 41.36 L14.02 40.33 Q24 39.3 33.98 40.33 L43.97 41.36" },
   parts: { car: null, bump: null },
   motion: [
     { verb: "slide", part: "car", by: [2, -4], hold: 50, sfx: "boing" },

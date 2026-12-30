@@ -33,4 +33,5 @@ export default {
   <g data-part="needle"><path d="${NEEDLE_L}"/><path class="dt" d="${TAIL}"/></g>`,
   parts: { needle: null },
   motion: [{ verb: "slide", part: "needle", by: [4, -4], hold: 260, material: "zip" }],
+  pen: { 0: [33.8, 6.2], 2: "M29.7 9.75 L8.3 9.75", 3: "M8.3 39.75 L29.7 39.75" },
 };

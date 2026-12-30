@@ -40,6 +40,7 @@ export default {
     <g data-part="plate">
     <path class="s ac" d="M3.6 24 H44.4 C44.4 34 36 41 24 41 C12 41 3.6 34 3.6 24 Z"/>
     </g>`,
+  pen: { 2: [47.6, 7] },
   parts: { rice: null, sauce: null, plate: null },
   motion: [
     { verb: "slide", part: "sauce", by: [0, -2.4], hold: 50, sfx: "steam" },

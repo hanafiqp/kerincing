@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M20.5 30.06 L16.2 37.51 A15.6 15.6 0 0 1 8.4 24 L17 24 A7 7 0 0 0 20.5 30.06 Z"/>
     </g>
     </g>`,
+  pen: { 0: [73.4, 7.4], 2: "M18.25 13.9 L23.89 12.7 L29.78 13.9", 3: "M35.64 24.04 L33.73 29.74 L29.87 34.03", 4: "M18.13 34.03 L14.27 29.74 L12.36 24.04" },
   parts: { all: null, plate: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "siren" },

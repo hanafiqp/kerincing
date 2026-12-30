@@ -31,4 +31,5 @@ export default {
   <g data-part="book"><path class="s ac" d="${BOOK}"/></g>`,
   parts: { book: null },
   motion: [{ verb: "open", part: "book", hinge: [24.5, 22], angle: 26, hold: 380, material: "paper" }],
+  pen: { 0: [33.8, 7.4], 4: "M13.3 35.5 L25.7 35.5" },
 };

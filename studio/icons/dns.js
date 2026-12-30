@@ -45,6 +45,7 @@ export default {
     <circle class="dot" cx="28" cy="37" r="1.87"/>
     <circle class="dot" cx="36" cy="37" r="1.87"/>
     </g>`,
+  pen: { 0: [50, 6.3], 2: [35, 7.1] },
   parts: { globe: null, plate: null },
   motion: [
     { verb: "press", part: "plate", depth: 1.6, sfx: "query" },

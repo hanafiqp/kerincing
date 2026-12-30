@@ -28,9 +28,10 @@ export default {
   <g data-part="bl"><path class="s lt" d="${BL}"/></g>`,
   parts: { tl: null, tr: null, br: null, bl: null },
   motion: [
-    { verb: "pop", part: "tl", scale: 1.2 },
-    { verb: "pop", part: "tr", scale: 1.2, delay: 110 },
-    { verb: "pop", part: "br", scale: 1.2, delay: 220 },
-    { verb: "pop", part: "bl", scale: 1.2, delay: 330 },
+    { verb: "pop", part: "tl", scale: 1.2, sfx: "dots" },
+    { verb: "pop", part: "tr", scale: 1.2, delay: 110, sfx: "none" },
+    { verb: "pop", part: "br", scale: 1.2, delay: 220, sfx: "none" },
+    { verb: "pop", part: "bl", scale: 1.2, delay: 330, sfx: "none" },
   ],
+  pen: { 0: [14, 6.2], 1: [14, 6.2] },
 };

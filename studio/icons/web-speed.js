@@ -24,7 +24,8 @@ export default {
   <path class="s ac" d="${DIAL}"/><path data-part="needle" d="M24 35 L30.5 27.2"/>`,
   parts: { needle: null },
   motion: [
-    { verb: "open", sfx: "swoosh", part: "needle", hinge: [24, 35], angle: -88, hold: 90 },
-    { verb: "ring", sfx: "beep", part: "needle", pivot: [24, 35], style: "swing", amp: 5, cycles: 1, delay: 620, tone: "none" },
+    { verb: "open", part: "needle", hinge: [24, 35], angle: -88, hold: 90, sfx: "rise" },
+    { verb: "ring", part: "needle", pivot: [24, 35], style: "swing", amp: 5, cycles: 1, delay: 620, tone: "none", sfx: "none" },
   ],
+  pen: { 0: [20.6, 7.4] },
 };

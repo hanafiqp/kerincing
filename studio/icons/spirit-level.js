@@ -26,4 +26,5 @@ export default {
     { verb: "ring", part: "level", pivot: [24, 32.5], style: "swing", amp: 7, cycles: 2, tone: "none", sfx: "bubble", sfxAt: 120,
       lag: { part: "bubble", pivot: [24, 47], amp: 11 } },
   ],
+  pen: { 0: [40.4, 7.4] },
 };

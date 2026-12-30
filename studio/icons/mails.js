@@ -40,6 +40,7 @@ export default {
     <g data-part="flap">
     <path class="s" d="M7.2 17 H34 Q37.6 17 35.4 19.3 L23.6 29.5 A4.6 4.6 0 0 1 17.6 29.5 L5.8 19.3 Q3.6 17 7.2 17 Z"/>
     </g>`,
+  pen: { 0: [33.2, 7.4], 1: [57.8, 7.4] },
   parts: { back: null, mail: null, flap: null },
   motion: [
     { verb: "slide", part: "back", by: [2.6, -3.4], hold: 180, sfx: "rustle" },

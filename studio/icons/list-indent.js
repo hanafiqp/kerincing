@@ -39,8 +39,9 @@ export default {
     <g data-part="front">
     <path class="s ac" d="M5.71 16.28 Q3.97 17.93 5.62 19.67 L8.91 23.13 Q9.74 24 8.91 24.87 L5.62 28.33 Q3.97 30.07 5.71 31.72 L6.29 32.28 Q8.03 33.93 9.68 32.19 L16.64 24.87 Q17.46 24 16.64 23.13 L9.68 15.81 Q8.03 14.07 6.29 15.72 Z"/>
     </g>`,
+  pen: { 0: "M42.7 10.2 L21.3 10.2", 1: "M42.7 24 L21.3 24", 2: "M35.5 37.8 L21.3 37.8", 3: "M6 16 L13.6 24 L6 32" },
   parts: { rows: null, front: null },
   motion: [
-    { verb: "slide", part: "front", by: [3, 0], hold: 50, material: "zip" },
+    { verb: "slide", part: "front", by: [3, 0], hold: 50, material: "zip", sfx: "glide" },
   ],
 };

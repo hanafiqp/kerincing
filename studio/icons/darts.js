@@ -31,4 +31,5 @@ export default {
     { verb: "slide", part: "dart", by: [9, 9], material: "none", hold: 60, sfx: "swoosh" },
     { verb: "ring", part: "quiver", pivot: [BX, BY], style: "swing", amp: 5, cycles: 3, tone: "none", sfx: "crack", delay: 480 },
   ],
+  pen: { 0: [56.6, 7], 4: "M15.2 0 L5.2 0" },
 };

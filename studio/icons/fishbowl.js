@@ -40,4 +40,5 @@ export default {
     { verb: "open", sfx: "none", part: "fish", hinge: [25.2, 32], mode: "fold", axis: "x", fold: -1, hold: 520, material: "soft" },
     { verb: "pop", sfx: "bubble", part: "bubbles", scale: 1.35, beats: 2, gap: 60, delay: 180 },
   ],
+  pen: { 1: [18.2, 7.2], 2: "M14.8 10 L33.2 10" },
 };

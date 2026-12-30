@@ -32,4 +32,5 @@ export default {
     { verb: "open", part: "flag", hinge: [38, 21], angle: 80, hold: 520, material: "hard" },
     { verb: "open", part: "door", hinge: [12.5, 26], angle: -55, delay: 160, hold: 380, material: "hard" },
   ],
+  pen: { 0: "M28 25.3 L28 42.7", 2: [14, 6.5], 3: "M13.5 24.7 L13.5 11.99", 4: "M12.48 24.72 L12.73 9.3" },
 };

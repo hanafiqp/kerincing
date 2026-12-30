@@ -34,4 +34,5 @@ export default {
   </g>`,
   parts: { pass: null, main: "pass", stub: "pass" },
   motion: [{ verb: "tear", a: "main", b: "stub", whole: "pass", hingeA: [31, 36], hingeB: [31, 36], angleA: -3, angleB: 8, driftB: [1, 3] }],
+  pen: { 0: [9.8, 6.9], 3: [15.2, 6.2] },
 };

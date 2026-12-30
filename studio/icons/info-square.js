@@ -28,9 +28,10 @@ export default {
     <circle class="dot" cx="24" cy="14.4" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { verb: "pop", part: "mark", scale: 1.2, sfx: "add", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { verb: "pop", part: "mark", scale: 1.2, sfx: "ping", delay: 150 },
   ],
 };

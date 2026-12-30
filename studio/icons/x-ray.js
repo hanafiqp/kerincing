@@ -29,4 +29,5 @@ export default {
   <circle data-part="knob" class="s lt" cx="37" cy="39.5" r="2.2"/>`,
   parts: { glow: null, knob: null },
   motion: [{ verb: "light", glow: "glow", press: "knob", flicker: true, hold: 700, tone: "hum" }],
+  pen: { 0: [38, 7.4], 1: [9.2, 7.3] },
 };

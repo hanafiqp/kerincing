@@ -34,6 +34,7 @@ export default {
     <path class="s ac" d="M35 4 C36 9 38 11 43 12 C38 13 36 15 35 20 C34 15 32 13 27 12 C32 11 34 9 35 4 Z"/>
     <path class="s ac" d="M39 22 C39.6 25 41 26.4 44 27 C41 27.6 39.6 29 39 32 C38.4 29 37 27.6 34 27 C37 26.4 38.4 25 39 22 Z"/>
     </g>`,
+  pen: { 0: [63.2, 7.4] },
   parts: { moon: null, stars: null },
   motion: [
     { verb: "pop", part: "stars", scale: 1.24, sfx: "sparkle", beats: 2, gap: 240 },

@@ -34,9 +34,10 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { shield: null, mark: "shield", face: "mark" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { verb: "ring", part: "face", pivot: [24, 22.6], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "ring", part: "face", pivot: [24, 22.6], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

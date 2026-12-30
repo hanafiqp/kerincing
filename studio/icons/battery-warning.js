@@ -33,9 +33,10 @@ export default {
     <g data-part="cell1">
     <path class="s ac" d="M19.6 18.4 A2 2 0 0 1 23.6 18.4 L23.6 24.4 A2 2 0 0 1 19.6 24.4 Z M19.4 29.6 A2.2 2.2 0 1 0 23.8 29.6 A2.2 2.2 0 1 0 19.4 29.6 Z"/>
     </g>`,
+  pen: { 1: [15.8, 7.4], 2: 0 },
   parts: { case: null, cell1: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "none" },
-    { verb: "pop", part: "cell1", scale: 1.25, origin: "50% 50%", delay: 90, sfx: "siren" },
+    { verb: "pop", part: "cell1", scale: 1.25, origin: "50% 50%", delay: 90, sfx: "alert" },
   ],
 };

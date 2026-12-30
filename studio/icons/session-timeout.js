@@ -31,4 +31,5 @@ export default {
     { verb: "spin", part: "hand", pivot: [33, 32.5], style: "tick", step: 90, steps: 3 },
     { verb: "pop", sfx: "alert", part: "clock", scale: 1.12, delay: 900, tone: "none" },
   ],
+  pen: { 0: [20.6, 7.4] },
 };

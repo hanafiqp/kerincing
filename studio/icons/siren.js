@@ -32,4 +32,5 @@ export default {
     { verb: "light", sfx: "siren", glow: "flash", rays: "rays", blink: 3, hold: 300 },
     { verb: "slide", part: "band", by: [8.5, 0], hold: 220, material: "none" },
   ],
+  pen: { 0: [43.4, 6.8], 2: "M19 15.3 L19 33.7", 3: [45.2, 6.3] },
 };

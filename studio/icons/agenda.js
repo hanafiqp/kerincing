@@ -34,4 +34,5 @@ export default {
   <g data-part="strap"><path class="s ac" d="${STRAP}"/><circle class="dot dt" cx="33" cy="24" r="1.4"/></g>`,
   parts: { cover: null, lining: null, strap: null },
   motion: [{ verb: "open", part: "cover", hinge: [8, 24], mode: "fold", axis: "x", fold: -0.26, back: "lining", pop: "strap", hold: 650, material: "leather" }],
+  pen: { 0: [33.8, 7.4], 1: "M15.3 28 L28.7 28", 3: [114.2, 7.4] },
 };

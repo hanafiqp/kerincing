@@ -23,4 +23,5 @@ export default {
     { verb: "open", part: "shoe", hinge: [41, 42], angle: 13, hold: 40, sfx: "click", sfxAt: 400 },
     { verb: "open", part: "shoe", hinge: [41, 42], angle: 13, hold: 40, sfx: "click", sfxAt: 400, delay: 640 },
   ],
+  pen: { 0: [22.4, 7.4], 1: "M5.94 -5.94 L.12 -.3 L-5.91 -4.61" },
 };

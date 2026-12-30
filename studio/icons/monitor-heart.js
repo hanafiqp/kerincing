@@ -63,6 +63,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.6 42.8 C31.18 39.68 26.5 36.04 26.5 31.88 C26.5 26.42 33.26 25.38 35.6 30.32 C37.94 25.38 44.7 26.42 44.7 31.88 C44.7 36.04 40.02 39.68 35.6 42.8 Z"/>
     </g>`,
+  pen: { 1: "M33.7 40.75 L14.3 40.75", 2: [39.8, 7.4], 3: [18.2, 6.7] },
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "beep", part: "base" },

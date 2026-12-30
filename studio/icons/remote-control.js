@@ -47,6 +47,7 @@ export default {
     <g data-part="power">
     <path class="s ac" d="M20 11.6 A4 4 0 1 0 28 11.6 A4 4 0 1 0 20 11.6 Z"/>
     </g>`,
+  pen: { 0: [21.2, 7.4] },
   parts: { remote: null, power: null },
   motion: [
     { verb: "press", part: "power", depth: 2, sfx: "beep" },

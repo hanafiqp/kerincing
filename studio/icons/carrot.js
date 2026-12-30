@@ -29,4 +29,5 @@ export default {
     { verb: "slide", sfx: "pop", part: "carrot", by: [0, -5], hold: 200, material: "none" },
     { verb: "ring", sfx: "rustle", part: "leaves", pivot: [31, 18], amp: 12, cycles: 2, tone: "none", delay: 300 },
   ],
+  pen: { 0: "M30.59 15.83 L34.27 4.63 M33.32 18.36 L42.94 12.25 M31.56 16.83 L40.13 6.97", 1: [20, 6.2] },
 };

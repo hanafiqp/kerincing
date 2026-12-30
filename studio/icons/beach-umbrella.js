@@ -24,4 +24,5 @@ export default {
   <path class="s lt" d="${SAND}"/>`,
   parts: { canopy: null },
   motion: [{ verb: "open", part: "canopy", hinge: [24, 6], angle: 10, flop: 0.35, hold: 220, material: "soft" }],
+  pen: { 0: "M24 3.8 L24 38.2", 1: [39.8, 6.8], 3: "M10.19 41.01 L17.1 40.63 Q24 40.25 30.9 40.63 L37.81 41.01" },
 };

@@ -31,4 +31,5 @@ export default {
   <g data-part="slice"><path class="s" d="${SLICE}"/></g>`,
   parts: { slice: null },
   motion: [{ verb: "open", sfx: "squeak", part: "slice", hinge: [6, 38], angle: -16, lift: [-1, 0], hold: 380, material: "soft" }],
+  pen: { 0: [45.8, 7.2] },
 };

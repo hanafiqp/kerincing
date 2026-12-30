@@ -20,7 +20,8 @@ export default {
   parts: { bar1: null, bar2: null, bar3: null, arrow: null },
   glass: { front: ["bar1", "bar2", "bar3"], back: ["arrow"] },
   motion: [
-    ...TOPS.map((y, i) => ({ verb: "open", part: `bar${i + 1}`, hinge: [10 + i * 14, FLOOR], mode: "fold", fold: 0.45, hold: 40, delay: i * 90, ...(i < 2 && { sfx: "none" }) })),
-    { verb: "slide", part: "arrow", by: [-4, 2], hold: 60, material: "none", delay: 180, sfx: "success", sfxAt: 330 },
+    ...TOPS.map((y, i) => ({ verb: "open", part: `bar${i + 1}`, hinge: [10 + i * 14, FLOOR], mode: "fold", fold: 0.45, hold: 40, delay: i * 90, sfx: "none" })),
+    { verb: "slide", part: "arrow", by: [-4, 2], hold: 60, material: "none", delay: 180, sfx: "rise" },
   ],
+  pen: { 1: [0.8, 6.2], 2: [11.6, 6.2], 3: "M38.55 5.47 L5.66 21.92 M34.3 14.37 L38.55 5.47 L28.88 3.54" },
 };

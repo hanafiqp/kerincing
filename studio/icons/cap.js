@@ -28,4 +28,5 @@ export default {
   <g data-part="under" opacity="0"><path class="s ac" d="${BILL}"/></g>`,
   parts: { bill: null, under: null },
   motion: [{ verb: "open", part: "bill", hinge: [24, 26], mode: "fold", fold: -0.85, back: "under", hold: 420, sfx: "pop", sfxAt: 780 }],
+  pen: { 1: [41.6, 6.7], 3: [52.4, 7] },
 };

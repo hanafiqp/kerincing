@@ -38,4 +38,5 @@ export default {
   parts: { kite: null, tail: "kite" },
   // The kite sways about its spar crossing, where the line pulls; the tail trails it.
   motion: [{ verb: "ring", part: "kite", pivot: X, style: "swing", amp: 8, cycles: 3, tone: "none", sfx: "wind", lag: { part: "tail", pivot: S, amp: 18 } }],
+  pen: { 2: [26.6, 6.6] },
 };

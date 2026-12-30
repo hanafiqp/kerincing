@@ -32,4 +32,5 @@ export default {
     { verb: "open", sfx: "sparkle", part: "petalL", hinge: [23, 25.5], angle: -20, hold: 600, material: "soft", flop: 0.2 },
     { verb: "open", sfx: "none", part: "petalR", hinge: [25, 25.5], angle: 20, hold: 600, material: "soft", flop: 0.2 },
   ],
+  pen: { 1: "M23.56 42.27 L19.01 39.36 Q14.9 36.73 11.38 33.34 L7.87 29.95", 2: "M24.52 42.12 L29.89 39.46 Q33.63 37.6 36.97 35.09 L40.32 32.59", 3: "M22.4 24.8 L19.35 21.26 Q16.29 17.71 14.31 13.48 L11.41 7.27", 4: "M25.6 24.8 L28.65 21.26 Q31.71 17.71 33.69 13.48 L36.59 7.27" },
 };

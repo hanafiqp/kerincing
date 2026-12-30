@@ -26,6 +26,7 @@ export default {
     <path d="M5 16.6 L43 16.6"/>
     </g>
     </g>`,
+  pen: { 0: [30.8, 7.4] },
   parts: { all: null, pants: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -2.4], hold: 50, material: "soft" },

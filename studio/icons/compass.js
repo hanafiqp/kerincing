@@ -28,4 +28,5 @@ export default {
   <g data-part="needle"><path class="s" d="M24 14 L27.4 25 H20.6 Z"/><path class="s lt" d="M20.6 25 H27.4 L24 36 Z"/></g>`,
   parts: { needle: null },
   motion: [{ verb: "spin", part: "needle", pivot: [24, 25], turns: 1, duration: 1100, sound: "whirr" }],
+  pen: { 1: [13.4, 7.4], 2: 0 },
 };

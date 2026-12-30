@@ -46,5 +46,6 @@ export default {
   <path class="s" d="${BOX}"/>
   <g data-part="arrow"><path class="s ac" d="${ARROW}"/></g>`,
   parts: { arrow: null },
-  motion: [{ verb: "slide", part: "arrow", by: [3, -3], hold: 280, material: "whoosh", sfx: "swoosh" }],
+  motion: [{ verb: "slide", part: "arrow", by: [3, -3], hold: 280, material: "whoosh", sfx: "rise" }],
+  pen: { 0: "M19.7 13.5 L8.5 13.5 L8.5 39.5 L34.5 39.5 L34.5 28.3", 1: "M20.92 27.08 L40.77 7.23 M40.61 18.79 L40.77 7.23 L29.21 7.39" },
 };

@@ -32,6 +32,7 @@ export default {
     <g data-part="lip">
     <path class="s ac" d="M16 3.6 H32 A2.4 2.4 0 0 1 34.4 6 V8.2 A2.4 2.4 0 0 1 32 10.6 H16 A2.4 2.4 0 0 1 13.6 8.2 V6 A2.4 2.4 0 0 1 16 3.6 Z"/>
     </g>`,
+  pen: { 0: [17.6, 7.4], 2: "M14.9 7.1 L33.1 7.1" },
   parts: { flask: null, lip: null },
   motion: [
     { verb: "pop", part: "flask", scale: 1.08, sfx: "success" },

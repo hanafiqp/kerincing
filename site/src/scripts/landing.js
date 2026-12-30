@@ -143,7 +143,7 @@ for (const folder of document.querySelectorAll(".folder")) {
   io.observe($("wave"));
 }
 
-// ---- ten looks ----
+// ---- every look ----
 {
   const draw = (name) => {
     for (const cell of $("tens").children) {

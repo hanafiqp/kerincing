@@ -40,6 +40,7 @@ export default {
     <path d="M35.6 8.32 V13 L39.02 14.8"/>
     </g>
     </g>`,
+  pen: { 0: [50, 7.4] },
   parts: { handset: null, mark: null, hands: "mark" },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },

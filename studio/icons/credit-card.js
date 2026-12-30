@@ -30,4 +30,5 @@ export default {
     <rect class="s lt" x="19" y="24.5" width="20" height="5" rx="2"/></g>`,
   parts: { front: null, back: null },
   motion: [{ verb: "open", part: "front", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, back: "back", hold: 650, material: "hard" }],
+  pen: { 0: [38, 7.4], 6: "M20.3 27 L37.7 27" },
 };

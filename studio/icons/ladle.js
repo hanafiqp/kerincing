@@ -29,4 +29,5 @@ export default {
   parts: { stream: null, ladle: null },
   // Tilted -22deg about the bowl, the left lip lands near (6, 38): the stream starts there.
   motion: [{ verb: "pour", part: "ladle", pivot: [16, 36], angle: -22, hold: 700, stream: "stream" }],
+  pen: { 1: "M24.6 31.85 L37.42 7.2", 2: [25.4, 6.2], 3: "M7.3 33.97 L24.7 33.97" },
 };

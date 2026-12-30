@@ -42,9 +42,10 @@ export default {
     <path class="s ac" d="M29.33 41.67 L29.75 36.44 L39.23 26.96 Q40.78 25.41 42.34 26.96 L44.04 28.66 Q45.59 30.22 44.04 31.77 L34.56 41.25 Z"/>
     <path class="dt" d="M29.75 36.44 L34.56 41.25"/>
     </g>`,
+  pen: { 0: [32.6, 6.3], 1: [29, 6.2] },
   parts: { body: null, head: null, mark: null },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 9, cycles: 1, tone: "none", sfx: "rustle" },
-    { verb: "ring", part: "mark", pivot: [42.4, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "ring", part: "mark", pivot: [42.4, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

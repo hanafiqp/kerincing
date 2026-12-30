@@ -32,4 +32,5 @@ export default {
     { verb: "slide", part: "mallet", by: [30, 30 * K + 2], hold: 140, material: "none" },
     ...NOTES.map((f, i) => ({ verb: "press", part: `bar${i}`, depth: 1, ding: f, delay: [0, 30, 85, 200][i] })),
   ],
+  pen: { 0: [105.2, 7.4], 1: "M9.75 15.3 L9.75 41.7", 2: "M19.75 17.8 L19.75 39.2", 3: "M29.75 20.3 L29.75 36.7", 4: "M39.75 22.8 L39.75 34.2" },
 };

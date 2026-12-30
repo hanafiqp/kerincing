@@ -36,4 +36,5 @@ export default {
     { verb: "slide", sfx: "skate", part: "chair", by: [4, 0], hold: 420, material: "none" },
     { verb: "spin", part: "wheel", pivot: [17, 33], turns: 1, dir: 1, duration: 650, sound: "none" },
   ],
+  pen: { 0: "M41.69 36.5 L35.09 36.5 L31.94 24.69", 2: "M6.55 9.25 L15 9.25 L15 22.7", 3: "M33.2 22 L13.8 22", 4: [56, 6.2] },
 };

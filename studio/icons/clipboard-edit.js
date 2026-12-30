@@ -66,9 +66,10 @@ export default {
     <path class="s ac" d="M28.53 41.67 L28.95 36.44 L38.43 26.96 Q39.98 25.41 41.54 26.96 L43.24 28.66 Q44.79 30.22 43.24 31.77 L33.76 41.25 Z"/>
     <path class="dt" d="M28.95 36.44 L33.76 41.25"/>
     </g>`,
+  pen: { 0: [29.6, 7.4], 1: 0 },
   parts: { base: null, sheet: "base", clip: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip" },
-    { verb: "ring", part: "mark", pivot: [41.6, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip", sfx: "touch" },
+    { verb: "ring", part: "mark", pivot: [41.6, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

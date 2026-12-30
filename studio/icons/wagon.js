@@ -54,6 +54,7 @@ export default {
     <circle class="dot" cx="11" cy="37" r="1.7"/>
     <circle class="dot" cx="30" cy="37" r="1.7"/>
     </g>`,
+  pen: { 0: "M36 25 L40.98 13.39 Q42 11 39.67 9.84 L36 8", 1: [21.2, 6.9] },
   parts: { handle: null, box: null, wheels: null },
   motion: [
     { verb: "slide", part: "box", by: [3, 0], hold: 50, sfx: "rattle" },

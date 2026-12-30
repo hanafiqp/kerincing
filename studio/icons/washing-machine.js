@@ -42,4 +42,5 @@ export default {
     { verb: "spin", part: "drum", pivot: [CX, CY], turns: 3, duration: 1300, sound: "whirr", delay: 120 },
     { verb: "ring", part: "machine", pivot: [24, 44], style: "rattle", amp: 2.5, tone: "none", delay: 250 },
   ],
+  pen: { 0: [45.8, 7.4] },
 };

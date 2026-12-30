@@ -40,6 +40,7 @@ export default {
     <g data-part="b">
     <path class="s ac" d="M38 23 H12 L5 29 L12 35 H38 A1.6 1.6 0 0 0 39.6 33.4 V24.6 A1.6 1.6 0 0 0 38 23 Z"/>
     </g>`,
+  pen: { 1: [74.6, 6.2], 2: [74, 6.2] },
   parts: { post: null, a: null, b: null },
   motion: [
     { verb: "ring", part: "a", pivot: [24, 14], amp: 7, cycles: 2, tone: "none", sfx: "chop" },

@@ -34,9 +34,10 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { bubble: null, mark: "bubble", face: "mark" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
-    { verb: "ring", part: "face", pivot: [24, 19.8], amp: 16, cycles: 2, tone: "none", sfx: "query", delay: 150 },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
+    { verb: "ring", part: "face", pivot: [24, 19.8], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

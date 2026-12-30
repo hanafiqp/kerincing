@@ -26,4 +26,5 @@ export default {
     <circle class="s lt" cx="24" cy="18" r="3.8"/></g>`,
   parts: { blades: null },
   motion: [{ verb: "spin", sfx: "wind", part: "blades", pivot: [24, 18], turns: 2, duration: 1200, sound: "whoosh" }],
+  pen: { 1: [22.4, 6.2], 2: [16.4, 6.2] },
 };

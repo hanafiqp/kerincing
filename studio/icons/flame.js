@@ -29,6 +29,7 @@ export default {
     <g data-part="in">
     <path class="s ac" d="M25 23 C27 28 32 30 32 35.6 C32 40 28.6 42.6 24 42.6 C19.4 42.6 16 40 16 35.6 C16 32 18 30 19.4 28.6 C20.4 30.4 22 30.6 23 30 C24 28 23.6 25.4 25 23 Z"/>
     </g>`,
+  pen: { 0: [11, 7.4] },
   parts: { out: null, in: null },
   motion: [
     { verb: "pop", part: "out", scale: 1.08, sfx: "fire", beats: 2 },

@@ -60,6 +60,7 @@ export default {
     <path class="s" d="M26 4 A20 20 0 0 1 26 44 A24 24 0 0 0 26 4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [71, 6.2], 1: "M15.67 41.38 L14.51 44.58", 2: "M6.85 34.61 L4.06 36.56", 3: "M3.5 24 L.1 24", 4: "M6.85 13.39 L4.06 11.44", 5: "M15.67 6.62 L14.51 3.42", 6: [17, 7.4] },
   parts: { all: null, sun: "all", moon: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 900, sfx: "whistle" },

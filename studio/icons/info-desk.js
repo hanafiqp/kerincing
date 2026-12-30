@@ -34,4 +34,5 @@ export default {
     { verb: "pop", part: "sign", scale: 1.15, tone: "none" },
     { verb: "light", glow: "glow", hold: 600, tone: "ping", delay: 60 },
   ],
+  pen: { 0: [29.6, 6.2], 2: "M38.7 27.25 L9.3 27.25", 3: [33.8, 6.2], 6: "M24 13.8 L24 19.2" },
 };

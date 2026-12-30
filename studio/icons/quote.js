@@ -16,7 +16,8 @@ export default {
   <g data-part="mark1"><path class="s" d="${M1}"/></g><g data-part="mark2"><path class="s" d="${M2}"/></g>`,
   parts: { mark1: null, mark2: null },
   motion: [
-    { verb: "slide", part: "mark1", by: [0, -6], hold: 0, material: "none", sfx: "pop" },
-    { verb: "slide", part: "mark2", by: [0, -6], hold: 0, material: "none", sfx: "pop", delay: 180 },
+    { verb: "slide", sfx: "pair", part: "mark1", by: [0, -6], hold: 0, material: "none" },
+    { verb: "slide", sfx: "none", part: "mark2", by: [0, -6], hold: 0, material: "none", delay: 180 },
   ],
+  pen: { 0: [36.8, 6.3], 1: [36.8, 6.3] },
 };

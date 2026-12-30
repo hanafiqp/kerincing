@@ -26,4 +26,5 @@ export default {
     <g data-part="snap"><circle class="dot" cx="29" cy="26" r="2"/></g></g>`,
   parts: { card: null, body: null, flap: null, snap: "flap" },
   motion: [{ verb: "open", part: "flap", hinge: [40, 26], mode: "fold", axis: "x", fold: -0.4, flop: 0.22, pop: "snap", hold: 240, reveal: "card", revealBy: -4, material: "leather" }],
+  pen: { 1: [8, 7.4] },
 };

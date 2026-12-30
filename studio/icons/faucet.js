@@ -28,4 +28,5 @@ export default {
   <path data-part="lever" class="s" d="M11.5 18 V13 A2.5 2.5 0 0 1 14 10.5 H26.5 A2.5 2.5 0 0 1 29 13 V14.5 A3.5 3.5 0 0 1 25.5 18 Z"/>`,
   parts: { water: null, lever: null },
   motion: [{ verb: "pour", sfx: "water", part: "lever", pivot: [14.5, 18], angle: -25, hold: 900, stream: "water" }],
+  pen: { 0: "M42.7 41.5 L5.3 41.5", 2: [69.2, 7.2] },
 };

@@ -31,4 +31,5 @@ export default {
   <path class="dot" d="${RINGS}"/>`,
   parts: { inside: null, cover: null },
   motion: [{ verb: "open", part: "cover", hinge: [10, 24], mode: "fold", axis: "x", fold: -0.28, back: "inside", hold: 420, material: "paper" }],
+  pen: { 4: [2, 6.2] },
 };

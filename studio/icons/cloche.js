@@ -42,4 +42,5 @@ export default {
     <path d="M13 31 A12 12 0 0 1 19 24"/></g>`,
   parts: { steam: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [40, 37], angle: 20, lift: [1, -5], hold: 520, reveal: "steam", revealBy: -12, material: "hard" }],
+  pen: { 0: "M42.7 38.5 L5.3 38.5", 6: [34.4, 6.2] },
 };

@@ -57,6 +57,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.8 42.8 C31.38 39.68 26.7 36.04 26.7 31.88 C26.7 26.42 33.46 25.38 35.8 30.32 C38.14 25.38 44.9 26.42 44.9 31.88 C44.9 36.04 40.22 39.68 35.8 42.8 Z"/>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { board: null, page: null, pins: null, mark: null },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },

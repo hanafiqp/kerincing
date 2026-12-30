@@ -45,4 +45,5 @@ export default {
     { verb: "open", part: "door", hinge: [11, 30.5], mode: "fold", axis: "x", fold: -0.32, back: "doorBack", hold: 700, material: "soft" },
     { verb: "light", glow: "inLight", hold: 700, tone: "hum", delay: 150 },
   ],
+  pen: { 6: [14.6, 6.8] },
 };

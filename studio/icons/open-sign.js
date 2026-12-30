@@ -31,4 +31,5 @@ export default {
   <g data-part="signBack" opacity="0"><path class="s" d="${BOARD_L}"/><path d="M16 28 H32"/></g>`,
   parts: { sign: null, signBack: null },
   motion: [{ verb: "open", part: "sign", hinge: [24, 27.5], mode: "fold", axis: "x", fold: -1, back: "signBack", hold: 650, material: "paper" }],
+  pen: { 1: [37.4, 7.4] },
 };

@@ -22,5 +22,6 @@ export default {
   line: `
   <g data-part="arrow"><path class="s" d="${ARROW}"/></g>`,
   parts: { arrow: null },
-  motion: [{ verb: "slide", part: "arrow", by: [3.5, 0], hold: 200, material: "whoosh" }],
+  motion: [{ verb: "slide", sfx: "glide", part: "arrow", by: [3.5, 0], hold: 200, material: "whoosh" }],
+  pen: { 0: "M39.51 24 L6.8 24 M30.21 34.6 L39.51 24 L30.21 13.4" },
 };

@@ -34,6 +34,7 @@ export default {
     <g data-part="top">
     <path class="s ac" d="M18.6 11 H29.4 L34 25 A2 2 0 0 1 32 27.4 H16 A2 2 0 0 1 14 25 Z"/>
     </g>`,
+  pen: { 0: [55.4, 6.2], 2: [12.8, 6.2] },
   parts: { low: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -4], hold: 50, sfx: "clink" },

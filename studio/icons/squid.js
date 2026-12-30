@@ -50,6 +50,7 @@ export default {
     <circle class="dot" cx="19" cy="26" r="1.87"/>
     <circle class="dot" cx="29" cy="26" r="1.87"/>
     </g>`,
+  pen: { 0: "M16.12 29.21 L13.88 44.39", 1: "M21.42 29.2 L20.98 44.8", 2: "M26.58 29.2 L27.02 44.8", 3: "M31.88 29.21 L34.12 44.39", 4: [9.2, 6.9] },
   parts: { arms: null, body: null },
   motion: [
     { verb: "slide", part: "body", by: [0, -4], hold: 50, sfx: "water" },

@@ -45,6 +45,7 @@ export default {
     <g data-part="out">
     <path class="s ac" d="M46.54 23.44 Q47.6 24 46.54 24.56 L40.84 27.58 Q39.78 28.14 39.78 26.94 L39.78 21.06 Q39.78 19.86 40.84 20.42 Z"/>
     </g>`,
+  pen: { 0: [32.6, 6.2] },
   parts: { rest: null, next: null, out: null },
   motion: [
     { verb: "slide", part: "next", by: [3, 0], hold: 50, sfx: "click" },

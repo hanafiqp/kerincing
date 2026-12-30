@@ -29,4 +29,5 @@ export default {
     { verb: "light", sequence: ["led1", "led2", "led3"], fill: true, hold: 500, tone: "beep" },
     { verb: "pop", sfx: "success", part: "bolt", scale: 1.2, delay: 1100 },
   ],
+  pen: { 0: [23.6, 7.4], 3: "M17.3 37 L30.7 37" },
 };

@@ -50,6 +50,7 @@ export default {
     <path class="s ac" d="M12.78 5.78 A1.8 1.8 0 0 1 16.02 4.22 L18.22 8.82 A1.8 1.8 0 0 1 14.98 10.38 Z"/>
     <path class="s ac" d="M31.98 4.22 A1.8 1.8 0 0 1 35.22 5.78 L33.02 10.38 A1.8 1.8 0 0 1 29.78 8.82 Z"/>
     </g>`,
+  pen: { 0: [44.6, 7.4], 1: [44.6, 7.4] },
   parts: { left: null, right: null, spark: null },
   motion: [
     { verb: "slide", part: "left", by: [2, -1], hold: 50, sfx: "cheer" },

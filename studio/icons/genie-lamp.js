@@ -29,6 +29,7 @@ export default {
     <g data-part="lamp">
     <path class="s" d="M3 20 L13 24 C15 20 19 18 22 18 V14 H28 V18 C33 18 37 21 38 25 L44 21 L41 32 C37 37 32 38 30 38 L34 44.4 H16 L20 38 C12 37 8 30 3 20 Z"/>
     </g>`,
+  pen: { 0: "M9 16 L7.5 13.5 Q6 11 8.61 9.7 L9.54 9.23 Q12 8 10.5 5.7 L9 3.4", 1: [58.4, 7.4] },
   parts: { smoke: null, lamp: null },
   motion: [
     { verb: "ring", part: "lamp", pivot: [25, 44], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "jingle" },

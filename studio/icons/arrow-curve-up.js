@@ -28,8 +28,9 @@ export default {
     <path class="s" d="M35.38 4.05 Q36.05 3.05 36.49 4.17 L42.77 19.79 Q43.22 20.9 42.03 20.78 L26.51 19.15 Q25.32 19.02 25.99 18.02 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M6 41 L12.87 40.43 Q18 40 22.5 37.5 L22.88 37.29 Q27 35 29.5 31 Q32 27 32.93 22.37 L34 17", 1: "M34 17 L35.65 5.21 M42.39 19.69 L35.65 5.21 L26.35 17.93" },
   parts: { all: null, arrow: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [6, 42], amp: 9, cycles: 2, tone: "none", sfx: "swoosh" },
+    { verb: "ring", part: "all", pivot: [6, 42], amp: 9, cycles: 2, tone: "none", sfx: "rise" },
   ],
 };

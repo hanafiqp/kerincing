@@ -58,6 +58,7 @@ export default {
     <circle class="dot" cx="26" cy="35" r="1.61"/>
     <circle class="dot" cx="35" cy="35" r="1.61"/>
     </g>`,
+  pen: { 2: [19.4, 7.4] },
   parts: { star: null, trunk: null, tree: null },
   motion: [
     { verb: "pop", part: "star", scale: 1.3, sfx: "jingle" },

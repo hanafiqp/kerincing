@@ -26,4 +26,5 @@ export default {
     { verb: "slide", part: "wave", by: [-4, 0], hold: 500, material: "whoosh" },
     { verb: "ring", sfx: "water", part: "board", pivot: [24, 30], style: "swing", amp: 9, cycles: 2, tone: "none" },
   ],
+  pen: { 1: [2, 6.2] },
 };

@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "claw", by: [0, 5.5], material: "none", hold: 300, sfx: "music" },
     { verb: "slide", part: "prize", by: [0, -5.5], material: "none", hold: 220, delay: 600, sfx: "squeak" },
   ],
+  pen: { 0: [39.2, 7.4], 4: "M20.3 15.6 L27.7 15.6", 7: "M14.3 39 L21.7 39" },
 };

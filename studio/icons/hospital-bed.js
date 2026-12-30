@@ -29,4 +29,5 @@ export default {
   <path class="s" d="${FRAME}"/>`,
   parts: { back: null },
   motion: [{ verb: "open", sfx: "beep", part: "back", hinge: [24.5, 26.5], angle: 28, hold: 600, material: "hard" }],
+  pen: { 5: [72.2, 7.4] },
 };

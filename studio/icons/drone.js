@@ -43,4 +43,5 @@ export default {
     { verb: "spin", part: "prop4", pivot: [36, 36], turns: 3, duration: 1300, sound: "none" },
     { verb: "slide", part: "drone", by: [0, -2.5], hold: 800, material: "none", delay: 150 },
   ],
+  pen: { 0: "M39.7 24 L8.3 24", 1: "M39.7 24 L8.3 24", 2: [17.6, 6.2], 4: "M19.2 11.95 L4.8 11.95", 5: "M43.2 11.95 L28.8 11.95", 6: "M19.2 35.95 L4.8 35.95", 7: "M43.2 35.95 L28.8 35.95" },
 };

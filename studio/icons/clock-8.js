@@ -26,6 +26,7 @@ export default {
     <g data-part="hands">
     <path d="M24 12.4 L24 24 L17.07 28"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { face: null, hands: null },
   motion: [
     { verb: "spin", part: "hands", pivot: [24, 24], style: "tick", step: 30, steps: 1 },

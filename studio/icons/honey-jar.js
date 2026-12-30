@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M12 14 H36 C40 17 42 20 42 25 V38 A6 6 0 0 1 36 44 H12 A6 6 0 0 1 6 38 V25 C6 20 8 17 12 14 Z"/>
     <path class="s lt" d="M22.78 21.69 Q24 21 25.22 21.69 L30.18 24.51 Q31.4 25.2 31.4 26.6 L31.4 32.4 Q31.4 33.8 30.18 34.49 L25.22 37.31 Q24 38 22.78 37.31 L17.82 34.49 Q16.6 33.8 16.6 32.4 L16.6 26.6 Q16.6 25.2 17.82 24.51 Z"/>
     </g>`,
+  pen: { 1: [30.8, 7.4] },
   parts: { lid: null, jar: null },
   motion: [
     { verb: "open", hinge: [10, 8], angle: -12, hold: 120, material: "soft", sfx: "squish", part: "lid" },

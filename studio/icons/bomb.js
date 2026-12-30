@@ -48,6 +48,7 @@ export default {
     <path class="s" d="M27.68 7.91 L33.98 12.84 A2 2 38 0 1 34.33 15.65 L31.87 18.8 A2 2 38 0 1 29.06 19.14 L22.75 14.22 A2 2 38 0 1 22.41 11.41 L24.87 8.26 A2 2 38 0 1 27.68 7.91 Z"/>
     <path d="M11.74 26.37 L12.28 24.48 L13.21 22.74 L14.47 21.24 L16.02 20.03 L17.79 19.17"/>
     </g>`,
+  pen: { 0: "M29 14 L31.31 10.53 Q33 8 36 8.5 L39 9", 2: [47, 7] },
   parts: { fuse: null, spark: null, bomb: null },
   motion: [
     { verb: "pop", part: "spark", scale: 1.4, sfx: "fire", beats: 2, gap: 130 },

@@ -50,8 +50,9 @@ export default {
     <g data-part="hat">
     <path class="s ac" d="M2.6 11.4 A2.4 2.4 0 0 1 5.6 9.6 C10 11 13 11.4 15 11.2 L16.6 4 A3.4 3.4 0 0 1 20.6 1.4 L24 2.2 L27.4 1.4 A3.4 3.4 0 0 1 31.4 4 L33 11.2 C35 11.4 38 11 42.4 9.6 A2.4 2.4 0 0 1 45.4 11.4 C42.6 16.4 34 18.6 24 18.6 C14 18.6 5.4 16.4 2.6 11.4 Z"/>
     </g>`,
+  pen: { 0: [59, 7.4] },
   parts: { head: null, eyes: null, mouth: null, hat: null },
   motion: [
-    { verb: "slide", part: "hat", by: [0, -3], hold: 160, sfx: "neigh" },
+    { verb: "slide", part: "hat", by: [0, -3], hold: 160, sfx: "swoosh" },
   ],
 };

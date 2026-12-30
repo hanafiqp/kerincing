@@ -88,9 +88,10 @@ export default {
     <path d="M30.84 33.52 L31.49 32.9 L32.21 32.37 L33 31.95 L33.84 31.65 L34.71 31.46 L35.6 31.4 L36.49 31.46 L37.36 31.65 L38.2 31.95 L38.99 32.37 L39.71 32.9 L40.36 33.52 M33 35.61 L33.41 35.2 L33.9 34.86 L34.44 34.61 L35.01 34.45 L35.6 34.4 L36.19 34.45 L36.76 34.61 L37.3 34.86 L37.79 35.2 L38.2 35.61"/>
     <circle class="dot" cx="35.6" cy="37.6" r="1.3"/>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "buzz", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "beep", delay: 150 },
+    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", part: "base" },
+    { part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "signal", delay: 150 },
   ],
 };

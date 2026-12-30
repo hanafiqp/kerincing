@@ -65,4 +65,5 @@ export default {
   <rect data-part="shine" class="lit" ${SHINE} opacity="0"/>`,
   parts: { sparkles: null, shine: null },
   motion: [{ verb: "light", sfx: "sparkle", glow: "shine", rays: "sparkles", hold: 700, tone: "ping" }],
+  pen: { 5: [35, 6.2], 6: [7.4, 6.2] },
 };

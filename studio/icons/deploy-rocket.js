@@ -23,4 +23,5 @@ export default {
     { verb: "light", glow: "flame", flicker: true, hold: 300, tone: "none", sfx: "none" },
     { verb: "slide", part: "rocket", by: [0, -7], hold: 180, material: "whoosh", sfx: "jet", delay: 160 },
   ],
+  pen: { 1: [66.2, 7.2], 2: [5.6, 6.8] },
 };

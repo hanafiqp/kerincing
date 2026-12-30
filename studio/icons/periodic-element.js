@@ -39,8 +39,9 @@ export default {
     <path d="M16.4 21 L16.4 30 M24.4 21 L24.4 30 M16.4 25.4 L24.4 25.4 M29.4 25 L33 25 L29.4 30 L33 30"/>
     </g>
     </g>`,
+  pen: { 0: [36.8, 7.4] },
   parts: { all: null, card: "all", sign: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.08, sfx: "chirp" },
+    { verb: "pop", part: "all", scale: 1.08, sfx: "latch" },
   ],
 };

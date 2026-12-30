@@ -35,4 +35,5 @@ export default {
     { verb: "slide", part: "yoyo", by: [0, -6.5], material: "none", hold: 240, sfx: "swoosh" },
     { verb: "spin", part: "disc", pivot: [24, CY], turns: 2, dir: -1, duration: 900, sound: "whirr" },
   ],
+  pen: { 2: [43.4, 6.2] },
 };

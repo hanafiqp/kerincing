@@ -29,4 +29,5 @@ export default {
     { verb: "ring", sfx: "bubble", part: "straw", pivot: [24, 30], style: "swing", amp: 9, cycles: 2 },
     { verb: "pop", part: "dome", scale: 1.1, beats: 2, gap: 80, origin: "50% 100%", tone: "none", delay: 60 },
   ],
+  pen: { 0: "M26.3 2.8 L26.3 30.2", 1: [31.4, 6.8], 2: "M11.58 16.29 L24.64 13.96 L36.44 16.29" },
 };

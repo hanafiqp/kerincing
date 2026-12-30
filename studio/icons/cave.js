@@ -26,8 +26,9 @@ export default {
     <path class="dot" d="M15 44 V32.5 A8.5 8.5 0 0 1 32 32.5 V44 Z"/>
     </g>
     </g>`,
+  pen: { 0: [56.6, 7.4] },
   parts: { all: null, hill: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 1.8, sfx: "hoot" },
+    { verb: "press", part: "all", depth: 1.8, sfx: "wind" },
   ],
 };

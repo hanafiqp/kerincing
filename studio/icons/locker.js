@@ -31,6 +31,7 @@ export default {
     <circle class="dot" cx="31.6" cy="26" r="2.21"/>
     </g>
     </g>`,
+  pen: { 0: [32, 7.4] },
   parts: { all: null, body: "all" },
   motion: [
     { verb: "press", part: "all", depth: 1.8, sfx: "crash" },

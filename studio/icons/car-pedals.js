@@ -51,6 +51,7 @@ export default {
     <path class="s" d="M32.8 15 H38 A3.4 3.4 0 0 1 41.4 18.4 V39.6 A3.4 3.4 0 0 1 38 43 H32.8 A3.4 3.4 0 0 1 29.4 39.6 V18.4 A3.4 3.4 0 0 1 32.8 15 Z"/>
     <path d="M35.4 21 L35.4 37"/>
     </g>`,
+  pen: { 0: "M15 4.2 L15 20.8", 1: "M35 4.2 L35 16.8", 2: [17.6, 6.2], 4: [12.2, 6.2] },
   parts: { arms: null, brake: null, gas: null },
   motion: [
     { verb: "press", part: "gas", depth: 3, sfx: "engine" },

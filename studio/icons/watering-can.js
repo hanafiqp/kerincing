@@ -36,4 +36,5 @@ export default {
     <path class="s" d="${BODY}"/></g>`,
   parts: { stream: null, can: null },
   motion: [{ verb: "pour", sfx: "water", part: "can", pivot: [16, 30], angle: 24, hold: 800, stream: "stream" }],
+  pen: { 3: "M32.57 13 L37.73 16.8", 4: [39.2, 6.2] },
 };

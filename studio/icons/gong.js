@@ -36,4 +36,5 @@ export default {
     { verb: "press", part: "boss", depth: 1, squash: "gong", material: "stapler", ding: 175 },
     { verb: "ring", part: "hang", pivot: [24, 12.5], amp: 3, cycles: 3, tone: "none", delay: 90 },
   ],
+  pen: { 1: [25.4, 6.8], 3: [38.6, 6.2] },
 };

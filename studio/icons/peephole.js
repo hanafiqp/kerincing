@@ -30,4 +30,5 @@ export default {
     { verb: "open", part: "cover", hinge: [24, 12.5], angle: 80, hold: 600, material: "hard" },
     { verb: "light", glow: "glint", delay: 220, hold: 300, tone: "ping" },
   ],
+  pen: { 0: [12.2, 7.2] },
 };

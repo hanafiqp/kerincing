@@ -34,6 +34,7 @@ export default {
     <g data-part="sea">
     <path class="s ac" d="M7 33.4 H41 A4 4 0 0 1 45 37.4 V38.4 A4 4 0 0 1 41 42.4 H7 A4 4 0 0 1 3 38.4 V37.4 A4 4 0 0 1 7 33.4 Z"/>
     </g>`,
+  pen: { 0: [31.4, 6.2], 2: [25.4, 6.8] },
   parts: { sun: null, sea: null },
   motion: [
     { verb: "slide", part: "sun", by: [0, 3], hold: 300, sfx: "water" },

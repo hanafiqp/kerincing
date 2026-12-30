@@ -43,6 +43,7 @@ export default {
     <path class="s ac" d="M7 26.6 H41 V44 H7 Z"/>
     <path class="s lt" d="M24 26.6 L31 44 H17 Z"/>
     </g>`,
+  pen: { 1: [8, 6.9], 2: [39.8, 7.1] },
   parts: { flag: null, top: null, walls: null },
   motion: [
     { verb: "ring", part: "flag", pivot: [24, 12], amp: 9, cycles: 2, tone: "none", sfx: "brass" },

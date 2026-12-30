@@ -33,6 +33,7 @@ export default {
     <path class="s" d="M6 11 A3 3 0 0 1 9 8 H35 A3 3 0 0 1 38 11 V31 L26 43 H9 A3 3 0 0 1 6 40 Z"/>
     <path d="M13 18 L31 18 M13 26 L24 26"/>
     </g>`,
+  pen: { 0: [32.6, 7.4] },
   parts: { back: null, note: null },
   motion: [
     { verb: "ring", part: "note", pivot: [8, 8], amp: 7, cycles: 2, tone: "none", sfx: "rustle" },

@@ -44,6 +44,7 @@ export default {
     <circle class="dot" cx="30.4" cy="10.6" r="1.53"/>
     </g>
     </g>`,
+  pen: { 0: "M36 12.4 L44.4 12.4", 1: "M34 12 L29 10.7 Q24 9.4 19.14 11.15 L17.79 11.63 Q14 13 14.5 17 Q15 21 18.94 21.86 L21.06 22.32 Q26 23.4 30.5 25.7 L30.97 25.94 Q35 28 34.5 32.5 Q34 37 29.67 38.34 L28.5 38.7 Q23 40.4 17.25 40.06 L6 39.4" },
   parts: { all: null, tongue: "all", body: "all", eye: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [6, 40], amp: 7, cycles: 2, tone: "none", sfx: "steam" },

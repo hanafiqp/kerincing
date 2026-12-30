@@ -26,4 +26,5 @@ export default {
     { verb: "open", sfx: "none", part: "eye", hinge: [24, 24], mode: "fold", fold: 0.08, hold: 60, material: "soft" },
     { verb: "slide", part: "iris", by: [4, 0], hold: 320, material: "switch", delay: 520 },
   ],
+  pen: { 0: [36.2, 6.9], 1: 0 },
 };

@@ -41,4 +41,5 @@ export default {
     { verb: "slide", part: "plunger", by: [4, 0], hold: 420, material: "none" },
     { verb: "light", sfx: "pop", glow: "drop", hold: 300, tone: "none", delay: 240 },
   ],
+  pen: { 1: [12.8, 6.8], 3: "M18.5 19.3 L18.5 28.7", 4: "M6 16.3 L6 31.7" },
 };

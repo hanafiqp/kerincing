@@ -29,9 +29,10 @@ export default {
     <g data-part="b">
     <path class="s" d="M22 33 A11 11 0 1 0 44 33 A11 11 0 1 0 22 33 Z"/>
     </g>`,
+  pen: { 0: [18.8, 6.2], 1: [38, 6.2] },
   parts: { a: null, b: null },
   motion: [
-    { verb: "slide", part: "a", by: [-2, -2], hold: 120, sfx: "snip" },
+    { verb: "slide", part: "a", by: [-2, -2], hold: 120, sfx: "split" },
     { verb: "slide", part: "b", by: [2, 2], hold: 120, sfx: "none" },
   ],
 };

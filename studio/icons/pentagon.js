@@ -17,8 +17,9 @@ export default {
     <g data-part="shape">
     <path class="s" d="M19.95 6.74 Q24 3.8 28.05 6.74 L40.5 15.79 Q44.54 18.73 43 23.48 L38.24 38.12 Q36.7 42.87 31.7 42.87 L16.3 42.87 Q11.3 42.87 9.76 38.12 L5 23.48 Q3.46 18.73 7.5 15.79 Z"/>
     </g>`,
+  pen: { 0: [15.8, 7.4] },
   parts: { shape: null },
   motion: [
-    { verb: "spin", part: "shape", pivot: [24, 24], turns: 1, duration: 760, sfx: "jingle" },
+    { verb: "spin", part: "shape", pivot: [24, 24], turns: 1, duration: 760, sfx: "corners" },
   ],
 };

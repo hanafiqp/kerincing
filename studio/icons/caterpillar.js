@@ -82,6 +82,7 @@ export default {
     <path class="s ac" d="M35.64 9.27 A1.8 1.8 0 0 1 32.36 10.73 L29.96 5.33 A1.8 1.8 0 0 1 33.24 3.87 Z"/>
     <path class="s ac" d="M41.64 10.73 A1.8 1.8 0 0 1 38.36 9.27 L40.76 3.87 A1.8 1.8 0 0 1 44.04 5.33 Z"/>
     </g>`,
+  pen: { 0: "M11 37.6 L11 42.4", 1: "M20 35.6 L20 42.4", 2: "M29 37.6 L29 42.4", 4: [32.6, 6.2], 6: [18.8, 6.2], 9: "M34.12 10.27 L31.48 4.33", 10: "M39.88 10.27 L42.52 4.33" },
   parts: { feet: null, body: null, head: null, horns: null },
   motion: [
     { verb: "slide", part: "body", by: [0, -3.4], hold: 50, sfx: "squish" },

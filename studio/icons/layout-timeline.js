@@ -40,8 +40,9 @@ export default {
     <path class="s ac" d="M9.6 15 A3.4 3.4 0 1 0 16.4 15 A3.4 3.4 0 1 0 9.6 15 Z"/>
     <path class="s ac" d="M9.6 33 A3.4 3.4 0 1 0 16.4 33 A3.4 3.4 0 1 0 9.6 33 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4] },
   parts: { frame: null, main: null },
   motion: [
-    { verb: "pop", part: "main", scale: 1.24, sfx: "click" },
+    { verb: "pop", part: "main", scale: 1.24, sfx: "rows" },
   ],
 };

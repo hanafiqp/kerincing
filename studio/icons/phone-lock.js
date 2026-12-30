@@ -43,9 +43,10 @@ export default {
     <path class="s ac" d="M31.2 11.4 H40 A2.6 2.6 0 0 1 42.6 14 V19.2 A2.6 2.6 0 0 1 40 21.8 H31.2 A2.6 2.6 0 0 1 28.6 19.2 V14 A2.6 2.6 0 0 1 31.2 11.4 Z"/>
     <circle class="dot" cx="35.6" cy="16.5" r="1.4"/>
     </g>`,
+  pen: { 0: [50, 7.4] },
   parts: { handset: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

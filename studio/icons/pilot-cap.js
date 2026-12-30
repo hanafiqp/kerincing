@@ -36,4 +36,5 @@ export default {
     { verb: "open", part: "cap", hinge: [8, 34], angle: -12, lift: [0, -3], hold: 420, material: "soft" },
     { verb: "light", sfx: "sparkle", glow: "shine", hold: 300, delay: 220 },
   ],
+  pen: { 0: [39.8, 6.5], 1: "M12.3 25.5 L35.7 25.5", 2: "M39.81 32.47 L31.9 33.23 Q24 34 16.1 33.23 L8.19 32.47" },
 };

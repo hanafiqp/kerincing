@@ -27,4 +27,5 @@ export default {
     { verb: "slide", part: "chairL", by: [-2.2, 0], hold: 380, material: "drawer" },
     { verb: "slide", part: "chairR", by: [2.2, 0], hold: 380, material: "none", delay: 90 },
   ],
+  pen: { 1: [31.4, 7.4], 2: [95.6, 7.4] },
 };

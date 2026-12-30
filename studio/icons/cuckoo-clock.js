@@ -46,4 +46,5 @@ export default {
     { verb: "pop", part: "bird", scale: 1.6, beats: 2, gap: 60, tone: "none", sfx: "hoot", delay: 260 },
     { verb: "ring", part: "pendulum", pivot: [24, 34], style: "swing", amp: 14, cycles: 3, tone: "tick" },
   ],
+  pen: { 2: [23, 6.8], 7: "M6.75 18.85 L24 6.05 L41.25 18.85" },
 };

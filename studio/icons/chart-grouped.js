@@ -39,9 +39,10 @@ export default {
     <path class="s ac" d="M16.2 30 H19.6 A2.6 2.6 0 0 1 22.2 32.6 V41.4 A2.6 2.6 0 0 1 19.6 44 H16.2 A2.6 2.6 0 0 1 13.6 41.4 V32.6 A2.6 2.6 0 0 1 16.2 30 Z"/>
     <path class="s ac" d="M38.2 24 H41.6 A2.6 2.6 0 0 1 44.2 26.6 V41.4 A2.6 2.6 0 0 1 41.6 44 H38.2 A2.6 2.6 0 0 1 35.6 41.4 V26.6 A2.6 2.6 0 0 1 38.2 24 Z"/>
     </g>`,
+  pen: { 0: [48.8, 6.2], 1: [7.4, 6.2] },
   parts: { a: null, b: null },
   motion: [
-    { verb: "slide", part: "a", by: [0, -3], hold: 50, sfx: "click" },
+    { verb: "slide", part: "a", by: [0, -3], hold: 50, sfx: "count" },
     { verb: "slide", part: "b", by: [0, -3], hold: 50, sfx: "none", delay: 110 },
   ],
 };

@@ -23,4 +23,5 @@ export default {
     { verb: "press", part: "mat", depth: 1.4, sfx: "success" },
     { verb: "pop", part: "heart", scale: 1.4, delay: 60, tone: "none" },
   ],
+  pen: { 0: [31.4, 7.3] },
 };

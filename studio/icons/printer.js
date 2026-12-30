@@ -34,4 +34,5 @@ export default {
     { verb: "light", glow: "led", blink: 1, hold: 700, tone: "none" },
     { verb: "slide", part: "page", by: [0, 8], hold: 600, delay: 220, material: "drawer" },
   ],
+  pen: { 2: [8, 6.2], 4: [37.4, 7.4] },
 };

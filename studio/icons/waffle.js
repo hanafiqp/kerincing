@@ -41,6 +41,7 @@ export default {
     <path class="s ac" d="M21.2 18.6 H26.8 A2.6 2.6 0 0 1 29.4 21.2 V26.8 A2.6 2.6 0 0 1 26.8 29.4 H21.2 A2.6 2.6 0 0 1 18.6 26.8 V21.2 A2.6 2.6 0 0 1 21.2 18.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [75.2, 7.4] },
   parts: { all: null, waffle: "all", butter: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "jingle" },

@@ -29,8 +29,9 @@ export default {
     <g data-part="fill">
     <path class="s" d="M24 3.6 A20.4 20.4 0 0 1 24 44.4 L24 36.4 A12.4 12.4 0 0 0 24 11.6 Z"/>
     </g>`,
+  pen: { 0: "M17.83 39.2 L17.62 39.11 M12.48 35.68 L12.32 35.52 M8.89 30.38 L8.8 30.17 M7.6 24.11 L7.6 23.89 M8.8 17.83 L8.89 17.62 M12.32 12.48 L12.48 12.32 M17.62 8.89 L17.83 8.8", 1: "M24 7.6 A16.4 16.4 0 0 1 24 40.4" },
   parts: { track: null, fill: null },
   motion: [
-    { verb: "spin", part: "fill", pivot: [24, 24], turns: 1, duration: 700, sfx: "clink" },
+    { verb: "spin", part: "fill", pivot: [24, 24], turns: 1, duration: 700, sfx: "grow" },
   ],
 };

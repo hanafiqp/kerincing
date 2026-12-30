@@ -39,9 +39,10 @@ export default {
     <path class="s" d="M8 12 H40 A4 4 0 0 1 44 16 V38 A4 4 0 0 1 40 42 H8 A4 4 0 0 1 4 38 V16 A4 4 0 0 1 8 12 Z"/>
     <path d="M10 27 L18 27 M30 27 L38 27 M34 23 L34 31"/>
     </g>`,
+  pen: { 2: [39.8, 7.4] },
   parts: { posts: null, box: null },
   motion: [
-    { verb: "pop", part: "posts", scale: 1.14, sfx: "buzz" },
+    { verb: "pop", part: "posts", scale: 1.14, sfx: "zap" },
     { verb: "press", part: "box", depth: 1.4, sfx: "none" },
   ],
 };

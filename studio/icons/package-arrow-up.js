@@ -57,9 +57,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M35.6 38.7 L35.6 30.9 M32.1 34.2 L35.6 30.7 L39.1 34.2"/>
     </g>`,
+  pen: { 0: [102.8, 7.4], 3: 0 },
   parts: { base: null, box: "base", lid: "box", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "chop", part: "base" },
-    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "whistle", delay: 150 },
+    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "rise", delay: 150 },
   ],
 };

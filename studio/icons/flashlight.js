@@ -36,4 +36,5 @@ export default {
   <rect data-part="lensGlow" class="lit" x="38.5" y="16" width="3" height="16" rx="1.5" opacity="0"/>`,
   parts: { beam: null, rays: null, lensGlow: null, switch: null },
   motion: [{ verb: "light", press: "switch", glow: ["lensGlow", "beam"], rays: "rays", hold: 700, tone: "none" }],
+  pen: { 3: [38.6, 7.2] },
 };

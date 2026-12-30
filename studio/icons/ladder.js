@@ -29,4 +29,5 @@ export default {
     // The back leg swings in under the cap (240 ms), holds, and slams back open at 240 + 200 + 120 = 560 ms -> clink there.
     { verb: "open", part: "back", hinge: [29, 8], angle: 16, hold: 200, sfx: "clink", sfxAt: 560 },
   ],
+  pen: { 0: [18.2, 6.3], 1: [96.2, 7.4] },
 };

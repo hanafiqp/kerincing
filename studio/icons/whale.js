@@ -35,4 +35,5 @@ export default {
     { verb: "ring", part: "tail", pivot: [13, 31], style: "swing", amp: 12, cycles: 2, tone: "none", sfx: "none" },
     { verb: "pop", sfx: "water", part: "spout", scale: 1.35, origin: "50% 100%", delay: 150 },
   ],
+  pen: { 2: [35.6, 6.4] },
 };

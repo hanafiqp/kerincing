@@ -30,4 +30,5 @@ export default {
   <path class="s lt" d="${DOOR}"/>`,
   parts: { cross: null },
   motion: [{ verb: "pop", part: "cross", scale: 1.35, beats: 2, gap: 120, sfx: "heartbeat" }],
+  pen: { 0: [39.8, 7.4], 3: "M9.75 25.3 L9.75 32.7", 4: "M38.25 25.3 L38.25 32.7" },
 };

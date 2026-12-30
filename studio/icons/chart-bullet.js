@@ -40,8 +40,9 @@ export default {
     <g data-part="goal">
     <path class="s ac" d="M35.6 8.6 H36 A2.6 2.6 0 0 1 38.6 11.2 V36.8 A2.6 2.6 0 0 1 36 39.4 H35.6 A2.6 2.6 0 0 1 33 36.8 V11.2 A2.6 2.6 0 0 1 35.6 8.6 Z"/>
     </g>`,
+  pen: { 0: [38.6, 7.4], 2: "M35.8 9.9 L35.8 38.1" },
   parts: { back: null, bar: null, goal: null },
   motion: [
-    { verb: "slide", part: "bar", by: [4, 0], hold: 50, sfx: "sent" },
+    { verb: "slide", part: "bar", by: [4, 0], hold: 50, sfx: "grow" },
   ],
 };

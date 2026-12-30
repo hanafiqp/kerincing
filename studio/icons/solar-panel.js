@@ -50,6 +50,7 @@ export default {
     <path class="s" d="M11 14 H33 A3 3 0 0 1 36 16 L42 32 A2.4 2.4 0 0 1 39.8 35.4 H4.4 A2.4 2.4 0 0 1 2.4 32 L8.4 16 A3 3 0 0 1 11 14 Z"/>
     <path d="M7 24.6 L38 24.6 M18 15.4 L15.4 34 M27 15.4 L29.4 34"/>
     </g>`,
+  pen: { 1: "M24 33 L24 44", 2: "M14.2 43 L33.8 43", 3: [46.4, 7.4] },
   parts: { sun: null, leg: null, panel: null },
   motion: [
     { verb: "pop", part: "sun", scale: 1.2, sfx: "sparkle" },

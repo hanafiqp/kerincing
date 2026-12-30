@@ -29,6 +29,7 @@ export default {
     <g data-part="olive">
     <path class="s ac" d="M23 13 A4 4 0 1 0 31 13 A4 4 0 1 0 23 13 Z"/>
     </g>`,
+  pen: { 0: [43.4, 7.4] },
   parts: { glass: null, olive: null },
   motion: [
     { verb: "ring", part: "glass", pivot: [24, 42], amp: 8, cycles: 2, tone: "none", sfx: "clink" },

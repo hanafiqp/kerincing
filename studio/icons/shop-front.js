@@ -30,4 +30,5 @@ export default {
   <path class="s" d="${AWNING}"/>`,
   parts: { sign: null },
   motion: [{ verb: "ring", part: "sign", pivot: [18, 27.8], style: "swing", amp: 14, cycles: 3, tone: "bell", pitch: 1568 }],
+  pen: { 0: [19.4, 7.4] },
 };

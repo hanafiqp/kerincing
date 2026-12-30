@@ -28,9 +28,10 @@ export default {
     <path class="s lt" d="M27.6 16.2 H29.4 A1.8 1.8 0 0 1 31.2 18 V30 A1.8 1.8 0 0 1 29.4 31.8 H27.6 A1.8 1.8 0 0 1 25.8 30 V18 A1.8 1.8 0 0 1 27.6 16.2 Z"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pop", delay: 150 },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pause", delay: 150 },
   ],
 };

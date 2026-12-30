@@ -23,8 +23,9 @@ export default {
     <path class="s" d="M4 24 A20 20 0 1 0 44 24 A20 20 0 1 0 4 24 Z"/>
     </g>
     </g>`,
+  pen: { 0: [71, 7.4] },
   parts: { all: null, dark: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 2, tone: "none", sfx: "hoot" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 2, tone: "none", sfx: "round" },
   ],
 };

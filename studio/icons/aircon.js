@@ -35,4 +35,5 @@ export default {
     { verb: "open", part: "flap", hinge: [24, 30], mode: "fold", axis: "y", fold: -0.9, hold: 900, material: "hard" },
     { verb: "light", glow: "ledOn", rays: "air", hold: 650, tone: "hum", delay: 150 },
   ],
+  pen: { 3: [39.8, 7.4], 7: "M37.7 27 L10.3 27" },
 };

@@ -26,4 +26,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "mail", by: [4, -1], hold: 240, material: "whoosh" },
     { verb: "pop", part: "badge", scale: 1.3, delay: 420 },
   ],
+  pen: { 0: [14, 7.4], 3: "M28.41 33 L38.16 33 M34.01 37.86 L38.16 33 L34.01 28.14" },
 };

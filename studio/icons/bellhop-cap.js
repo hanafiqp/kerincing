@@ -33,4 +33,5 @@ export default {
     <circle class="dot" cx="24" cy="31.5" r="1.4"/></g>`,
   parts: { cap: null },
   motion: [{ verb: "open", sfx: "swoosh", part: "cap", hinge: [42, 30], angle: -20, lift: [0, -3], hold: 380, material: "soft" }],
+  pen: { 3: [23.6, 6.2] },
 };

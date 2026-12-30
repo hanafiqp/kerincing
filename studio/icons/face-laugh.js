@@ -42,6 +42,7 @@ export default {
     <path class="s lt" d="M14.2 27 H33.8 A1.8 1.8 0 0 1 35.6 29 A11.7 10.4 0 0 1 12.4 29 A1.8 1.8 0 0 1 14.2 27 Z"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 40], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "cheer" },

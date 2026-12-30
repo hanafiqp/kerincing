@@ -25,4 +25,5 @@ export default {
   <path class="s" d="${BUCKLE}"/><path class="s lt" d="${BUTTON}"/>`,
   parts: { tongue: null },
   motion: [{ verb: "slide", part: "tongue", by: [-6, 0], hold: 520, material: "switch" }],
+  pen: { 2: [15.2, 6.4] },
 };

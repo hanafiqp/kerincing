@@ -43,6 +43,7 @@ export default {
     <path d="M5 20.6 L41 20.6"/>
     </g>
     </g>`,
+  pen: { 1: "M43.2 9.3 L43.2 31.7", 2: [32, 7.2] },
   parts: { all: null, cabin: "all", hull: "all" },
   motion: [
     { verb: "slide", part: "all", by: [-4, 0], hold: 220, sfx: "motor" },

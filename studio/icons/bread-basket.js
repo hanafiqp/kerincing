@@ -43,4 +43,5 @@ export default {
     { verb: "slide", sfx: "rustle", part: "baguette", by: [3, -5], hold: 450 },
     { verb: "light", glow: "steam", hold: 450, tone: "none", delay: 150 },
   ],
+  pen: { 2: "M38.53 5.92 L20.47 24.58", 4: [40.4, 6.7], 6: "M42.95 24.25 L5.05 24.25" },
 };

@@ -23,6 +23,7 @@ export default {
   <g data-part="line"><path class="s" d="${LINE}"/></g>`,
   parts: { line: null },
   motion: [
-    { verb: "slide", part: "line", by: [3, 3], hold: 260, material: "whoosh", sfx: "boing" },
+    { verb: "slide", part: "line", by: [3, 3], hold: 260, material: "whoosh", sfx: "fall" },
   ],
+  pen: { 0: "M5.5 13.5 L16.6 24.6 L24.4 16.8 L42 34.4 M30 34.8 H42.4 V22.4" },
 };

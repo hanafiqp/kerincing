@@ -28,4 +28,5 @@ export default {
   <g data-part="cap"><path class="s lt" d="${CAP}"/></g>`,
   parts: { pill: null, cap: null },
   motion: [{ verb: "open", part: "cap", hinge: [34.5, 17], angle: 28, lift: [3, -4], reveal: "pill", revealBy: -9, hold: 420, material: "hard" }],
+  pen: { 1: [26, 7] },
 };

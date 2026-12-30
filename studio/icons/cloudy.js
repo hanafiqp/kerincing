@@ -29,6 +29,7 @@ export default {
     <g data-part="cloud">
     <path class="s" d="M6.18 42 A9.12 9.12 0 0 1 5.73 23.77 A11.399999999999999 11.399999999999999 0 0 1 27.72 20.01 A11.399999999999999 11.399999999999999 0 1 1 31.94 42 Z"/>
     </g>`,
+  pen: { 0: [51.8, 7], 1: [62, 7.4] },
   parts: { back: null, cloud: null },
   motion: [
     { verb: "slide", part: "back", by: [-3, 0], hold: 160, sfx: "wind" },

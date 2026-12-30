@@ -59,6 +59,7 @@ export default {
     <path class="s ac" d="M30.6 6 A2.4 2.4 0 1 0 35.4 6 A2.4 2.4 0 1 0 30.6 6 Z"/>
     <path class="s ac" d="M25.9 8.6 A2.1 2.1 0 1 0 30.1 8.6 A2.1 2.1 0 1 0 25.9 8.6 Z"/>
     </g>`,
+  pen: { 0: [13.4, 6.2], 4: [39.8, 6.2] },
   parts: { left: null, right: null },
   motion: [
     { verb: "slide", part: "left", by: [0, -2.4], hold: 50, sfx: "squish" },

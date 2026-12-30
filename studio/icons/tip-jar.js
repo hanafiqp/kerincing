@@ -26,4 +26,5 @@ export default {
   <path class="s" d="${LID}"/><path d="M20 14.25 H28"/>`,
   parts: { coin: null },
   motion: [{ verb: "slide", sfx: "coin", part: "coin", by: [0, 10], hold: 360, material: "none" }],
+  pen: { 1: [25.4, 7.1], 6: "M14.8 14.25 L33.2 14.25" },
 };

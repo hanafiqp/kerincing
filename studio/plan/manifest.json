@@ -23,8 +23,6 @@
   "scissors",
   "copy-pages",
   "clipboard-paste",
-  "text-bold",
-  "align-left",
   "link-chain",
   "paperclip",
   "highlighter",
@@ -828,6 +826,8 @@
   "arrows-split"
  ],
  "Text format": [
+  "text-bold",
+  "align-left",
   "text-italic",
   "text-underline",
   "text-strikethrough",

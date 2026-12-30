@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "sun", by: [0, -6], hold: 750, material: "whoosh" },
     { verb: "light", glow: "rays", hold: 450, tone: "ping", delay: 90 },
   ],
+  pen: { 2: [37.4, 6.2], 4: [83.6, 6.6] },
 };

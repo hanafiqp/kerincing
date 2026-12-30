@@ -48,4 +48,5 @@ export default {
   <g data-part="nozzle"><path class="s lt" d="${NOZZLE}"/></g>`,
   parts: { spray: null, nozzle: null },
   motion: [{ verb: "pour", sfx: "water", part: "nozzle", pivot: [32, 17.5], angle: 32, hold: 820, stream: "spray" }],
+  pen: { 1: "M19.3 17.5 L32.7 17.5", 2: [36.8, 6.4] },
 };

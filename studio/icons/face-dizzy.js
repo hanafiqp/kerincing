@@ -44,8 +44,9 @@ export default {
     <circle class="dot" cx="24" cy="33" r="3.91"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
-    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "whistle" },
+    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "loop" },
   ],
 };

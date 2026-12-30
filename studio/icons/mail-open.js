@@ -44,6 +44,7 @@ export default {
     <g data-part="pocket">
     <path class="s" d="M4 19.8 L20.8 31.4 A5.6 5.6 0 0 0 27.2 31.4 L44 19.8 V39.6 A4 4 0 0 1 40 43.6 H8 A4 4 0 0 1 4 39.6 Z"/>
     </g>`,
+  pen: { 0: [0.2, 7], 3: [26, 7.4] },
   parts: { hood: null, note: null, pocket: null },
   motion: [
     { verb: "slide", part: "note", by: [0, -6], hold: 320, material: "paper" },

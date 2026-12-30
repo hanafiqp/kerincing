@@ -32,9 +32,10 @@ export default {
     <path d="M15.43 21.73 L32.17 21.73 M15.43 27.93 L29.38 27.93 M15.43 34.13 L22.87 34.13"/>
     </g>
     </g>`,
+  pen: { 0: [36.2, 7.4] },
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "slide", part: "mark", by: [3, 0], hold: 60, sfx: "typing", delay: 150 },
+    { verb: "slide", part: "mark", by: [3, 0], hold: 60, sfx: "write", delay: 150 },
   ],
 };

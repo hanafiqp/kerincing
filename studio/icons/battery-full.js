@@ -33,9 +33,10 @@ export default {
     <g data-part="level">
     <path class="s ac" d="M11.6 17.4 H31.6 A2 2 0 0 1 33.6 19.4 V28.6 A2 2 0 0 1 31.6 30.6 H11.6 A2 2 0 0 1 9.6 28.6 V19.4 A2 2 0 0 1 11.6 17.4 Z"/>
     </g>`,
+  pen: { 1: [15.8, 7.4], 2: 0 },
   parts: { case: null, level: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "none" },
-    { verb: "pop", part: "level", scale: 1.12, origin: "0% 50%", delay: 90, sfx: "success" },
+    { verb: "pop", part: "level", scale: 1.12, origin: "0% 50%", delay: 90, sfx: "level" },
   ],
 };

@@ -25,8 +25,9 @@ export default {
   ${walk(`<circle class="s ac" ${DOT}/>`)}`,
   parts: { leg1: null, leg2: "leg1", leg3: "leg2" },
   motion: [
-    { verb: "slide", part: "leg3", by: leg(3), hold: 760, material: "none", sfx: "sparkle", sfxAt: 1060 },
+    { verb: "slide", part: "leg3", by: leg(3), hold: 760, material: "none", sfx: "write", sfxAt: 860 },
     { verb: "slide", part: "leg2", by: leg(2), hold: 330, delay: 220, material: "none" },
-    { verb: "slide", part: "leg1", by: leg(1), hold: 20, delay: 420, material: "whoosh" },
+    { verb: "slide", part: "leg1", by: leg(1), hold: 20, delay: 420, material: "whoosh", sfx: "none" },
   ],
+  pen: { 0: [47, 7.4], 1: "M11.45 31.21 L19 21.5 L26.5 27 L35.52 14.26" },
 };

@@ -56,6 +56,7 @@ export default {
     <path class="s ac" d="M22.4 34.6 H32 V38.4 A4.8 4.8 0 0 1 22.4 38.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, head: "all", eyes: "all", mouth: "all", tongue: "all" },
   motion: [
     { verb: "slide", part: "tongue", by: [0, 2.6], hold: 140, sfx: "slurp" },

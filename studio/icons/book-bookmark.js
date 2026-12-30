@@ -49,9 +49,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path class="s lt" d="M32.5 31.2 Q32.5 30.2 33.5 30.2 L37.7 30.2 Q38.7 30.2 38.7 31.2 L38.7 38.5 Q38.7 39.2 38.16 38.76 L35.91 36.95 Q35.6 36.7 35.29 36.95 L33.04 38.76 Q32.5 39.2 32.5 38.5 Z"/>
     </g>`,
+  pen: { 1: "M38.7 37.5 L12.3 37.5", 2: [32.6, 7.4] },
   parts: { pages: null, cover: null, mark: null },
   motion: [
-    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper" },
-    { part: "mark", verb: "slide", by: [0, 3], hold: 70, material: "drawer", delay: 150 },
+    { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },
+    { part: "mark", verb: "slide", by: [0, 3], hold: 70, sfx: "tuck", delay: 150 },
   ],
 };

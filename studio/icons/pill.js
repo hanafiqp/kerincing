@@ -26,4 +26,5 @@ export default {
     { verb: "slide", part: "left", by: [-4, 0], hold: 420, material: "none" },
     { verb: "slide", sfx: "pop", part: "right", by: [4, 0], hold: 420, material: "none" },
   ],
+  pen: { 3: [0.8, 6.2], 4: [20.6, 6.2] },
 };

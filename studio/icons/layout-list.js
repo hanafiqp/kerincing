@@ -35,8 +35,9 @@ export default {
   <g data-part="row3"><path class="s" d="${ROW3}"/></g>`,
   parts: { row1: null, row2: null, row3: null },
   motion: [
-    { verb: "open", part: "row1", hinge: [19, 11], mode: "fold", axis: "x", fold: 0.3, hold: 60, sfx: "swoosh" },
+    { verb: "open", part: "row1", hinge: [19, 11], mode: "fold", axis: "x", fold: 0.3, hold: 60, sfx: "rows" },
     { verb: "open", part: "row2", hinge: [19, 24], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: 110, sfx: "none" },
     { verb: "open", part: "row3", hinge: [19, 37], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: 220, sfx: "none" },
   ],
+  pen: { 1: [11, 6.2], 3: [11, 6.2] },
 };

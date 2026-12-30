@@ -46,4 +46,5 @@ export default {
     // The tuft fades out (light, 180 + 120 + 420 + 350 ms) before the slide springs back (180 + 300 + 600 ms).
     { verb: "slide", part: "clippings", by: [0, -5], hold: 600, material: "none", delay: 180 },
   ],
+  pen: {},
 };

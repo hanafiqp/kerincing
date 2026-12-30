@@ -50,9 +50,10 @@ export default {
     <circle class="s ac" cx="36.4" cy="32" r="8.7"/>
     <path d="M33.5 29.1 L39.3 34.9 M39.3 29.1 L33.5 34.9"/>
     </g>`,
+  pen: { 1: [29, 7.4] },
   parts: { base: null, ribbon: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon" },
+    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [36.4, 32], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

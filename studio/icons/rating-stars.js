@@ -24,7 +24,8 @@ export default {
   parts: { one: null, three: null, two: null },
   motion: [
     { verb: "pop", part: "one", scale: 1.25, tone: "none", sfx: "sparkle" },
-    { verb: "pop", part: "two", scale: 1.25, delay: 160 },
-    { verb: "pop", part: "three", scale: 1.25, delay: 320 },
+    { verb: "pop", part: "two", scale: 1.25, delay: 160, sfx: "none" },
+    { verb: "pop", part: "three", scale: 1.25, delay: 320, sfx: "none" },
   ],
+  pen: { 0: [3.8, 6.2], 2: [5, 6.2] },
 };

@@ -44,6 +44,7 @@ export default {
     <path class="s" d="M16.6 8 H21.6 A3 3 0 0 1 24.6 11 V22 A3 3 0 0 1 21.6 25 H16.6 A3 3 0 0 1 13.6 22 V11 A3 3 0 0 1 16.6 8 Z"/>
     <path class="s" d="M17.6 2.6 H20.6 A2 2 0 0 1 22.6 4.6 V7.6 A2 2 0 0 1 20.6 9.6 H17.6 A2 2 0 0 1 15.6 7.6 V4.6 A2 2 0 0 1 17.6 2.6 Z"/>
     </g>`,
+  pen: { 0: [14, 6.2], 1: "M39.7 41.3 L8.3 41.3", 2: "M10.3 32.5 L25.7 32.5" },
   parts: { arm: null, tube: null },
   motion: [
     { verb: "slide", part: "tube", by: [0, 3.4], hold: 240, sfx: "clink" },

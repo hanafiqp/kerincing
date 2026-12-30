@@ -50,6 +50,7 @@ export default {
     <path class="s ac" d="M7.2 32.4 H12.8 A2.8 2.8 0 0 1 15.6 35.2 V40.8 A2.8 2.8 0 0 1 12.8 43.6 H7.2 A2.8 2.8 0 0 1 4.4 40.8 V35.2 A2.8 2.8 0 0 1 7.2 32.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [26, 6.9, "M19 10 L29 10 Q38 10 38 19 L38 29 Q38 38 29 38 L19 38 Q10 38 10 29 L10 19 Q10 10 19 10 Z"] },
   parts: { all: null, frame: "all", knots: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.1, material: "stapler", sfx: "snip" },

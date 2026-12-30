@@ -41,6 +41,7 @@ export default {
     <g data-part="mouth">
     <path d="M14.6 32 L33.4 32 M18.4 29.2 L18.4 34.8 M24 29.2 L24 34.8 M29.6 29.2 L29.6 34.8"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null },
   motion: [
     { verb: "slide", part: "mouth", by: [2, 0], hold: 120, material: "zip" },

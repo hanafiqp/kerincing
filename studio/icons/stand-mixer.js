@@ -31,4 +31,5 @@ export default {
     { verb: "spin", part: "dial", pivot: [35.5, 11.5], turns: 1, duration: 1000, sound: "whirr" },
     { verb: "ring", part: "beater", pivot: [17, 17], style: "rattle", amp: 12, tone: "none", delay: 120 },
   ],
+  pen: { 1: [39.2, 7.4] },
 };

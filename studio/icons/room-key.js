@@ -35,4 +35,5 @@ export default {
   <circle class="dot" cx="24" cy="4.6" r="1.6"/>`,
   parts: { keyset: null, fob: "keyset" },
   motion: [{ verb: "ring", part: "keyset", pivot: [24, 4.6], amp: 12, cycles: 2, tone: "tick", lag: { part: "fob", pivot: [24, 9], amp: 18 } }],
+  pen: { 1: [14.6, 6.3] },
 };

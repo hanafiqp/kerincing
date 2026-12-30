@@ -46,4 +46,5 @@ export default {
   <rect data-part="lamp" class="lit" x="12" y="38" width="24" height="2.5" rx="1.25" opacity="0"/>`,
   parts: { mist: null, puffs: "mist", lamp: null },
   motion: [{ verb: "light", glow: ["lamp", "mist"], rays: "puffs", hold: 900, tone: "hum" }],
+  pen: { 4: [13.4, 6.2], 5: [14.6, 6.2] },
 };

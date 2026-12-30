@@ -41,4 +41,5 @@ export default {
   <path class="s" d="${DISH_L}"/>`,
   parts: { rays: null, flameHot: null },
   motion: [{ verb: "light", sfx: "fire", glow: "flameHot", rays: "rays", flicker: true, hold: 800, tone: "none" }],
+  pen: { 4: [20.6, 6.2], 5: "M40.7 38.5 L7.3 38.5" },
 };

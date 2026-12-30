@@ -29,4 +29,5 @@ export default {
   <g data-part="open" opacity="0"><path class="s" d="${EYE}"/><path class="s lt" d="${INNER}"/><path class="s" d="${IRIS}"/><circle class="dot" cx="24" cy="24" r="2.4"/></g>`,
   parts: { lid: null, open: null },
   motion: [{ verb: "open", part: "lid", hinge: [24, 25], mode: "fold", fold: 1, back: "open", hold: 420, material: "leather" }],
+  pen: { 1: [24.8, 6.8] },
 };

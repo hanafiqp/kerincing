@@ -35,4 +35,5 @@ export default {
     { verb: "light", glow: "zz", hold: 520, tone: "none", delay: 180 },
     { verb: "slide", part: "zz", by: [2, -3], hold: 420, material: "none", delay: 180 },
   ],
+  pen: { 2: [33.2, 6.2], 4: [31.4, 6.6] },
 };

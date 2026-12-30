@@ -29,9 +29,10 @@ export default {
     <g data-part="chevron">
     <path class="s" d="M12.15 40.37 Q14.29 42.17 16.09 40.03 L28.34 25.53 Q29.63 24 28.34 22.47 L16.09 7.97 Q14.29 5.83 12.15 7.63 L9.85 9.57 Q7.71 11.37 9.52 13.51 L17.08 22.47 Q18.37 24 17.08 25.53 L9.52 34.49 Q7.71 36.63 9.85 38.43 Z"/>
     </g>`,
+  pen: { 0: "M37 8.5 V39.5", 1: "M11 39.4 L22.06 26.29 Q24 24 22.06 21.71 L11 8.6" },
   parts: { bar: null, chevron: null },
   motion: [
-    { verb: "slide", part: "chevron", by: [3.4, 0], hold: 60, material: "switch" },
-    { verb: "slide", part: "bar", by: [1.8, 0], hold: 40, sfx: "click", delay: 150 },
+    { verb: "slide", part: "chevron", by: [3.4, 0], hold: 60, material: "switch", sfx: "arrive" },
+    { verb: "slide", part: "bar", by: [1.8, 0], hold: 40, sfx: "none", delay: 150 },
   ],
 };

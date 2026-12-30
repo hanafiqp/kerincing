@@ -36,4 +36,5 @@ export default {
     // Two buzzing bursts (rattle: 0-380 ms and 540-920 ms). No drill preset: buzz is the closest motor whine.
     { verb: "ring", part: "drill", pivot: [30, 30], style: "rattle", amp: 2.5, tone: "none", sfx: "motor", delay: 40 },
   ],
+  pen: { 0: "M4.3 16 L8.7 16", 5: [12.8, 6.2] },
 };

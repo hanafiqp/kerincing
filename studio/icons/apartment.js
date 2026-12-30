@@ -25,4 +25,5 @@ export default {
   <path class="s lt" d="${DOOR}"/>`,
   parts: { w1: null, w2: null, w3: null, w4: null },
   motion: [{ verb: "light", sequence: ["w3", "w2", "w4", "w1"], fill: true, hold: 450, tone: "none", sfx: "click" }],
+  pen: { 0: [32.6, 7.4] },
 };

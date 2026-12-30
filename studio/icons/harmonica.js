@@ -32,4 +32,5 @@ export default {
     { verb: "slide", sfx: "reed", part: "harmonica", by: [-2, 0], hold: 360, material: "none" },
     { verb: "light", glow: "note", tone: "none", delay: 150 },
   ],
+  pen: { 1: [25.4, 6.4], 2: [48.2, 6.4] },
 };

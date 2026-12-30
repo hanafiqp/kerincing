@@ -29,6 +29,7 @@ export default {
     <g data-part="gift">
     <path class="s" d="M22.4 4 A2.6 2.6 0 0 1 25.6 4 L38 14 A1.6 1.6 0 0 1 37 17 H34.6 V24 A2.4 2.4 0 0 1 32.2 26.4 H15.8 A2.4 2.4 0 0 1 13.4 24 V17 H11 A1.6 1.6 0 0 1 10 14 Z"/>
     </g>`,
+  pen: { 0: [32, 7.1], 1: [9.8, 6.4] },
   parts: { hand: null, gift: null },
   motion: [
     { verb: "slide", part: "gift", by: [0, -3], hold: 50, sfx: "chop" },

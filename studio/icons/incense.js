@@ -50,6 +50,7 @@ export default {
     <g data-part="bowl">
     <path class="s" d="M8 34 H40 C40 40 34 44.4 24 44.4 C14 44.4 8 40 8 34 Z"/>
     </g>`,
+  pen: { 0: "M17 21 L15 18.5 Q13 16 15.26 13.74 L15.5 13.5 Q18 11 16.54 7.78 L15 4.4", 1: "M31 21 L33 18.5 Q35 16 32.74 13.74 L32.5 13.5 Q30 11 31.46 7.78 L33 4.4", 2: "M16.9 24.72 L21.1 36.28", 3: "M31.1 24.72 L26.9 36.28", 4: [33.8, 6.2] },
   parts: { smoke: null, sticks: null, bowl: null },
   motion: [
     { verb: "slide", part: "smoke", by: [0, -3], hold: 240, sfx: "steam" },

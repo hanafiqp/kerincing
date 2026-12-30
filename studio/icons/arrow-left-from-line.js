@@ -29,9 +29,10 @@ export default {
     <g data-part="arrow">
     <path class="s" d="M6.34 25.84 Q4.5 24 6.34 22.16 L17.66 10.84 Q19.5 9 19.5 11.6 L19.5 15.4 Q19.5 18 22.1 18 L29.4 18 Q32 18 32 20.6 L32 27.4 Q32 30 29.4 30 L22.1 30 Q19.5 30 19.5 32.6 L19.5 36.4 Q19.5 39 17.66 37.16 Z"/>
     </g>`,
+  pen: { 0: "M39.85 40.2 L39.85 7.8", 1: "M6.92 24 L30.7 24 M16.08 13.28 L6.92 24 L16.08 34.72" },
   parts: { bar: null, arrow: null },
   motion: [
-    { verb: "press", part: "bar", depth: 1.4, sfx: "click" },
-    { verb: "slide", part: "arrow", by: [-3, 0], hold: 160, material: "whoosh", delay: 80 },
+    { verb: "press", part: "bar", depth: 1.4, sfx: "depart" },
+    { verb: "slide", part: "arrow", by: [-3, 0], hold: 160, material: "whoosh", delay: 80, sfx: "none" },
   ],
 };

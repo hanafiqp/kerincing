@@ -28,4 +28,5 @@ export default {
     { verb: "press", part: "pedal", hinge: [15, 40.6], angle: -14, hold: 720 },
     { verb: "open", part: "lid", hinge: [35.5, 15], angle: 24, delay: 60, hold: 420, material: "hard" },
   ],
+  pen: { 1: [29, 6.8] },
 };

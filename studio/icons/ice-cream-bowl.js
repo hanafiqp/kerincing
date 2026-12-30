@@ -39,6 +39,7 @@ export default {
     <g data-part="bowl">
     <path class="s ac" d="M5 25 H43 C43 34 37 38 29 38.6 V41 H33 A1.8 1.8 0 0 1 33 44.6 H15 A1.8 1.8 0 0 1 15 41 H19 V38.6 C11 38 5 34 5 25 Z"/>
     </g>`,
+  pen: { 3: [44.6, 7.4] },
   parts: { scoops: null, bowl: null },
   motion: [
     { verb: "ring", part: "scoops", pivot: [24, 40], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "ice" },

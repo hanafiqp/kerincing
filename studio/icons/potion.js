@@ -44,6 +44,7 @@ export default {
     <circle class="dot" cx="30" cy="36" r="2.38"/>
     </g>
     </g>`,
+  pen: { 1: [19.4, 7.4] },
   parts: { all: null, cork: "all", flask: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 42], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "bubble" },

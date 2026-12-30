@@ -40,6 +40,7 @@ export default {
     <g data-part="base">
     <path class="s ac" d="M14.6 28 H33.4 A3 3 0 0 1 36.4 31 V41.4 A3 3 0 0 1 33.4 44.4 H14.6 A3 3 0 0 1 11.6 41.4 V31 A3 3 0 0 1 14.6 28 Z"/>
     </g>`,
+  pen: { 0: [29, 6.2], 2: [26, 6.2] },
   parts: { stick: null, ring: null, base: null },
   motion: [
     { verb: "slide", part: "stick", by: [0, -4], hold: 160, sfx: "click" },

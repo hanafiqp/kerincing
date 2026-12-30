@@ -39,9 +39,10 @@ export default {
   <g data-part="wide"><path class="s lt" d="${WIDE}"/></g>`,
   parts: { bar1: null, bar2: null, bar3: null, side: null, wide: null },
   motion: [
-    { verb: "open", part: "bar1", hinge: [11, 23.5], mode: "fold", axis: "y", fold: 0.2, hold: 60, sfx: "beep" },
+    { verb: "open", part: "bar1", hinge: [11, 23.5], mode: "fold", axis: "y", fold: 0.2, hold: 60, sfx: "dots" },
     { verb: "open", part: "bar2", hinge: [16.5, 23.5], mode: "fold", axis: "y", fold: 0.2, hold: 60, delay: 110, sfx: "none" },
     { verb: "open", part: "bar3", hinge: [22, 23.5], mode: "fold", axis: "y", fold: 0.2, hold: 60, delay: 220, sfx: "none" },
     { verb: "pop", part: "side", scale: 1.12, delay: 520, tone: "none" },
   ],
+  pen: { 0: [23, 6.2], 5: [23, 6.4] },
 };

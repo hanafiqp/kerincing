@@ -59,6 +59,7 @@ export default {
     <path class="s ac" d="M4.2 38.6 A5.4 5.4 0 1 0 15 38.6 A5.4 5.4 0 1 0 4.2 38.6 Z"/>
     <path class="s ac" d="M17.6 38.6 A5.4 5.4 0 1 0 28.4 38.6 A5.4 5.4 0 1 0 17.6 38.6 Z"/>
     </g>`,
+  pen: { 0: "M31 5 L31 38 L44.4 38", 2: [17.6, 7] },
   parts: { fork: null, crate: null, body: null, wheels: null },
   motion: [
     { verb: "slide", part: "crate", by: [0, -5], hold: 160, sfx: "motor" },

@@ -61,6 +61,7 @@ export default {
     <path class="s ac" d="M30 37 A7 7 0 1 0 44 37 A7 7 0 1 0 30 37 Z"/>
     <circle class="dot" cx="37" cy="37" r="1.95"/>
     </g>`,
+  pen: { 2: [55.4, 7.4] },
   parts: { smoke: null, body: null, wheels: null },
   motion: [
     { verb: "slide", part: "body", by: [-3, 0], hold: 50, sfx: "train" },

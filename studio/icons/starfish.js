@@ -41,6 +41,7 @@ export default {
     <circle class="dot" cx="18" cy="33.6" r="1.44"/>
     </g>
     </g>`,
+  pen: { 0: [15.8, 7.4] },
   parts: { all: null, star: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 25.4], turns: 0.2, duration: 900, sfx: "squish" },

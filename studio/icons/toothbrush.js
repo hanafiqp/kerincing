@@ -40,4 +40,5 @@ export default {
     { verb: "ring", sfx: "rustle", part: "brush", pivot: [10, 40], style: "rattle", amp: 4, tone: "none" },
     { verb: "light", glow: "foam", rays: "bubbles", hold: 700, tone: "none", delay: 150 },
   ],
+  pen: { 3: [2, 6.2], 4: "M44.45 27.25 L4.55 27.25" },
 };

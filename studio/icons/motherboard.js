@@ -26,4 +26,5 @@ export default {
   <rect data-part="p1" class="lit" x="11" y="11.5" width="13" height="13" rx="1.8" opacity="0"/><g data-part="p2" class="lit" opacity="0">${RAMS.map((x) => ram(x, 2).replace("<rect", `<rect class="lit"`)).join("")}</g><rect data-part="p3" class="lit" x="11" y="32.5" width="16.5" height="4.5" rx="1.4" opacity="0"/>`,
   parts: { p1: null, p2: null, p3: null },
   motion: [{ verb: "light", sequence: ["p1", "p2", "p3"], fill: true, hold: 550, tone: "beep" }],
+  pen: { 0: [38, 7.4] },
 };

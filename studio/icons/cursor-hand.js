@@ -17,7 +17,8 @@ export default {
   <g data-part="hand"><path class="s" d="${HAND}"/><path class="dt" d="M31 21 V25.5"/><path class="dt" d="M37.2 22.5 V26"/><path class="s ac" d="${CUFF}"/></g>`,
   parts: { hand: null },
   motion: [
-    { verb: "press", part: "hand", hinge: [30, 44], angle: -9, hold: 90 },
+    { verb: "press", part: "hand", hinge: [30, 44], angle: -9, hold: 90, sfx: "key" },
     { verb: "press", part: "hand", hinge: [30, 44], angle: -9, hold: 90, sfx: "none", delay: 480 },
   ],
+  pen: { 0: [75.2, 7.4], 3: "M18.7 40.25 L41.8 40.25" },
 };

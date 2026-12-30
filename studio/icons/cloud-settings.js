@@ -28,9 +28,10 @@ export default {
     <circle class="s" cx="23.6" cy="26.4" r="2.96"/>
     </g>
     </g>`,
+  pen: { 0: [48.8, 7.4] },
   parts: { cloud: null, mark: "cloud" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },
-    { verb: "spin", part: "mark", pivot: [23.6, 26.4], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [23.6, 26.4], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

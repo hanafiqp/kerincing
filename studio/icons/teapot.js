@@ -47,4 +47,5 @@ export default {
     <path class="s" d="${LID_L}"/></g>`,
   parts: { tea: null, stream: null, pot: null },
   motion: [{ verb: "pour", part: "pot", pivot: [19, 30], angle: 40, hold: 800, stream: "stream", fill: "tea" }],
+  pen: { 5: [6.8, 6.2] },
 };

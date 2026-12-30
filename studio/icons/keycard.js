@@ -36,4 +36,5 @@ export default {
     { verb: "press", part: "card", depth: 2 },
     { verb: "light", glow: "lit", rays: "rays", delay: 80, hold: 520, tone: "ping" },
   ],
+  pen: { 2: [35.6, 7.4] },
 };

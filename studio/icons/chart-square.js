@@ -49,10 +49,11 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1", bar1: "mark", bar2: "mark", bar3: "mark" },
   motion: [
-    { verb: "press", part: "face1", depth: 2 },
-    { verb: "pop", part: "bar1", scale: 1.35, origin: "50% 100%", delay: 150, sfx: "boot" },
+    { verb: "press", part: "face1", depth: 2, sfx: "none" },
+    { verb: "pop", part: "bar1", scale: 1.35, origin: "50% 100%", delay: 150, sfx: "count" },
     { verb: "pop", part: "bar2", scale: 1.35, origin: "50% 100%", delay: 260, sfx: "none" },
     { verb: "pop", part: "bar3", scale: 1.35, origin: "50% 100%", delay: 370, sfx: "none" },
   ],

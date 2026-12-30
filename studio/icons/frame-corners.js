@@ -50,6 +50,7 @@ export default {
     <g data-part="bl">
     <path class="s" d="M18 40.9 Q18 37.9 15 37.9 L11.3 37.9 Q10.1 37.9 10.1 36.7 L10.1 33 Q10.1 30 7.1 30 L6.1 30 Q3.1 30 3.1 33 L3.1 43.7 Q3.1 44.9 4.3 44.9 L15 44.9 Q18 44.9 18 41.9 Z"/>
     </g>`,
+  pen: { 0: "M6.6 18 L6.6 6.6 L18 6.6", 1: "M30 6.6 L41.4 6.6 L41.4 18", 2: "M41.4 30 L41.4 41.4 L30 41.4", 3: "M18 41.4 L6.6 41.4 L6.6 30" },
   parts: { tl: null, tr: null, br: null, bl: null },
   motion: [
     { verb: "slide", part: "tl", by: [2.4, 2.4], hold: 90, sfx: "shutter" },

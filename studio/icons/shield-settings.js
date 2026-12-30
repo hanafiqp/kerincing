@@ -28,9 +28,10 @@ export default {
     <circle class="s" cx="24" cy="22.6" r="4.22"/>
     </g>
     </g>`,
+  pen: { 0: [14.6, 7.4] },
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { verb: "spin", part: "mark", pivot: [24, 22.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [24, 22.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

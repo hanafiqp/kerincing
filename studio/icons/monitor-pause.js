@@ -69,9 +69,10 @@ export default {
     <path class="s lt" d="M32.9 30.7 H33.8 A.9 .9 0 0 1 34.7 31.6 V37.6 A.9 .9 0 0 1 33.8 38.5 H32.9 A.9 .9 0 0 1 32 37.6 V31.6 A.9 .9 0 0 1 32.9 30.7 Z"/>
     <path class="s lt" d="M37.4 30.7 H38.3 A.9 .9 0 0 1 39.2 31.6 V37.6 A.9 .9 0 0 1 38.3 38.5 H37.4 A.9 .9 0 0 1 36.5 37.6 V31.6 A.9 .9 0 0 1 37.4 30.7 Z"/>
     </g>`,
+  pen: { 1: "M33.7 40.75 L14.3 40.75", 2: [39.8, 7.4], 3: [18.2, 6.7] },
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "boot", part: "base" },
-    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pop", delay: 150 },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
+    { part: "mark", verb: "press", depth: 1.8, beats: 2, sfx: "pause", delay: 150 },
   ],
 };

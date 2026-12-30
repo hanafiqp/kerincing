@@ -26,6 +26,7 @@ export default {
     <path d="M33.19 14.81 L27.54 20.46"/>
     </g>
     </g>`,
+  pen: { 0: [4.4, 7.4] },
   parts: { all: null, jet: "all" },
   motion: [
     { verb: "slide", part: "all", by: [4, -4], hold: 60, sfx: "jet" },

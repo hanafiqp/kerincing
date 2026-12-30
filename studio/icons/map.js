@@ -36,4 +36,5 @@ export default {
     { verb: "open", part: "flap", hinge: [31, 24], mode: "fold", axis: "x", fold: -0.55, hold: 220, material: "paper" },
     { verb: "slide", part: "pin", by: [0, -6], hold: 120, material: "switch", delay: 750 },
   ],
+  pen: { 0: [3.2, 6.3], 3: [15.8, 6.4] },
 };

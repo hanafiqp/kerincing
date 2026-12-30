@@ -56,6 +56,7 @@ export default {
     <path class="s ac" d="M12 19 C10 11 14 6 21 6 C28 6 32 11 30 19 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M3.6 38 L29.97 38 Q34 38 37.5 36 L37.84 35.81 Q41 34 42 30.5 L42.12 30.08 Q43 27 40.5 25 L38 23", 1: "M12 26.5 L12 37.5", 2: "M28 26.5 L28 37.5", 3: "M35.7 23.7 L5.3 23.7", 4: [24.2, 6.2] },
   parts: { all: null, runners: "all", seat: "all", bag: "all" },
   motion: [
     { verb: "slide", part: "all", by: [5, 0], hold: 50, sfx: "skate" },

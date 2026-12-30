@@ -51,9 +51,11 @@ Kerincing is also an MCP server, so an agent can search the icons and add them i
 claude mcp add kerincing -- npx -y kerincing mcp
 ```
 
-## Ten styles
+## Eleven styles
 
-<img src=".github/media/styles.webp" width="960" alt="The same coffee cup in ten styles: fun, solid, outline, duotone, tonal, glass, dots, sticker, alive and color">
+<img src=".github/media/styles.webp" width="960" alt="The same coffee cup in eleven styles: fun, solid, outline, line, duotone, tonal, glass, dots, sticker, alive and color">
+
+**Line** is drawn with one pen: a check is a single stroke, and a circle is a line whose ends do not meet. **Outline** draws round the shape.
 
 And seven tones: crisp, soft, muted, bright, felt, glass and arcade.
 

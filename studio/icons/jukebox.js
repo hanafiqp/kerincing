@@ -34,4 +34,5 @@ export default {
     { verb: "spin", sfx: "music", part: "record", pivot: [24, 21], turns: 2, duration: 1400, sound: "none" },
     { verb: "light", glow: "windowGlow", hold: 1000, tone: "hum" },
   ],
+  pen: { 0: [39.8, 7.4], 5: "M32.7 36.25 L15.3 36.25" },
 };

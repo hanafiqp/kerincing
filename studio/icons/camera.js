@@ -42,4 +42,5 @@ export default {
     { verb: "press", sfx: "shutter", part: "shutter", depth: 1.6 },
     { verb: "light", glow: "flashGlow", rays: "rays", hold: 260, tone: "none", delay: 70 },
   ],
+  pen: { 2: [53.6, 7.4] },
 };

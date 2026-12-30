@@ -53,8 +53,9 @@ export default {
     <circle class="dot" cx="37.4" cy="21" r="1.78"/>
     <circle class="dot" cx="37.4" cy="29" r="1.78"/>
     </g>`,
+  pen: { 0: "M24.35 13.36 L14.65 3.24", 1: "M23.65 13.36 L33.35 3.24", 2: [40.4, 7.4], 3: "M12.31 39.37 L9.69 44.63", 4: "M35.69 39.37 L38.31 44.63" },
   parts: { horns: null, set: null },
   motion: [
-    { verb: "ring", part: "set", pivot: [24, 44], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "buzz" },
+    { verb: "ring", part: "set", pivot: [24, 44], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "sizzle" },
   ],
 };

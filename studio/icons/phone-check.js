@@ -34,6 +34,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="13" r="8.7"/>
     <path d="M31.7 13.3 L34.3 15.9 L39.5 10.2"/>
     </g>`,
+  pen: { 0: [50, 7.4] },
   parts: { handset: null, mark: null },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },

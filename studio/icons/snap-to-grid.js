@@ -44,8 +44,9 @@ export default {
     <g data-part="block">
     <path class="s" d="M17 13 H31 A4 4 0 0 1 35 17 V31 A4 4 0 0 1 31 35 H17 A4 4 0 0 1 13 31 V17 A4 4 0 0 1 17 13 Z"/>
     </g>`,
+  pen: { 4: [21.8, 6.2] },
   parts: { dots: null, block: null },
   motion: [
-    { verb: "slide", part: "block", by: [-3, -3], hold: 90, material: "stapler" },
+    { verb: "slide", part: "block", by: [-3, -3], hold: 90, material: "stapler", sfx: "latch" },
   ],
 };

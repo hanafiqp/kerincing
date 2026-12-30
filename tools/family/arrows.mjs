@@ -1,5 +1,5 @@
 // Arrows, chevrons and carets, all in the fat rounded look of arrow-up.
-import { box, disc, poly, thick, bow, turn, union } from "./shape.mjs";
+import { box, disc, poly, thick, bow, turn, union, stroke, trail } from "./shape.mjs";
 
 const G = "#3CCB6C", S = "#2F9BFF", O = "#FF8A3D", Y = "#FFC21F", T = "#16C2B0", P = "#F06595", V = "#8B5CF6", B = "#5B6CFF";
 // A thick line through the points that ends in an arrow head. The last point is the tip.
@@ -10,12 +10,13 @@ const bent = (pts, { w = 10.4, hl = 13.5, hw = 13.6, bend = 2.4, r = 2.4 } = {})
     const a = line[i - 1], b = line[i + 1], q = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : q, m = [q[0] + v[0], q[1] + v[1]], k = Math.hypot(...m), d = [m[0] / k, m[1] / k], h = w / 2 / (d[0] * q[0] + d[1] * q[1]), at = p[2] ?? (a && b ? bend : a ? 0.6 : 3);
     L.push([p[0] + d[0] * h, p[1] + d[1] * h, at]); R.push([p[0] - d[0] * h, p[1] - d[1] * h, at]);
   });
-  const side = [-u[1], u[0]];
-  return poly([...L, [neck[0] + side[0] * hw, neck[1] + side[1] * hw, r], [...tip, r], [neck[0] - side[0] * hw, neck[1] - side[1] * hw, r], ...R.reverse()]);
+  const side = [-u[1], u[0]], end = [tip[0] - u[0] * 1.6, tip[1] - u[1] * 1.6], barb = (s) => [end[0] - u[0] * hl * 0.96 + side[0] * hl * 0.96 * s, end[1] - u[1] * hl * 0.96 + side[1] * hl * 0.96 * s];
+  return stroke(poly([...L, [neck[0] + side[0] * hw, neck[1] + side[1] * hw, r], [...tip, r], [neck[0] - side[0] * hw, neck[1] - side[1] * hw, r], ...R.reverse()]), `${trail([...pts.slice(0, -1), end], Math.max(0, ...pts.map((p) => p[2] ?? 0)))} ${trail([barb(1), end, barb(-1)])}`, w);
 };
 const both = (a, b, o = {}) => { // heads at both ends
   const { w = 9.6, hl = 12, hw = 12, r = 2.4 } = o, l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], s = [-u[1], u[0]], at = (p, k, j, q) => [p[0] + u[0] * k + s[0] * j, p[1] + u[1] * k + s[1] * j, q];
-  return poly([at(a, 0, 0, r), at(a, hl, hw, r), at(a, hl, w / 2, 0.6), at(b, -hl, w / 2, 0.6), at(b, -hl, hw, r), at(b, 0, 0, r), at(b, -hl, -hw, r), at(b, -hl, -w / 2, 0.6), at(a, hl, -w / 2, 0.6), at(a, hl, -hw, r)]);
+  const A = at(a, 1.6, 0), B = at(b, -1.6, 0), k = hl * 0.92;
+  return stroke(poly([at(a, 0, 0, r), at(a, hl, hw, r), at(a, hl, w / 2, 0.6), at(b, -hl, w / 2, 0.6), at(b, -hl, hw, r), at(b, 0, 0, r), at(b, -hl, -hw, r), at(b, -hl, -w / 2, 0.6), at(a, hl, -w / 2, 0.6), at(a, hl, -hw, r)]), [[A, B], [at(A, k, k), A, at(A, k, -k)], [at(B, -k, k), B, at(B, -k, -k)]].map(trail).join(" "), w);
 };
 const DEG = { up: 0, right: 90, down: 180, left: 270 }, COL = { up: G, right: S, down: O, left: Y };
 const go = (deg, d) => turn([[0, -d]], deg, 0, 0)[0].slice(0, 2).map((v) => +v.toFixed(1));
@@ -24,7 +25,7 @@ export default ({ draw }) => {
   const put = (name, story, color, parts, motion, more = {}) => draw(name, "Basic arrows", story, color, 0.8, parts, motion, more);
   const at = (pts, deg) => turn(pts, deg);
 
-  put("arrow-up-left", "Arrow whistles to the corner", P, [["arrow", bent([[40, 40], [7, 7]])]], [{ verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "whistle" }]);
+  put("arrow-up-left", "Arrow flies up to the corner", P, [["arrow", bent([[40, 40], [7, 7]])]], [{ verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "whistle" }]);
   put("arrow-down-right", "Arrow darts to the corner", B, [["arrow", bent([[8, 8], [41, 41]])]], [{ verb: "slide", part: "arrow", by: [3, 3], hold: 120, sfx: "drop" }]);
   const BAR = [[6.5, 4.5], [41.5, 4.5], [41.5, 12], [6.5, 12]], LOW = BAR.map(([x, y]) => [x, y + 31.6]);
   for (const d of ["left", "right"]) put(`arrow-${d}-to-line`, `Arrow flies ${d} and bumps the bar`, COL[d], [["bar", poly(at(BAR, DEG[d]), 3), T], ["arrow", poly(at([[24, 16], [39, 31], [30, 31], [30, 43.5], [18, 43.5], [18, 31], [9, 31]], DEG[d]), 2.6)]], [{ verb: "slide", part: "arrow", by: go(DEG[d], 3), hold: 140, material: "whoosh" }, { verb: "slide", part: "bar", by: go(DEG[d], 2), hold: 60, material: "switch", delay: 220 }]);

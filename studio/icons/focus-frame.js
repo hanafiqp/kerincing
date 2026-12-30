@@ -44,6 +44,7 @@ export default {
     <g data-part="dot">
     <path class="s ac" d="M17 24 A7 7 0 1 0 31 24 A7 7 0 1 0 17 24 Z"/>
     </g>`,
+  pen: { 0: "M6 17 L6 10 Q6 6 10 6 L17 6", 1: "M31 6 L38 6 Q42 6 42 10 L42 17", 2: "M42 31 L42 38 Q42 42 38 42 L31 42", 3: "M17 42 L10 42 Q6 42 6 38 L6 31", 4: [23, 6.2] },
   parts: { frame: null, dot: null },
   motion: [
     { verb: "pop", part: "frame", scale: 0.9, sfx: "beep" },

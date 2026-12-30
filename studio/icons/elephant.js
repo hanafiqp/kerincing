@@ -34,4 +34,5 @@ export default {
     { verb: "ring", part: "ear", pivot: [27, 17], style: "swing", amp: 10, cycles: 2, tone: "none", sfx: "none" },
     { verb: "open", sfx: "trumpet", part: "trunk", hinge: [39.5, 23], mode: "fold", fold: -0.6, hold: 380, material: "soft", delay: 120 },
   ],
+  pen: { 0: [50, 7.4], 3: "M39.75 23.12 L40.83 38.91" },
 };

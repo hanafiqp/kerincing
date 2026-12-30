@@ -45,6 +45,7 @@ export default {
     <path class="s lt" d="M20 11 H34 A2 2 0 0 1 36 13 V20 A2 2 0 0 1 34 22 H20 A2 2 0 0 1 18 20 V13 A2 2 0 0 1 20 11 Z"/>
     <path d="M18 30 L36 30"/>
     </g>`,
+  pen: { 0: "M3.3 14 L13.7 14", 1: "M3.3 24 L13.7 24", 2: "M3.3 34 L13.7 34", 3: [35, 7.4] },
   parts: { rings: null, cover: null },
   motion: [
     { verb: "press", part: "cover", depth: 2, sfx: "snip" },

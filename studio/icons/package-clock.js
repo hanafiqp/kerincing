@@ -63,6 +63,7 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 0: [102.8, 7.4], 3: 0 },
   parts: { base: null, box: "base", lid: "box", mark: null, hands: "mark" },
   motion: [
     { verb: "press", depth: 1.6, sfx: "chop", part: "base" },

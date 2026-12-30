@@ -28,4 +28,5 @@ export default {
   <path data-part="boltGlow" class="lit" d="${BOLT}" opacity="0"/>`,
   parts: { boltGlow: null },
   motion: [{ verb: "light", sfx: "success", glow: "boltGlow", blink: 2, hold: 500 }],
+  pen: { 0: "M18.5 5.3 L18.5 10.7", 1: "M29.5 5.3 L29.5 10.7", 4: [25.4, 6.6] },
 };

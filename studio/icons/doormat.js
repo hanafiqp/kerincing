@@ -30,6 +30,7 @@ export default {
     <path d="M9 17.6 L9 30.4 M39 17.6 L39 30.4"/>
     </g>
     </g>`,
+  pen: { 0: [41, 7.4] },
   parts: { all: null, mat: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "rustle" },

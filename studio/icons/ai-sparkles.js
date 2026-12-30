@@ -23,4 +23,5 @@ export default {
     { verb: "pop", part: "top", scale: 1.45, delay: 200, tone: "none" },
     { verb: "pop", sfx: "sparkle", part: "low", scale: 1.5, delay: 380, tone: "none" },
   ],
+  pen: { 0: [10.4, 6.9] },
 };

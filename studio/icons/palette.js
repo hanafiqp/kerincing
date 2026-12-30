@@ -44,6 +44,7 @@ export default {
     <path class="s ac" d="M30.4 17 A4 4 0 1 0 38.4 17 A4 4 0 1 0 30.4 17 Z"/>
     <path class="s ac" d="M9.4 31 A4 4 0 1 0 17.4 31 A4 4 0 1 0 9.4 31 Z"/>
     </g>`,
+  pen: { 0: [16.4, 7.4] },
   parts: { board: null, dabs: null },
   motion: [
     { verb: "pop", part: "dabs", scale: 1.24, sfx: "bubble", beats: 2, gap: 170 },

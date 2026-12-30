@@ -40,9 +40,10 @@ export default {
     <path d="M21.04 24.08 L16.67 28.6 L21.04 33.12 M26.96 24.08 L31.33 28.6 L26.96 33.12"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { window: null, mark: "window" },
   motion: [
-    { verb: "press", part: "window", depth: 1.6, sfx: "click" },
+    { verb: "press", part: "window", depth: 1.6, sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.18, sfx: "typing", beats: 2, gap: 190, delay: 150 },
   ],
 };

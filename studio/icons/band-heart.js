@@ -35,6 +35,7 @@ export default {
     <circle class="dot" cx="22.4" cy="25" r="1.3"/>
     <circle class="dot" cx="25.6" cy="23" r="1.3"/>
     </g>`,
+  pen: { 0: [84.2, 7.4] },
   parts: { heart: null, patch: null },
   motion: [
     { verb: "pop", part: "heart", scale: 1.12, sfx: "heartbeat", beats: 2 },

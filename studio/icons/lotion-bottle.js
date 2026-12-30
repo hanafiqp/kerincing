@@ -41,4 +41,5 @@ export default {
     { verb: "press", part: "pump", depth: 3 },
     { verb: "pour", part: "drop", pivot: [34.6, 13], angle: 0, hold: 420, stream: "drop", delay: 90 },
   ],
+  pen: { 2: "M18.06 8.25 L31.82 8.33 Q32.62 8.34 33.31 8.75 Q34.01 9.16 34.25 9.93 L34.78 11.59", 3: "M19.8 18.5 L28.2 18.5", 4: [20, 6.2] },
 };

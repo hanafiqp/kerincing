@@ -29,4 +29,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "shuttle", by: [0, -4], hold: 240, material: "none" },
     { verb: "spin", part: "flip", pivot: [24, 24], turns: 1, duration: 760, sound: "none" },
   ],
+  pen: { 0: [59, 6.6], 3: "M18.8 33.75 L29.2 33.75" },
 };

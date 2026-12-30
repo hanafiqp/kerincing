@@ -37,4 +37,5 @@ export default {
     { verb: "light", glow: "glow", flicker: true, hold: 900, tone: "none" },
     { verb: "pour", part: "head", pivot: [24, 35], angle: 0, stream: "spray", hold: 750, delay: 260, sfx: "rain" },
   ],
+  pen: { 0: [29, 6.6], 3: "M41.7 32.5 L6.3 32.5" },
 };

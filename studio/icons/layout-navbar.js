@@ -38,8 +38,9 @@ export default {
     <g data-part="main">
     <path class="s ac" d="M10.4 9.4 H37.6 A2 2 0 0 1 39.6 11.4 V13.8 A2 2 0 0 1 37.6 15.8 H10.4 A2 2 0 0 1 8.4 13.8 V11.4 A2 2 0 0 1 10.4 9.4 Z"/>
     </g>`,
+  pen: { 0: [35.6, 7.4], 4: "M9.7 12.6 L38.3 12.6" },
   parts: { frame: null, main: null },
   motion: [
-    { verb: "slide", part: "main", by: [2, 0], hold: 50, sfx: "beep" },
+    { verb: "slide", part: "main", by: [2, 0], hold: 50, sfx: "latch" },
   ],
 };

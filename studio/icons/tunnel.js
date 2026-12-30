@@ -32,4 +32,5 @@ export default {
     { verb: "light", glow: "train", hold: 700, tone: "none", sfx: "train" },
     { verb: "slide", part: "train", by: [0, 1.5], grow: 1.35, hold: 300, material: "none", delay: 250 },
   ],
+  pen: { 0: [59.6, 7.4] },
 };

@@ -34,6 +34,7 @@ export default {
     <path d="M30.9 34.6 L38.7 34.6"/>
     </g>
     </g>`,
+  pen: { 0: [0.8, 7.4] },
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },

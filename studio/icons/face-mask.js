@@ -23,4 +23,5 @@ export default {
   <g data-part="mask"><path d="${LINE_L}"/><path d="${LINE_R}"/><path class="s" d="${BODY}"/><path d="${PLEATS}"/></g>`,
   parts: { mask: null },
   motion: [{ verb: "pop", sfx: "wind", part: "mask", scale: 1.08, beats: 2, gap: 240, tone: "none" }],
+  pen: { 2: [13.4, 6.2] },
 };

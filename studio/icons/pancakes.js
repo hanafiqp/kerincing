@@ -39,6 +39,7 @@ export default {
     <g data-part="butter">
     <path class="s ac" d="M19.4 7.6 H28.6 A2.4 2.4 0 0 1 31 10 V13.6 A2.4 2.4 0 0 1 28.6 16 H19.4 A2.4 2.4 0 0 1 17 13.6 V10 A2.4 2.4 0 0 1 19.4 7.6 Z"/>
     </g>`,
+  pen: { 0: [45.2, 6.3], 2: [27.2, 6.3] },
   parts: { stack: null, butter: null },
   motion: [
     { verb: "slide", part: "stack", by: [0, 1.6], hold: 50, sfx: "squish" },

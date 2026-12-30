@@ -39,9 +39,10 @@ export default {
     <circle class="s lt" cx="22.44" cy="27.04" r="6.76"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { window: null, mark: "window" },
   motion: [
-    { verb: "press", part: "window", depth: 1.6, sfx: "click" },
-    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "press", part: "window", depth: 1.6, sfx: "touch" },
+    { verb: "slide", part: "mark", by: [-4, -3], hold: 160, sfx: "look", delay: 150 },
   ],
 };

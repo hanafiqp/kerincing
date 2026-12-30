@@ -29,6 +29,7 @@ export default {
     <g data-part="yolk">
     <path class="s ac" d="M15 23 A9 9 0 1 0 33 23 A9 9 0 1 0 15 23 Z"/>
     </g>`,
+  pen: { 0: [15.2, 7.4] },
   parts: { white: null, yolk: null },
   motion: [
     { verb: "pop", part: "yolk", scale: 1.14, sfx: "sizzle" },

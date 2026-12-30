@@ -36,4 +36,5 @@ export default {
     { verb: "light", sequence: ["star1", "star2", "star3"], fill: true, hold: 500, tone: "none" },
     { verb: "pop", sfx: "success", part: "card", scale: 1.08, delay: 820 },
   ],
+  pen: { 0: [23, 7.4] },
 };

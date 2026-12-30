@@ -29,6 +29,7 @@ export default {
     <g data-part="half">
     <path class="s" d="M24 42.32 C14.75 35.79 4.96 28.18 4.96 19.47 C4.96 8.05 19.1 5.87 24 16.21 Z"/>
     </g>`,
+  pen: { 0: [78.8, 7.4], 1: [65.6, 6.2] },
   parts: { back: null, half: null },
   motion: [
     { verb: "pop", part: "half", scale: 1.1, tone: "beat", beats: 2, gap: 190 },

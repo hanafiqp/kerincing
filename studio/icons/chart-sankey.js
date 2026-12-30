@@ -50,9 +50,10 @@ export default {
     <path class="s ac" d="M40 3 H42 A2.4 2.4 0 0 1 44.4 5.4 V16.2 A2.4 2.4 0 0 1 42 18.6 H40 A2.4 2.4 0 0 1 37.6 16.2 V5.4 A2.4 2.4 0 0 1 40 3 Z"/>
     <path class="s ac" d="M40 31.4 H42 A2.4 2.4 0 0 1 44.4 33.8 V42.6 A2.4 2.4 0 0 1 42 45 H40 A2.4 2.4 0 0 1 37.6 42.6 V33.8 A2.4 2.4 0 0 1 40 31.4 Z"/>
     </g>`,
+  pen: { 0: [18.2, 6.2], 1: [15.8, 6.4] },
   parts: { low: null, high: null, ends: null },
   motion: [
-    { verb: "slide", part: "high", by: [2, 0], hold: 50, sfx: "water" },
+    { verb: "slide", part: "high", by: [2, 0], hold: 50, sfx: "glide" },
     { verb: "slide", part: "low", by: [2, 0], hold: 50, sfx: "none", delay: 110 },
   ],
 };

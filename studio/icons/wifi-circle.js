@@ -30,9 +30,10 @@ export default {
     <circle class="dot" cx="24" cy="30.3" r="1.93"/>
     </g>
     </g>`,
+  pen: { 0: [106.4, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "pop", part: "face1", scale: 1.06, tone: "none", sfx: "none" },
-    { part: "mark", verb: "pop", scale: 1.2, origin: "50% 90%", beats: 2, gap: 170, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.2, origin: "50% 90%", beats: 2, gap: 170, sfx: "signal", delay: 150 },
   ],
 };

@@ -48,6 +48,7 @@ export default {
     <path class="s lt" d="M19.8 15 H24.4 A1.4 1.4 0 0 1 25.8 16.4 V20.6 A1.4 1.4 0 0 1 24.4 22 H19.8 A1.4 1.4 0 0 1 18.4 20.6 V16.4 A1.4 1.4 0 0 1 19.8 15 Z"/>
     <path class="s lt" d="M29 15 H31.4 C35 15 38 18 39.4 22 H29 Z"/>
     </g>`,
+  pen: { 0: "M4.3 36 L43.7 36", 1: "M12 37 L12 45", 2: "M36 37 L36 45", 3: [35.6, 7.4] },
   parts: { beam: null, train: null },
   motion: [
     { verb: "slide", part: "train", by: [5, 0], hold: 100, sfx: "train" },

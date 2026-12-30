@@ -41,4 +41,5 @@ export default {
     { verb: "slide", part: "pen", by: [10, 0], hold: 380, material: "zip" },
     { verb: "light", glow: "ink", delay: 60, hold: 700, tone: "none" },
   ],
+  pen: { 2: [17.6, 6.2] },
 };

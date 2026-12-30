@@ -62,6 +62,7 @@ export default {
     <g data-part="foot">
     <path class="s" d="M7 37.8 H41 A3 3 0 0 1 44 40.8 V41.4 A3 3 0 0 1 41 44.4 H7 A3 3 0 0 1 4 41.4 V40.8 A3 3 0 0 1 7 37.8 Z"/>
     </g>`,
+  pen: { 4: [45.8, 6.4] },
   parts: { ball: null, a: null, b: null, c: null, foot: null },
   motion: [
     { verb: "slide", part: "a", by: [0, -4], hold: 50, sfx: "chop" },

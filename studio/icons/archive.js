@@ -32,6 +32,7 @@ export default {
     <g data-part="lid">
     <path class="s ac" d="M7.2 6 H40.8 A3.6 3.6 0 0 1 44.4 9.6 V14 A3.6 3.6 0 0 1 40.8 17.6 H7.2 A3.6 3.6 0 0 1 3.6 14 V9.6 A3.6 3.6 0 0 1 7.2 6 Z"/>
     </g>`,
+  pen: { 0: [42.8, 7.4], 1: "M28.7 25.3 L19.3 25.3", 2: [24.8, 6.9] },
   parts: { box: null, lid: null },
   motion: [
     { verb: "slide", part: "lid", by: [0, -4], hold: 220, material: "drawer" },

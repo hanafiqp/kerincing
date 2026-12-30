@@ -36,4 +36,5 @@ export default {
     { verb: "slide", part: "iron", by: [-9, 0], hold: 260, material: "whoosh", sfx: "sizzle" },
     { verb: "light", glow: "steam", delay: 120, hold: 380, tone: "none" },
   ],
+  pen: { 0: "M34.13 23.94 L17.37 42.06", 1: "M19.37 23.94 L36.13 42.06", 2: "M43.2 22.01 L4.8 21.75", 4: [36.8, 6.2] },
 };

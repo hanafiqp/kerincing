@@ -60,9 +60,10 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.6 L39.5 34.6 M35.6 30.7 L35.6 38.5"/>
     </g>`,
+  pen: { 0: [27.2, 6.2], 1: "M28.76 16.57 L30.4 19.13 Q31.33 20.59 31.67 22.3 Q32 24 31.67 25.7 Q31.33 27.41 30.4 28.87 L28.76 31.43", 2: "M34.07 10.15 L36.36 12.85 Q37.46 14.14 38.28 15.63 Q39.09 17.12 39.59 18.75 L39.67 18.99 Q40.17 20.62 40.34 22.31 Q40.5 24 40.34 25.69 Q40.17 27.38 39.67 29.01 L39.59 29.25 Q39.09 30.88 38.28 32.37 Q37.46 33.86 36.36 35.15 L34.07 37.85", 3: [0.2, 6.2] },
   parts: { base: null, speaker: "base", wave1: "base", wave2: "base", mark: null },
   motion: [
-    { verb: "pop", scale: 1.08, sfx: "music", part: "base" },
+    { verb: "pop", scale: 1.08, sfx: "touch", part: "base" },
     { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 520, sfx: "add", delay: 150 },
   ],
 };

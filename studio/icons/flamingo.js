@@ -38,6 +38,7 @@ export default {
     <circle class="dot" cx="22.4" cy="8.2" r="1.3"/>
     </g>
     </g>`,
+  pen: { 0: "M25 28 L25 37 L25 41.4 Q25 44 27.59 44.17 L31 44.4", 1: [39.2, 7.4] },
   parts: { all: null, leg: "all", body: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [25, 44], amp: 6, cycles: 2, tone: "none", sfx: "horn" },

@@ -32,4 +32,5 @@ export default {
     { verb: "press", part: "sponge", depth: 2.5, squash: "block", sfx: "squeak" },
     { verb: "pop", part: "bubbles", scale: 1.3, beats: 2, gap: 120, sfx: "bubble", delay: 120 },
   ],
+  pen: { 2: [43.4, 7.4], 3: [21.8, 6.4] },
 };

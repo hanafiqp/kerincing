@@ -83,9 +83,10 @@ export default {
     <path class="s ac" d="M42.1 32.92 L44.49 33.14 L44.49 36.06 L42.1 36.28 L41.21 38.43 L42.74 40.28 L40.68 42.34 L38.83 40.81 L36.68 41.7 L36.46 44.09 L33.54 44.09 L33.32 41.7 L31.17 40.81 L29.32 42.34 L27.26 40.28 L28.79 38.43 L27.9 36.28 L25.51 36.06 L25.51 33.14 L27.9 32.92 L28.79 30.77 L27.26 28.92 L29.32 26.86 L31.17 28.39 L33.32 27.5 L33.54 25.11 L36.46 25.11 L36.68 27.5 L38.83 28.39 L40.68 26.86 L42.74 28.92 L41.21 30.77 Z"/>
     <circle class="s lt" cx="35" cy="34.6" r="2.88"/>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "buzz", style: "rattle", part: "base" },
-    { verb: "spin", part: "mark", pivot: [35, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", style: "rattle", part: "base" },
+    { verb: "spin", part: "mark", pivot: [35, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

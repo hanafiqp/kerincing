@@ -28,6 +28,7 @@ export default {
     <path d="M20.6 24 L20.6 29.4 M27.2 24 L27.2 29.4 M13 35.4 L24 36 L28 33"/>
     </g>
     </g>`,
+  pen: { 0: [37.4, 7.4] },
   parts: { all: null, hand: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], style: "rattle", amp: 12, cycles: 3, tone: "none", sfx: "strum" },

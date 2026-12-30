@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M20 14 C21 9 24 5 29 3.6 C31 9 35 12 34.4 17.4 C39 17 42 15 45 11.6 C46 27 38 37.4 26 37.4 L17 44 L18.4 35.4 C13.6 32.4 12.4 28.6 12.6 24 L6 20.6 C8 16 13 12.6 20 14 Z"/>
     <circle class="dot" cx="16.4" cy="19" r="1.44"/>
     </g>`,
+  pen: { 0: "M3.05 29.81 L4.52 28.1 Q5.67 26.77 6.23 25.1 L6.79 23.43", 1: [32.6, 7.4] },
   parts: { twig: null, dove: null },
   motion: [
     { verb: "slide", part: "dove", by: [-1, -3.4], hold: 50, sfx: "flute" },

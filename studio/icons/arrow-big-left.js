@@ -23,8 +23,9 @@ export default {
     <path class="s" d="M4.6 26 A3 3 270 0 1 4.6 22 L22 5 A2.6 2.6 270 0 1 26.4 7 L26.4 15 L41 15 A3 3 270 0 1 44 18 L44 30 A3 3 270 0 1 41 33 L26.4 33 L26.4 41 A2.6 2.6 270 0 1 22 43 Z"/>
     </g>
     </g>`,
+  pen: { 0: [48.2, 7.4] },
   parts: { all: null, arrow: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "swoosh" },
+    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "glide" },
   ],
 };

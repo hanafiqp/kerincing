@@ -34,4 +34,5 @@ export default {
     { verb: "light", sfx: "fire", glow: "core", rays: "rays", flicker: true, hold: 800, tone: "none" },
     { verb: "ring", part: "flame", pivot: [24, 37], style: "rattle", amp: 3, tone: "none" },
   ],
+  pen: { 1: [8, 6.7], 3: "M39.7 40 L8.3 40", 4: "M39.7 40 L8.3 40" },
 };

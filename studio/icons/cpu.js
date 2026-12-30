@@ -26,4 +26,5 @@ export default {
     { verb: "press", sfx: "click", part: "chip", depth: 2.5, hold: 120 },
     { verb: "light", sfx: "beep", glow: "glow", blink: 1, hold: 450, delay: 260, tone: "none" },
   ],
+  pen: { 2: [16.4, 6.2] },
 };

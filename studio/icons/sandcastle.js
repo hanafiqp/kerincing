@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M16 14 H20 V17 H22.6 V14 H27.4 V17 H30 V14 H33 V24 H36 V21 H40 V24 H44 V41.4 A3 3 0 0 1 41 44.4 H7 A3 3 0 0 1 4 41.4 V24 H8 V21 H12 V24 H16 Z"/>
     <path class="s lt" d="M19.4 44 V34.6 A4.6 4.6 0 0 1 28.6 34.6 V44 Z"/>
     </g>`,
+  pen: { 1: [57.8, 7.4] },
   parts: { flag: null, castle: null },
   motion: [
     { verb: "press", part: "castle", depth: 2, sfx: "crunch" },

@@ -45,9 +45,10 @@ export default {
     <path class="s ac" d="M39.14 39.17 A2 2 0 0 1 41.97 36.34 L45.21 39.59 A2 2 0 0 1 42.39 42.41 Z"/>
     <circle class="s lt" cx="35" cy="32.2" r="6.6"/>
     </g>`,
+  pen: { 0: [42.8, 7.4], 2: "M40.2 37.4 L44.15 41.35" },
   parts: { mail: null, flap: null, mark: null },
   motion: [
     { verb: "open", part: "flap", hinge: [24, 7.5], mode: "fold", fold: 0.45, hold: 160, material: "paper" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

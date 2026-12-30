@@ -33,6 +33,7 @@ export default {
     <path class="s" d="M13 23 A3 3 0 0 1 16 20 H32 A3 3 0 0 1 35 23 V44.4 H13 Z"/>
     <path d="M19 21.4 L19 29 M26 21.4 L26 34"/>
     </g>`,
+  pen: { 1: [27.2, 6.5] },
   parts: { flame: null, wax: null },
   motion: [
     { verb: "pop", part: "flame", scale: 1.2, sfx: "fire", beats: 2 },

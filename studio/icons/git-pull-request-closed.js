@@ -31,4 +31,5 @@ export default {
     { verb: "ring", part: "x", pivot: [36, 11], amp: 26, cycles: 2, tone: "none", sfx: "deny" },
     { verb: "pop", part: "branch", scale: 0.9, origin: "50% 100%", tone: "none", sfx: "none" },
   ],
+  pen: { 0: "M36 23.55 L36 38.95", 1: [21.8, 6.2], 2: "M31.6 6.6 L40.4 15.4 M40.4 6.6 L31.6 15.4", 3: "M12 38.95 L12 9.05", 4: [23, 6.2] },
 };

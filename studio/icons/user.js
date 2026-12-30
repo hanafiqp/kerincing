@@ -21,5 +21,6 @@ export default {
   <path class="s" d="${BODY}"/><path d="M20 27.5 L24 32 L28 27.5"/>
   <g data-part="head"><path class="s" d="${HEAD}"/></g>`,
   parts: { head: null },
-  motion: [{ verb: "ring", part: "head", pivot: [24, 25], style: "swing", amp: 13, cycles: 2, tone: "none", sfx: "query" }],
+  motion: [{ verb: "ring", part: "head", pivot: [24, 25], style: "swing", amp: 13, cycles: 2, tone: "none", sfx: "greet" }],
+  pen: { 0: [41, 6.3], 2: [28.4, 6.2] },
 };

@@ -52,6 +52,7 @@ export default {
     <circle class="dot" cx="24" cy="30" r="2.38"/>
     </g>
     </g>`,
+  pen: { 2: [50, 7.4] },
   parts: { all: null, ears: "all", head: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 42], amp: 8, cycles: 2, tone: "none", sfx: "growl" },

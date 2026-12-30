@@ -50,4 +50,5 @@ export default {
     <circle class="dot dt" cx="21.4" cy="4.2" r="1"/><circle class="dot dt" cx="26.6" cy="4.2" r="1"/></g></g>`,
   parts: { waveL: null, waveR: null, guitar: null },
   motion: [{ verb: "ring", sfx: "strum", part: "guitar", pivot: [21, 30], style: "rattle", amp: 2.5, waves: ["waveL", "waveR"], tone: "bell", pitch: 330 }],
+  pen: { 4: "M24 7.3 L24 17.7", 6: [20.6, 6.2], 9: "M21.3 36.8 L26.7 36.8" },
 };

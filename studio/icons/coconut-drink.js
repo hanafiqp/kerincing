@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M4 19 H44 C44 34 36 44 24 44 C12 44 4 34 4 19 Z"/>
     <path class="s lt" d="M7 19 H41 C40.4 24 34 26.4 24 26.4 C14 26.4 7.6 24 7 19 Z"/>
     </g>`,
+  pen: { 0: "M27 20 L30.18 8.88 Q31 6 33.91 5.27 L39 4", 1: [41.6, 7.4], 2: "M39.87 21.66 L31.94 22.18 Q24 22.7 16.06 22.18 L8.13 21.66" },
   parts: { straw: null, shell: null },
   motion: [
     { verb: "ring", part: "straw", pivot: [27, 20], amp: 10, cycles: 2, tone: "none", sfx: "slurp" },

@@ -28,9 +28,10 @@ export default {
     <g data-part="right">
     <path class="s" d="M29 7.9 Q29 10.5 31.6 10.5 L34.1 10.5 Q35.7 10.5 35.7 12.1 L35.7 35.9 Q35.7 37.5 34.1 37.5 L31.6 37.5 Q29 37.5 29 40.1 L29 42.3 Q29 44.9 31.6 44.9 L41.5 44.9 Q43.1 44.9 43.1 43.3 L43.1 4.7 Q43.1 3.1 41.5 3.1 L31.6 3.1 Q29 3.1 29 5.7 Z"/>
     </g>`,
+  pen: { 0: "M19 6.8 L11.2 6.8 Q8.6 6.8 8.6 9.4 L8.6 38.6 Q8.6 41.2 11.2 41.2 L19 41.2", 1: "M29 6.8 L36.8 6.8 Q39.4 6.8 39.4 9.4 L39.4 38.6 Q39.4 41.2 36.8 41.2 L29 41.2" },
   parts: { left: null, right: null },
   motion: [
-    { verb: "slide", part: "left", by: [-3, 0], hold: 90, sfx: "click" },
+    { verb: "slide", part: "left", by: [-3, 0], hold: 90, sfx: "pair" },
     { verb: "slide", part: "right", by: [3, 0], hold: 90, sfx: "none" },
   ],
 };

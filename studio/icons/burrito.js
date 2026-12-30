@@ -45,6 +45,7 @@ export default {
     <path class="s ac" d="M27.6 10.4 A2.8 2.8 0 1 0 33.2 10.4 A2.8 2.8 0 1 0 27.6 10.4 Z"/>
     <path class="s ac" d="M33 14 A2.6 2.6 0 1 0 38.2 14 A2.6 2.6 0 1 0 33 14 Z"/>
     </g>`,
+  pen: { 0: [71, 6.4], 1: [37.4, 6.7] },
   parts: { roll: null, foil: null, fill: null },
   motion: [
     { verb: "slide", part: "foil", by: [-2, 2.8], hold: 50, sfx: "rustle" },

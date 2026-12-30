@@ -27,7 +27,8 @@ export default {
   <g data-part="field"><path class="s" d="${FIELD}"/><path d="${LABEL}"/><path d="${CHEV}"/></g>`,
   parts: { menu: null, field: null },
   motion: [
-    { verb: "press", part: "field", depth: 1, sfx: "click" },
-    { verb: "open", part: "menu", hinge: [24, 17], mode: "fold", axis: "y", fold: 0, hold: 200, delay: 40 },
+    { verb: "press", part: "field", depth: 1, sfx: "stepdown" },
+    { verb: "open", part: "menu", hinge: [24, 17], mode: "fold", axis: "y", fold: 0, hold: 200, delay: 40, sfx: "none" },
   ],
+  pen: { 0: [38, 7.4], 1: "M36.2 29.5 L11.8 29.5", 3: [21.2, 6.7] },
 };

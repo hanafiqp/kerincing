@@ -46,4 +46,5 @@ export default {
     { verb: "open", sfx: "cluck", part: "hen", hinge: [22, 36], angle: 22, hold: 70, material: "soft" },
     { verb: "open", sfx: "none", part: "hen", hinge: [22, 36], angle: 22, hold: 70, material: "soft", delay: 560 },
   ],
+  pen: { 2: [60.2, 7.4], 6: "M28.21 24.18 L24.48 28.05 L14.76 30.88" },
 };

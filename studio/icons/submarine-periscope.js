@@ -40,6 +40,7 @@ export default {
     <g data-part="sea">
     <path class="s ac" d="M3 31 C10 28 17 33.4 24 31 C31 28.6 38 33.4 45 31 V41 A3 3 0 0 1 42 44 H6 A3 3 0 0 1 3 41 Z"/>
     </g>`,
+  pen: { 0: "M20 34 L20 14 Q20 9 25 9 L33 9", 2: "M3.93 37.47 L6.08 37.26 Q8.22 37.04 10.38 37.17 L18.18 37.62 Q21.75 37.83 25.31 37.5 Q28.87 37.16 32.44 37.36 L43.87 38" },
   parts: { scope: null, lens: null, sea: null },
   motion: [
     { verb: "slide", part: "scope", by: [0, -3], hold: 50, sfx: "water" },

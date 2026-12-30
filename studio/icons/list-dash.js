@@ -49,8 +49,9 @@ export default {
     <path class="s ac" d="M6.8 20.8 H12.2 A2.8 2.8 0 0 1 15 23.6 V24.4 A2.8 2.8 0 0 1 12.2 27.2 H6.8 A2.8 2.8 0 0 1 4 24.4 V23.6 A2.8 2.8 0 0 1 6.8 20.8 Z"/>
     <path class="s ac" d="M6.8 34.6 H12.2 A2.8 2.8 0 0 1 15 37.4 V38.2 A2.8 2.8 0 0 1 12.2 41 H6.8 A2.8 2.8 0 0 1 4 38.2 V37.4 A2.8 2.8 0 0 1 6.8 34.6 Z"/>
     </g>`,
+  pen: { 0: "M42.7 10.2 L21.3 10.2", 1: "M42.7 24 L21.3 24", 2: "M35.5 37.8 L21.3 37.8", 3: "M13.7 10.2 L5.3 10.2", 4: "M13.7 24 L5.3 24", 5: "M13.7 37.8 L5.3 37.8" },
   parts: { rows: null, front: null },
   motion: [
-    { verb: "slide", part: "front", by: [2.4, 0], hold: 50, material: "switch" },
+    { verb: "slide", part: "front", by: [2.4, 0], hold: 50, material: "switch", sfx: "rows" },
   ],
 };

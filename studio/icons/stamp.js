@@ -31,4 +31,5 @@ export default {
     <path class="s" d="${GRIP}"/><rect class="s" x="11" y="27" width="26" height="5" rx="2.5"/></g>`,
   parts: { mark: null, stamp: null },
   motion: [{ verb: "press", part: "stamp", depth: 5.5, glow: "mark", material: "stapler" }],
+  pen: { 0: [39.2, 6.2] },
 };

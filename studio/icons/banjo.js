@@ -43,6 +43,7 @@ export default {
     <path class="s lt" d="M8.6 31.4 A8 8 0 1 0 24.6 31.4 A8 8 0 1 0 8.6 31.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M22.19 26.01 L37.85 8.61", 2: [38.6, 6.2] },
   parts: { all: null, neck: "all", drum: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [16, 32], amp: 7, cycles: 2, tone: "none", sfx: "strum" },

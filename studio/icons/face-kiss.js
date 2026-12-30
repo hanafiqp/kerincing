@@ -50,6 +50,7 @@ export default {
     <g data-part="heart">
     <path class="s ac" d="M36.4 41.44 C32.18 38.46 27.72 34.99 27.72 31.02 C27.72 25.82 34.17 24.82 36.4 29.54 C38.63 24.82 45.08 25.82 45.08 31.02 C45.08 34.99 40.62 38.46 36.4 41.44 Z"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null, heart: null },
   motion: [
     { verb: "slide", part: "heart", by: [4, -4], hold: 160, sfx: "pop" },

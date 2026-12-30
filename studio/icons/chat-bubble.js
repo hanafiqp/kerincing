@@ -23,4 +23,5 @@ export default {
     { verb: "pop", part: "bubble", scale: 1.12, origin: "20% 100%" },
     { verb: "light", sequence: ["d1", "d2", "d3"], fill: true, hold: 300, tone: "none", delay: 180 },
   ],
+  pen: { 0: [32, 7.4] },
 };

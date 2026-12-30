@@ -40,9 +40,10 @@ export default {
     <g data-part="dot3">
     <path class="s" d="M18.6 38.4 A5.4 5.4 0 1 0 29.4 38.4 A5.4 5.4 0 1 0 18.6 38.4 Z"/>
     </g>`,
+  pen: {},
   parts: { dot1: null, dot2: null, dot3: null },
   motion: [
-    { verb: "slide", part: "dot1", by: [4, 0], hold: 20, delay: 0, sfx: "beep" },
+    { verb: "slide", part: "dot1", by: [4, 0], hold: 20, delay: 0, sfx: "dots" },
     { verb: "slide", part: "dot2", by: [4, 0], hold: 20, delay: 90, sfx: "none" },
     { verb: "slide", part: "dot3", by: [4, 0], hold: 20, delay: 180, sfx: "none" },
   ],

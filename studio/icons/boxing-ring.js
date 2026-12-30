@@ -50,6 +50,7 @@ export default {
     <g data-part="floor">
     <path class="s" d="M6.4 30 H41.6 A3 3 0 0 1 44.6 33 V40.4 A3 3 0 0 1 41.6 43.4 H6.4 A3 3 0 0 1 3.4 40.4 V33 A3 3 0 0 1 6.4 30 Z"/>
     </g>`,
+  pen: { 0: "M6.4 9.3 L6.4 36.7", 1: "M41.6 9.3 L41.6 36.7", 2: "M8.7 14 L39.3 14", 3: "M8.7 22 L39.3 22", 4: [20.6, 7.2] },
   parts: { posts: null, ropes: null, floor: null },
   motion: [
     { verb: "press", part: "ropes", depth: 2, sfx: "tram-bell" },

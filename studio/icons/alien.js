@@ -32,6 +32,7 @@ export default {
     <path class="dot" d="M37.6 18.4 C31.6 18 26.6 22.4 26.2 28.6 C32.6 29 37.6 25 37.6 18.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [12.2, 7.4] },
   parts: { all: null, head: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], amp: 10, cycles: 1, tone: "none", sfx: "bubble" },

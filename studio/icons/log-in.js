@@ -41,8 +41,9 @@ export default {
   <g data-part="leaf"><path class="s" d="${LEAF}"/><circle class="dot" cx="${KNOB[0]}" cy="${KNOB[1]}"/></g>`,
   parts: { way: null, leaf: null, arrow: null },
   motion: [
-    { verb: "open", part: "leaf", mode: "fold", axis: "x", hinge: [43, 24], fold: 0.6, hold: 260 },
+    { verb: "open", part: "leaf", mode: "fold", axis: "x", hinge: [43, 24], fold: 0.6, hold: 260, sfx: "latch" },
     { verb: "slide", part: "arrow", by: [3.5, 0], hold: 220, material: "none", delay: 80 },
   ],
   glass: { front: ["leaf"], back: ["way", "arrow"] },
+  pen: { 0: [10.4, 7.4], 1: "M26.12 22 L4.8 22 M18.2 30.96 L26.12 22 L18.2 13.04" },
 };

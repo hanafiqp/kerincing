@@ -33,4 +33,5 @@ export default {
   <g data-part="pageBack" opacity="0"><path class="s lt" d="${RIGHT}"/><rect class="s" x="27" y="12" width="12" height="3.5" rx="1.75"/><path d="M27.5 21 H38.5"/><path class="dt" d="M27.5 25 H38.5"/></g>`,
   parts: { page: null, pageBack: null },
   motion: [{ verb: "open", sfx: "rustle", part: "page", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, back: "pageBack", hold: 600, material: "paper" }],
+  pen: { 0: [1.4, 6.9], 1: "M19.7 13.75 L10.3 13.75", 4: [32, 6.9], 9: "M37.7 13.75 L28.3 13.75" },
 };

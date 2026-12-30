@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M5.4 13 H42.6 L38.4 41 A3.4 3.4 0 0 1 35 44 H13 A3.4 3.4 0 0 1 9.6 41 Z"/>
     <path d="M14 14.4 L18 22 L30 22 L34 14.4"/>
     </g>`,
+  pen: { 0: "M10.6 14 L12.3 9.5 Q14 5 18.81 5 L29.19 5 Q34 5 35.7 9.5 L37.4 14", 1: [39.2, 7.4] },
   parts: { handle: null, box: null },
   motion: [
     { verb: "slide", part: "handle", by: [0, -2.4], hold: 50, sfx: "rustle" },

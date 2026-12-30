@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M3.6 13 H9 L13 19 H22 L18 8 H24 L32 19 H36 A5 5 0 0 1 36 30 H29 L24 39 H18 L21 30 H12 C7 30 5 26 4 21 Z"/>
     <circle class="dot" cx="31.4" cy="24.4" r="1.7"/>
     </g>`,
+  pen: { 0: "M41 10.3 L41 33.7", 1: [41.6, 7.4] },
   parts: { prop: null, plane: null },
   motion: [
     { verb: "slide", part: "plane", by: [3, -2], hold: 50, sfx: "rotor" },

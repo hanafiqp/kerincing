@@ -26,4 +26,5 @@ export default {
   ${BULBS.map(([n, cx]) => `<circle class="s lt" cx="${cx}" cy="25" r="2.6"/><circle data-part="${n}" class="lit" cx="${cx}" cy="25" r="2.6" opacity="0"/>`).join("")}`,
   parts: { bulb1: null, bulb2: null, bulb3: null },
   motion: [{ verb: "light", sequence: ["bulb1", "bulb2", "bulb3"], hold: 500, tone: "none", sfx: "music" }],
+  pen: { 0: [22.4, 7.4] },
 };

@@ -41,6 +41,7 @@ export default {
     <g data-part="label">
     <circle class="dot" cx="24" cy="26.6" r="3.74"/>
     </g>`,
+  pen: { 0: [71, 7.4], 1: [19.4, 6.7] },
   parts: { can: null, lid: null, label: null },
   motion: [
     { verb: "open", hinge: [10, 8], angle: -12, hold: 120, material: "soft", sfx: "clink", part: "lid" },

@@ -32,4 +32,5 @@ export default {
     { verb: "slide", part: "drawer", by: [0, 6], grow: 1.08, hold: 850, material: "drawer" },
     { verb: "slide", part: "sock", by: [0, -11], hold: 260, material: "none", sfx: "pop", delay: 260 },
   ],
+  pen: { 0: [79.4, 7.4], 2: "M5.8 6.75 L42.2 6.75" },
 };

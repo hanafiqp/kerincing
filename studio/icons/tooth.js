@@ -23,4 +23,5 @@ export default {
     { verb: "ring", part: "tooth", pivot: [24, 43], style: "swing", amp: 7, cycles: 2, tone: "none" },
     { verb: "pop", sfx: "sparkle", part: "sparkle", scale: 1.5, delay: 260 },
   ],
+  pen: { 0: [41.6, 7.4] },
 };

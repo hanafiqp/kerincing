@@ -31,4 +31,5 @@ export default {
     { verb: "slide", part: "chair", by: [13, 0], hold: 380, material: "drawer" },
     { verb: "spin", part: "wheel", pivot: [15, 31], turns: 1, dir: 1, duration: 300, sound: "none" },
   ],
+  pen: { 0: [31.4, 6.9], 1: [19.4, 6.2] },
 };

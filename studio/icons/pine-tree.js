@@ -33,4 +33,5 @@ export default {
     { verb: "pop", part: "tierM", scale: 1.16, origin: "50% 100%", tone: "none", delay: 150 },
     { verb: "pop", part: "tierT", scale: 1.22, origin: "50% 100%", tone: "none", delay: 300 },
   ],
+  pen: { 1: [27.8, 6.3], 3: [3.8, 6.2] },
 };

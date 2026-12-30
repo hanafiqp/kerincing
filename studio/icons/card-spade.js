@@ -26,6 +26,7 @@ export default {
     <path class="s lt" d="M24 9 C26 13.4 35.6 18 35.6 25 A6 6 0 0 1 26.4 29.4 C26.6 32.4 27.4 34 29 35.4 H19 C20.6 34 21.4 32.4 21.6 29.4 A6 6 0 0 1 12.4 25 C12.4 18 22 13.4 24 9 Z"/>
     </g>
     </g>`,
+  pen: { 0: [32.6, 7.4] },
   parts: { all: null, card: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], amp: 11, cycles: 1, tone: "none", sfx: "snip" },

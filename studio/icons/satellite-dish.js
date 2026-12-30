@@ -43,4 +43,5 @@ export default {
     { verb: "ring", sfx: "none", part: "dish", pivot: [17, 31], style: "swing", amp: 7, cycles: 2, tone: "none" },
     { verb: "light", sfx: "beep", sequence: ["s1", "s2"], fill: true, hold: 520, tone: "none", delay: 380 },
   ],
+  pen: { 3: "M23.7 41.25 L9.8 41.25", 4: [8.6, 6.2], 5: "M37.1 25.96 L4.9 25.96" },
 };

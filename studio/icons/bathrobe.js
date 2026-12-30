@@ -45,4 +45,5 @@ export default {
     <g data-part="tails"><path d="M23 29.5 L20.8 37.5 M25.2 29.5 L26.8 36"/>${cls(`<rect x="21.5" y="24.5" width="5" height="6" rx="2"/>`, "s")}</g></g>`,
   parts: { robe: null, tails: "robe" },
   motion: [{ verb: "ring", part: "robe", pivot: [24, 4], amp: 5, cycles: 3, tone: "none", sfx: "rustle", lag: { part: "tails", pivot: [24, 28], amp: 12 } }],
+  pen: { 3: [22.4, 7.4], 5: "M13.3 27.5 L34.7 27.5" },
 };

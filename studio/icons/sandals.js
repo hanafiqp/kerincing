@@ -34,6 +34,7 @@ export default {
     <path class="s" d="M35 4 C41 4 43 10 42 18 C41 25 42 30 42 35 C42 41 39 44.4 35 44.4 C31 44.4 28 41 28 35 C28 30 29 25 28 18 C27 10 29 4 35 4 Z"/>
     <path d="M29.6 22 L35 12 L40.4 22"/>
     </g>`,
+  pen: { 0: [8, 6.8], 2: [8, 6.8] },
   parts: { left: null, right: null },
   motion: [
     { verb: "slide", part: "left", by: [0, -3], hold: 50, sfx: "chop" },

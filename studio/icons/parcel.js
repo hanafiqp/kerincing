@@ -36,4 +36,5 @@ export default {
   </g>`,
   parts: { parcel: null, tapeTop: "parcel", tapeEnd: "parcel" },
   motion: [{ verb: "tear", a: "tapeTop", b: "tapeEnd", whole: "parcel", hingeA: [24, 9], hingeB: [28, 20], angleA: -1, angleB: -28, driftB: [2, -1] }],
+  pen: { 0: [46.4, 7.4] },
 };

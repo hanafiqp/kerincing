@@ -47,6 +47,7 @@ export default {
     <path class="s ac" d="M14 30 H34 L30 44 H18 Z"/>
     <path d="M19 31 L28 43 M29 31 L20 43"/>
     </g>`,
+  pen: { 0: [38, 7.4], 2: "M35.7 27.5 L12.3 27.5" },
   parts: { board: null, rim: null, net: null },
   motion: [
     { verb: "press", part: "net", depth: 2, sfx: "swoosh" },

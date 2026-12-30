@@ -41,4 +41,5 @@ export default {
     { verb: "spin", sfx: "tram-bell", part: "wheelB", pivot: WB, turns: 2, duration: 1000, sound: "none", delay: 150 },
     { verb: "spin", part: "wheelF", pivot: WF, turns: 2, duration: 1000, sound: "none", delay: 150 },
   ],
+  pen: { 2: [23.6, 7.4], 3: "M9.3 22.25 L39.2 22.25" },
 };

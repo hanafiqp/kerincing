@@ -24,7 +24,8 @@ export default {
   parts: { branch: null, trunk: null, end: "trunk" },
   glass: { front: ["trunk"], back: ["branch"] },
   motion: [
-    { verb: "slide", part: "branch", by: [-14, 8], grow: 0.3, hold: 120, material: "whoosh" },
-    { verb: "pop", part: "end", scale: 1.35, delay: 240, tone: "none", sfx: "coin" },
+    { verb: "slide", part: "branch", by: [-14, 8], grow: 0.3, hold: 120, material: "whoosh", sfx: "merge" },
+    { verb: "pop", part: "end", scale: 1.35, delay: 240, tone: "none", sfx: "none" },
   ],
+  pen: { 0: "M37.95 27.03 L26.51 26.86 Q24.8 26.84 23.14 26.39 L23.03 26.36 Q21.49 25.95 20.08 25.21 Q18.67 24.47 17.47 23.42 L17.19 23.18 Q15.72 21.89 14.63 20.26 Q13.55 18.63 12.92 16.78 Q12.29 14.93 12.14 12.97 L11.84 9.06", 1: [23, 6.2], 2: "M12 38.95 L12 9.05", 3: [23, 6.2] },
 };

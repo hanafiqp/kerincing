@@ -31,10 +31,11 @@ export default {
   parts: { third: null, second: null, first: null, ride: null, star: "ride" },
   glass: { front: ["first"] },
   motion: [
-    { verb: "open", part: "third", hinge: [37.5, 44], mode: "fold", fold: 0.4, hold: 0 },
-    { verb: "open", part: "second", hinge: [10.5, 44], mode: "fold", fold: 0.4, hold: 0, delay: 130 },
+    { verb: "open", part: "third", hinge: [37.5, 44], mode: "fold", fold: 0.4, hold: 0, sfx: "count" },
+    { verb: "open", part: "second", hinge: [10.5, 44], mode: "fold", fold: 0.4, hold: 0, delay: 130, sfx: "none" },
     { verb: "open", part: "first", hinge: [24, 44], mode: "fold", fold: 0.72, hold: 60, delay: 260, sfx: "none" },
     { verb: "slide", part: "ride", by: [0, 6.4], hold: 0, delay: 240, material: "none" }, // the star rides down and up on first place
-    { verb: "pop", part: "star", scale: 1.4, delay: 720, tone: "none", sfx: "cheer" },
+    { verb: "pop", part: "star", scale: 1.4, delay: 720, tone: "none", sfx: "none" },
   ],
+  pen: { 1: [44, 6.2], 2: [13.4, 6.2] },
 };

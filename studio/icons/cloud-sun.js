@@ -69,9 +69,10 @@ export default {
     <g data-part="cloud">
     <path class="s" d="M13.22 43 A8.48 8.48 0 0 1 12.8 26.05 A10.600000000000001 10.600000000000001 0 0 1 33.25 22.55 A10.600000000000001 10.600000000000001 0 1 1 37.18 43 Z"/>
     </g>`,
+  pen: { 1: "M28.51 15.6 L31.05 15.6", 2: "M24.96 24.16 L26.76 25.96", 3: "M16.4 27.71 L16.4 30.25", 4: "M7.84 24.16 L6.04 25.96", 5: "M4.29 15.6 L1.75 15.6", 6: "M7.84 7.04 L6.04 5.24", 7: "M16.4 3.49 L16.4 .95", 8: "M24.96 7.04 L26.76 5.24", 9: [59.6, 7.4] },
   parts: { sun: null, cloud: null },
   motion: [
-    { verb: "spin", part: "sun", pivot: [16.4, 15.6], turns: 0.25, duration: 620, sfx: "chirp" },
+    { verb: "spin", part: "sun", pivot: [16.4, 15.6], turns: 0.25, duration: 620, sfx: "sparkle" },
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 180, sfx: "none" },
   ],
 };

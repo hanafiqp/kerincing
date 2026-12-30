@@ -23,4 +23,5 @@ export default {
     { verb: "slide", part: "shutter", by: [-5, 0], hold: 300, material: "switch" },
     { verb: "press", part: "disk", depth: 2, delay: 480, sfx: "beep" },
   ],
+  pen: { 0: [39.2, 7.4] },
 };

@@ -41,6 +41,7 @@ export default {
     <path class="s lt" d="M22.2 22.4 H25.8 A0.8 0.8 0 0 1 26.6 23.2 V26.8 A0.8 0.8 0 0 1 25.8 27.6 H22.2 A0.8 0.8 0 0 1 21.4 26.8 V23.2 A0.8 0.8 0 0 1 22.2 22.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [14, 7.4] },
   parts: { all: null, envelope: "all", coin: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "coin" },

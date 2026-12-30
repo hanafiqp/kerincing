@@ -32,4 +32,5 @@ export default {
     { verb: "ring", sfx: "beep", part: "watch", pivot: [24, 24], style: "rattle", amp: 5 },
     { verb: "pop", sfx: "heartbeat", part: "heart", scale: 1.3, beats: 2, gap: 120, delay: 950 },
   ],
+  pen: { 3: [3.2, 6.6], 4: 0 },
 };

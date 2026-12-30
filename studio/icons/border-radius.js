@@ -29,8 +29,9 @@ export default {
     <g data-part="dot">
     <path class="s ac" d="M21 27 A6 6 0 1 0 33 27 A6 6 0 1 0 21 27 Z"/>
     </g>`,
+  pen: { 0: "M5 43 L5 24.41 Q5 23 5.11 21.59 Q5.22 20.18 5.55 18.81 Q5.88 17.44 6.42 16.13 Q6.96 14.83 7.7 13.62 Q8.44 12.42 9.35 11.35 Q10.27 10.27 11.35 9.35 Q12.42 8.44 13.62 7.7 Q14.83 6.96 16.13 6.42 Q17.44 5.88 18.81 5.55 Q20.18 5.22 21.59 5.11 Q23 5 24.41 5 L43 5" },
   parts: { arc: null, dot: null },
   motion: [
-    { verb: "slide", part: "dot", by: [-4, -4], hold: 160, sfx: "squeak" },
+    { verb: "slide", part: "dot", by: [-4, -4], hold: 160, sfx: "round" },
   ],
 };

@@ -26,4 +26,5 @@ export default {
   <g data-part="carrotB"><path class="s lt" d="${LEAF}"/><path class="s ac" d="${ROOT}"/></g>`,
   parts: { carrotA: null, carrotB: null },
   motion: [{ verb: "tear", sfx: "chop", a: "carrotA", b: "carrotB", hingeA: [7, 27], hingeB: [36, 27], angleA: 10, angleB: 14, driftB: [3.5, 0] }],
+  pen: { 0: [9.2, 7.4] },
 };

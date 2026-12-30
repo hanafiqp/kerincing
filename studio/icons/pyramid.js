@@ -25,4 +25,5 @@ export default {
   <path class="s lt" d="${RIGHT}"/>`,
   parts: { sun: null },
   motion: [{ verb: "slide", part: "sun", by: [-5, 17], hold: 450, material: "whoosh", sfx: "wind" }],
+  pen: { 1: [81.2, 6.7], 2: [27.8, 6.5] },
 };

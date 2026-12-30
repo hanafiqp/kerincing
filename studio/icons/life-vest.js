@@ -30,4 +30,5 @@ export default {
     { verb: "slide", part: "tab", by: [0, 2.5], hold: 200, material: "switch" },
     { verb: "pop", sfx: "steam", part: "vest", scale: 1.1, delay: 180 },
   ],
+  pen: { 0: [46.4, 7.4], 1: "M8.3 29.5 L39.7 29.5" },
 };

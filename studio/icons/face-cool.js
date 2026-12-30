@@ -60,6 +60,7 @@ export default {
     <path class="s ac" d="M20 14.4 H28 A2 2 0 0 1 30 16.4 V16.4 A2 2 0 0 1 28 18.4 H20 A2 2 0 0 1 18 16.4 V16.4 A2 2 0 0 1 20 14.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [84.8, 7.4], 4: "M28.7 16.4 L19.3 16.4" },
   parts: { all: null, head: "all", eyes: "all", mouth: "all", shades: "all" },
   motion: [
     { verb: "slide", part: "shades", by: [0, 3], hold: 260, sfx: "click" },

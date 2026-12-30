@@ -40,4 +40,5 @@ export default {
     { verb: "ring", sfx: "phone-ring", part: "handset", pivot: [22.5, 25], style: "rattle", amp: 7, tone: "phone" },
     { verb: "light", sfx: "none", sequence: ["w1", "w2"], fill: true, hold: 420, tone: "none" },
   ],
+  pen: { 2: [72.8, 7.4] },
 };

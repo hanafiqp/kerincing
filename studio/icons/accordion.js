@@ -37,4 +37,5 @@ export default {
     { verb: "open", sfx: "none", part: "left", hinge: [15, 24], angle: 0, lift: [2.6, 0], hold: 420 },
     { verb: "open", sfx: "none", part: "right", hinge: [33, 24], angle: 0, lift: [-2.6, 0], hold: 420 },
   ],
+  pen: { 2: [19.4, 6.2], 3: "M9.5 13.8 L9.5 34.2", 5: [14.6, 6.2] },
 };

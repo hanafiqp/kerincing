@@ -87,6 +87,7 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 0: [40.4, 7.4], 2: "M38.75 12.3 L38.75 30.7", 3: "M38.75 12.3 L38.75 30.7" },
   parts: { base: null, door: "base", wheelB: "base", wheelF: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "slide", by: [0, -1.6], hold: 50, sfx: "horn", part: "base" },

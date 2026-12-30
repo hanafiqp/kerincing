@@ -36,4 +36,5 @@ export default {
     { verb: "slide", part: "plug", by: [-4, -4], hold: 950, material: "none" },
     { verb: "pour", sfx: "water", part: "bottle", pivot: [14, 28], angle: 70, hold: 800, stream: "stream", fill: "drink" },
   ],
+  pen: { 3: [39.2, 6.2] },
 };

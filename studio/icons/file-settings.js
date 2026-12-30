@@ -34,9 +34,10 @@ export default {
     <circle class="s lt" cx="34.8" cy="34.6" r="2.88"/>
     </g>
     </g>`,
+  pen: { 0: [0.8, 7.4] },
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "spin", part: "mark", pivot: [34.8, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [34.8, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

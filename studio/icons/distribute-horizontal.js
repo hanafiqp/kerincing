@@ -34,9 +34,10 @@ export default {
     <g data-part="mid">
     <path class="s" d="M20.6 11 H27.4 A3.6 3.6 0 0 1 31 14.6 V33.4 A3.6 3.6 0 0 1 27.4 37 H20.6 A3.6 3.6 0 0 1 17 33.4 V14.6 A3.6 3.6 0 0 1 20.6 11 Z"/>
     </g>`,
+  pen: { 0: "M5.8 5.3 L5.8 42.7", 1: "M42.2 5.3 L42.2 42.7", 2: [14, 6.2] },
   parts: { sides: null, mid: null },
   motion: [
-    { verb: "slide", part: "mid", by: [-3, 0], hold: 60, material: "leather" },
+    { verb: "slide", part: "mid", by: [-3, 0], hold: 60, material: "leather", sfx: "dots" },
     { verb: "slide", part: "mid", by: [3, 0], hold: 60, sfx: "none", delay: 330 },
   ],
 };

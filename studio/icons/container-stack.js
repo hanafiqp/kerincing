@@ -26,4 +26,5 @@ export default {
     { verb: "slide", part: "top", by: [0, -6], hold: 120 },
     { verb: "press", part: "base", depth: 1.2, delay: 560, sfx: "none" },
   ],
+  pen: { 0: [37.4, 6.2], 1: [20.6, 6.2] },
 };

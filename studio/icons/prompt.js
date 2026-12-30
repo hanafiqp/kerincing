@@ -30,4 +30,5 @@ export default {
     { verb: "press", part: "send", depth: 1.8, delay: 620 },
     { verb: "pop", sfx: "sparkle", part: "star", scale: 1.2, delay: 760, tone: "none" },
   ],
+  pen: { 0: [38, 7.4] },
 };

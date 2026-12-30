@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "chart-bell-curve", label: "Chart bell curve", group: "Charts", story: "The curve rings like a bell", color: "#FF5C93",
+  name: "chart-bell-curve", label: "Chart bell curve", group: "Charts", story: "The curve is drawn and sways", color: "#FF5C93",
   body: "ui", size: 0.7,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">
@@ -32,8 +32,9 @@ export default {
     <path d="M24 15 L24 37"/>
     </g>
     </g>`,
+  pen: { 0: [58.4, 7.4] },
   parts: { all: null, data: "all", mid: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 44], amp: 6, cycles: 2, tone: "none", sfx: "jingle" },
+    { verb: "ring", part: "all", pivot: [24, 44], amp: 6, cycles: 2, tone: "none", sfx: "write" },
   ],
 };

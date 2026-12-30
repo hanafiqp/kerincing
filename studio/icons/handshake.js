@@ -51,6 +51,7 @@ export default {
     <path class="s ac" d="M24 14 L17.6 20.4 A3.4 3.4 0 0 0 22.4 25.2 L26 22 L35.4 30 A3.6 3.6 0 0 1 30.4 35.2 L25.4 31"/>
     </g>
     </g>`,
+  pen: { 2: [55.4, 6.2] },
   parts: { all: null, cuffs: "all", hand: "all", grip: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "cheer" },

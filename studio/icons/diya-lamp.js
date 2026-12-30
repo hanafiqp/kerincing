@@ -38,6 +38,7 @@ export default {
     <circle class="dot" cx="24" cy="36" r="1.7"/>
     <circle class="dot" cx="33" cy="34" r="1.7"/>
     </g>`,
+  pen: { 1: [33.2, 7.2] },
   parts: { flame: null, lamp: null },
   motion: [
     { verb: "pop", part: "flame", scale: 1.16, sfx: "fire", beats: 2 },

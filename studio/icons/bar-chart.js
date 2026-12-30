@@ -19,4 +19,5 @@ export default {
   ${BARS.map(([n, x, y]) => `<rect class="s lt" ${B(x, y)}/><rect data-part="${n}" class="lit" ${B(x, y, 1.8)} opacity="0"/>`).join("")}`,
   parts: { bar1: null, bar2: null, bar3: null },
   motion: [{ verb: "light", sequence: ["bar1", "bar2", "bar3"], fill: true, hold: 500, tone: "none", sfx: "boot" }],
+  pen: { 0: [35.6, 7.4], 1: "M14 27.3 L14 33.7", 3: "M24 20.8 L24 33.7", 5: "M34 14.3 L34 33.7" },
 };

@@ -39,4 +39,5 @@ export default {
     { verb: "slide", part: "pull", by: [12, 0], hold: 850, material: "zip" },
     { verb: "open", part: "pocket", hinge: [24, 40], mode: "fold", fold: 0.68, hold: 380, material: "soft", delay: 300 },
   ],
+  pen: { 1: [23.6, 7.4], 3: "M33.7 29.5 L14.3 29.5" },
 };

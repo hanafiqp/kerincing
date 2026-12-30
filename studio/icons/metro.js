@@ -34,4 +34,5 @@ export default {
     { verb: "pop", sfx: "train", part: "train", scale: 1.1, origin: "50% 100%", tone: "none" },
     { verb: "light", glow: "lamps", blink: 2, hold: 260, tone: "none" },
   ],
+  pen: { 2: [29.6, 7.4] },
 };

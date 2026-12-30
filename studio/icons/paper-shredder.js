@@ -58,6 +58,7 @@ export default {
     <path class="s ac" d="M25.8 30 A2.2 2.2 0 0 1 30.2 30 L30.2 42.4 A2.2 2.2 0 0 1 25.8 42.4 Z"/>
     <path class="s ac" d="M33.8 30 A2.2 2.2 0 0 1 38.2 30 L38.2 42.4 A2.2 2.2 0 0 1 33.8 42.4 Z"/>
     </g>`,
+  pen: { 0: [9.8, 6.2], 1: [34.4, 7], 3: "M12 29.3 L12 43.1", 4: "M20 29.3 L20 43.1", 5: "M28 29.3 L28 43.1", 6: "M36 29.3 L36 43.1" },
   parts: { sheet: null, body: null, strips: null },
   motion: [
     { verb: "slide", part: "sheet", by: [0, 3], hold: 50, sfx: "motor" },

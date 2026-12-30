@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M17.6 9.4 A6.4 6.4 0 1 0 30.4 9.4 A6.4 6.4 0 1 0 17.6 9.4 Z"/>
     <path class="s" d="M12.6 24 C12.6 20 16.4 17.6 24 17.6 C31.6 17.6 35.4 20 35.4 24 Z"/>
     </g>`,
+  pen: { 0: [32, 6.4] },
   parts: { stand: null, person: null },
   motion: [
     { verb: "slide", part: "person", by: [0, -2.4], hold: 50, sfx: "reed" },

@@ -34,6 +34,7 @@ export default {
     <path class="s" d="M11 24 A13 13 0 1 0 37 24 A13 13 0 1 0 11 24 Z"/>
     <path d="M24 35 L24 15 M24 29 L18 22 M24 24 L29.6 18"/>
     </g>`,
+  pen: { 0: [15.8, 7.4] },
   parts: { out: null, in: null },
   motion: [
     { verb: "pop", part: "out", scale: 1.08, sfx: "rustle" },

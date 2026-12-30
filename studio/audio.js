@@ -10,15 +10,16 @@ import { throat } from "./throat.js";
 
 // Tones: the same motions, voiced differently. A tone shapes each sound as it is made
 // (pitch, how fast it starts, how long it rings, an extra octave on top) and then the
-// whole mix (low and high shelf in dB, a cutoff, and how much of the small room is heard).
-const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, low: 0, high: 0, cut: 20000, from: 30, room: 0.1 };
+// whole mix (low and high shelf in dB, a cutoff, and how much of the hall is heard).
+// body: how much of the low thump a sign gets under its first note (thump() below).
+const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, body: 0, low: 0, high: 0, cut: 20000, from: 30, room: 0.1 };
 export const PACKS = {
-  crisp: { ...TONE, label: "Crisp", gain: 1, decay: 0.95, octave: 0.05, low: 0, high: 5, from: 100, room: 0.2 },
-  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, from: 80, low: 2, high: -7, cut: 3800, room: 0.34 },
-  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, from: 80, attack: 2, decay: 0.6, low: 1, high: -9, cut: 1700, room: 0.05 },
-  bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, low: -8, high: 10, from: 260, room: 0.26 },
-  felt: { ...TONE, label: "Felt", pitch: 0.82, from: 80, gain: 1.5, attack: 3, decay: 0.8, low: 2, high: -5, cut: 2300, room: 0.18 },
-  glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, low: -8, high: 3, from: 420, room: 0.34 },
+  crisp: { ...TONE, label: "Crisp", gain: 0.9, decay: 0.95, octave: 0.05, body: 0.9, low: 1, high: 5, from: 55, room: 0.3 },
+  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, body: 0.6, from: 55, low: 2, high: -7, cut: 3800, room: 0.46 },
+  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, from: 55, attack: 2, decay: 0.6, body: 0.5, low: 1, high: -9, cut: 1700, room: 0.08 },
+  bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, low: -8, high: 10, from: 200, room: 0.32 },
+  felt: { ...TONE, label: "Felt", pitch: 0.82, from: 55, gain: 1.5, attack: 3, decay: 0.8, body: 0.6, low: 2, high: -5, cut: 2300, room: 0.26 },
+  glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, low: -8, high: 3, from: 300, room: 0.5 },
   arcade: { ...TONE, label: "Arcade", gain: 0.55, type: "square", decay: 0.8, cut: 4200, room: 0 },
 };
 let pack = PACKS.crisp;
@@ -28,8 +29,8 @@ export function setPack(name) {
 }
 
 // The mixing desk for one audio context: every voice goes through it.
-//   voices -> low cut -> shelves -> high cut -> (dry + room) -> compressor -> ceiling -> out
-// The room comes after each voice's own left/right position, so a sound keeps its side.
+//   voices -> low cut -> shelves -> high cut -> (dry + hall) -> compressor -> ceiling -> out
+// The hall comes after each voice's own left/right position, so a sound keeps its side.
 function desk(c) {
   const input = c.createGain();
   const filter = (type, f) => {
@@ -39,8 +40,8 @@ function desk(c) {
     return b;
   };
   const from = filter("highpass", 30), low = filter("lowshelf", 260), high = filter("highshelf", 4200), cut = filter("lowpass", 20000);
-  const room = c.createConvolver(), send = c.createGain();
-  room.buffer = smallRoom(c);
+  const hall = c.createConvolver(), send = c.createGain(), clear = filter("highpass", 170);
+  hall.buffer = bigHall(c);
   const comp = c.createDynamicsCompressor();
   // Evens out the set a little, so a camera click is not lost next to a drum. Gentle and not too
   // fast: squeezed harder, every hit loses its body and the tail pumps up behind it.
@@ -53,7 +54,7 @@ function desk(c) {
   out.gain.value = 1;
   input.connect(from).connect(low).connect(high).connect(cut);
   cut.connect(comp);
-  cut.connect(send).connect(room).connect(comp);
+  cut.connect(send).connect(clear).connect(hall).connect(comp); // no lows in the hall: they stay tight and in the middle
   // The compressor lets the first instant of a hard hit through; this rounds it off below full scale.
   const ceiling = c.createWaveShaper();
   ceiling.curve = Float32Array.from({ length: 1025 }, (_, i) => {
@@ -96,22 +97,25 @@ function desk(c) {
   };
 }
 
-// A small real-sounding room: a few separate first echoes, then a smooth tail that gets darker as
-// it dies, different on the left and the right.
-function smallRoom(c) {
-  const rate = c.sampleRate, n = Math.round(rate * 0.75), buf = c.createBuffer(2, n, rate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
+// A big quiet hall, like a cinema: the walls answer from both sides, one after the other, and then a
+// dark tail sinks away under it. It says how big the place is, it does not echo. Four channels, so
+// what comes from the left is answered first on the left and later on the right:
+// left to left, left to right, right to left, right to right.
+function bigHall(c) {
+  const rate = c.sampleRate, n = Math.round(rate * 1.25), buf = c.createBuffer(4, n, rate);
+  const near = [[11.3, 0.5], [19.7, -0.36], [31.1, 0.3], [47.9, -0.2], [66.7, 0.14]], far = [[16.9, 0.46], [27.1, 0.34], [41.3, -0.27], [58.7, 0.18], [79.3, -0.12]];
+  for (let ch = 0; ch < 4; ch++) {
+    const d = buf.getChannelData(ch), start = 0.024;
     let low = 0, low2 = 0;
-    for (let i = Math.round(rate * 0.009); i < n; i++) {
-      const sec = i / rate, open = 0.62 * Math.exp(-sec * 5) + 0.06;
+    for (let i = Math.round(rate * start); i < n; i++) {
+      const sec = i / rate - start, open = 0.5 * Math.exp(-sec * 4) + 0.05; // the air eats the highs first
       low += (Math.random() * 2 - 1 - low) * open;
       low2 += (low - low2) * (open + 0.25);
-      d[i] = low2 * Math.exp(-sec * 8.5) * Math.min(1, (sec - 0.009) / 0.02) * (1 - i / n) * 0.55;
+      d[i] = low2 * Math.exp(-sec * 6.2) * Math.min(1, sec / 0.045) * (1 - i / n) * 0.5;
     }
-    for (const [ms, g] of ch ? [[6.1, 0.5], [13.7, -0.34], [21.9, 0.24], [34.3, -0.13]] : [[4.7, 0.52], [11.3, 0.36], [18.7, -0.25], [29.9, 0.15]]) {
-      const at = Math.round((ms / 1000) * rate);
-      for (let k = 0; k < 24; k++) d[at + k] += g * 0.32 * Math.exp(-k / 5); // each echo is a little dull
+    for (const [ms, g] of ch === 0 || ch === 3 ? near : far) {
+      const at = Math.round((ms * (ch > 1 ? 1.07 : 1) / 1000) * rate); // the two halves of a room are never quite alike
+      for (let k = 0; k < 30; k++) d[at + k] += g * 0.3 * Math.exp(-k / 6); // each answer is a little dull
     }
   }
   return buf;
@@ -183,6 +187,7 @@ export class Voice {
     this.drift = (Math.random() * 2 - 1) * 9;
     this.t0 = c.currentTime + 0.012; // building the sound takes a few ms; started late, its first hit would be cut
     this.sources = [];
+    this._first = null; // the earliest clear note, for thump()
     this.bus = c.createGain();
     this.bus.gain.value = volume;
     this.panner = c.createStereoPanner();
@@ -196,6 +201,16 @@ export class Voice {
   strike(sec, freq, dur, material, { gain = 0.3, tick = 0.3 } = {}) {
     if (tick) this.noise(sec, 0.008, { filter: "highpass", f: Math.min(freq * 3, 6000), gain: gain * tick, attack: 0.0005 });
     for (const [ratio, loud, long] of MATERIALS[material]) this.tone(sec, freq * ratio, dur * long, { gain: gain * loud, attack: 0.001 });
+  }
+
+  // One short low thump under the first clear note, once per play: weight without mud. Its pitch is
+  // the same in every tone. Called when all notes are in, since they are not made in order of time.
+  thump() {
+    const { pack, _first: n } = this;
+    if (!n || !pack.body) return;
+    this._upper = true; // plain: no octave above it
+    this.tone(n.sec, 98 / pack.pitch, 0.09, { to: 82 / pack.pitch, gain: Math.min(0.24, n.gain) * pack.body, attack: 0.003, pan: n.pan && n.pan * 0.7 });
+    this._upper = false;
   }
 
   // Time in seconds from the start of this voice.
@@ -233,6 +248,8 @@ export class Voice {
       this.tone(sec, freq * 2, dur * 0.6, { to: to && to * 2, gain: gain * pack.octave, attack, detune: detune + 4, pan, panTo });
       this._upper = false;
     }
+    // Where the low thump goes, if this play gets one: under its first clear note. Lower notes are heavy enough.
+    if (freq > 240 && gain >= 0.07 && dur >= 0.04 && !this._upper && sec < (this._first?.sec ?? Infinity)) this._first = { sec, gain, pan };
     const o = c.createOscillator();
     const g = c.createGain();
     freq *= pack.pitch;
@@ -298,8 +315,9 @@ export class Voice {
     let x = unpack(sample);
     // The arcade tone: few steps in time and in loudness, like an old game.
     if (pack.type === "square") x = x.map((_, k) => Math.round(x[k - (k % 5)] * 9) / 9);
-    src.buffer = c.createBuffer(1, x.length, sample.rate);
-    src.buffer.copyToChannel(x, 0);
+    const tape = c.createBuffer(1, x.length, sample.rate);
+    tape.copyToChannel(x, 0); // filled before it is handed over: not every engine looks at it again
+    src.buffer = tape;
     // Pitch, throat and pace all move together in a recording, so it gets half of a tone's shift.
     const speed = Math.sqrt(pack.pitch) * 2 ** (this.drift / 1200), dur = x.length / sample.rate / speed;
     src.playbackRate.value = speed;
@@ -314,8 +332,9 @@ export class Voice {
     const { c, pack } = this, t = this.at(sec), src = c.createBufferSource(), g = c.createGain();
     const shift = (v, k) => (Array.isArray(v) ? v.map((x) => x * k) : v * k), pitch = pack.pitch * 2 ** (this.drift / 1200);
     const samples = throat(c.sampleRate, dur, { ...spec, f: shift(spec.f ?? 200, pitch), mouth: spec.mouth.map((v) => shift(v, pitch ** 0.5)), square: pack.type === "square" });
-    src.buffer = c.createBuffer(1, samples.length, c.sampleRate);
-    src.buffer.copyToChannel(samples, 0);
+    const tape = c.createBuffer(1, samples.length, c.sampleRate);
+    tape.copyToChannel(samples, 0);
+    src.buffer = tape;
     g.gain.value = gain * pack.gain;
     src.connect(g);
     this._side(g, t, dur, pan, panTo);
@@ -365,6 +384,15 @@ export class Voice {
 
   setPan(v) {
     this.panner.pan.setTargetAtTime(clamp(v), this.c.currentTime, 0.02);
+  }
+
+  // Turn the whole play down between these two moments (seconds from its start).
+  fade(from, to) {
+    const g = this.bus.gain;
+    g.setValueAtTime(g.value, this.at(from));
+    g.setTargetAtTime(0, this.at(from), (to - from) / 4);
+    for (const s of this.sources) s.stop(this.at(to) + 0.05);
+    this.end = Math.min(this.end, this.at(to) + 0.05);
   }
 
   // Fade out fast and stop everything still scheduled.

@@ -28,4 +28,5 @@ export default {
     { verb: "slide", part: "glass", by: [-7, -8], hold: 420, material: "none" },
     { verb: "pop", part: "lens", scale: 1.25, delay: 300, sfx: "sparkle" },
   ],
+  pen: { 0: [1.4, 7.4], 3: "M37.5 32.8 L37.5 42.2" },
 };

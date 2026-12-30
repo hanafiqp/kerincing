@@ -29,8 +29,9 @@ export default {
     <g data-part="pole">
     <path class="s ac" d="M8.4 3.4 H8.8 A3 3 0 0 1 11.8 6.4 V41.6 A3 3 0 0 1 8.8 44.6 H8.4 A3 3 0 0 1 5.4 41.6 V6.4 A3 3 0 0 1 8.4 3.4 Z"/>
     </g>`,
+  pen: { 0: [36.2, 7.3], 1: "M8.6 4.7 L8.6 43.3" },
   parts: { cloth: null, pole: null },
   motion: [
-    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 8, cycles: 3, tone: "none", sfx: "rustle" },
+    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 8, cycles: 3, tone: "none", sfx: "flap" },
   ],
 };

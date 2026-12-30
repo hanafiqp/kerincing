@@ -33,4 +33,5 @@ export default {
     { verb: "slide", sfx: "clink", sfxAt: 330, part: "link2", by: [3, -3], hold: 40, material: "none" },
     { verb: "pop", sfx: "add", part: "badge", scale: 1.3, delay: 440, tone: "none" },
   ],
+  pen: { 0: [39.2, 6.2], 1: "M20.05 27.95 L12.95 35.05", 2: [18.8, 6.2], 3: "M35.05 12.95 L27.95 20.05" },
 };

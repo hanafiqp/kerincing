@@ -32,4 +32,5 @@ export default {
     { verb: "spin", part: "badge", pivot: [35, 35], turns: 1, duration: 520, sound: "none" },
     { verb: "pop", part: "badge", scale: 1.35, tone: "pop", delay: 620 },
   ],
+  pen: { 0: [74, 7.4], 3: "M14.2 5.3 L14.2 11.2", 4: "M29.8 5.3 L29.8 11.2" },
 };

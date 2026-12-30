@@ -28,4 +28,5 @@ export default {
     { verb: "ring", part: "coat", pivot: [16, 11], style: "swing", amp: 8, cycles: 3, tone: "none", sfx: "rustle" },
     { verb: "ring", part: "scarf", pivot: [36, 11], style: "swing", amp: 11, cycles: 3, tone: "none", sfx: "none", delay: 110 },
   ],
+  pen: { 0: [27.2, 6.8], 1: [17.6, 6.7] },
 };

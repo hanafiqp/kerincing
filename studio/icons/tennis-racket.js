@@ -36,6 +36,7 @@ export default {
     <g data-part="ball">
     <path class="s ac" d="M34 38 A5 5 0 1 0 44 38 A5 5 0 1 0 34 38 Z"/>
     </g>`,
+  pen: { 0: [2, 7.4] },
   parts: { racket: null, ball: null },
   motion: [
     { verb: "ring", part: "racket", pivot: [10, 42], amp: 13, cycles: 1, tone: "none", sfx: "pop" },

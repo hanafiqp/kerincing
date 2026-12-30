@@ -29,8 +29,9 @@ export default {
     <g data-part="rim">
     <path class="s" d="M6.4 35 A17.6 6 0 0 0 41.6 35 L40.2 32.2 A16.4 5.4 0 0 1 7.8 32.2 Z"/>
     </g>`,
+  pen: { 0: [9.2, 7.4], 1: "M7.66 34.74 L9.07 35.68 Q10.47 36.62 12.08 37.14 L12.37 37.24 Q14.27 37.85 16.24 38.17 L16.67 38.24 Q19.07 38.63 21.49 38.75 L21.61 38.76 Q24.14 38.88 26.67 38.74 L26.92 38.73 Q29.21 38.61 31.47 38.23 L31.76 38.18 Q33.73 37.85 35.63 37.24 L35.92 37.14 Q37.53 36.62 38.93 35.68 L40.34 34.74" },
   parts: { cone: null, rim: null },
   motion: [
-    { verb: "ring", part: "cone", pivot: [24, 42], amp: 7, cycles: 3, tone: "none", sfx: "rattle", lag: { part: "rim", pivot: [24, 42], amp: 7 } },
+    { verb: "ring", part: "cone", pivot: [24, 42], amp: 7, cycles: 3, tone: "none", sfx: "corners", lag: { part: "rim", pivot: [24, 42], amp: 7 } },
   ],
 };

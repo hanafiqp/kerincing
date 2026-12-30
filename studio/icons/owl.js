@@ -36,4 +36,5 @@ export default {
   motion: [
     { verb: "pop", sfx: "hoot", part: "owl", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%", tone: "beat" },
   ],
+  pen: { 0: [26.6, 7.4] },
 };

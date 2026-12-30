@@ -25,4 +25,5 @@ export default {
     { verb: "press", sfx: "click", part: "stick", depth: 4, hold: 1500 },
     { verb: "light", sequence: ["m1", "m2", "m3"], fill: true, hold: 200, tone: "beep", delay: 200 },
   ],
+  pen: { 1: [40.4, 7.4] },
 };

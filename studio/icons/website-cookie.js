@@ -26,4 +26,5 @@ export default {
     { verb: "slide", sfx: "none", part: "c1", by: [2, 7], hold: 160, delay: 80, material: "none" },
     { verb: "slide", sfx: "none", part: "c2", by: [2.5, 6], hold: 160, delay: 180, material: "none" },
   ],
+  pen: { 0: [32, 7.4] },
 };

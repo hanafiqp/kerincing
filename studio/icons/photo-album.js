@@ -52,6 +52,7 @@ export default {
     <path class="s ac" d="M3.6 37 A2 2 0 0 1 3.6 33 L11 33 A2 2 0 0 1 11 37 Z"/>
     </g>
     </g>`,
+  pen: { 0: [36.8, 7.4], 3: "M3.1 13 L11.5 13", 4: "M3.1 24 L11.5 24", 5: "M3.1 35 L11.5 35" },
   parts: { all: null, album: "all", rings: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "rustle" },

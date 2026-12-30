@@ -60,6 +60,7 @@ export default {
     <path d="M11 24.4 L11 42.6 M37 24.4 L37 42.6"/>
     <circle class="dot" cx="24" cy="26" r="1.53"/>
     </g>`,
+  pen: { 3: [39.8, 6.8], 4: [40.4, 7.4] },
   parts: { gold: null, lid: null, box: null },
   motion: [
     { verb: "slide", part: "lid", by: [0, -2.4], hold: 200, sfx: "coin" },

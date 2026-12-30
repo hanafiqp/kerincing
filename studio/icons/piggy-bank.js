@@ -40,4 +40,5 @@ export default {
     <circle class="dot" cx="33.5" cy="23" r="1.4"/></g>`,
   parts: { coin: null, pig: null },
   motion: [{ verb: "press", sfx: "coin", part: "coin", depth: 8.5, hold: 450, squash: "pig" }],
+  pen: { 5: [1.4, 6.4] },
 };

@@ -30,4 +30,5 @@ export default {
     { verb: "slide", part: "roller", by: [0, -10], material: "none", hold: 300, sfx: "squish" },
     { verb: "light", glow: "paint", delay: 120, hold: 500, tone: "none" },
   ],
+  pen: { 3: [14, 6.2] },
 };

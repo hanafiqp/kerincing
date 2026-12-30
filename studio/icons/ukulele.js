@@ -39,4 +39,5 @@ export default {
     { verb: "ring", sfx: "strum", part: "ukulele", pivot: [28, 31], style: "swing", amp: 5, cycles: 2 },
     { verb: "light", glow: "note", tone: "none", delay: 100 },
   ],
+  pen: { 1: "M24 9.3 L24 18.7", 3: [21.8, 6.2] },
 };

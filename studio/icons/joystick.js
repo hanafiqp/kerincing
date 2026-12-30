@@ -43,6 +43,7 @@ export default {
     <path class="s ac" d="M9 30 H39 A5 5 0 0 1 44 35 V40 A3.4 3.4 0 0 1 40.6 43.4 H7.4 A3.4 3.4 0 0 1 4 40 V35 A5 5 0 0 1 9 30 Z"/>
     <circle class="dot" cx="36" cy="36.6" r="2.04"/>
     </g>`,
+  pen: { 0: "M24 12.8 L24 33.2", 1: [26.6, 6.2], 2: [21.2, 7] },
   parts: { stick: null, ball: null, base: null },
   motion: [
     { verb: "ring", part: "stick", pivot: [24, 33], amp: 14, cycles: 2, tone: "none", sfx: "beep" },

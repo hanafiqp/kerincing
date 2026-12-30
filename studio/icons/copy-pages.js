@@ -23,4 +23,5 @@ export default {
   <g data-part="copy"><path class="s" d="${COPY}"/><path class="s lt" d="${FOLD}"/></g>`,
   parts: { copy: null },
   motion: [{ verb: "slide", sfx: "rustle", part: "copy", by: [-6, -6], hold: 220, material: "none" }],
+  pen: { 0: [9.2, 7.1], 1: [32, 7.1] },
 };

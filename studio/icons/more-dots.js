@@ -13,5 +13,6 @@ export default {
   line: `
   ${DOTS.map(([n, d]) => `<g data-part="${n}"><path class="s" d="${d}"/></g>`).join("")}`,
   parts: { dot1: null, dot2: null, dot3: null },
-  motion: DOTS.map(([n], i) => ({ verb: "pop", part: n, scale: 1.3, tone: "pop", delay: i * 120 })),
+  motion: DOTS.map(([n], i) => ({ verb: "pop", part: n, scale: 1.3, tone: "none", sfx: i ? "none" : "dots", delay: i * 120 })),
+  pen: {},
 };

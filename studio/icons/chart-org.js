@@ -50,9 +50,10 @@ export default {
     <path class="s" d="M21.4 31.4 H26.6 A3.6 3.6 0 0 1 30.2 35 V40.2 A3.6 3.6 0 0 1 26.6 43.8 H21.4 A3.6 3.6 0 0 1 17.8 40.2 V35 A3.6 3.6 0 0 1 21.4 31.4 Z"/>
     <path class="s" d="M35.6 31.4 H40.8 A3.6 3.6 0 0 1 44.4 35 V40.2 A3.6 3.6 0 0 1 40.8 43.8 H35.6 A3.6 3.6 0 0 1 32 40.2 V35 A3.6 3.6 0 0 1 35.6 31.4 Z"/>
     </g>`,
+  pen: { 0: "M38 24 L10.01 24 M38 24 L14.38 24 M37.99 32.96 L38 24 M10.01 24 L9.99 32.99 M24 32.99 L24.04 15.04", 1: [12.2, 6.2], 2: [33.8, 6.2] },
   parts: { lines: null, lead: null, team: null },
   motion: [
-    { verb: "slide", part: "lead", by: [0, 2], hold: 50, sfx: "click" },
+    { verb: "slide", part: "lead", by: [0, 2], hold: 50, sfx: "split" },
     { verb: "slide", part: "team", by: [0, 2.4], hold: 50, sfx: "none", delay: 90 },
   ],
 };

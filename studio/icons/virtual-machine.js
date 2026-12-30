@@ -42,6 +42,7 @@ export default {
     <path class="s ac" d="M16 11 H32 A3 3 0 0 1 35 14 V25 A3 3 0 0 1 32 28 H16 A3 3 0 0 1 13 25 V14 A3 3 0 0 1 16 11 Z"/>
     <path d="M18 19.4 L30 19.4"/>
     </g>`,
+  pen: { 0: [40.4, 7.4], 1: "M24 32.5 L24 44.5", 2: "M13.2 43 L34.8 43" },
   parts: { screen: null, inner: null },
   motion: [
     { verb: "pop", part: "inner", scale: 1.14, sfx: "click" },

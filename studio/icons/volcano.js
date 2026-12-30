@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M15.75 20.05 Q17 18 19.4 18 L28.6 18 Q31 18 32.25 20.05 L43.35 38.28 Q44.4 40 44.2 42 L44.2 42.01 Q44 44 42 44 L6 44 Q4 44 3.8 42.01 L3.8 42 Q3.6 40 4.65 38.28 Z"/>
     <path class="s lt" d="M17.4 18 H30.6 L33 22.4 C31 25.6 29 24 27.4 26.4 C26 29 23.4 29 22 25.4 C20.6 23 18 25.4 15 22.4 Z"/>
     </g>`,
+  pen: { 0: "M24 3.2 L24 12.8", 1: "M14.29 6.37 L17.71 13.23", 2: "M33.71 6.37 L30.29 13.23", 3: [27.8, 7.4] },
   parts: { lava: null, cone: null },
   motion: [
     { verb: "ring", part: "cone", pivot: [24, 44], style: "rattle", amp: 2, cycles: 3, tone: "none", sfx: "thunder" },

@@ -46,4 +46,5 @@ export default {
     { verb: "press", part: "mic", depth: 1.6 },
     { verb: "light", glow: "led", rays: "waves", hold: 650, tone: "none", delay: 70 },
   ],
+  pen: { 4: [14.6, 6.2], 7: [20.6, 6.2], 9: "M28.7 24.25 L19.3 24.25" },
 };

@@ -67,6 +67,7 @@ export default {
     <circle class="dot" cx="12" cy="36" r="1.87"/>
     <circle class="dot" cx="35" cy="36" r="1.87"/>
     </g>`,
+  pen: { 0: "M5.9 15.3 L5.9 27.7", 1: "M4.2 15 L15.8 15", 4: [9.2, 6.2], 5: [10.4, 6.2] },
   parts: { wing: null, body: null, driver: null, wheels: null },
   motion: [
     { verb: "slide", part: "body", by: [5, 0], hold: 50, sfx: "jet" },

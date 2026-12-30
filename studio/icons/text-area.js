@@ -39,4 +39,5 @@ export default {
     { verb: "open", part: "three", hinge: [10, 29], mode: "fold", axis: "x", fold: 0, hold: 280, sfx: "none" },
     { verb: "slide", part: "grip", by: [2, 2], hold: 60, material: "none", delay: 640 },
   ],
+  pen: { 0: [37.4, 7.4] },
 };

@@ -37,4 +37,5 @@ export default {
     { verb: "open", part: "door", hinge: [10.5, 29], mode: "fold", axis: "x", fold: 0.12, hold: 1000, material: "hard" },
     { verb: "pop", sfx: "meow", part: "cat", scale: 1.12, origin: "50% 100%", delay: 260, tone: "none" },
   ],
+  pen: { 0: "M15.5 13.7 L15.5 10.61 Q15.5 9.52 15.99 8.55 Q16.47 7.58 17.43 7.07 L17.48 7.04 Q18.49 6.5 19.64 6.5 L28.39 6.5 Q29.48 6.5 30.45 6.99 Q31.42 7.47 31.93 8.43 L31.96 8.48 Q32.5 9.49 32.5 10.64 L32.5 13.7", 1: [47.6, 7.4] },
 };

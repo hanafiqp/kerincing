@@ -25,9 +25,10 @@ export default {
     <path class="s lt" d="M18.33 17.07 Q18.33 14.76 20.32 15.94 L31.88 22.82 Q33.87 24 31.88 25.18 L20.32 32.06 Q18.33 33.24 18.33 30.93 Z"/>
     </g>
     </g>`,
+  pen: { 0: [106.4, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "pop", part: "face1", scale: 1.06, tone: "none", sfx: "none" },
-    { part: "mark", verb: "pop", scale: 1.2, sfx: "chirp", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.2, sfx: "play", delay: 150 },
   ],
 };

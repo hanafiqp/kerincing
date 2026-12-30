@@ -31,6 +31,7 @@ export default {
     <circle class="dot" cx="30" cy="28.4" r="3.23"/>
     </g>
     </g>`,
+  pen: { 0: [83.6, 7.4] },
   parts: { all: null, ball: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1300, sfx: "thunder" },

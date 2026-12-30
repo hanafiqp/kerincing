@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M6.6 27 A17.4 17.4 0 1 0 41.4 27 A17.4 17.4 0 1 0 6.6 27 Z"/>
     <path d="M17 27 L22.4 32 L31.4 22"/>
     </g>`,
+  pen: { 2: [50.6, 7.4] },
   parts: { knob: null, dial: null },
   motion: [
     { verb: "press", part: "knob", depth: 2, sfx: "click" },

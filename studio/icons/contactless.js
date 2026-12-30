@@ -30,4 +30,5 @@ export default {
     { verb: "slide", sfx: "success", part: "card", by: [2, 0], hold: 80, material: "switch" },
     { verb: "light", sequence: ["wave1", "wave2", "wave3"], fill: true, hold: 360, tone: "ping", delay: 120 },
   ],
+  pen: { 6: [19.4, 6.4] },
 };

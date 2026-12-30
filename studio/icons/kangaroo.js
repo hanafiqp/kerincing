@@ -43,6 +43,7 @@ export default {
     <g data-part="joey">
     <path class="s ac" d="M19.6 30.4 A4.8 4.8 0 1 0 29.2 30.4 A4.8 4.8 0 1 0 19.6 30.4 Z"/>
     </g>`,
+  pen: { 0: "M18 36 L13.48 37.69 Q10 39 7 41.2 L4 43.4", 1: [29.6, 7.4] },
   parts: { tail: null, body: null, joey: null },
   motion: [
     { verb: "slide", part: "body", by: [2, -4], hold: 50, sfx: "boing" },

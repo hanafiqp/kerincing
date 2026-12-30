@@ -35,6 +35,7 @@ export default {
     <path class="s ac" d="M25 34.6 A9.6 9.6 0 1 0 44.2 34.6 A9.6 9.6 0 1 0 25 34.6 Z"/>
     <path d="M38.56 30.64 L30.78 38.42"/>
     </g>`,
+  pen: { 0: [45.2, 6.2], 2: [32.6, 6.2] },
   parts: { a: null, b: null },
   motion: [
     { verb: "slide", part: "a", by: [-1.6, -2], hold: 50, sfx: "rattle" },

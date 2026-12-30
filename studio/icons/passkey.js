@@ -28,4 +28,5 @@ export default {
     { verb: "light", sfx: "beep", glow: "beam", hold: 260, tone: "none" },
     { verb: "open", sfx: "success", part: "key", hinge: [24, 24], mode: "fold", axis: "x", fold: 0.35, hold: 120, delay: 680 },
   ],
+  pen: { 1: [49.4, 6.4] },
 };

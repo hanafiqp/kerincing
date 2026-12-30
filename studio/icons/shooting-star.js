@@ -35,6 +35,7 @@ export default {
     <path class="s" d="M17.6 17.2 L21.83 25.78 L31.3 27.15 L24.45 33.82 L26.06 43.25 L17.6 38.8 L9.14 43.25 L10.75 33.82 L3.9 27.15 L13.37 25.78 Z"/>
     </g>
     </g>`,
+  pen: { 0: [74.6, 6.4] },
   parts: { all: null, trail: "all", star: "all" },
   motion: [
     { verb: "slide", part: "all", by: [-4, 3.4], hold: 80, sfx: "sparkle" },

@@ -41,6 +41,7 @@ export default {
     <g data-part="top">
     <path class="s ac" d="M21.87 4.89 Q24 3.4 26.13 4.89 L43.93 17.37 Q45.4 18.4 43.6 18.4 L4.4 18.4 Q2.6 18.4 4.07 17.37 Z"/>
     </g>`,
+  pen: { 0: [43.4, 7.4], 1: "M13.6 24.3 L13.6 35.7", 2: "M21.3 26.3 L21.3 35.7", 3: "M28.43 24.52 L31.57 35.48", 5: [8.6, 6.6] },
   parts: { body: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -2.4], hold: 50, sfx: "rustle" },

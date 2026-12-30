@@ -28,9 +28,10 @@ export default {
     <g data-part="low">
     <path class="s" d="M9.2 26.6 H38.8 A4.2 4.2 0 0 1 43 30.8 V32.8 A4.2 4.2 0 0 1 38.8 37 H9.2 A4.2 4.2 0 0 1 5 32.8 V30.8 A4.2 4.2 0 0 1 9.2 26.6 Z"/>
     </g>`,
+  pen: { 0: "M6.5 16.2 H41.5", 1: "M6.5 31.8 H41.5" },
   parts: { top: null, low: null },
   motion: [
-    { verb: "slide", part: "top", by: [-5, 0], hold: 60, sfx: "click" },
-    { verb: "slide", part: "low", by: [5, 0], hold: 60, material: "switch" },
+    { verb: "slide", part: "top", by: [-5, 0], hold: 60, sfx: "same" },
+    { verb: "slide", part: "low", by: [5, 0], hold: 60, material: "switch", sfx: "none" },
   ],
 };

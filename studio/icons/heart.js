@@ -19,4 +19,5 @@ export default {
   motion: [
     { verb: "pop", sfx: "heartbeat", part: "beat", scale: 1.16, beats: 2, gap: 120, tone: "beat" },
   ],
+  pen: { 0: [84.2, 7.4] },
 };

@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M22 11.6 L24.17 16.01 L29.04 16.71 L25.52 20.14 L26.35 24.99 L22 22.7 L17.65 24.99 L18.48 20.14 L14.96 16.71 L19.83 16.01 Z"/>
     <circle class="dot" cx="30" cy="28" r="1.44"/>
     </g>`,
+  pen: { 1: [59.6, 7.3] },
   parts: { base: null, ball: null },
   motion: [
     { verb: "pop", part: "ball", scale: 1.06, sfx: "sparkle", duration: 800 },

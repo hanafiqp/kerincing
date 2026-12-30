@@ -24,6 +24,7 @@ export default {
     <path d="M17.94 31.76 L19.58 30.06 L21.67 28.98 L24 28.6 L26.33 28.98 L28.42 30.06 L30.06 31.76 M13.74 27.39 L16.18 25.12 L19.1 23.53 L22.33 22.7 L25.67 22.7 L28.9 23.53 L31.82 25.12 L34.26 27.39"/>
     <circle class="dot" cx="24" cy="36" r="2.38"/>
     </g>`,
+  pen: { 0: [16.4, 7.4] },
   parts: { home: null },
   motion: [
     { verb: "pop", part: "home", scale: 1.06, sfx: "beep" },

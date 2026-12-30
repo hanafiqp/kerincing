@@ -32,4 +32,5 @@ export default {
     { verb: "pop", part: "bubble", scale: 1.2, tone: "pop", delay: 60 },
     { verb: "light", glow: "foam", rays: "bubbles", hold: 600, tone: "none", delay: 120 },
   ],
+  pen: { 4: [27.2, 6.7], 5: [35, 6.2] },
 };

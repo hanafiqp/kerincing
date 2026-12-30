@@ -60,9 +60,10 @@ export default {
     <path d="M36.4 30.8 L36.4 35.7"/>
     <circle class="dot" cx="36.4" cy="39" r="1.4"/>
     </g>`,
+  pen: { 0: "M3.81 19.35 L7.7 16.37 Q9.67 14.85 11.9 13.72 Q14.12 12.59 16.51 11.89 Q18.91 11.19 21.39 10.95 Q23.87 10.7 26.35 10.92 Q28.84 11.14 31.24 11.82 Q33.64 12.5 35.87 13.6 Q38.1 14.71 40.09 16.22 L44.2 19.34", 1: "M12.1 28.23 L15.46 25.75 Q16.51 24.97 17.69 24.4 Q18.87 23.84 20.16 23.6 L24 22.91 L27.84 23.6 Q29.13 23.84 30.31 24.4 Q31.49 24.97 32.54 25.75 L35.9 28.23", 3: [47.6, 6.2] },
   parts: { base: null, far: "base", mid: "base", dot: "base", mark: null },
   motion: [
-    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "beep", part: "base" },
+    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "touch", part: "base" },
     { verb: "ring", part: "mark", pivot: [36.4, 35], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150 },
   ],
 };
