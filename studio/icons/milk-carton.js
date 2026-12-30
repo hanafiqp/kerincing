@@ -37,5 +37,5 @@ export default {
     <rect class="s lt" ${LABEL}/></g>`,
   parts: { stream: null, carton: null },
   motion: [{ verb: "pour", part: "carton", pivot: [26, 22], angle: 35, hold: 850, stream: "stream" }],
-  pen: { 0: "M39.5 14.8 L39.5 42.2", 1: [21.8, 5.8], 3: "M30.7 7.25 L18.3 7.25" },
+  pen: { 0: "M39.5 14.8 L39.5 42.2", 1: [21.8, 6.2], 3: "M30.7 7.25 L18.3 7.25" },
 };

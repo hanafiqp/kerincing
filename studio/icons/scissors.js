@@ -48,5 +48,5 @@ export default {
     { verb: "open", part: "pieceB", hinge: S, angle: 15, hold: 160, sfx: "none" },
     { verb: "pop", part: "screw", scale: 1.3, delay: 500, tone: "none", sfx: "snip" },
   ],
-  pen: { 1: [13.4, 5.6], 5: [26, 5.6] },
+  pen: { 1: [14.6, 6.2], 5: [26, 6.2] },
 };

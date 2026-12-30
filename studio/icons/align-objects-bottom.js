@@ -40,7 +40,7 @@ export default {
     <g data-part="b">
     <path class="s" d="M30.4 17 H35.6 A3.4 3.4 0 0 1 39 20.4 V31.6 A3.4 3.4 0 0 1 35.6 35 H30.4 A3.4 3.4 0 0 1 27 31.6 V20.4 A3.4 3.4 0 0 1 30.4 17 Z"/>
     </g>`,
-  pen: { 0: "M43.7 41 L4.3 41", 1: [12.2, 5.9], 2: [12.2, 5.6] },
+  pen: { 0: "M43.7 41 L4.3 41", 1: [12.2, 6.2], 2: [12.2, 6.2] },
   parts: { guide: null, a: null, b: null },
   motion: [
     { verb: "slide", part: "a", by: [0, 2.4], hold: 40, sfx: "latch" },

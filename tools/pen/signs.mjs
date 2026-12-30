@@ -24,6 +24,11 @@ export const SIGNS = {
   maximize: { 0: "M27 21 L41.6 6.4 M31 6 H42 V17", 1: "M21 27 L6.4 41.6 M17 42 H6 V31" },
   minimize: { 0: "M42.6 5.4 L29 19 M28.7 8.6 V19.3 H39.4", 1: "M5.4 42.6 L19 29 M19.3 39.4 V28.7 H8.6" },
   minus: { 0: "M6 24 H42" },
+  // The same edge drawn more than once: the gap is cut at the same place in each.
+  envelope: { 0: [38.7, 6.4], 4: [49.7, 6.4] },
+  passport: { 0: [26.7, 6.5], 3: [29, 6.5], 6: [29, 6.5] },
+  // The case is one line, so there is room to see how full it is.
+  ...Object.fromEntries(["charging", "empty", "full", "high", "low", "medium", "warning"].map((n) => [`battery-${n}`, { 2: 0 }])),
   sun: Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i, "M24 5.4 V9.8"])),
   "tic-tac-toe": { 0: "M16.6 4.6 V43.4 M31.4 4.6 V43.4 M4.6 16.6 H43.4 M4.6 31.4 H43.4" },
   "sort-ascending": { 0: "M23.9 9.6 H31.3", 1: "M23.9 24 H37.3", 2: "M23.9 38.4 H43.3", 3: "M11 41.7 V6.6 M3.8 13.8 L11 6.6 L18.2 13.8" },

@@ -26,5 +26,5 @@ export default {
     <g data-part="tab"><path class="s" d="${TAB}"/></g></g>`,
   parts: { tab: null, tabBack: null },
   motion: [{ verb: "open", part: "tab", hinge: [31, 24], mode: "fold", axis: "x", fold: -0.75, back: "tabBack", hold: 480, material: "paper" }],
-  pen: { 0: [51.8, 5.8] },
+  pen: { 0: [51.8, 6.2] },
 };

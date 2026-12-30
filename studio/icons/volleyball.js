@@ -27,5 +27,5 @@ export default {
     { verb: "slide", sfx: "pop", part: "ball", by: [0, -7], hold: 80, material: "none" },
     { verb: "spin", part: "roll", pivot: [X, Y], turns: 1, dir: -1, duration: 800, sound: "none" },
   ],
-  pen: { 0: [29.6, 7.4], 2: [5.6, 5.9] },
+  pen: { 0: [29.6, 7.4], 2: [6.2, 6.2] },
 };

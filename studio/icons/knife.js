@@ -27,5 +27,5 @@ export default {
   parts: { knife: null },
   // Pivot = the blade tip after the tilt; the heel comes down onto the board with a thunk.
   motion: [{ verb: "press", sfx: "chop", part: "knife", hinge: [4.2, 33.7], angle: 12, material: "stapler" }],
-  pen: { 0: [56, 5.6], 1: [7.4, 5.6] },
+  pen: { 0: [55.4, 6.2], 1: [7.4, 6.2] },
 };

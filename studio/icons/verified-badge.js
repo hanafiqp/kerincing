@@ -24,5 +24,5 @@ export default {
     { verb: "spin", part: "rosette", pivot: [24, 24], turns: 1, duration: 650, sound: "whoosh" },
     { verb: "pop", sfx: "success", part: "check", scale: 1.35, delay: 520 },
   ],
-  pen: { 1: "M17.02 23.22 L21.6 27.8 L30.98 18.42" },
+  pen: { 0: [12.8, 7.4], 1: "M17.02 23.22 L21.6 27.8 L30.98 18.42" },
 };

@@ -28,5 +28,5 @@ export default {
     { verb: "slide", part: "lift", by: [0, -9], material: "switch", hold: 280, sfx: "boing" },
     { verb: "ring", part: "tilt", pivot: [24, 28], style: "swing", amp: 6, cycles: 2, tone: "none", sfx: "chop", delay: 500 },
   ],
-  pen: { 0: [17.6, 5.6], 2: [16.4, 5.6] },
+  pen: { 0: [17.6, 6.2], 2: [16.4, 6.2] },
 };

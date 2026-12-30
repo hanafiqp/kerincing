@@ -78,7 +78,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M35.6 30.4 L35.6 38.2 M32.4 35.3 L35.6 38.4 M38.8 35.3 L35.6 38.4"/>
     </g>`,
-  pen: { 0: [34.4, 7.4], 3: "M5.3 33.98 L42.7 33.98", 7: [1.4, 5.6] },
+  pen: { 0: [34.4, 7.4], 3: "M5.3 33.98 L42.7 33.98", 7: [1.4, 6.2] },
   parts: { base: null, screen: "base", glare: "screen", deck: "base", shell: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, -2.4], hold: 50, sfx: "typing", part: "base" },

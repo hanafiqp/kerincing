@@ -35,5 +35,5 @@ export default {
     { verb: "open", part: "end", hinge: [32.5, 24], mode: "fold", axis: "x", fold: -0.95, back: "under", hold: 900, material: "soft" },
     { verb: "pop", part: "coin", scale: 1.35, delay: 420, sfx: "coin" },
   ],
-  pen: { 5: [2.6, 5.6] },
+  pen: { 3: [8.6, 7] },
 };

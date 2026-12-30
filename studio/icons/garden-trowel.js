@@ -38,7 +38,7 @@ export default {
     <path d="M21.54 27.15 L16 34.24"/>
     </g>
     </g>`,
-  pen: { 0: [5.6, 5.6], 1: [17, 5.8] },
+  pen: { 0: [5.6, 6.2], 1: [17, 6.2] },
   parts: { all: null, handle: "all", blade: "all" },
   motion: [
     { verb: "slide", part: "all", by: [-2.6, 3.2], hold: 50, sfx: "crunch" },

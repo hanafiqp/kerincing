@@ -26,5 +26,5 @@ export default {
     { verb: "open", part: "lid", hinge: [18.5, 24.5], angle: -78, hold: 900, material: "hard" },
     { verb: "press", part: "flush", depth: 1.6, delay: 450 },
   ],
-  pen: { 1: [31.4, 6.6], 2: [12.8, 5.6], 3: "M39.7 23.75 L19.3 23.75" },
+  pen: { 1: [31.4, 6.6], 2: [12.2, 6.2], 3: "M39.7 23.75 L19.3 23.75" },
 };

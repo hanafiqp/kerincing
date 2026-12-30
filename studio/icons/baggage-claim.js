@@ -34,5 +34,5 @@ export default {
     <path class="s" d="${SMALL}"/><path d="M30 25 H35"/></g>`,
   parts: { bags: null },
   motion: [{ verb: "slide", part: "bags", by: [5, 0], hold: 300, material: "drawer" }],
-  pen: { 0: "M6.3 39.5 L41.7 39.5", 1: [42.2, 6.4], 3: [33.8, 5.6] },
+  pen: { 0: "M6.3 39.5 L41.7 39.5", 1: [42.2, 6.4], 3: [33.8, 6.2] },
 };

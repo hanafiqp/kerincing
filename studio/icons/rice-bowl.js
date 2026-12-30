@@ -46,5 +46,5 @@ export default {
     { verb: "slide", part: "sticks", by: [3, -7], material: "switch", hold: 450 },
     { verb: "light", glow: ["bite", "steam"], hold: 400, tone: "none", delay: 60 },
   ],
-  pen: { 2: [12.8, 5.8], 5: "M18.3 40.75 L29.7 40.75", 6: [44, 6.5] },
+  pen: { 2: [11, 6.2], 5: "M18.3 40.75 L29.7 40.75", 6: [44, 6.5] },
 };

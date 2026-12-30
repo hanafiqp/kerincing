@@ -36,5 +36,5 @@ export default {
   <circle class="s lt" cx="24" cy="24" r="6.5"/>`,
   parts: { blades: null },
   motion: [{ verb: "spin", part: "blades", pivot: [24, 24], turns: 2, dir: 1, duration: 1500, sound: "whoosh" }],
-  pen: { 1: [9.2, 5.6], 2: [5, 5.6] },
+  pen: { 1: [8.6, 6.2], 2: [5, 6.2] },
 };

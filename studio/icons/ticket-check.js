@@ -81,7 +81,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.9 L34.3 37.5 L39.5 31.8"/>
     </g>`,
-  pen: { 0: [9.2, 7.2], 3: [14.6, 5.6] },
+  pen: { 0: [9.2, 7.2], 3: [14, 6.2] },
   parts: { base: null, ticket: "base", main: "ticket", stub: "ticket", fleck1: "ticket", fleck2: "ticket", fleck3: "ticket", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 24], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "base" },

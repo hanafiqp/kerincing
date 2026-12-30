@@ -49,7 +49,7 @@ export default {
     <g data-part="bar">
     <path d="M8.6 21 L8.6 27 M13.4 21 L13.4 27"/>
     </g>`,
-  pen: { 0: "M22 10 L44 10", 1: "M22 24 L44 24", 2: "M22 38 L37 38", 3: [29, 5.6] },
+  pen: { 0: "M22 10 L44 10", 1: "M22 24 L44 24", 2: "M22 38 L37 38", 3: [29, 6.2] },
   parts: { lines: null, dot: null, bar: null },
   motion: [
     { verb: "pop", part: "dot", scale: 1.24, sfx: "click" },

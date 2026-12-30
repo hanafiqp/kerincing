@@ -44,7 +44,7 @@ export default {
     <path class="s ac" d="M36 23.6 C38.8 25 41.4 25.8 44 26 A1.4 1.4 0 0 1 45.4 27.4 V33.2 C45.4 38.6 41.6 42.6 36 45 C30.4 42.6 26.6 38.6 26.6 33.2 V27.4 A1.4 1.4 0 0 1 28 26 C30.6 25.8 33.2 25 36 23.6 Z"/>
     <path d="M32 34 L35 37 L40.2 31.2"/>
     </g>`,
-  pen: { 0: [23, 6.3], 2: [12.2, 5.6] },
+  pen: { 0: [23, 6.3], 2: [12.2, 6.2] },
   parts: { body: null, head: null, mark: null },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 10, cycles: 1, tone: "none" },

@@ -34,7 +34,7 @@ export default {
     </g>
     </g>
     </g>`,
-  pen: { 1: [28.4, 5.6] },
+  pen: { 1: [28.4, 6.2] },
   parts: { face1: null, mark: "face1", face: "mark" },
   motion: [
     { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },

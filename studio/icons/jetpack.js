@@ -48,7 +48,7 @@ export default {
     <path class="s" d="M20.4 14 H27.6 A2.4 2.4 0 0 1 30 16.4 V23.6 A2.4 2.4 0 0 1 27.6 26 H20.4 A2.4 2.4 0 0 1 18 23.6 V16.4 A2.4 2.4 0 0 1 20.4 14 Z"/>
     <path d="M7.6 26 L19.4 26 M28.6 26 L40.4 26"/>
     </g>`,
-  pen: { 2: [59.6, 5.6], 3: [8.6, 5.6] },
+  pen: { 2: [59, 6.2], 3: [8, 6.2] },
   parts: { fire: null, pack: null },
   motion: [
     { verb: "slide", part: "pack", by: [0, -4], hold: 50, sfx: "fire" },

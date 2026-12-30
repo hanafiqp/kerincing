@@ -35,5 +35,5 @@ export default {
   parts: { neck: null },
   face: { part: "neck", x: 37.5, y: 9.8, s: 0.55 },
   motion: [{ verb: "ring", sfx: "swoosh", part: "neck", pivot: [27, 28], style: "swing", amp: 7, cycles: 2 }],
-  pen: { 0: "M10.75 33.3 L10.75 42.2 M27.25 33.3 L27.25 42.2", 5: [8, 5.6] },
+  pen: { 0: "M10.75 33.3 L10.75 42.2 M27.25 33.3 L27.25 42.2", 5: [6.8, 6.2] },
 };

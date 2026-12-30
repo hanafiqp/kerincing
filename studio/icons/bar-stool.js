@@ -28,5 +28,5 @@ export default {
   <g data-part="seat"><g data-part="cushion"><path class="s" d="${SEAT}"/></g></g>`,
   parts: { seat: null, cushion: "seat" },
   motion: [{ verb: "press", sfx: "squeak", part: "seat", depth: 3.5, hold: 160, squash: "cushion" }],
-  pen: { 0: [13.4, 5.6], 2: "M13.33 41.73 L15.75 41.34 Q18.17 40.96 20.62 40.87 L21.08 40.85 Q24 40.75 26.92 40.85 L27.38 40.87 Q29.83 40.96 32.25 41.34 L34.67 41.73", 3: [20.6, 5.7] },
+  pen: { 2: "M13.33 41.73 L15.75 41.34 Q18.17 40.96 20.62 40.87 L21.08 40.85 Q24 40.75 26.92 40.85 L27.38 40.87 Q29.83 40.96 32.25 41.34 L34.67 41.73", 3: [20, 6.2] },
 };

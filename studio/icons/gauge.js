@@ -25,5 +25,5 @@ export default {
   <g data-part="needle"><path class="s" d="${NEEDLE}"/><circle class="s" ${HUB}/></g>`,
   parts: { needle: null },
   motion: [{ verb: "open", part: "needle", hinge: [24, 30], angle: -106, hold: 160, sfx: "level" }],
-  pen: { 0: [44.6, 7.4], 1: [15.2, 5.9], 2: "M32.86 21.97 L33.99 24.08 Q35.12 26.18 35.51 28.54 L35.96 31.3" },
+  pen: { 0: [44.6, 7.4], 1: [15.2, 6.2], 2: "M32.86 21.97 L33.99 24.08 Q35.12 26.18 35.51 28.54 L35.96 31.3" },
 };

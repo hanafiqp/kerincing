@@ -29,7 +29,7 @@ export default {
     <g data-part="small">
     <path class="s ac" d="M34.4 4 A2 2 0 0 1 35.9 4.7 C39.6 9.4 43 12.4 43 16.8 A8.6 8.6 0 0 1 25.8 16.8 C25.8 12.4 29.2 9.4 32.9 4.7 A2 2 0 0 1 34.4 4 Z"/>
     </g>`,
-  pen: { 0: [21.8, 6.1], 1: [5, 5.6] },
+  pen: { 0: [21.8, 6.2], 1: [4.4, 6.2] },
   parts: { big: null, small: null },
   motion: [
     { verb: "slide", part: "small", by: [0, 3], hold: 50, sfx: "drop" },

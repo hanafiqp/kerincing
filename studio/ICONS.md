@@ -66,7 +66,7 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
     bigger shape, drop detail lines (rays, spokes, sparks: 3 at most, short), and let color fill do the work.
 - `class="dt"` works in every layer: hidden at 24px and under.
 - `pen`: style "line", as one pen would draw it: a check is a single stroke, not the outline of a fat check, and a closed
-  shape has a gap, so its line has two ends. You do not write it by hand. Finish `line`, then run
+  shape has a gap, so its line has two ends (the few with no room for one are in `tools/pen/full.txt`). You do not write it by hand. Finish `line`, then run
   `node tools/pen/run.mjs <name>`, look at `node tools/draw/draw.mjs --style line out.png <name>`, and if a stroke is wrong give
   the right one in `tools/pen/signs.mjs` (`SIGNS` for a stroke of your own, `KEEP` for a thin body that must stay an outline).
   What the values mean: `penned()` in `variants.js`. `node --test tools/pen/pen.test.mjs` checks that it is up to date.

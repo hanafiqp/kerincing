@@ -33,5 +33,5 @@ export default {
     { verb: "pop", part: "br", scale: 1.2, delay: 220, sfx: "none" },
     { verb: "pop", part: "bl", scale: 1.2, delay: 330, sfx: "none" },
   ],
-  pen: { 0: [14.6, 5.6], 1: [14.6, 5.6] },
+  pen: { 0: [14, 6.2], 1: [14, 6.2] },
 };

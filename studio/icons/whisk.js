@@ -31,5 +31,5 @@ export default {
   parts: { whisk: null },
   // Pivot = the end of the handle (in the hand), after the tilt.
   motion: [{ verb: "ring", sfx: "clink", part: "whisk", pivot: [14, 41.3], style: "swing", amp: 14, cycles: 3, tone: "tick" }],
-  pen: { 0: [9.8, 5.6], 2: [9.8, 5.6] },
+  pen: { 0: [9.8, 6.2], 2: [9.8, 6.2] },
 };

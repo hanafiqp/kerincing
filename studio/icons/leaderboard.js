@@ -37,5 +37,5 @@ export default {
     { verb: "slide", part: "ride", by: [0, 6.4], hold: 0, delay: 240, material: "none" }, // the star rides down and up on first place
     { verb: "pop", part: "star", scale: 1.4, delay: 720, tone: "none", sfx: "none" },
   ],
-  pen: { 1: [44.6, 5.6], 2: [13.4, 5.8] },
+  pen: { 1: [44, 6.2], 2: [13.4, 6.2] },
 };

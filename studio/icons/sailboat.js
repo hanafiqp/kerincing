@@ -36,5 +36,5 @@ export default {
     { verb: "ring", part: "boat", pivot: [24, 40], style: "swing", amp: 7, cycles: 2, tone: "none" },
     { verb: "open", sfx: "wind", part: "main", hinge: [24, 18], mode: "fold", axis: "x", fold: 1.14, hold: 500, material: "soft" },
   ],
-  pen: { 1: [56, 5.6], 3: [50, 6.2] },
+  pen: { 1: [56, 6.2], 3: [50, 6.2] },
 };

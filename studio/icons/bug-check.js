@@ -28,5 +28,5 @@ export default {
     { verb: "ring", part: "beetle", pivot: [24, 28], amp: 7, cycles: 1, tone: "tick" },
     { verb: "pop", part: "mark", scale: 1.35, tone: "none", sfx: "success", delay: 360 },
   ],
-  pen: { 2: [41, 5.9], 4: [24.2, 5.6] },
+  pen: { 2: [41, 6.2], 4: [23.6, 6.2] },
 };

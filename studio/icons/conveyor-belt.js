@@ -31,5 +31,5 @@ export default {
     { verb: "spin", part: "rollerL", pivot: [10.5, 34.5], turns: 1, duration: 600, sound: "none" },
     { verb: "spin", part: "rollerR", pivot: [37.5, 34.5], turns: 1, duration: 600, sound: "none" },
   ],
-  pen: { 0: [55.4, 6.7], 5: [21.8, 5.9], 6: "M23 10.3 L23 16.7" },
+  pen: { 0: [55.4, 6.7], 5: [21.8, 6.2], 6: "M23 10.3 L23 16.7" },
 };

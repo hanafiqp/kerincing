@@ -53,5 +53,5 @@ export default {
     { verb: "slide", part: "pointer", by: [-2, -2], hold: 40, material: "switch", sfx: "key" },
     { verb: "pop", part: "rays", scale: 1.2, origin: "100% 100%", tone: "none", sfx: "none", delay: 90 },
   ],
-  pen: { 1: [63.2, 6] },
+  pen: { 1: [63.2, 6.2] },
 };

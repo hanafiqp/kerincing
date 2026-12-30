@@ -34,5 +34,5 @@ export default {
     { verb: "pop", part: "frost", origin: "50% 100%", scale: 1.12, tone: "none" },
     { verb: "pop", sfx: "sparkle", part: "cherry", scale: 1.45, delay: 220 },
   ],
-  pen: { 0: [35, 6.1] },
+  pen: { 0: [35, 6.2] },
 };

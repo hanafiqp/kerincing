@@ -35,5 +35,5 @@ export default {
   <g data-part="coverBack" opacity="0"><path class="s" d="${CARD}"/></g>`,
   parts: { cover: null, coverBack: null },
   motion: [{ verb: "open", part: "cover", hinge: [11, 24], mode: "fold", axis: "x", fold: -0.3, back: "coverBack", hold: 650, material: "paper" }],
-  pen: { 4: [6.2, 5.6] },
+  pen: { 4: [5.6, 6.2] },
 };

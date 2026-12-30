@@ -40,7 +40,7 @@ export default {
     <g data-part="top">
     <path class="s" d="M22.4 5.4 A1.9 1.9 0 0 1 25.6 5.4 L29.8 17.6 H18.2 Z"/>
     </g>`,
-  pen: { 0: [30.8, 6.6], 1: [16.4, 5.6] },
+  pen: { 0: [30.8, 6.6], 1: [16.4, 6.2] },
   parts: { low: null, mid: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -4], hold: 50, sfx: "count" },

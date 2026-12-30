@@ -42,5 +42,5 @@ export default {
     { verb: "press", part: "button", depth: 1 },
     { verb: "spin", part: "blades", pivot: [24, 27], turns: 3, duration: 1100, sound: "whirr", delay: 90 },
   ],
-  pen: { 2: [10.4, 5.6], 4: "M36.7 7.75 L11.3 7.75", 5: [32, 5.6] },
+  pen: { 2: [9.2, 6.2], 4: "M36.7 7.75 L11.3 7.75" },
 };

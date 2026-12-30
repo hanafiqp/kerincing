@@ -34,5 +34,5 @@ export default {
   <path data-part="handle" class="s" d="${CROSS}"/>`,
   parts: { water: null, foam: null, handle: null },
   motion: [{ verb: "pour", part: "handle", pivot: [9, 15], angle: -45, hold: 1000, stream: "water", fill: "foam" }],
-  pen: {},
+  pen: { 4: [24.2, 7] },
 };

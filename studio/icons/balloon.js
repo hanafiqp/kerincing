@@ -24,5 +24,5 @@ export default {
   <g data-part="balloon"><path d="${STRING}"/><path class="s" d="${KNOT}"/><path class="s" d="${BODY}"/><path d="${SHINE}"/></g>`,
   parts: { balloon: null },
   motion: [{ verb: "ring", part: "balloon", pivot: [24, 44], style: "swing", amp: 8, cycles: 3, tone: "none", sfx: "squeak" }],
-  pen: { 2: [9.2, 6] },
+  pen: { 2: [9.2, 6.2] },
 };

@@ -24,5 +24,5 @@ export default {
     { verb: "open", part: "hammer", hinge: [22, 46], angle: 28, hold: 60 },
     { verb: "light", glow: "sparks", hold: 120, tone: "none", delay: 400 },
   ],
-  pen: { 1: [19.4, 6.2], 2: [22.4, 6] },
+  pen: { 1: [19.4, 6.2], 2: [21.8, 6.2] },
 };

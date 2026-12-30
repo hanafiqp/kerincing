@@ -30,5 +30,5 @@ export default {
     { verb: "pop", sfx: "bubble", part: "foam", scale: 1.16, beats: 2, gap: 100, origin: "50% 100%" },
     { verb: "light", glow: "bubbles", hold: 500, tone: "none" },
   ],
-  pen: { 1: [53.6, 6.8], 4: [57.2, 5.7] },
+  pen: { 1: [53.6, 6.8], 4: [57.2, 6.2] },
 };

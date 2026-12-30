@@ -39,5 +39,5 @@ export default {
   <g data-part="handle"><path class="s" d="${HANDLE}"/></g>`,
   parts: { beer: null, stream: null, handle: null },
   motion: [{ verb: "pour", part: "handle", pivot: [28, 13.5], angle: 28, hold: 900, stream: "stream", fill: "beer" }],
-  pen: { 0: "M43.69 42 L4.31 42", 1: [20.6, 5.8], 5: "M18.3 15.75 L28 15.75 L28 21.2" },
+  pen: { 0: "M43.69 42 L4.31 42", 1: [20.6, 6.2], 5: "M18.3 15.75 L28 15.75 L28 21.2" },
 };

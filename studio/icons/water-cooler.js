@@ -49,5 +49,5 @@ export default {
     { verb: "pour", part: "tap", pivot: [24, 27], angle: 0, stream: "stream", fill: "water", hold: 800, delay: 120 },
     { verb: "light", sfx: "bubble", glow: "bubbles", hold: 520, tone: "none", delay: 420 },
   ],
-  pen: { 1: [18.8, 5.6], 4: [24.2, 6.4] },
+  pen: { 1: [18.2, 6.2], 4: [24.2, 6.4] },
 };

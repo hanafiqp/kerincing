@@ -46,7 +46,7 @@ export default {
     <path class="s ac" d="M33.4 30 A2.2 2.2 0 0 1 37.8 30 L37.8 40 A2.2 2.2 0 0 1 33.4 40 Z"/>
     <path class="s ac" d="M30 43.2 A2.2 2.2 0 0 1 30 38.8 L41.4 38.8 A2.2 2.2 0 0 1 41.4 43.2 Z"/>
     </g>`,
-  pen: { 0: [18.2, 7.4], 3: [18.8, 5.6], 4: "M35.6 29.3 L35.6 40.7", 5: "M29.3 41 L42.1 41" },
+  pen: { 0: [18.2, 7.4], 3: [18.8, 6.2], 4: "M35.6 29.3 L35.6 40.7", 5: "M29.3 41 L42.1 41" },
   parts: { tower: null, screen: null },
   motion: [
     { verb: "press", part: "tower", depth: 1.6, sfx: "motor" },

@@ -31,5 +31,5 @@ export default {
     { verb: "ring", part: "camera", pivot: [26, 19], style: "swing", amp: 9, cycles: 2, tone: "tick" },
     { verb: "light", sfx: "beep", glow: "lamp", blink: 2, hold: 250, delay: 150 },
   ],
-  pen: { 0: "M40.26 8.32 L40.24 28.68 M40.25 15.87 L24.85 16.02", 1: [28.4, 5.9], 2: "M7.75 19.8 L7.75 30.7" },
+  pen: { 0: "M40.26 8.32 L40.24 28.68 M40.25 15.87 L24.85 16.02", 1: [28.4, 6.2], 2: "M7.75 19.8 L7.75 30.7" },
 };

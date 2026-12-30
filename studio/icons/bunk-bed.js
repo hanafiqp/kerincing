@@ -36,5 +36,5 @@ export default {
   <g data-part="flapBack" opacity="0"><path class="s lt" d="${FLAP}"/></g>`,
   parts: { flap: null, flapBack: null },
   motion: [{ verb: "open", part: "flap", hinge: [28, 16], mode: "fold", axis: "x", fold: -0.9, back: "flapBack", hold: 480, material: "soft", sfx: "rustle" }],
-  pen: { 4: [5.6, 5.6] },
+  pen: { 4: [5, 6.2] },
 };

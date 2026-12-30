@@ -47,5 +47,5 @@ export default {
     { verb: "pop", sfx: "roar", part: "mane", scale: 1.12, beats: 2, gap: 0, tone: "beat" },
     { verb: "light", glow: "mouth", hold: 1300, tone: "none", sfx: "none" },
   ],
-  pen: { 2: [30.2, 5.6] },
+  pen: { 2: [29.6, 6.2] },
 };

@@ -37,5 +37,5 @@ export default {
     { verb: "ring", part: "glass", pivot: [24, 43], amp: 6, cycles: 2, tone: "bell", pitch: 2637 },
     { verb: "light", glow: "glint", hold: 250, tone: "none", delay: 120 },
   ],
-  pen: { 0: "M24 26.3 L24 38.7", 1: "M15.33 41.33 L19.66 41.01 Q24 40.7 28.34 41.01 L32.67 41.33", 2: [12.2, 5.9] },
+  pen: { 0: "M24 26.3 L24 38.7", 1: "M15.33 41.33 L19.66 41.01 Q24 40.7 28.34 41.01 L32.67 41.33", 2: [11.6, 6.2] },
 };

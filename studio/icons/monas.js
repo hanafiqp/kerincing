@@ -29,5 +29,5 @@ export default {
   <path class="s lt" d="${SHAFT}"/><path class="s lt" d="${CUP}"/><path class="s lt" d="${PLINTH}"/><path class="s" d="${FLAME}"/>`,
   parts: { halo: null },
   motion: [{ verb: "light", sfx: "sparkle", glow: "halo", flicker: true, hold: 600 }],
-  pen: { 2: [25.4, 5.9], 3: "M6.3 40.75 L41.7 40.75", 4: "M22.57 4.53 L24 7.84 L24.19 7.34" },
+  pen: { 2: [24.8, 6.2], 3: "M6.3 40.75 L41.7 40.75", 4: "M22.57 4.53 L24 7.84 L24.19 7.34" },
 };

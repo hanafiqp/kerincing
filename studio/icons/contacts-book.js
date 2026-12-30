@@ -38,5 +38,5 @@ export default {
     <circle class="s lt" cx="26.5" cy="18.5" r="4.8"/><path class="s lt" d="${SHOULDERS}"/><path class="dt" d="M14.8 8 V40"/></g>`,
   parts: { inside: null, cover: null },
   motion: [{ verb: "open", part: "cover", hinge: HINGE, mode: "fold", axis: "x", fold: -0.28, back: "inside", hold: 650, material: "paper" }],
-  pen: { 6: [13.4, 5.6] },
+  pen: { 6: [12.8, 6.2] },
 };

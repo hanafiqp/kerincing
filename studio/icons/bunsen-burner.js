@@ -42,7 +42,7 @@ export default {
     <path class="s" d="M18.2 28.6 H20.6 A1.8 1.8 0 0 1 22.4 30.4 V31.4 A1.8 1.8 0 0 1 20.6 33.2 H18.2 A1.8 1.8 0 0 1 16.4 31.4 V30.4 A1.8 1.8 0 0 1 18.2 28.6 Z"/>
     <path class="s" d="M13 37.6 H35 A3 3 0 0 1 38 40.6 V41.6 A3 3 0 0 1 35 44.6 H13 A3 3 0 0 1 10 41.6 V40.6 A3 3 0 0 1 13 37.6 Z"/>
     </g>`,
-  pen: { 0: [5, 5.6], 4: "M36.7 41.1 L11.3 41.1" },
+  pen: { 0: [5, 6.2], 4: "M36.7 41.1 L11.3 41.1" },
   parts: { flame: null, burner: null },
   motion: [
     { verb: "pop", part: "flame", scale: 1.18, sfx: "fire", origin: "50% 100%", beats: 2, gap: 200 },

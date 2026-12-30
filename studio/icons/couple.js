@@ -39,7 +39,7 @@ export default {
     <path class="s ac" d="M27 11 A6.4 6.4 0 1 0 39.8 11 A6.4 6.4 0 1 0 27 11 Z"/>
     <path class="s ac" d="M44 43.6 V31 A10.6 10.6 0 0 0 26 23.4 V43.6 Z"/>
     </g>`,
-  pen: { 1: [39.2, 5.8], 3: [15.2, 5.8] },
+  pen: { 1: [39.2, 6.2], 3: [15.2, 6.2] },
   parts: { a: null, b: null },
   motion: [
     { verb: "ring", part: "a", pivot: [12, 44], amp: 4, cycles: 1, tone: "none", sfx: "heartbeat" },

@@ -26,5 +26,5 @@ export default {
     { verb: "pop", part: "beanTop", scale: 1.2, delay: 230 },
     { verb: "pop", part: "beanRight", scale: 1.2, delay: 460 },
   ],
-  pen: { 2: [9.8, 5.6], 4: [9.2, 5.6] },
+  pen: { 2: [9.2, 6.2], 4: [9.2, 6.2] },
 };

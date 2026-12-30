@@ -35,5 +35,5 @@ export default {
     { verb: "slide", part: "sun", by: [12, -2], hold: 520, material: "whoosh" },
     { verb: "open", part: "shadow", hinge: [30, 20.5], mode: "rotate", angle: 50, hold: 520, sfx: "none" },
   ],
-  pen: { 1: [35, 5.9], 2: [48.8, 6.5], 3: 0 },
+  pen: { 1: [35, 6.2], 2: [48.8, 6.5], 3: 0 },
 };

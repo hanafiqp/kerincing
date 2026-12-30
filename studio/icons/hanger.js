@@ -29,5 +29,5 @@ export default {
     <g data-part="towel"><path class="s" d="${BACK}"/><path class="s lt" d="${TOWEL}"/></g></g>`,
   parts: { hanger: null, towel: "hanger" },
   motion: [{ verb: "ring", part: "hanger", pivot: [24, 5], style: "swing", amp: 10, cycles: 3, tone: "none", sfx: "swoosh", lag: { part: "towel", pivot: [24, 27], amp: 8 } }],
-  pen: { 1: [7.4, 6.5], 2: [28.4, 5.6] },
+  pen: { 1: [7.4, 6.5], 2: [28.4, 6.2] },
 };

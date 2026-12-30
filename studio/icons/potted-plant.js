@@ -34,5 +34,5 @@ export default {
     { verb: "open", sfx: "none", part: "leafR", hinge: [25.5, 28], angle: 14, hold: 420, material: "soft" },
     { verb: "pop", part: "leafC", scale: 1.22, origin: "50% 100%", tone: "none", delay: 160 },
   ],
-  pen: { 0: [26.6, 5.6], 1: [17, 5.6] },
+  pen: { 0: [26.6, 6.2], 1: [16.4, 6.2] },
 };

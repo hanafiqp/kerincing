@@ -24,5 +24,5 @@ export default {
     { verb: "slide", part: "pointer", by: [1.5, 4.5], hold: 80, material: "whoosh", sfx: "key" },
     { verb: "press", part: "btn", depth: 2.4, delay: 420, hold: 90, sfx: "none" },
   ],
-  pen: { 0: [17, 7.4], 2: [6.8, 5.6] },
+  pen: { 0: [17, 7.4], 2: [6.2, 6.2] },
 };

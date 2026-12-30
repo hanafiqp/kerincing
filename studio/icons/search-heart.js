@@ -48,7 +48,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M37 45.2 C32.58 42.08 27.9 38.44 27.9 34.28 C27.9 28.82 34.66 27.78 37 32.72 C39.34 27.78 46.1 28.82 46.1 34.28 C46.1 38.44 41.42 42.08 37 45.2 Z"/>
     </g>`,
-  pen: { 0: "M42.4 42.4 L25.6 25.6", 1: [45.2, 6.1], 2: 0, 5: [38.6, 5.6] },
+  pen: { 0: "M42.4 42.4 L25.6 25.6", 1: [45.2, 6.2], 2: 0, 5: [39.2, 6.2] },
   parts: { base: null, glass: "base", glint: "glass", mark: null },
   motion: [
     { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base", sfx: "touch" },

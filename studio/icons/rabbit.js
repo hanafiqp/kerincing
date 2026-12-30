@@ -38,5 +38,5 @@ export default {
     { verb: "slide", sfx: "boing", part: "rabbit", by: [0, -6], hold: 70, material: "none" },
     { verb: "ring", part: "ears", pivot: [29.5, 15], style: "swing", amp: 14, cycles: 2, tone: "none", sfx: "none", delay: 120 },
   ],
-  pen: { 0: "M32.36 14.1 L35.3 5.9", 1: "M25.41 4.95 L27.63 13.71", 2: [37.4, 6], 4: [24.8, 5.6] },
+  pen: { 0: "M32.36 14.1 L35.3 5.9", 1: "M25.41 4.95 L27.63 13.71", 2: [37.4, 6.2], 4: [24.8, 6.2] },
 };

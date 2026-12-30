@@ -28,5 +28,5 @@ export default {
     // The clink lands as the pulled link springs back into the other one.
     { verb: "pop", sfx: "clink", part: "link1", scale: 1.07, delay: 470, tone: "none" },
   ],
-  pen: { 0: [3.8, 5.6], 1: "M20.05 27.95 L12.95 35.05", 2: [18.8, 5.6], 3: "M35.05 12.95 L27.95 20.05" },
+  pen: { 0: [3.2, 6.2], 1: "M20.05 27.95 L12.95 35.05", 2: [18.8, 6.2], 3: "M35.05 12.95 L27.95 20.05" },
 };

@@ -38,5 +38,5 @@ export default {
   parts: { stalks: null },
   face: { x: 39.5, y: 24, s: 0.7 },
   motion: [{ verb: "ring", sfx: "boing", part: "stalks", pivot: [39.5, 18], style: "swing", amp: 12, cycles: 2 }],
-  pen: { 2: [63.2, 7.4], 3: [25.4, 5.6] },
+  pen: { 2: [63.2, 7.4], 3: [24.2, 6.2] },
 };

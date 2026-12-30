@@ -38,5 +38,5 @@ export default {
     { verb: "ring", sfx: "buzz", part: "wings", pivot: [25, 20], style: "rattle", amp: 16 },
     { verb: "ring", part: "bee", pivot: [24, 28], style: "swing", amp: 5, cycles: 2, tone: "none", sfx: "none" },
   ],
-  pen: { 0: [23, 5.6], 4: [21.2, 5.6] },
+  pen: { 0: [23, 6.2], 1: [19.4, 6.2] },
 };

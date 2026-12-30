@@ -39,5 +39,5 @@ export default {
     { verb: "open", part: "row2", hinge: [19, 24], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: 110, sfx: "none" },
     { verb: "open", part: "row3", hinge: [19, 37], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: 220, sfx: "none" },
   ],
-  pen: { 1: [11.6, 5.6], 3: [11.6, 5.6] },
+  pen: { 1: [11, 6.2], 3: [11, 6.2] },
 };

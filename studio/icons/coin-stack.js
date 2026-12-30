@@ -27,5 +27,5 @@ export default {
     { verb: "slide", sfx: "coin", part: "coin", by: [0, -5], hold: 160, material: "switch" },
     { verb: "press", part: "stack", depth: 0.8, delay: 250, ding: 2349 },
   ],
-  pen: { 0: [31.4, 5.6], 5: [37.4, 5.6] },
+  pen: { 0: [31.4, 6.2], 5: [37.4, 6.2] },
 };

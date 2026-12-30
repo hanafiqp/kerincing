@@ -50,7 +50,7 @@ export default {
     <g data-part="hub">
     <path class="s ac" d="M19.8 18 A4.2 4.2 0 1 0 28.2 18 A4.2 4.2 0 1 0 19.8 18 Z"/>
     </g>`,
-  pen: { 0: [15.2, 5.6], 3: [18.2, 5.6] },
+  pen: { 0: [15.2, 6.2], 2: [7.4, 6.2] },
   parts: { pole: null, blades: null, hub: null },
   motion: [
     { verb: "spin", part: "blades", pivot: [24, 18], turns: 1, duration: 1300, sfx: "wind" },

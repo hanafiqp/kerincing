@@ -35,5 +35,5 @@ export default {
     { verb: "ring", part: "wand", pivot: [33, 40], style: "swing", amp: 12, cycles: 2, tone: "none" },
     { verb: "light", sfx: "beep", glow: "lamp", rays: "waves", blink: 2, hold: 250, delay: 450 },
   ],
-  pen: { 0: [16.4, 5.6], 1: [14, 5.6], 2: "M23.99 8.3 L23.99 21.7" },
+  pen: { 0: [16.4, 6.2], 1: [13.4, 6.2], 2: "M23.99 8.3 L23.99 21.7" },
 };

@@ -22,5 +22,5 @@ export default {
     { verb: "press", part: "s2", depth: 3, delay: 130, sfx: "none" },
     { verb: "pop", part: "s3", scale: 1.22, delay: 280, tone: "none", sfx: "none" },
   ],
-  pen: { 0: [26, 6.7], 1: [26.6, 5.6] },
+  pen: { 0: [26, 6.7], 1: [26, 6.2] },
 };

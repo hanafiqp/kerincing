@@ -63,7 +63,7 @@ export default {
     <path class="s ac" d="M18.8 .6 H29.2 A1.8 1.8 0 0 1 31 2.4 V5.8 A1.8 1.8 0 0 1 29.2 7.6 H18.8 A1.8 1.8 0 0 1 17 5.8 V2.4 A1.8 1.8 0 0 1 18.8 .6 Z"/>
     </g>
     </g>`,
-  pen: { 0: [37.4, 5.6], 3: [23, 5.6], 6: "M14.3 7.5 L33.7 7.5" },
+  pen: { 0: [36.8, 6.2], 6: "M14.3 7.5 L33.7 7.5" },
   parts: { all: null, body: "all", head: "all", hat: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], amp: 6, cycles: 2, tone: "none", sfx: "ice" },

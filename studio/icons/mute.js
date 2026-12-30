@@ -37,5 +37,5 @@ export default {
     { verb: "pop", part: "x", scale: 1.35, tone: "pop" },
     { verb: "press", part: "speaker", depth: 1.8, hold: 260, delay: 60, sfx: "none" },
   ],
-  pen: { 0: [26, 6], 1: "M28.6 18.2 L40.2 29.8 M40.2 18.2 L28.6 29.8" },
+  pen: { 0: [26, 6.2], 1: "M28.6 18.2 L40.2 29.8 M40.2 18.2 L28.6 29.8" },
 };

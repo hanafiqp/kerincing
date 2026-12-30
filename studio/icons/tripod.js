@@ -47,7 +47,7 @@ export default {
     <path class="s ac" d="M32.6 7 H36.4 A1.6 1.6 0 0 1 38 8.6 V13.4 A1.6 1.6 0 0 1 36.4 15 H32.6 A1.6 1.6 0 0 1 31 13.4 V8.6 A1.6 1.6 0 0 1 32.6 7 Z"/>
     <circle class="dot" cx="19" cy="11" r="2.04"/>
     </g>`,
-  pen: { 0: "M24.42 20.32 L9.58 44.68", 1: "M24 20.2 L24 44.8", 2: "M23.58 20.32 L38.42 44.68", 3: [6.2, 5.6] },
+  pen: { 0: "M24.42 20.32 L9.58 44.68", 1: "M24 20.2 L24 44.8", 2: "M23.58 20.32 L38.42 44.68", 3: [5.6, 6.2] },
   parts: { legs: null, head: null },
   motion: [
     { verb: "ring", part: "head", pivot: [24, 20], amp: 9, cycles: 2, tone: "none", sfx: "click" },

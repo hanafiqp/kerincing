@@ -49,7 +49,7 @@ export default {
     <path class="s" d="M15 13 H22 A3 3 0 0 1 25 16 V23 A3 3 0 0 1 22 26 H15 A3 3 0 0 1 12 23 V16 A3 3 0 0 1 15 13 Z"/>
     <path class="s" d="M22.6 30 A7.4 7.4 0 1 0 37.4 30 A7.4 7.4 0 1 0 22.6 30 Z"/>
     </g>`,
-  pen: { 4: [3.2, 5.6], 5: [24.8, 5.6] },
+  pen: { 4: [3.2, 6.2], 5: [24.2, 6.2] },
   parts: { corners: null, items: null },
   motion: [
     { verb: "pop", part: "items", scale: 1.12, sfx: "latch" },

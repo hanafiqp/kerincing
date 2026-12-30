@@ -48,5 +48,5 @@ export default {
   // A quarter turn cannot be shown flat (spin only returns to rest on whole turns), so the layer
   // twists a little each way around the top-face centre, clicking on each swing.
   motion: [{ verb: "ring", part: "layer", pivot: [24, 13.5], style: "swing", amp: 11, cycles: 2, tone: "tick" }],
-  pen: { 0: [37.4, 5.6], 1: [33.8, 5.6], 4: "M7.71 16.67 L24.29 26", 5: "M23.71 26 L40.29 16.67" },
+  pen: { 0: [37.4, 6.2], 1: [33.8, 6.2], 4: "M7.71 16.67 L24.29 26", 5: "M23.71 26 L40.29 16.67" },
 };

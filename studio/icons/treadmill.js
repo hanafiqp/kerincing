@@ -31,5 +31,5 @@ export default {
     { verb: "light", sfx: "beep", glow: "glow", hold: 900 },
     { verb: "slide", part: "tread", by: [-6, 0], hold: 420, material: "none", delay: 200 },
   ],
-  pen: { 1: [7.4, 6.9], 3: [9.8, 5.6], 4: "M26.3 10.5 L38.7 10.5" },
+  pen: { 1: [7.4, 6.9], 3: [9.2, 6.2], 4: "M26.3 10.5 L38.7 10.5" },
 };

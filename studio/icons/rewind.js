@@ -30,5 +30,5 @@ export default {
     { verb: "slide", part: "front", by: [-3, 0], hold: 160, sfx: "swoosh" },
     { verb: "slide", part: "back", by: [-3, 0], hold: 160, delay: 110, material: "none" },
   ],
-  pen: { 0: [26, 5.6], 1: [27.2, 5.6] },
+  pen: { 0: [26, 6.2], 1: [26.6, 6.2] },
 };

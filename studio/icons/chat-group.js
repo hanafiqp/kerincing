@@ -26,5 +26,5 @@ export default {
     { verb: "pop", part: "back", scale: 1.15, origin: "15% 100%" },
     { verb: "pop", part: "front", scale: 1.15, origin: "85% 100%", delay: 320 },
   ],
-  pen: { 0: [4.4, 6], 1: [23.6, 6.6] },
+  pen: { 0: [4.4, 6.2], 1: [23.6, 6.6] },
 };

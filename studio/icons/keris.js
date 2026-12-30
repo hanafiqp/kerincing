@@ -47,5 +47,5 @@ export default {
     { verb: "slide", part: "sheath", by: [0, 5], hold: 650, material: "none" },
     { verb: "light", glow: "glint", hold: 250, tone: "ping", delay: 330 },
   ],
-  pen: { 5: [32, 5.6] },
+  pen: { 5: [56, 6.2] },
 };

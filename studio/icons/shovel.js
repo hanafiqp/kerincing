@@ -39,5 +39,5 @@ export default {
     // The clods fade out (light, 180 + 120 + 260 + 350 ms) before the slide springs back (180 + 300 + 440 ms).
     { verb: "slide", part: "clods", by: [0, -5], hold: 440, material: "none", delay: 180 },
   ],
-  pen: { 1: "M20.3 27.7 L37.56 10.44", 2: "M42.37 13.98 L34.02 5.63", 3: [48.2, 5.6], 4: [33.8, 5.6] },
+  pen: { 1: "M20.3 27.7 L37.56 10.44", 2: "M42.37 13.98 L34.02 5.63", 3: [47.6, 6.2], 4: [33.2, 6.2] },
 };

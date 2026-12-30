@@ -34,5 +34,5 @@ export default {
   <path class="s ac" d="${GRASS}"/>`,
   parts: { gate: null },
   motion: [{ verb: "open", sfx: "squeak", part: "gate", hinge: [10.5, 27], mode: "fold", axis: "x", fold: 0.42, hold: 520, material: "hard" }],
-  pen: { 0: [8.6, 5.6], 5: [46.4, 6.3] },
+  pen: { 0: [8, 6.2], 5: [46.4, 6.3] },
 };

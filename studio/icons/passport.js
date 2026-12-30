@@ -37,5 +37,5 @@ export default {
   <g data-part="coverIn" opacity="0"><path class="s" d="${COVER}"/></g>`,
   parts: { cover: null, coverIn: null },
   motion: [{ verb: "open", part: "cover", hinge: [12, 24], mode: "fold", axis: "x", fold: -0.45, back: "coverIn", hold: 420, material: "soft" }],
-  pen: {},
+  pen: { 0: [26.7, 6.5], 3: [29, 6.5], 6: [29, 6.5] },
 };

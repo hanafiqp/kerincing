@@ -38,5 +38,5 @@ export default {
   <g data-part="handle"><path d="M12 28 H17"/><circle class="s lt" cx="9.75" cy="28" r="3.4"/></g>`,
   parts: { water: null, handle: null },
   motion: [{ verb: "pour", sfx: "water", part: "handle", pivot: [9.75, 28], angle: -50, hold: 900, stream: "water" }],
-  pen: { 4: "M9.75 42.2 L9.75 10.97 L11.97 8.75 L24.63 8.75 Q25.83 8.75 27 9.06 Q28.17 9.38 29.37 9.4 L30.77 9.43", 5: [5.6, 5.6] },
+  pen: { 4: "M9.75 42.2 L9.75 10.97 L11.97 8.75 L24.63 8.75 Q25.83 8.75 27 9.06 Q28.17 9.38 29.37 9.4 L30.77 9.43", 5: [5, 6.2] },
 };

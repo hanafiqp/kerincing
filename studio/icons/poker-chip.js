@@ -44,7 +44,7 @@ export default {
     <path class="s lt" d="M5.87 17 Q5.53 16.8 5.73 16.45 L8.33 11.95 Q8.53 11.6 8.87 11.8 L12.68 14 Q13.38 14.4 12.98 15.09 L10.78 18.91 Q10.38 19.6 9.68 19.2 Z"/>
     </g>
     </g>`,
-  pen: { 1: [32, 5.6] },
+  pen: { 1: [32, 6.2] },
   parts: { all: null, chip: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 800, sfx: "coin" },

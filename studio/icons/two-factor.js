@@ -27,5 +27,5 @@ export default {
     { verb: "ring", sfx: "phone-ring", part: "phone", pivot: [17.5, 24], style: "swing", amp: 5, cycles: 1, tone: "none" },
     { verb: "pop", sfx: "success", part: "shield", scale: 1.2, delay: 600, tone: "none" },
   ],
-  pen: { 0: [21.2, 7.4], 3: [14, 5.6] },
+  pen: { 0: [21.2, 7.4], 3: [14, 6.2] },
 };

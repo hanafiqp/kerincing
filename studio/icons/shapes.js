@@ -40,7 +40,7 @@ export default {
     <g data-part="tip">
     <path class="s" d="M22.26 6.32 Q24 3.4 25.74 6.32 L33.26 18.88 Q35 21.8 31.6 21.8 L16.4 21.8 Q13 21.8 14.74 18.88 Z"/>
     </g>`,
-  pen: { 0: [3.2, 5.6], 1: [32, 5.6] },
+  pen: { 0: [2.6, 6.2], 1: [32, 6.2] },
   parts: { square: null, dot: null, tip: null },
   motion: [
     { verb: "slide", part: "tip", by: [0, -3.4], hold: 30, delay: 0, sfx: "corners" },

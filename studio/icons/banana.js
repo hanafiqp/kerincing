@@ -34,5 +34,5 @@ export default {
     { verb: "ring", part: "flapL", pivot: [17, 24], style: "swing", amp: 22, cycles: 2, tone: "none", delay: 120 },
     { verb: "ring", part: "flapR", pivot: [31, 24], style: "swing", amp: -22, cycles: 2, tone: "none", delay: 120 },
   ],
-  pen: { 0: [25.4, 5.6], 3: [29, 5.6] },
+  pen: { 0: [25.4, 6.2], 3: [28.4, 6.2] },
 };

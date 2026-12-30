@@ -34,5 +34,5 @@ export default {
   motion: [
     { verb: "slide", part: "plane", by: [9, -7], hold: 520, material: "whoosh", sfx: "jet" },
   ],
-  pen: { 0: "M33.5 13.3 L33.5 28.7", 3: [57.8, 7.4] },
+  pen: { 0: "M33.5 13.3 L33.5 28.7", 3: [57.8, 7.4], 4: [17.6, 6.2] },
 };

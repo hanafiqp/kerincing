@@ -29,5 +29,5 @@ export default {
   <g data-part="arm"><path class="s" d="${ARM_L}"/><rect class="s lt" x="21" y="25" width="5" height="10"/><rect class="s lt" x="32" y="25" width="5" height="10"/></g>`,
   parts: { arm: null },
   motion: [{ verb: "open", part: "arm", hinge: [11, 30], angle: -55, hold: 600, material: "hard" }],
-  pen: { 0: [2, 5.9], 1: [66.2, 6.3] },
+  pen: { 0: [2, 6.2], 1: [66.2, 6.3] },
 };

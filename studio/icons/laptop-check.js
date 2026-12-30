@@ -76,7 +76,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.9 L34.3 37.5 L39.5 31.8"/>
     </g>`,
-  pen: { 0: [34.4, 7.4], 3: "M5.3 33.98 L42.7 33.98", 7: [2, 5.6] },
+  pen: { 0: [34.4, 7.4], 3: "M5.3 33.98 L42.7 33.98", 7: [2, 6.2] },
   parts: { base: null, screen: "base", glare: "screen", deck: "base", shell: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "touch", part: "base" },

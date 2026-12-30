@@ -72,7 +72,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M32.7 31.7 L38.5 37.5 M38.5 31.7 L32.7 37.5"/>
     </g>`,
-  pen: { 5: [47, 5.7], 6: [8, 5.6] },
+  pen: { 5: [47, 6.2], 6: [7.4, 6.2] },
   parts: { base: null, sparkles: "base", shine: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, -3], hold: 50, sfx: "brass", part: "base" },

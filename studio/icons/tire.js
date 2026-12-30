@@ -35,7 +35,7 @@ export default {
     <path class="s ac" d="M18 24 A6 6 0 1 0 30 24 A6 6 0 1 0 18 24 Z"/>
     </g>
     </g>`,
-  pen: { 1: [19.4, 5.6] },
+  pen: { 1: [19.4, 6.2] },
   parts: { all: null, tire: "all", hub: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 800, sfx: "skate" },

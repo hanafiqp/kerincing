@@ -40,7 +40,7 @@ export default {
     <g data-part="ball">
     <path class="s ac" d="M32.6 36 A5.4 5.4 0 1 0 43.4 36 A5.4 5.4 0 1 0 32.6 36 Z"/>
     </g>`,
-  pen: { 1: [14, 6.1] },
+  pen: { 1: [14, 6.2] },
   parts: { grip: null, bat: null, ball: null },
   motion: [
     { verb: "ring", part: "bat", pivot: [36, 8], amp: 13, cycles: 1, tone: "none", sfx: "chop" },

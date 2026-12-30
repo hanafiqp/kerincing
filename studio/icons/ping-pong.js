@@ -27,5 +27,5 @@ export default {
     { verb: "ring", part: "paddle", pivot: [24, 43], style: "swing", amp: 20, cycles: 1, tone: "none", sfx: "none" },
     { verb: "slide", sfx: "pop", part: "ball", by: [3, -8], hold: 90, material: "none", delay: 150 },
   ],
-  pen: { 0: "M24 26.3 L24 41.9", 1: [36.2, 5.6] },
+  pen: { 0: "M24 26.3 L24 41.9", 1: [35.6, 6.2] },
 };

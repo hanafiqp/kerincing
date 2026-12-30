@@ -51,7 +51,7 @@ export default {
     <path class="s" d="M20 16.6 H28 A3.4 3.4 0 0 1 31.4 20 V28 A3.4 3.4 0 0 1 28 31.4 H20 A3.4 3.4 0 0 1 16.6 28 V20 A3.4 3.4 0 0 1 20 16.6 Z"/>
     </g>
     </g>`,
-  pen: { 0: "M7 24 L41 24", 3: [2, 5.6] },
+  pen: { 0: "M7 24 L41 24", 3: [2, 6.2] },
   parts: { all: null, bar: "all", ends: "all", knot: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], amp: 13, cycles: 2, tone: "none", sfx: "click" },

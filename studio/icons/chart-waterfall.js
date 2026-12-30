@@ -45,7 +45,7 @@ export default {
     <g data-part="end">
     <path class="s ac" d="M38.4 22 H41.6 A2.4 2.4 0 0 1 44 24.4 V41.6 A2.4 2.4 0 0 1 41.6 44 H38.4 A2.4 2.4 0 0 1 36 41.6 V24.4 A2.4 2.4 0 0 1 38.4 22 Z"/>
     </g>`,
-  pen: { 0: [13.4, 5.6], 3: [8.6, 5.6] },
+  pen: { 0: [12.8, 6.2], 3: [8.6, 6.2] },
   parts: { up: null, down: null, end: null },
   motion: [
     { verb: "slide", part: "up", by: [0, -3], hold: 50, sfx: "stepdown" },

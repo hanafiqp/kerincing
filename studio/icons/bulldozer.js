@@ -52,7 +52,7 @@ export default {
     <circle class="dot" cx="17.8" cy="35" r="2.04"/>
     <circle class="dot" cx="25" cy="35" r="2.04"/>
     </g>`,
-  pen: { 1: [5.6, 6.5], 3: [38, 5.7] },
+  pen: { 1: [5.6, 6.5], 3: [38, 6.2] },
   parts: { blade: null, body: null, tracks: null },
   motion: [
     { verb: "slide", part: "body", by: [3, 0], hold: 50, sfx: "motor" },

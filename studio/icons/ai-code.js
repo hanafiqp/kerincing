@@ -33,7 +33,7 @@ export default {
     <g data-part="spark">
     <path class="s ac" d="M28 2.6 C29.6 10 32 12.4 39.4 14 C32 15.6 29.6 18 28 25.4 C26.4 18 24 15.6 16.6 14 C24 12.4 26.4 10 28 2.6 Z"/>
     </g>`,
-  pen: { 0: "M15 13 L5 25 L15 37", 1: "M33 21 L43 29 L33 41", 2: [6.8, 5.6] },
+  pen: { 0: "M15 13 L5 25 L15 37", 1: "M33 21 L43 29 L33 41", 2: [6.8, 6.2] },
   parts: { code: null, spark: null },
   motion: [
     { verb: "pop", part: "spark", scale: 1.24, sfx: "sparkle" },

@@ -37,5 +37,5 @@ export default {
     { verb: "pop", part: "cream", scale: 1.1, beats: 2, gap: 70, origin: "50% 100%", tone: "none" },
     { verb: "pop", sfx: "boing", part: "cherry", scale: 1.4, delay: 380 },
   ],
-  pen: { 0: "M31.6 1.8 L31.6 19.2", 1: "M16.32 42.63 L20.16 42.32 Q24 42 27.84 42.32 L31.68 42.63", 3: [30.8, 5.7] },
+  pen: { 0: "M31.6 1.8 L31.6 19.2", 1: "M16.32 42.63 L20.16 42.32 Q24 42 27.84 42.32 L31.68 42.63", 3: [30.8, 6.2] },
 };

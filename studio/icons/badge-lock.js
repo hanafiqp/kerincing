@@ -37,7 +37,7 @@ export default {
     <circle class="dot" cx="24" cy="28.14" r="1.4"/>
     </g>
     </g>`,
-  pen: { 2: [15.8, 5.6] },
+  pen: { 2: [15.8, 6.2] },
   parts: { face1: null, mark: "face1", shackle: "mark" },
   motion: [
     { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },

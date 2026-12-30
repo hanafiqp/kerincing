@@ -61,5 +61,5 @@ export default {
     { verb: "ring", part: "pinata", pivot: [24, 4], style: "swing", amp: -14, cycles: 3, tone: "tick" },
     { verb: "slide", part: "candy", by: [0, 3], material: "switch", hold: 500, delay: 80 },
   ],
-  pen: {},
+  pen: { 5: [21.8, 6.7] },
 };

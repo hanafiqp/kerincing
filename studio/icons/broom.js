@@ -30,5 +30,5 @@ export default {
     <path class="s" d="${BAND}"/></g>`,
   parts: { dustL: null, dustR: null, broom: null },
   motion: [{ verb: "ring", sfx: "rustle", part: "broom", pivot: [24, 4], style: "swing", amp: 9, cycles: 3, tone: "none", waves: ["dustL", "dustR"] }],
-  pen: { 3: [17.6, 5.7], 4: "M30.2 26 L17.8 26" },
+  pen: { 3: [17.6, 6.2], 4: "M30.2 26 L17.8 26" },
 };

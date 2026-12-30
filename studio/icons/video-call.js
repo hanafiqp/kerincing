@@ -35,5 +35,5 @@ export default {
     { verb: "light", sfx: "beep", glow: "rec", blink: 2, hold: 500, tone: "none" },
     { verb: "pop", part: "caller", scale: 1.18, origin: "50% 100%", delay: 260 },
   ],
-  pen: { 1: [10.4, 6.9] },
+  pen: { 1: [10.4, 6.9], 2: [18.8, 6.2] },
 };

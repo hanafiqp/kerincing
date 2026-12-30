@@ -50,7 +50,7 @@ export default {
     <g data-part="cover">
     <path class="s" d="M22.4 20.6 C32 19.4 41.4 21.6 41.4 27 V32.4 H20 V23 A2.4 2.4 0 0 1 22.4 20.6 Z"/>
     </g>`,
-  pen: { 0: "M6.1 15.3 L6.1 42.7", 1: "M42.1 27.3 L42.1 42.7", 2: "M6.3 35.9 L41.7 35.9", 4: [9.8, 5.6] },
+  pen: { 0: "M6.1 15.3 L6.1 42.7", 1: "M42.1 27.3 L42.1 42.7", 2: "M6.3 35.9 L41.7 35.9", 4: [8.6, 6.2] },
   parts: { bed: null, head: null, cover: null },
   motion: [
     { verb: "pop", part: "cover", scale: 1.06, sfx: "rasp", duration: 800 },

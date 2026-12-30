@@ -44,5 +44,5 @@ export default {
     { verb: "open", part: "bar3", hinge: [22, 23.5], mode: "fold", axis: "y", fold: 0.2, hold: 60, delay: 220, sfx: "none" },
     { verb: "pop", part: "side", scale: 1.12, delay: 520, tone: "none" },
   ],
-  pen: { 0: [23, 6], 5: [23, 6.4] },
+  pen: { 0: [23, 6.2], 5: [23, 6.4] },
 };

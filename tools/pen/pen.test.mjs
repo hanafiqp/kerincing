@@ -6,7 +6,7 @@ import { all } from "../../studio/icons/index.js";
 import { SHAPES, penned, weight } from "../../studio/variants.js";
 import { checkIcon } from "../../studio/verbs.js";
 import { parse } from "../draw/tree.mjs";
-import { penOf, penText, runs } from "./pen.mjs";
+import { MAIN, pathOf, penOf, penText, runs } from "./pen.mjs";
 import { SHUT, SIGNS } from "./signs.mjs";
 import { byHand, withPen } from "./run.mjs";
 
@@ -37,16 +37,28 @@ test("every gap lies on its shape, is wider than the pen, and there is only one 
       const e = parse(penned(i.line, i.pen)).querySelectorAll(SHAPES)[k], b = e.tag === "path" ? runs(e.attrs.d)[0].pts : null;
       const len = b ? b.reduce((s, p, j) => (j ? s + Math.hypot(p[0] - b[j - 1][0], p[1] - b[j - 1][1]) : 0), 0) : Infinity;
       assert.ok(v[0] > 0 && v[0] + v[1] < len, `${i.name} ${k}: ${v[0]} + ${v[1]} of ${len}`);
-      assert.ok(v[1] - 2.6 > 2.5, `${i.name} ${k}: a gap of ${v[1]} closes under round ends`);
+      assert.ok(v[1] - weight("line", 16) > 2.5, `${i.name} ${k}: a gap of ${v[1]} closes under round ends`);
     }
   }
 });
-// Drawings so full, or so small in every part, that no gap finds a calm place. The list may shrink, not grow.
+// Drawings with no place for a gap: crowded, or the same edge drawn by several shapes. The list may shrink, not grow.
 const FULL = new Set(readFileSync(new URL("full.txt", import.meta.url), "utf8").trim().split(/\s+/));
-test("every icon has an open stroke or a gap, or is named", () => {
-  const closed = all.filter((i) => !SHUT.test(i.name) && !shapes(i).some(open)).map((i) => i.name);
+test("every icon has an open stroke, and its main closed shape a gap, or it is named", () => {
+  const closed = all.filter((i) => {
+    if (SHUT.test(i.name)) return false;
+    const seen = shapes(i).filter((e) => !e.closest(".lit") && !e.closest('[opacity="0"]'));
+    if (!seen.some(open)) return true;
+    const big = seen.some((e) => { const r = runs(pathOf(e)), b = e.getBBox(); return r.length && r.every((q) => q.closed) && b.width * b.height >= MAIN; });
+    return big && !seen.some((e) => e.attrs["stroke-dasharray"]);
+  }).map((i) => i.name);
   assert.deepEqual(closed.filter((n) => !FULL.has(n)), []);
   assert.deepEqual([...FULL].filter((n) => !closed.includes(n)), [], "no longer closed: take these off tools/pen/full.txt");
+});
+test("no part is left with nothing to see", () => {
+  for (const i of all) for (const p of parse(penned(i.line, i.pen)).querySelectorAll("[data-part]")) {
+    const own = p.querySelectorAll(SHAPES);
+    assert.ok(!own.length || own.some((e) => e.attrs.display !== "none"), `${i.name}: ${p.attrs["data-part"]}`);
+  }
 });
 test("the parts stay where they were, so the same motion moves this style too", () => {
   const parts = (t) => t.querySelectorAll("[data-part]").map((e) => `${e.attrs["data-part"]} < ${e.parentElement?.closest("[data-part]")?.attrs["data-part"] ?? ""}`);
@@ -58,7 +70,7 @@ test("the parts stay where they were, so the same motion moves this style too", 
 });
 test("icons differ from each other in this style as they do in outline", () => {
   const twin = (f) => { const m = new Map(); for (const i of all) { const k = f(i).replace(/\s+/g, " "); m.set(k, [...(m.get(k) ?? []), i.name]); } return new Set([...m.values()].filter((v) => v.length > 1).map(String)); };
-  const were = twin((i) => i.line), now = twin((i) => penned(i.line, i.pen).replace(/<\w+[^>]*display="none"[^>]*>/g, ""));
+  const were = twin((i) => i.line.replace(/<\/?g[^>]*>/g, "")), now = twin((i) => penned(i.line, i.pen).replace(/<\w+[^>]*display="none"[^>]*>/g, "").replace(/<\/?g[^>]*>/g, ""));
   assert.deepEqual([...now].filter((v) => !were.has(v)), []);
 });
 test("the files hold what the tool works out, and a second run changes nothing", () => {

@@ -28,5 +28,5 @@ export default {
   <g data-part="bird"><path class="s ac" d="${BIRD}"/></g>`,
   parts: { bird: null },
   motion: [{ verb: "slide", part: "bird", by: [10, 0.5], hold: 450, material: "none", sfx: "chirp" }],
-  pen: { 0: [30.2, 5.6], 1: "M12.3 33 L35.7 33" },
+  pen: { 0: [30.2, 6.2], 1: "M12.3 33 L35.7 33" },
 };

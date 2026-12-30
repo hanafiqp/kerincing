@@ -25,5 +25,5 @@ export default {
   motion: [
     { verb: "open", sfx: "swoosh", part: "rope", hinge: [24, 24], mode: "fold", fold: -0.85, hold: 200, material: "soft" },
   ],
-  pen: { 1: [11, 5.6], 2: [11, 5.6] },
+  pen: { 1: [11, 6.2], 2: [11, 6.2] },
 };

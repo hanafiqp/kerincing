@@ -51,7 +51,7 @@ export default {
     <g data-part="face1">
     <path class="s" d="M10.83 17.48 A7.57 7.57 0 1 0 25.97 17.48 A7.57 7.57 0 1 0 10.83 17.48 Z"/>
     </g>`,
-  pen: { 0: [29.6, 5.6], 2: [19.4, 5.8] },
+  pen: { 0: [29, 6.2], 2: [19.4, 6.2] },
   parts: { back: null, face2: null, front: null, face1: null },
   motion: [
     { verb: "ring", part: "face1", pivot: [18.4, 27], amp: 10, cycles: 1, tone: "none", sfx: "beep" },

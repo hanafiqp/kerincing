@@ -32,5 +32,5 @@ export default {
     { verb: "ring", sfx: "swoosh", part: "bat", pivot: [14, 42], style: "swing", amp: 18, cycles: 1, tone: "none" },
     { verb: "slide", sfx: "crack", part: "ball", by: [2, -13], hold: 140, material: "none", delay: 150 },
   ],
-  pen: { 0: [7.4, 6.1], 1: "M11.8 41.5 L16.2 41.5" },
+  pen: { 0: [7.4, 6.2], 1: "M11.8 41.5 L16.2 41.5" },
 };

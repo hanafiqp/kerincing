@@ -22,7 +22,7 @@ export default {
     <path class="s" d="M9.2 10.6 H34 A6.4 6.4 0 0 1 40.4 17 V31 A6.4 6.4 0 0 1 34 37.4 H9.2 A6.4 6.4 0 0 1 2.8 31 V17 A6.4 6.4 0 0 1 9.2 10.6 Z"/>
     <path class="s lt" d="M10 14.8 H33.2 A3 3 0 0 1 36.2 17.8 V30.2 A3 3 0 0 1 33.2 33.2 H10 A3 3 0 0 1 7 30.2 V17.8 A3 3 0 0 1 10 14.8 Z"/>
     </g>`,
-  pen: { 1: [15.8, 7.4] },
+  pen: { 1: [15.8, 7.4], 2: 0 },
   parts: { case: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "off" },

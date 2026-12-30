@@ -27,5 +27,5 @@ export default {
     { verb: "pop", part: "k1", scale: 1.16, delay: 240, tone: "none", sfx: "none" },
     { verb: "pop", part: "k2", scale: 1.16, delay: 400, tone: "none", sfx: "none" },
   ],
-  pen: { 1: [17, 5.6], 2: [13.4, 5.6] },
+  pen: { 1: [16.4, 6.2], 2: [13.4, 6.2] },
 };

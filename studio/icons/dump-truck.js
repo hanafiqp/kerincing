@@ -54,7 +54,7 @@ export default {
     <circle class="dot" cx="12.6" cy="37.4" r="1.61"/>
     <circle class="dot" cx="35.4" cy="37.4" r="1.61"/>
     </g>`,
-  pen: { 0: [14, 5.9], 1: [10.4, 7.4] },
+  pen: { 0: [14, 6.2], 1: [10.4, 7.4] },
   parts: { bed: null, body: null, wheels: null },
   motion: [
     { verb: "ring", part: "bed", pivot: [6, 29], amp: -9, cycles: 1, tone: "none", sfx: "crunch" },

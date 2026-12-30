@@ -61,7 +61,7 @@ export default {
     <path class="s ac" d="M38.14 39.97 A2 2 0 0 1 40.97 37.14 L44.21 40.39 A2 2 0 0 1 41.39 43.21 Z"/>
     <circle class="s lt" cx="34" cy="33" r="6.6"/>
     </g>`,
-  pen: { 2: [70.4, 6.1], 5: "M39.2 38.2 L43.15 42.15" },
+  pen: { 2: [70.4, 6.2], 5: "M39.2 38.2 L43.15 42.15" },
   parts: { base: null, land: "base", mark: null },
   motion: [
     { verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 600, sound: "whoosh", sfx: "touch" },

@@ -36,5 +36,5 @@ export default {
   <path class="s" d="${PLATE}"/>`,
   parts: { chain: null },
   motion: [{ verb: "ring", part: "chain", pivot: [35.5, 12], style: "swing", amp: 11, cycles: 3, tone: "tick" }],
-  pen: { 0: [6.8, 5.6], 6: [8.6, 5.6] },
+  pen: { 0: [6.2, 6.2], 6: [8.6, 6.2] },
 };

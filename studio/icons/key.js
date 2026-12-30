@@ -25,5 +25,5 @@ export default {
     { verb: "slide", part: "key", by: [3, 0], hold: 950, material: "switch" },
     { verb: "open", sfx: "shutter", part: "turn", hinge: [24, 24], mode: "fold", fold: 0.45, hold: 280, delay: 150 },
   ],
-  pen: { 0: "M19.3 23.25 L21.57 23.25 L29.89 23.25 L31.08 23.25 L38.81 23.25 L42.53 23.25", 2: [2, 5.6] },
+  pen: { 0: "M19.3 23.25 L21.57 23.25 L29.89 23.25 L31.08 23.25 L38.81 23.25 L42.53 23.25", 2: [2, 6.2] },
 };

@@ -43,5 +43,5 @@ export default {
     { verb: "slide", part: "b1", by: [0, -3.5], hold: 0, material: "none", delay: 280 },
     { verb: "slide", part: "c1", by: [0, -3.5], hold: 0, material: "none", delay: 350 },
   ],
-  pen: { 0: [9.8, 5.6], 3: [9.8, 5.6] },
+  pen: { 0: [9.8, 6.2], 3: [9.8, 6.2] },
 };

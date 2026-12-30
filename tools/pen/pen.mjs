@@ -10,6 +10,7 @@ import { strokeOf, trail } from "../family/shape.mjs";
 import { SHAPES } from "../../studio/variants.js";
 import { KEEP, SIGNS, SHUT } from "./signs.mjs";
 
+export const MAIN = 300; // a closed shape whose box is this big (square units) should have a gap
 export const PEN = 2.6; // as weight("line") in studio/variants.js
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const wrapped = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -204,10 +205,12 @@ export function penOf(icon) {
   }
   if (SHUT.test(icon.name) || Object.values(own).some(Array.isArray)) return pen;
   // Two outlines close together, one inside the other, would run into one thick line: the inner one goes.
-  if (!SHUT.test(icon.name)) for (const a of list) for (const b of list) {
+  // Not if it is all there is of a part: the level of a battery says how full it is, and it moves.
+  const alone = (b) => { const p = b.el.closest("[data-part]"); return !!p && !list.some((o) => o !== b && o.seen && p.contains(o.el)); };
+  for (const a of list) for (const b of list) {
     if (a.i >= b.i || a.kind !== "s" || b.kind !== "s" || !a.seen || !b.seen || a.runs.length !== 1 || b.runs.length !== 1 || b.i in own) continue;
     const A = a.runs[0].abs, B = b.runs[0].abs.filter((_, i) => i % 4 === 0); if (area(b.runs[0].abs) < 150 || !B.every((q) => inside(q, A))) continue;
-    if (B.filter((q) => A.some((r) => dist(q, r) < 4.3)).length > B.length * 0.92) { pen[b.i] = 0; b.seen = false; }
+    if (B.filter((q) => A.some((r) => dist(q, r) < 4.3)).length > B.length * 0.92 && !alone(b)) { pen[b.i] = 0; b.seen = false; }
   }
   // What can be seen of every line, from the back to the front.
   const paper = (it) => it.kind === "s" && it.seen, cover = (it) => it.runs.map((r) => ({ pts: r.abs, closed: true }));
@@ -223,14 +226,15 @@ export function penOf(icon) {
     pen[s.it.i] = typeof pen[s.it.i] === "string" ? [...at.gap, pen[s.it.i]] : at.gap; ink[s.it.i] = ink[s.it.i].filter((q) => dist(q, at.mid) > 3);
     if (first) break; first = { ...s, mid: at.mid };
   }
-  // A wavy or spiky edge has no calm place. If nothing else is open, the gap may take a bend.
-  if (!first && !list.some((it) => it.seen && it.kind === "ink" && it.runs.some((r) => !r.closed))) for (const s of shapes.slice(0, 2)) { const at = opening(s, list, ink, hidden, true); if (at) { pen[s.it.i] = typeof pen[s.it.i] === "string" ? [...at.gap, pen[s.it.i]] : at.gap; break; } }
+  // A wavy, spiky or crowded edge has no calm place. Then the gap may take a bend, on a shape big enough to be the main one.
+  const drawn = list.some((it) => it.seen && it.kind === "ink" && it.runs.some((r) => !r.closed));
+  if (!first) for (const s of shapes.slice(0, 2)) if (!drawn || s.size >= MAIN) { const at = opening(s, list, ink, hidden, true); if (at) { pen[s.it.i] = typeof pen[s.it.i] === "string" ? [...at.gap, pen[s.it.i]] : at.gap; break; } }
   return pen;
 }
 // The calmest place for a gap: in plain sight, no corner, nothing close by, and up on the right if it can be.
 function opening({ it, r, b, len }, list, ink, hidden, loose = false) {
   const P = r.pts, Q = r.abs, N = P.length - 1, at = [0]; for (let i = 1; i <= N; i++) at.push(at[i - 1] + dist(P[i], P[i - 1]));
-  const gap = Math.min(7.4, Math.max(5.6, len * 0.05 + 2)), clear = 1.6, c = [b.x + b.w / 2, b.y + b.h / 2], k = (i) => ((i % N) + N) % N;
+  const gap = Math.min(7.4, Math.max(6.2, len * 0.05 + 2)), clear = 1.6, c = [b.x + b.w / 2, b.y + b.h / 2], k = (i) => ((i % N) + N) % N;
   const head = Array.from({ length: N }, (_, i) => Math.atan2(Q[k(i + 1)][1] - Q[i][1], Q[k(i + 1)][0] - Q[i][0])), bendAt = head.map((h, i) => Math.abs(wrapped(h - head[k(i - 1)])));
   const others = ink.flatMap((pts, j) => (j === it.i ? [] : pts)); let best = null;
   for (let s = gap / 2 + 0.2; s < len - gap / 2 - 0.2; s += 0.6) { // never across the point where the path begins

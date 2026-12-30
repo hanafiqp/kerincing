@@ -40,7 +40,7 @@ export default {
     <g data-part="puck">
     <path class="s ac" d="M32.6 36 H41.4 A2.6 2.6 0 0 1 44 38.6 V41 A2.6 2.6 0 0 1 41.4 43.6 H32.6 A2.6 2.6 0 0 1 30 41 V38.6 A2.6 2.6 0 0 1 32.6 36 Z"/>
     </g>`,
-  pen: { 0: "M38 4 L25.85 30.03 Q24 34 21 37.2 Q18 40.4 13.61 40.4 L6 40.4", 1: [29.6, 5.6], 2: [1.4, 5.6] },
+  pen: { 0: "M38 4 L25.85 30.03 Q24 34 21 37.2 Q18 40.4 13.61 40.4 L6 40.4", 1: [29, 6.2], 2: [1.4, 6.2] },
   parts: { stick: null, tape: null, puck: null },
   motion: [
     { verb: "ring", part: "stick", pivot: [38, 5], amp: 11, cycles: 1, tone: "none", sfx: "skate" },

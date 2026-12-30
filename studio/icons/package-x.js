@@ -28,5 +28,5 @@ export default {
     { verb: "ring", part: "mark", pivot: [34, 34], amp: 24, cycles: 2, tone: "none", sfx: "deny" },
     { verb: "pop", part: "box", scale: 0.94, origin: "50% 100%", tone: "beat" },
   ],
-  pen: { 0: [102.8, 7.4], 2: [9.8, 6] },
+  pen: { 0: [102.8, 7.4], 2: [9.8, 6.2] },
 };

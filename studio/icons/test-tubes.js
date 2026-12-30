@@ -48,7 +48,7 @@ export default {
     <g data-part="rack">
     <path class="s ac" d="M7.2 31.6 H40.8 A3.6 3.6 0 0 1 44.4 35.2 V39.6 A3.6 3.6 0 0 1 40.8 43.2 H7.2 A3.6 3.6 0 0 1 3.6 39.6 V35.2 A3.6 3.6 0 0 1 7.2 31.6 Z"/>
     </g>`,
-  pen: { 0: [66.2, 5.9], 6: [51.2, 6.9] },
+  pen: { 0: [66.2, 6.2], 6: [51.2, 6.9] },
   parts: { tubes: null, rack: null },
   motion: [
     { verb: "ring", part: "tubes", pivot: [24, 40], style: "rattle", amp: 2.4, cycles: 3, tone: "none", sfx: "clink" },

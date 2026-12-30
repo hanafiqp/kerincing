@@ -34,5 +34,5 @@ export default {
     <path d="${CUT_L}"/><path d="${FRAME_L}"/><path class="s" d="${BASE}"/></g>`,
   parts: { angklung: null },
   motion: [{ verb: "ring", part: "angklung", pivot: [24, 7], style: "rattle", amp: 4, tone: "bell", pitch: 784 }],
-  pen: { 0: [51.2, 5.9], 4: "M42.7 40 L5.3 40" },
+  pen: { 0: [51.2, 6.2], 4: "M42.7 40 L5.3 40" },
 };
