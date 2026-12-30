@@ -34,7 +34,7 @@ const bySize = (i, usual, by) => Math.max(0.67, Math.min(1.5, ((i.object.size ||
 const at = (b) => (b.x == null ? {} : { pan: b.x, panTo: b.x });
 
 // A soft mallet on a wooden bar: the note, its fourth octave for a moment, and the touch itself.
-// The desk puts the low knock under it (body, audio.js).
+// On a sign, one low thump goes under the first of them (thump, audio.js).
 function mallet(s, t, f, { d = 0.2, gain = 0.2, to, ...place } = {}) {
   s.tone(t, f, d, { gain, attack: 0.002, ...(to && { to }), ...place });
   s.tone(t, f * 4, d * 0.3, { gain: gain * 0.3, attack: 0.001, ...place });

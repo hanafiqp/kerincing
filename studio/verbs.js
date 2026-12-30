@@ -18,7 +18,7 @@
 
 import { spring, ease } from "./easing.js";
 import { EXACT, LAYERED, presets } from "./sounds.js";
-import { objectOf, objectSounds, placed, timeFor } from "./bodies.js";
+import { objectOf, objectSounds, placed, timeFor, isSign } from "./bodies.js";
 
 const silent = new Proxy({}, { get: () => () => {} });
 
@@ -601,8 +601,13 @@ function listen(s) {
 }
 
 // Plays any icon within its time: one that describes its motion, or one of the few with a play() of its own.
+// A sign gets a low thump under its first note; a thing already has a body of its own.
 export function runIcon(ctx, icon) {
-  if (icon.motion) return runMotion(ctx, icon.motion, icon);
+  const end = icon.motion ? runMotion(ctx, icon.motion, icon) : runPlay(ctx, icon);
+  if (isSign(icon.group)) ctx.sound.thump?.();
+  return end;
+}
+function runPlay(ctx, icon) {
   let whole = 1;
   icon.play({ part: () => null, sound: silent, anim: (_, __, o = {}) => { whole = Math.max(whole, (o.delay ?? 0) + (o.duration ?? 0)); } });
   const most = timeFor(icon), pace = Math.min(1, Math.max(SLOWEST, most / whole)), heard = listen(ctx.sound);

@@ -10,17 +10,17 @@ import { throat } from "./throat.js";
 
 // Tones: the same motions, voiced differently. A tone shapes each sound as it is made
 // (pitch, how fast it starts, how long it rings, an extra octave on top) and then the
-// whole mix (low and high shelf in dB, a cutoff, how wide it is, and how much of the hall is heard).
-// body: how much chest a note has, the low knock a close microphone hears under it.
-const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, body: 0, low: 0, high: 0, cut: 20000, from: 30, wide: 0.4, room: 0.1 };
+// whole mix (low and high shelf in dB, a cutoff, and how much of the hall is heard).
+// body: how much of the low thump a sign gets under its first note (thump() below).
+const TONE = { pitch: 1, gain: 1, attack: 1, decay: 1, octave: 0, body: 0, low: 0, high: 0, cut: 20000, from: 30, room: 0.1 };
 export const PACKS = {
-  crisp: { ...TONE, label: "Crisp", gain: 0.9, decay: 0.95, octave: 0.05, body: 0.75, low: 2, high: 4, from: 68, wide: 0.5, room: 0.34 },
-  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, body: 0.6, from: 68, low: 2, high: -7, cut: 3800, wide: 0.6, room: 0.46 },
-  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, from: 68, attack: 2, decay: 0.6, body: 0.5, low: 1, high: -9, cut: 1700, wide: 0.3, room: 0.08 },
-  bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, body: 0.2, low: -8, high: 10, from: 200, wide: 0.6, room: 0.32 },
-  felt: { ...TONE, label: "Felt", pitch: 0.82, from: 68, gain: 1.5, attack: 3, decay: 0.8, body: 0.6, low: 2, high: -5, cut: 2300, wide: 0.45, room: 0.26 },
-  glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, body: 0.12, low: -8, high: 3, from: 300, wide: 0.7, room: 0.5 },
-  arcade: { ...TONE, label: "Arcade", gain: 0.55, type: "square", decay: 0.8, cut: 4200, wide: 0, room: 0 },
+  crisp: { ...TONE, label: "Crisp", gain: 0.9, decay: 0.95, octave: 0.05, body: 0.9, low: 1, high: 5, from: 55, room: 0.3 },
+  soft: { ...TONE, label: "Soft", gain: 1.15, attack: 5, decay: 1.25, body: 0.6, from: 55, low: 2, high: -7, cut: 3800, room: 0.46 },
+  muted: { ...TONE, label: "Muted", gain: 1.9, pitch: 0.72, from: 55, attack: 2, decay: 0.6, body: 0.5, low: 1, high: -9, cut: 1700, room: 0.08 },
+  bright: { ...TONE, label: "Bright", gain: 0.76, decay: 1.35, octave: 0.45, low: -8, high: 10, from: 200, room: 0.32 },
+  felt: { ...TONE, label: "Felt", pitch: 0.82, from: 55, gain: 1.5, attack: 3, decay: 0.8, body: 0.6, low: 2, high: -5, cut: 2300, room: 0.26 },
+  glass: { ...TONE, label: "Glass", pitch: 1.45, gain: 0.85, decay: 1.5, octave: 0.18, low: -8, high: 3, from: 300, room: 0.5 },
+  arcade: { ...TONE, label: "Arcade", gain: 0.55, type: "square", decay: 0.8, cut: 4200, room: 0 },
 };
 let pack = PACKS.crisp;
 export function setPack(name) {
@@ -29,7 +29,7 @@ export function setPack(name) {
 }
 
 // The mixing desk for one audio context: every voice goes through it.
-//   voices -> low cut -> shelves -> high cut -> (dry + sides + hall) -> compressor -> ceiling -> out
+//   voices -> low cut -> shelves -> high cut -> (dry + hall) -> compressor -> ceiling -> out
 // The hall comes after each voice's own left/right position, so a sound keeps its side.
 function desk(c) {
   const input = c.createGain();
@@ -55,23 +55,6 @@ function desk(c) {
   input.connect(from).connect(low).connect(high).connect(cut);
   cut.connect(comp);
   cut.connect(send).connect(clear).connect(hall).connect(comp); // no lows in the hall: they stay tight and in the middle
-  // The sides: a late, thin copy of the sound that is added on the left and taken away on the right.
-  // It wraps the sound around the listener, and on one speaker the two cancel, so nothing is lost there.
-  const sides = c.createGain(), mono = c.createGain(), thin = filter("highpass", 240), pair = c.createChannelMerger(2);
-  mono.channelCount = 1;
-  mono.channelCountMode = "explicit";
-  sides.gain.value = 0;
-  cut.connect(mono).connect(thin);
-  for (const [late, level] of [[0.0083, 0.62], [0.0191, -0.44], [0.0317, 0.3]]) {
-    const wait = c.createDelay(0.05), plus = c.createGain(), minus = c.createGain();
-    wait.delayTime.value = late;
-    plus.gain.value = level;
-    minus.gain.value = -level;
-    thin.connect(wait);
-    wait.connect(plus).connect(pair, 0, 0);
-    wait.connect(minus).connect(pair, 0, 1);
-  }
-  pair.connect(sides).connect(comp);
   // The compressor lets the first instant of a hard hit through; this rounds it off below full scale.
   const ceiling = c.createWaveShaper();
   ceiling.curve = Float32Array.from({ length: 1025 }, (_, i) => {
@@ -110,7 +93,6 @@ function desk(c) {
       high.gain.value = p.high;
       cut.frequency.value = Math.min(p.cut, c.sampleRate / 2);
       send.gain.value = p.room;
-      sides.gain.value = p.wide ?? 0;
     },
   };
 }
@@ -205,7 +187,7 @@ export class Voice {
     this.drift = (Math.random() * 2 - 1) * 9;
     this.t0 = c.currentTime + 0.012; // building the sound takes a few ms; started late, its first hit would be cut
     this.sources = [];
-    this._knocked = -1; // from when the next low knock may sound (see tone)
+    this._first = null; // the earliest clear note, for thump()
     this.bus = c.createGain();
     this.bus.gain.value = volume;
     this.panner = c.createStereoPanner();
@@ -219,6 +201,16 @@ export class Voice {
   strike(sec, freq, dur, material, { gain = 0.3, tick = 0.3 } = {}) {
     if (tick) this.noise(sec, 0.008, { filter: "highpass", f: Math.min(freq * 3, 6000), gain: gain * tick, attack: 0.0005 });
     for (const [ratio, loud, long] of MATERIALS[material]) this.tone(sec, freq * ratio, dur * long, { gain: gain * loud, attack: 0.001 });
+  }
+
+  // One short low thump under the first clear note, once per play: weight without mud. Its pitch is
+  // the same in every tone. Called when all notes are in, since they are not made in order of time.
+  thump() {
+    const { pack, _first: n } = this;
+    if (!n || !pack.body) return;
+    this._upper = true; // plain: no octave above it
+    this.tone(n.sec, 98 / pack.pitch, 0.09, { to: 82 / pack.pitch, gain: Math.min(0.24, n.gain) * pack.body, attack: 0.003, pan: n.pan && n.pan * 0.4 });
+    this._upper = false;
   }
 
   // Time in seconds from the start of this voice.
@@ -256,15 +248,8 @@ export class Voice {
       this.tone(sec, freq * 2, dur * 0.6, { to: to && to * 2, gain: gain * pack.octave, attack, detune: detune + 4, pan, panTo });
       this._upper = false;
     }
-    // The body: a short low knock in tune with the note. At most one at a time, or a run of notes turns to mud.
-    if (pack.body && freq > 300 && gain >= 0.07 && dur >= 0.04 && !this._upper && sec >= this._knocked) {
-      this._knocked = sec + 0.07;
-      let f = freq;
-      while (f > 290) f /= 2;
-      this._upper = true; // plain: no octave, no knock of its own
-      this.tone(sec, f * 1.12, 0.11, { to: f, gain: Math.min(0.24, gain) * pack.body, attack: 0.003, pan: pan && pan * 0.4 });
-      this._upper = false;
-    }
+    // Where the low thump goes, if this play gets one: under its first clear note.
+    if (freq > 300 && gain >= 0.07 && dur >= 0.04 && !this._upper && sec < (this._first?.sec ?? Infinity)) this._first = { sec, gain, pan };
     const o = c.createOscillator();
     const g = c.createGain();
     freq *= pack.pitch;
