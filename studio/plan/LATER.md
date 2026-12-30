@@ -19,3 +19,12 @@ candidates heard in the listening test become a choice:
 - Recordings load only when chosen, so the package does not grow for everybody.
 - Recordings tried so far, all CC0 1.0 on Freesound: 185833 (marimba), 536550 (kalimba), 378085 (key), 744144 (pop), 147285 (paper). Check each licence page again before shipping, and name the source next to the sample.
 - To decide then: the name of the setting in the npm package, and whether a single icon may override it.
+
+## Depth for things
+
+What makes a bell or a tap feel deep is the note, not the room. Aim for:
+
+- a low register: a small bell near 500 to 700 Hz, not 1500;
+- overtones close above the note (7 to 12 dB under it) and little above 2.5 kHz;
+- a quick drop, then a slow quiet tail;
+- no widening: late copies left and right carve holes in a sound and make it nasal.
