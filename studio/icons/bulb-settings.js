@@ -43,6 +43,6 @@ export default {
   parts: { bulb: null, mark: null },
   motion: [
     { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },
-    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

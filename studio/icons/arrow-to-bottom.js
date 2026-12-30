@@ -33,7 +33,7 @@ export default {
   <g data-part="arrow"><path class="s" d="${ARROW}"/></g>`,
   parts: { bar: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3], hold: 160, material: "whoosh" },
-    { verb: "slide", part: "bar", by: [0, 1.6], hold: 60, material: "switch", delay: 220 },
+    { verb: "slide", part: "arrow", by: [0, 3], hold: 160, material: "whoosh", sfx: "arrive" },
+    { verb: "slide", part: "bar", by: [0, 1.6], hold: 60, material: "switch", delay: 220, sfx: "none" },
   ],
 };

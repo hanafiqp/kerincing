@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { arrow: null },
   motion: [
-    { verb: "ring", part: "arrow", pivot: [8, 26], amp: 9, cycles: 2, tone: "none", sfx: "skate" },
+    { verb: "ring", part: "arrow", pivot: [8, 26], amp: 9, cycles: 2, tone: "none", sfx: "near" },
   ],
 };

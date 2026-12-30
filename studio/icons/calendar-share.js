@@ -72,6 +72,6 @@ export default {
   parts: { board: null, page: null, pins: null, mark: null },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },
-    { part: "mark", verb: "pop", scale: 1.3, sfx: "sent", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, sfx: "spread", delay: 150 },
   ],
 };

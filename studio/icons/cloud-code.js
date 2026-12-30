@@ -34,6 +34,6 @@ export default {
   parts: { cloud: null, mark: "cloud" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },
-    { verb: "pop", part: "mark", scale: 1.18, sfx: "typing", beats: 2, gap: 190, delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.18, sfx: "pair", beats: 2, gap: 190, delay: 150 },
   ],
 };

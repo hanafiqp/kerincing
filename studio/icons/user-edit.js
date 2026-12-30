@@ -45,6 +45,6 @@ export default {
   parts: { body: null, head: null, mark: null },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 9, cycles: 1, tone: "none", sfx: "rustle" },
-    { verb: "ring", part: "mark", pivot: [42.4, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "rasp", delay: 150 },
+    { verb: "ring", part: "mark", pivot: [42.4, 28.6], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150 },
   ],
 };

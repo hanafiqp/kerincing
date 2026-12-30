@@ -58,7 +58,7 @@ export default {
     </g>`,
   parts: { base: null, key: "base", turn: "key", mark: null },
   motion: [
-    { verb: "ring", pivot: [10, 24], amp: 8, cycles: 1, tone: "none", sfx: "jingle", part: "base" },
+    { verb: "ring", pivot: [10, 24], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "base" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

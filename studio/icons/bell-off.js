@@ -44,6 +44,6 @@ export default {
   parts: { bell: null, clapper: "bell", mark: null },
   motion: [
     { verb: "ring", part: "bell", pivot: [24, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [24, 33], amp: 16 } },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

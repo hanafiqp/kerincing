@@ -49,7 +49,7 @@ export default {
     </g>`,
   parts: { base: null, stream: "base", funnel: "base", body: "funnel", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 37], amp: 5, cycles: 3, tone: "none", sfx: "rattle", style: "rattle", part: "funnel" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "ring", pivot: [24, 37], amp: 5, cycles: 3, tone: "none", sfx: "touch", style: "rattle", part: "funnel" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

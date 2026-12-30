@@ -68,7 +68,7 @@ export default {
     </g>`,
   parts: { base: null, mark0: "base", pencil: "base", mark: null },
   motion: [
-    { verb: "slide", by: [4, 0], hold: 50, sfx: "rasp", part: "pencil" },
+    { verb: "slide", by: [4, 0], hold: 50, sfx: "touch", part: "pencil" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

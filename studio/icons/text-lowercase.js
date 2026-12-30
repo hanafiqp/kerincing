@@ -24,6 +24,6 @@ export default {
     </g>`,
   parts: { word: null },
   motion: [
-    { verb: "pop", part: "word", scale: 0.88, sfx: "squeak" },
+    { verb: "pop", part: "word", scale: 0.88, sfx: "shrink" },
   ],
 };

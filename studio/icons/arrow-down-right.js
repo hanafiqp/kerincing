@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [3, 3], hold: 120, sfx: "drop" },
+    { verb: "slide", part: "arrow", by: [3, 3], hold: 120, sfx: "fall" },
   ],
 };

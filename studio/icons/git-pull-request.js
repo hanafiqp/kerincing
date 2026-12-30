@@ -24,7 +24,7 @@ export default {
   parts: { branch: null, trunk: null, end: "trunk" },
   glass: { front: ["trunk"], back: ["branch"] },
   motion: [
-    { verb: "slide", part: "branch", by: [-3.5, 0], hold: 120, material: "whoosh" },
-    { verb: "pop", part: "trunk", scale: 1.08, delay: 260 },
+    { verb: "slide", part: "branch", by: [-3.5, 0], hold: 120, material: "whoosh", sfx: "glide" },
+    { verb: "pop", part: "trunk", scale: 1.08, delay: 260, sfx: "none" },
   ],
 };

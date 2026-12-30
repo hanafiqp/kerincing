@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { box: null, inner: null },
   motion: [
-    { verb: "pop", part: "inner", scale: 0.8, sfx: "squish" },
+    { verb: "pop", part: "inner", scale: 0.8, sfx: "shrink" },
   ],
 };

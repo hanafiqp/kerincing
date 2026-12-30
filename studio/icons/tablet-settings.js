@@ -49,6 +49,6 @@ export default {
   parts: { base: null, app1: "base", app2: "base", app3: "base", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 5, cycles: 1, tone: "none", sfx: "click", part: "base" },
-    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

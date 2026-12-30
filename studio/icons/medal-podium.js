@@ -44,6 +44,6 @@ export default {
     </g>`,
   parts: { cup: null, steps: null },
   motion: [
-    { verb: "pop", part: "cup", scale: 1.22, sfx: "trumpet" },
+    { verb: "pop", part: "cup", scale: 1.22, sfx: "brass" },
   ],
 };

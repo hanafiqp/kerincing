@@ -18,7 +18,7 @@ export default {
     <g data-part="check"><path class="s lt" d="${CHECK}"/></g></g>`,
   parts: { box: null, check: "box" },
   motion: [
-    { verb: "open", part: "check", hinge: [12, 24], mode: "fold", axis: "x", fold: 0, hold: 160 },
-    { verb: "press", part: "box", depth: 1.6, delay: 460 },
+    { verb: "open", part: "check", hinge: [12, 24], mode: "fold", axis: "x", fold: 0, hold: 160, sfx: "success" },
+    { verb: "press", part: "box", depth: 1.6, delay: 460, sfx: "none" },
   ],
 };

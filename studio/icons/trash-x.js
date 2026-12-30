@@ -56,7 +56,7 @@ export default {
     </g>`,
   parts: { base: null, pedal: "base", lid: "base", mark: null },
   motion: [
-    { verb: "open", part: "lid", hinge: [35.5, 15], angle: 16, hold: 60, material: "hard" },
+    { verb: "open", part: "lid", hinge: [35.5, 15], angle: 16, hold: 60, material: "hard", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

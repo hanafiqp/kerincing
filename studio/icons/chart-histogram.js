@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { data: null, cuts: null },
   motion: [
-    { verb: "slide", part: "data", by: [0, -3.4], hold: 50, sfx: "steam" },
+    { verb: "slide", part: "data", by: [0, -3.4], hold: 50, sfx: "count" },
     { verb: "slide", part: "cuts", by: [0, -3.4], hold: 50, sfx: "none" },
   ],
 };

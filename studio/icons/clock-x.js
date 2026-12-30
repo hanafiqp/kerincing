@@ -52,7 +52,7 @@ export default {
     </g>`,
   parts: { base: null, face0: "base", hands0: "face0", mark: null },
   motion: [
-    { verb: "spin", part: "hands0", pivot: [24, 24], style: "tick", step: 90, steps: 4 },
+    { verb: "spin", part: "hands0", pivot: [24, 24], style: "tick", step: 90, steps: 4, sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

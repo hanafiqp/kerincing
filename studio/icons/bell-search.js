@@ -51,6 +51,6 @@ export default {
   parts: { bell: null, clapper: "bell", mark: null },
   motion: [
     { verb: "ring", part: "bell", pivot: [20.6, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [20.6, 33], amp: 16 } },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

@@ -41,7 +41,7 @@ export default {
     </g>`,
   parts: { posts: null, box: null },
   motion: [
-    { verb: "pop", part: "posts", scale: 1.14, sfx: "buzz" },
+    { verb: "pop", part: "posts", scale: 1.14, sfx: "zap" },
     { verb: "press", part: "box", depth: 1.4, sfx: "none" },
   ],
 };

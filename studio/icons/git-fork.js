@@ -23,6 +23,6 @@ export default {
   parts: { root: null, fork: null },
   glass: { front: ["fork"], back: ["root"] },
   motion: [
-    { verb: "open", part: "fork", hinge: [24, 21.5], mode: "fold", axis: "x", fold: 0.35, hold: 40 },
+    { verb: "open", part: "fork", hinge: [24, 21.5], mode: "fold", axis: "x", fold: 0.35, hold: 40, sfx: "split" },
   ],
 };

@@ -85,7 +85,7 @@ export default {
     </g>`,
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "buzz", part: "base" },
+    { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", part: "base" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

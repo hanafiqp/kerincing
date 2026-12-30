@@ -26,7 +26,7 @@ export default {
   <g data-part="chevron"><path d="${CHEV}"/></g>`,
   parts: { panel: null, chevron: null },
   motion: [
-    { verb: "open", part: "panel", hinge: [43, 24], mode: "fold", axis: "x", fold: 0, hold: 300 },
+    { verb: "open", part: "panel", hinge: [43, 24], mode: "fold", axis: "x", fold: 0, hold: 300, sfx: "latch" },
     { verb: "open", part: "chevron", hinge: [18, 24], angle: 180, hold: 300, sfx: "none" },
   ],
 };

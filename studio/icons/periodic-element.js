@@ -41,6 +41,6 @@ export default {
     </g>`,
   parts: { all: null, card: "all", sign: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.08, sfx: "chirp" },
+    { verb: "pop", part: "all", scale: 1.08, sfx: "latch" },
   ],
 };

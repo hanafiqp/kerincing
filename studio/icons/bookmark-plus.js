@@ -52,7 +52,7 @@ export default {
     </g>`,
   parts: { base: null, ribbon: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon" },
+    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon", sfx: "touch" },
     { verb: "spin", part: "mark", pivot: [36.4, 32], turns: 1, duration: 520, sfx: "add", delay: 150 },
   ],
 };

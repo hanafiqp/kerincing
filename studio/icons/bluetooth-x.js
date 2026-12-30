@@ -36,7 +36,7 @@ export default {
     </g>`,
   parts: { rune: null, mark: null },
   motion: [
-    { verb: "pop", part: "rune", scale: 1.08, sfx: "beep" },
+    { verb: "pop", part: "rune", scale: 1.08, sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [36, 35.4], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

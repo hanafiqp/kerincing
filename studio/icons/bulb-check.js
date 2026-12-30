@@ -44,7 +44,7 @@ export default {
     </g>`,
   parts: { bulb: null, mark: null },
   motion: [
-    { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },
+    { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

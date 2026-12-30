@@ -57,7 +57,7 @@ export default {
     </g>`,
   parts: { base: null, eye: "base", iris: "eye", mark: null },
   motion: [
-    { verb: "open", part: "eye", hinge: [24, 24], mode: "fold", fold: 0.2, hold: 30, material: "soft" },
+    { verb: "open", part: "eye", hinge: [24, 24], mode: "fold", fold: 0.2, hold: 30, material: "soft", sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [36, 33.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

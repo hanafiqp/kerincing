@@ -26,6 +26,6 @@ export default {
   <g data-part="pin"><path class="s ac" d="${NEEDLE}"/><path class="s" d="${HEAD}"/></g>`,
   parts: { pin: null },
   motion: [
-    { verb: "slide", part: "pin", by: [1, -2.7], hold: 80, material: "drawer" },
+    { verb: "slide", part: "pin", by: [1, -2.7], hold: 80, material: "drawer", sfx: "latch" },
   ],
 };

@@ -73,6 +73,6 @@ export default {
   parts: { base: null, page: "base", led: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "motor", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

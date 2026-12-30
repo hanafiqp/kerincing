@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { bolt: null },
   motion: [
-    { verb: "slide", part: "bolt", by: [0, 3], hold: 30, sfx: "buzz" },
+    { verb: "slide", part: "bolt", by: [0, 3], hold: 30, sfx: "zap" },
   ],
 };

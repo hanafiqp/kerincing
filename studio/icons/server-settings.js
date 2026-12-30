@@ -57,6 +57,6 @@ export default {
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none" },
     { verb: "pop", part: "led2", scale: 1.45, delay: 130, sfx: "none" },
-    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

@@ -20,8 +20,8 @@ export default {
   parts: { far: null, mid: null, dot: null },
   glass: { front: ["far"], back: ["mid", "dot"] },
   motion: [
-    { verb: "pop", sfx: "beep", part: "dot", scale: 1.3, tone: "none" },
-    { verb: "pop", part: "mid", scale: 1.12, origin: "50% 100%", delay: 150, tone: "none" },
-    { verb: "pop", part: "far", scale: 1.1, origin: "50% 100%", delay: 300, tone: "pop" },
+    { verb: "pop", sfx: "signal", part: "dot", scale: 1.3, tone: "none" },
+    { verb: "pop", sfx: "none", part: "mid", scale: 1.12, origin: "50% 100%", delay: 150, tone: "none" },
+    { verb: "pop", sfx: "none", part: "far", scale: 1.1, origin: "50% 100%", delay: 300, tone: "pop" },
   ],
 };

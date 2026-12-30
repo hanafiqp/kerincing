@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { letter: null, x: null },
   motion: [
-    { verb: "ring", part: "letter", pivot: [24, 24], amp: 7, cycles: 2, tone: "none", sfx: "rasp" },
+    { verb: "ring", part: "letter", pivot: [24, 24], amp: 7, cycles: 2, tone: "none", sfx: "erase" },
     { verb: "pop", part: "x", scale: 1.24, sfx: "none", delay: 140 },
   ],
 };

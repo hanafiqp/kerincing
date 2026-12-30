@@ -36,6 +36,6 @@ export default {
   parts: { case: null, level: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "none" },
-    { verb: "pop", part: "level", scale: 1.12, origin: "0% 50%", delay: 90, sfx: "chirp" },
+    { verb: "pop", part: "level", scale: 1.12, origin: "0% 50%", delay: 90, sfx: "level" },
   ],
 };

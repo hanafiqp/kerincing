@@ -55,6 +55,6 @@ export default {
     </g>`,
   parts: { horns: null, set: null },
   motion: [
-    { verb: "ring", part: "set", pivot: [24, 44], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "buzz" },
+    { verb: "ring", part: "set", pivot: [24, 44], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "sizzle" },
   ],
 };

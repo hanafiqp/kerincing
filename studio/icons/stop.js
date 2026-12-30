@@ -12,5 +12,5 @@ export default {
   line: `
   <g data-part="square"><path class="s" d="${SQUARE}"/></g>`,
   parts: { square: null },
-  motion: [{ verb: "pop", part: "square", scale: 0.82, origin: "50% 100%", tone: "beat" }],
+  motion: [{ verb: "pop", sfx: "halt", part: "square", scale: 0.82, origin: "50% 100%", tone: "beat" }],
 };

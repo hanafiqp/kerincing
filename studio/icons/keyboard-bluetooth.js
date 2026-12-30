@@ -53,6 +53,6 @@ export default {
   parts: { base: null, keyA: "base", keyB: "base", keyC: "base", space: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, 1.6], hold: 50, sfx: "typing", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "connect", delay: 150 },
   ],
 };

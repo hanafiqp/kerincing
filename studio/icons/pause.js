@@ -16,5 +16,5 @@ export default {
   <g data-part="bars"><path data-part="left" class="s" d="${LEFT}"/><path data-part="right" class="s" d="${RIGHT}"/></g>`,
   parts: { bars: null, left: "bars", right: "bars" },
   // Press and hold = the music stands still for a moment; the button clicks in and out.
-  motion: [{ verb: "press", part: "bars", depth: 2, hold: 420, squash: ["left", "right"] }],
+  motion: [{ verb: "press", sfx: "pause", part: "bars", depth: 2, hold: 420, squash: ["left", "right"] }],
 };

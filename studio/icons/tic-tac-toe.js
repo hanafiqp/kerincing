@@ -41,6 +41,6 @@ export default {
     </g>`,
   parts: { grid: null, marks: null },
   motion: [
-    { verb: "pop", part: "marks", scale: 1.22, sfx: "chirp", beats: 3, gap: 150 },
+    { verb: "pop", part: "marks", scale: 1.22, sfx: "success", beats: 3, gap: 150 },
   ],
 };

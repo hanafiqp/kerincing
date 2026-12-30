@@ -25,9 +25,7 @@ export function mount(el, icon, { style = "fun", size = 48, color, sound = true,
 
   const wanted = (v) => (typeof v === "function" ? v() : v);
   const play = () => {
-    const r = svg.getBoundingClientRect();
-    const pan = innerWidth ? ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8 : 0;
-    trigger(svg, icon, { pan, sound: wanted(sound), reduced: reducedMotion.matches || !wanted(motion) });
+    trigger(svg, icon, { sound: wanted(sound), reduced: reducedMotion.matches || !wanted(motion) });
   };
   // Mouse plays on pointerdown, so it feels instant. Touch, pen and keyboard play
   // on click: browsers only let audio start from a tap that completes.

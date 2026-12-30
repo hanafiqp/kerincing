@@ -96,7 +96,7 @@ export default {
     </g>`,
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null, shackle: "mark" },
   motion: [
-    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "buzz", style: "rattle", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", style: "rattle", part: "base" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

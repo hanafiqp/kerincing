@@ -83,7 +83,7 @@ export default {
     </g>`,
   parts: { base: null, ticket: "base", main: "ticket", stub: "ticket", fleck1: "ticket", fleck2: "ticket", fleck3: "ticket", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 24], amp: 8, cycles: 1, tone: "none", sfx: "snip", part: "base" },
+    { verb: "ring", pivot: [24, 24], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "base" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

@@ -44,6 +44,6 @@ export default {
     </g>`,
   parts: { legs: null, tube: null },
   motion: [
-    { verb: "ring", part: "tube", pivot: [23, 25], amp: 9, cycles: 1, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "tube", pivot: [23, 25], amp: 9, cycles: 1, tone: "none", sfx: "cog" },
   ],
 };

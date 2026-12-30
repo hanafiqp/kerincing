@@ -24,6 +24,6 @@ export default {
     </g>`,
   parts: { case: null },
   motion: [
-    { verb: "press", part: "case", depth: 1.4, sfx: "deny" },
+    { verb: "press", part: "case", depth: 1.4, sfx: "off" },
   ],
 };

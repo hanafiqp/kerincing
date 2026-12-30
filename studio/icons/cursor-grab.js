@@ -21,7 +21,7 @@ export default {
   <g data-part="fingers"><path class="s" d="${FINGERS}"/><path d="M22.8 12 V21"/><path d="M29.6 9 V21"/><path d="M36.4 13 V21"/></g>`,
   parts: { palm: null, fingers: null },
   motion: [
-    { verb: "open", part: "fingers", mode: "fold", hinge: [29.5, 27], fold: 0.5, hold: 380, material: "soft" },
+    { verb: "open", part: "fingers", mode: "fold", hinge: [29.5, 27], fold: 0.5, hold: 380, material: "soft", sfx: "clasp" },
   ],
   glass: { front: ["palm", "fingers"] },
 };

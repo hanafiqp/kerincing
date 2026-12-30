@@ -28,6 +28,6 @@ export default {
     </g>`,
   parts: { all: null, hill: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 1.8, sfx: "hoot" },
+    { verb: "press", part: "all", depth: 1.8, sfx: "wind" },
   ],
 };

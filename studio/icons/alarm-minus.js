@@ -104,7 +104,7 @@ export default {
     </g>`,
   parts: { base: null, waveL: "base", waveR: "base", clock: "base", mark: null },
   motion: [
-    { verb: "ring", part: "clock", pivot: [24, 44], style: "rattle", amp: 6, cycles: 3, tone: "none", sfx: "bike-bell" },
+    { verb: "ring", part: "clock", pivot: [24, 44], style: "rattle", amp: 6, cycles: 3, tone: "none", sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

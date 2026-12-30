@@ -29,6 +29,6 @@ export default {
     </g>`,
   parts: { all: null, frame: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.07, material: "leather" },
+    { verb: "pop", part: "all", scale: 1.07, material: "leather", sfx: "grow" },
   ],
 };

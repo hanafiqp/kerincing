@@ -47,7 +47,7 @@ export default {
     </g>`,
   parts: { cross: null, dots: null, hot: null },
   motion: [
-    { verb: "pop", part: "hot", scale: 1.24, sfx: "pop" },
+    { verb: "pop", part: "hot", scale: 1.24, sfx: "corners" },
     { verb: "pop", part: "dots", scale: 1.18, sfx: "none", delay: 120 },
   ],
 };

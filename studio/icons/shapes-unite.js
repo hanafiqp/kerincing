@@ -25,6 +25,6 @@ export default {
     </g>`,
   parts: { all: null, shape: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.1, sfx: "squish" },
+    { verb: "pop", part: "all", scale: 1.1, sfx: "merge" },
   ],
 };

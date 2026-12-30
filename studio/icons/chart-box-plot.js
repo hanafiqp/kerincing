@@ -44,6 +44,6 @@ export default {
     </g>`,
   parts: { line: null, box: null },
   motion: [
-    { verb: "pop", part: "box", scale: 1.08, sfx: "rasp" },
+    { verb: "pop", part: "box", scale: 1.08, sfx: "write" },
   ],
 };

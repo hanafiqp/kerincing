@@ -28,6 +28,6 @@ export default {
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { verb: "pop", part: "mark", scale: 1.25, sfx: "beep", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.25, sfx: "zap", delay: 150 },
   ],
 };

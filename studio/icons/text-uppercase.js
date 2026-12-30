@@ -24,6 +24,6 @@ export default {
     </g>`,
   parts: { word: null },
   motion: [
-    { verb: "slide", part: "word", by: [0, -4], hold: 50, sfx: "whistle" },
+    { verb: "slide", part: "word", by: [0, -4], hold: 50, sfx: "grow" },
   ],
 };

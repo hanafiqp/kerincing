@@ -17,5 +17,5 @@ export default {
   line: `
   <path class="s" d="${BOARD}"/><path d="${AXES}"/><path data-part="area" class="s ac" d="${AREA}"/>`,
   parts: { area: null },
-  motion: [{ verb: "open", part: "area", hinge: [26.7, 31], mode: "fold", fold: 0.22, hold: 160, sfx: "swoosh", sfxAt: 340 }],
+  motion: [{ verb: "open", part: "area", hinge: [26.7, 31], mode: "fold", fold: 0.22, hold: 160, sfx: "write", sfxAt: 300 }],
 };

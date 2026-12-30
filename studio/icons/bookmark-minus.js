@@ -50,7 +50,7 @@ export default {
     </g>`,
   parts: { base: null, ribbon: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon" },
+    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "ribbon", sfx: "touch" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

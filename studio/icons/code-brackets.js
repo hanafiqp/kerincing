@@ -17,7 +17,7 @@ export default {
   parts: { lt: null, gt: null },
   glass: { front: ["lt"], back: ["gt"] },
   motion: [
-    { verb: "slide", part: "lt", by: [4, 0], hold: 60, material: "switch" },
+    { verb: "slide", part: "lt", by: [4, 0], hold: 60, material: "switch", sfx: "pair" },
     { verb: "slide", part: "gt", by: [-4, 0], hold: 60, material: "none" },
   ],
 };

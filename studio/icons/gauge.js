@@ -24,5 +24,5 @@ export default {
   <path class="s" d="${BODY}"/><path class="s lt" d="${FACE}"/><path class="s ac" d="${HIGH}"/>
   <g data-part="needle"><path class="s" d="${NEEDLE}"/><circle class="s" ${HUB}/></g>`,
   parts: { needle: null },
-  motion: [{ verb: "open", part: "needle", hinge: [24, 30], angle: -106, hold: 160 }],
+  motion: [{ verb: "open", part: "needle", hinge: [24, 30], angle: -106, hold: 160, sfx: "level" }],
 };

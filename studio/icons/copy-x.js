@@ -54,7 +54,7 @@ export default {
     </g>`,
   parts: { base: null, copy: "base", mark: null },
   motion: [
-    { verb: "slide", by: [-3, -3], hold: 50, sfx: "rustle", part: "copy" },
+    { verb: "slide", by: [-3, -3], hold: 50, sfx: "touch", part: "copy" },
     { verb: "ring", part: "mark", pivot: [35.6, 34.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

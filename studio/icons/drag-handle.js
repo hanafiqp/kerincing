@@ -15,8 +15,8 @@ export default {
   ${ROWS.map(([n, d]) => `<g data-part="${n}"><path class="s" d="${d}"/></g>`).join("")}`,
   parts: { top: null, middle: null, bottom: null },
   motion: [
-    { verb: "slide", part: "top", by: [0, -2.6], hold: 120, material: "switch", delay: 0 },
-    { verb: "slide", part: "middle", by: [0, -2.6], hold: 120, material: "switch", delay: 90 },
-    { verb: "slide", part: "bottom", by: [0, -2.6], hold: 120, material: "switch", delay: 180 },
+    { verb: "slide", part: "top", by: [0, -2.6], hold: 120, material: "switch", delay: 0, sfx: "dots" },
+    { verb: "slide", part: "middle", by: [0, -2.6], hold: 120, material: "switch", delay: 90, sfx: "none" },
+    { verb: "slide", part: "bottom", by: [0, -2.6], hold: 120, material: "switch", delay: 180, sfx: "none" },
   ],
 };

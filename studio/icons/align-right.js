@@ -22,7 +22,7 @@ export default {
   parts: { row1: null, row2: null, row3: null, row4: null },
   motion: ROWS.map(([, , dx], i) => ({
     verb: "slide", part: `row${i + 1}`, by: [dx, 0], hold: 120, ...(i ? { delay: i * 50 } : {}),
-    // One typing patter for the drift; the last line clicks home.
-    ...(i === 0 ? { sfx: "typing", material: "none" } : { material: i === 3 ? "switch" : "none" }),
+    // One typing patter for the drift; the last line lands without a sound.
+    ...(i === 0 ? { sfx: "typing", material: "none" } : { material: "none" }),
   })),
 };

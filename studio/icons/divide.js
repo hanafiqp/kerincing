@@ -41,7 +41,7 @@ export default {
     </g>`,
   parts: { bar: null, up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [0, -4], hold: 40, sfx: "chirp" },
+    { verb: "slide", part: "up", by: [0, -4], hold: 40, sfx: "split" },
     { verb: "slide", part: "down", by: [0, 4], hold: 40, delay: 120, sfx: "none" },
   ],
 };

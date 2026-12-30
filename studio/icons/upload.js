@@ -28,7 +28,7 @@ export default {
   <g data-part="tray"><path class="s" d="${TRAY}"/></g>`,
   parts: { arrow: null, tray: null },
   motion: [
-    { verb: "press", part: "tray", depth: 1.4 },
-    { verb: "slide", part: "arrow", by: [0, -4], hold: 260, material: "switch", delay: 70 },
+    { verb: "press", sfx: "sent", part: "tray", depth: 1.4 },
+    { verb: "slide", sfx: "none", part: "arrow", by: [0, -4], hold: 260, material: "switch", delay: 70 },
   ],
 };

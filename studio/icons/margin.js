@@ -66,6 +66,6 @@ export default {
     </g>`,
   parts: { edge: null, inner: null },
   motion: [
-    { verb: "pop", part: "inner", scale: 0.88, sfx: "bubble" },
+    { verb: "pop", part: "inner", scale: 0.88, sfx: "grow" },
   ],
 };

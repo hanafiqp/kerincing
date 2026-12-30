@@ -70,7 +70,7 @@ export default {
     </g>`,
   parts: { base: null, page: "base", led: "base", mark: null },
   motion: [
-    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "page" },
+    { verb: "slide", by: [0, 3], hold: 50, material: "drawer", part: "page", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

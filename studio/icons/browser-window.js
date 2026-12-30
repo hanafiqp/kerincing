@@ -27,6 +27,6 @@ export default {
     </g>`,
   parts: { window: null },
   motion: [
-    { verb: "press", part: "window", depth: 1.6 },
+    { verb: "press", part: "window", depth: 1.6, sfx: "pop" },
   ],
 };

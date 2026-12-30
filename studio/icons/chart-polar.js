@@ -53,7 +53,7 @@ export default {
     </g>`,
   parts: { a: null, b: null, c: null, d: null },
   motion: [
-    { verb: "slide", part: "a", by: [2.4, -2.4], hold: 50, sfx: "swoosh" },
+    { verb: "slide", part: "a", by: [2.4, -2.4], hold: 50, sfx: "loop" },
     { verb: "slide", part: "b", by: [2.4, 2.4], hold: 50, sfx: "none", delay: 70 },
     { verb: "slide", part: "c", by: [-2.4, 2.4], hold: 50, sfx: "none", delay: 140 },
     { verb: "slide", part: "d", by: [-2.4, -2.4], hold: 50, sfx: "none", delay: 210 },

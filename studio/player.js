@@ -11,7 +11,11 @@ import { spring } from "./easing.js";
 export const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") ?? { matches: false, addEventListener() {} };
 
 export { spring, ease } from "./easing.js";
-import { runMotion } from "./verbs.js";
+import { runIcon } from "./verbs.js";
+
+// The squash of the whole icon under a press: down in 70 ms, then it springs back.
+const up = spring({ stiffness: 520, damping: 15 });
+export const PRESS = { easing: up.easing, duration: 70 + up.duration };
 
 const running = new WeakMap(); // svg -> Voice
 const voices = new Set(); // every voice that may still be sounding
@@ -25,6 +29,7 @@ export function stopAllSounds() {
 // How many plays may still be sounding.
 export const sounding = () => voices.size;
 
+// pan: moves the whole sound, -1 left .. 1 right. Leave it at 0 and the motion alone says where things are heard.
 export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced = reducedMotion.matches } = {}) {
   // Stop what this icon was doing.
   const prev = running.get(svg);
@@ -59,12 +64,11 @@ export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced 
   if (body) {
     body.style.transformBox = "fill-box";
     body.style.transformOrigin = "50% 100%";
-    const pop = spring({ stiffness: 520, damping: 14 });
     ctx.anim(body, [
       { transform: "none", easing: "cubic-bezier(.3,0,.6,1)" },
-      { transform: "scale(1.08, .9)", offset: 70 / (70 + pop.duration), easing: pop.easing },
+      { transform: "scale(1.08, .9)", offset: 70 / PRESS.duration, easing: PRESS.easing },
       { transform: "none" },
-    ], { duration: 70 + pop.duration });
+    ], { duration: PRESS.duration });
   }
   if (voice) {
     running.set(svg, voice);
@@ -76,9 +80,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced 
   } else {
     running.delete(svg);
   }
-  // Verb icons describe motion as data; hero icons have their own play().
-  if (icon.motion) runMotion(ctx, icon.motion, icon);
-  else icon.play(ctx);
+  runIcon(ctx, icon);
   for (const w of waiting) {
     const shared = anims.some((a) => a !== w.a && a.effect.target === w.el);
     if (shared && w.own <= 0) w.a.effect.updateTiming({ fill: "none" });
@@ -94,7 +96,7 @@ export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced 
 export const renderSound = (icon, options) =>
   render((sound) => {
     const ctx = { part: () => null, anim() {}, sound };
-    icon.motion ? runMotion(ctx, icon.motion, icon) : icon.play(ctx);
+    runIcon(ctx, icon);
   }, options);
 
 const silent = new Proxy({}, { get: () => () => {} });

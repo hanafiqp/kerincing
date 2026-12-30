@@ -14,5 +14,5 @@ export default {
   <g data-part="letter"><path class="s" d="${I}"/></g>`,
   parts: { letter: null },
   // No verb skews, so the letter turns on its foot: upright, then back to its slant.
-  motion: [{ verb: "press", part: "letter", hinge: [19.5, 42], angle: -16, hold: 260, sfx: "swoosh", sfxAt: 260 }],
+  motion: [{ verb: "press", part: "letter", hinge: [19.5, 42], angle: -16, hold: 260, sfx: "swipe", sfxAt: 260 }],
 };

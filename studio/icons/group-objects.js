@@ -51,6 +51,6 @@ export default {
     </g>`,
   parts: { corners: null, items: null },
   motion: [
-    { verb: "pop", part: "items", scale: 1.12, sfx: "clink" },
+    { verb: "pop", part: "items", scale: 1.12, sfx: "latch" },
   ],
 };

@@ -93,6 +93,6 @@ export default {
   parts: { base: null, cover: "base", coverIn: "base", mark: null, shackle: "mark" },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "rustle", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

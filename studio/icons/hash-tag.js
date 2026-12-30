@@ -15,6 +15,6 @@ export default {
   <g data-part="hash"><path class="s" d="${HASH}" fill-rule="evenodd" transform="${LEAN}"/></g>`,
   parts: { hash: null },
   motion: [
-    { verb: "slide", part: "hash", by: [0, -6], hold: 30, material: "drawer" },
+    { verb: "slide", part: "hash", by: [0, -6], hold: 30, material: "drawer", sfx: "hash" },
   ],
 };

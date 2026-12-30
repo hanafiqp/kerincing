@@ -52,6 +52,6 @@ export default {
   parts: { back: null, front: null, mark: null },
   motion: [
     { verb: "open", part: "front", hinge: [23, 41], mode: "fold", fold: 0.72, hold: 260, material: "paper" },
-    { verb: "spin", part: "mark", pivot: [36, 34.4], turns: 1, duration: 760, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [36, 34.4], turns: 1, duration: 760, sfx: "loop", delay: 150 },
   ],
 };

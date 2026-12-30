@@ -18,6 +18,6 @@ export default {
   <path class="s" d="${L}"/><path class="s" d="${R}"/><path data-part="x" class="s ac" d="${X}"/>`,
   parts: { x: null },
   motion: [
-    { verb: "spin", part: "x", pivot: [24, 24], turns: 1, duration: 520, sound: "whirr" },
+    { verb: "spin", part: "x", pivot: [24, 24], turns: 1, duration: 520, sound: "whirr", sfx: "ping" },
   ],
 };

@@ -43,6 +43,6 @@ export default {
     </g>`,
   parts: { wheel: null, wedge: null },
   motion: [
-    { verb: "slide", part: "wedge", by: [3, -1], hold: 120, sfx: "squeak" },
+    { verb: "slide", part: "wedge", by: [3, -1], hold: 120, sfx: "squish" },
   ],
 };

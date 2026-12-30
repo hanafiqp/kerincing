@@ -54,7 +54,7 @@ export default {
     </g>`,
   parts: { base: null, left: "base", leftGlow: "left", wheel: "base", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "click", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

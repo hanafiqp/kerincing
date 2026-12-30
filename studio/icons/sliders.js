@@ -61,8 +61,8 @@ export default {
     </g>`,
   parts: { tracks: null, knob1: null, knob2: null, knob3: null },
   motion: [
-    { verb: "slide", part: "knob1", by: [-9, 0], hold: 120, delay: 0, sfx: "click" },
-    { verb: "slide", part: "knob2", by: [9, 0], hold: 120, delay: 110, material: "switch" },
-    { verb: "slide", part: "knob3", by: [-9, 0], hold: 120, delay: 220, material: "switch" },
+    { verb: "slide", part: "knob1", by: [-9, 0], hold: 120, delay: 0, sfx: "tune" },
+    { verb: "slide", part: "knob2", by: [9, 0], hold: 120, delay: 110, material: "switch", sfx: "none" },
+    { verb: "slide", part: "knob3", by: [-9, 0], hold: 120, delay: 220, material: "switch", sfx: "none" },
   ],
 };

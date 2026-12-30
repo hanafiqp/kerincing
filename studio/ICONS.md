@@ -103,8 +103,15 @@ Two steps may move the same part: while a step waits for its `delay`, and after 
 and many presets take their sound from it, so a wooden door and a fridge differ although both use `open`.
 Bodies (studio/bodies.js): `wood` `metal` `glass` `ceramic` `plastic` `rubber` `paper` `cloth` `leather` `stone` `plant` `food` `water` `creature` `ui` (things on a screen).
 `size` 1 = held in one hand, 0.4 = a coin, 2.5 = a door or fridge, 3 to 4 = a vehicle. Without them the group decides, which is only a rough guess.
-Left and right come from the motion by themselves: a hinge on the left lands on the right, a swing alternates, vehicles pass by. Named sounds land when the part lands.
-Check with `node tools/sound/audit.mjs --list`: your icons should not share a sound with an icon of another kind.
+Left and right come from the motion by themselves: a slide to the right is heard on the right (`wayOf` in `bodies.js`; the direction counts, not the distance), a hinge on the left lands on the right, a swing alternates, vehicles pass by. Named sounds land when the part lands.
+Two different things should not share a sound; check with `node tools/sound/audit.mjs --list`.
+
+**The sound scheme.** Three rules, kept in `tools/sound/scheme.mjs` and checked by `scheme.test.mjs`:
+1. Same meaning, same sound; another meaning, another sound. A plus sounds the same bare, on a square and on a circle; backspace does not sound like braces, and two of a thing (check-double, chevrons) not like one. Shapes share a sound, each on its own note (`HALF` in `studio/sounds.js`: give a new shape one); an arrow that turns or stops is heard turning or stopping (the preset reads the way from the icon name).
+2. An animal is heard only where the animal is. A sign (every "Basic ..." group, and the other groups of an interface: `isSign()` in `studio/bodies.js`) uses only the sounds made for signs. Letters ring their own note, Interface has real things in it, and `OWN` in `scheme.mjs` names the few other exceptions.
+3. An icon is quick: about 1 s for a sign, 1.6 s for a thing. A longer motion first waits less, then moves at most a quarter faster; a sound is never played faster, it fades out. So keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
+
+A sign also gets one short low thump under its first clear note, made by the desk (`thump()` in `audio.js`). Do not add one yourself. A sign with no such note gets none: it is only air (`look`, `swipe`), a rattle, or already low (`deny`, `erase`, `heartbeat`). The full list is in `sound.test.mjs`. A thing gets none: it has a body of its own.
 
 **Glass style.** The biggest shape of the `glyph` becomes the frosted sheet; smaller shapes lying on it are details; the rest is dark, behind it, and blurred through it.
 If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"], top: ["badge"] }`.
@@ -112,7 +119,7 @@ If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"]
 **Object sounds (`sfx`).** When the thing makes a sound of its own (an engine, a call, a tune), give it that:
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.
 `sfxAt: <ms>` starts it later in the step, so it lands on the moment (blades shut, links clink back).
-Presets (studio/sounds.js): vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
+Presets (studio/sounds.js): signs `touch` `key` `erase` `pair` `same` `clash` `split` `updown` `near` `grow` `shrink` `count` `rows` `dots` `loop` `rise` `fall` `glide` `step` `stepup` `stepdown` `corners` `round` `stamp` `swipe` `play` `pause` `halt` `ping` `look` `write` `signal` `level` `off` `cog` `latch` `charge` `clasp` `vibrate` (phone) `zap` `hum` (electricity); vehicles `engine` `horn` `ship-horn` `bike-bell` `tram-bell` `train` `siren` `jet` `rotor` `skate`; devices & media `beep` `boot` `music`
 `strum` `jingle` `typing` `shutter` `phone-ring` `coin` `sparkle` `success`; on-screen answers `add` `remove` `deny` `alert` `query` `sent` `drop`; instruments `brass` `reed` `flute` `bow` `crash` `shaker`; `rattle` (dice, seeds) `motor` (drill, mixer); nature `thunder` `rain` `wind` `rustle` `fire` `water`
 `bubble` `sizzle` `steam` `ice`; mechanical `click` `snip`; food & textures `crunch` `crack` `slurp` `squish` `chop` `clink` `rasp`; creatures & toys `squeak` `chirp` `meow` `woof` `hoot` `buzz` `roar` `trumpet` `croak` `moo` `baa` `bleat` (goat) `oink` `cluck` `neigh` `quack` `heartbeat` `boing` `whistle` `pop` `swoosh` `cheer`.
 A call that waves and noise cannot make may be a recording: import it from `studio/samples/`, set `sample:` on the icon and use `sfx: "roar"` (see `lion.js`). It adds about 20 KB, so only when nothing else works, and only from a CC0 source, named in the sample file.

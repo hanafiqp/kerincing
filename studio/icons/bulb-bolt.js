@@ -40,6 +40,6 @@ export default {
   parts: { bulb: null, mark: null },
   motion: [
     { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },
-    { verb: "pop", part: "mark", scale: 1.35, sfx: "beep", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.35, sfx: "zap", delay: 150 },
   ],
 };

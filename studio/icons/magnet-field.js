@@ -40,7 +40,7 @@ export default {
     </g>`,
   parts: { waves: null, magnet: null },
   motion: [
-    { verb: "press", part: "magnet", depth: 1.8, sfx: "buzz" },
+    { verb: "press", part: "magnet", depth: 1.8, sfx: "hum" },
     { verb: "pop", part: "waves", scale: 1.1, sfx: "none", origin: "50% 100%", beats: 2, gap: 200 },
   ],
 };

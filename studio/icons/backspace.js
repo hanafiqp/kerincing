@@ -23,6 +23,6 @@ export default {
     </g>`,
   parts: { key: null },
   motion: [
-    { verb: "slide", part: "key", by: [-5, 0], hold: 30, sfx: "typing" },
+    { verb: "slide", part: "key", by: [-5, 0], hold: 30, sfx: "erase" },
   ],
 };

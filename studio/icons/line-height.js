@@ -41,7 +41,7 @@ export default {
     </g>`,
   parts: { rows: null, arrow: null },
   motion: [
-    { verb: "slide", part: "rows", by: [0, -2], hold: 50, material: "zip" },
+    { verb: "slide", part: "rows", by: [0, -2], hold: 50, material: "zip", sfx: "grow" },
     { verb: "pop", part: "arrow", scale: 1.12, sfx: "none" },
   ],
 };

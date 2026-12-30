@@ -74,6 +74,6 @@ export default {
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "beep", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "signal", delay: 150 },
   ],
 };

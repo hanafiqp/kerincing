@@ -29,10 +29,7 @@ const lookColor = () => (state.look === "own" ? undefined : state.look);
 const sample = icons.find((i) => i.name === "laptop") ?? icons[0];
 
 function play(el, icon) {
-  const svg = el.querySelector("svg");
-  const r = svg.getBoundingClientRect();
-  const pan = innerWidth ? ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8 : 0;
-  trigger(svg, icon, { pan, sound: state.pack !== "off", reduced: state.reduce });
+  trigger(el.querySelector("svg"), icon, { sound: state.pack !== "off", reduced: state.reduce });
 }
 
 // Mouse plays on pointerdown, so it feels instant. Touch, pen and keyboard

@@ -42,6 +42,6 @@ export default {
     </g>`,
   parts: { all: null, tower: "all", drops: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 44], style: "rattle", amp: 2.4, cycles: 5, tone: "none", sfx: "buzz" },
+    { verb: "ring", part: "all", pivot: [24, 44], style: "rattle", amp: 2.4, cycles: 5, tone: "none", sfx: "hum" },
   ],
 };

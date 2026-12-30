@@ -25,6 +25,6 @@ export default {
   parts: { fill: null, knob: null },
   motion: [
     { verb: "open", part: "fill", hinge: [4, 33.5], mode: "fold", axis: "x", fold: 0.42, hold: 300, sfx: "none" },
-    { verb: "open", part: "knob", hinge: [24, 24], angle: 0, lift: [-15, 0], hold: 300, sfx: "swoosh" },
+    { verb: "open", part: "knob", hinge: [24, 24], angle: 0, lift: [-15, 0], hold: 300, sfx: "tune" },
   ],
 };

@@ -78,7 +78,7 @@ export default {
     </g>`,
   parts: { base: null, card: "base", body: "base", flap: "base", snap: "flap", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "squeak", part: "base" },
+    { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "clasp", part: "base" },
     { part: "mark", verb: "pop", scale: 1.3, sfx: "coin", delay: 150 },
   ],
 };

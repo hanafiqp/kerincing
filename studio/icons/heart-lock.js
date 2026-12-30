@@ -46,6 +46,6 @@ export default {
   parts: { heart: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "pop", part: "heart", scale: 1.12, tone: "beat", beats: 2, gap: 190 },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

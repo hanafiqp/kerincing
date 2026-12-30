@@ -43,6 +43,6 @@ export default {
   parts: { lens: null, body: null, mark: null },
   motion: [
     { verb: "slide", part: "lens", by: [-3, 0], hold: 80, material: "switch" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

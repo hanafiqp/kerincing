@@ -48,6 +48,6 @@ export default {
     </g>`,
   parts: { all: null, cap: "all", cross: "all", band: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "chirp" },
+    { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "rustle" },
   ],
 };

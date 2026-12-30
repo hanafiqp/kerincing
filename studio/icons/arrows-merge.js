@@ -41,8 +41,8 @@ export default {
     </g>`,
   parts: { arrow: null, left: null, right: null },
   motion: [
-    { verb: "slide", part: "left", by: [1.6, -1.6], hold: 60, material: "zip" },
+    { verb: "slide", part: "left", by: [1.6, -1.6], hold: 60, material: "zip", sfx: "merge" },
     { verb: "slide", part: "right", by: [-1.6, -1.6], hold: 60, sfx: "none" },
-    { verb: "slide", part: "arrow", by: [0, -3], hold: 90, delay: 130, sfx: "swoosh" },
+    { verb: "slide", part: "arrow", by: [0, -3], hold: 90, delay: 130, sfx: "none" },
   ],
 };

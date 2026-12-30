@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pound-sign", label: "Pound sign", group: "Basics", story: "Rings up", color: "#8B6CFF",
+  name: "pound-sign", label: "Pound sign", group: "Basics", story: "Pays up", color: "#8B6CFF",
   body: "ui", size: 0.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "ring", pivot: [24, 24], amp: 11, cycles: 2, tone: "none", sfx: "bike-bell" },
+    { part: "sign", verb: "ring", pivot: [24, 24], amp: 11, cycles: 2, tone: "none", sfx: "coin", sfxAt: 0 },
   ],
 };

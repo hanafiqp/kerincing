@@ -75,7 +75,7 @@ export default {
     </g>`,
   parts: { base: null, waveL: "base", waveR: "base", radio: "base", needle: "radio", knob: "radio", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 24], amp: 3, cycles: 3, tone: "none", sfx: "sizzle", style: "rattle", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "remove", delay: 150 },
+    { verb: "ring", pivot: [24, 24], amp: 3, cycles: 3, tone: "none", sfx: "touch", style: "rattle", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150 },
   ],
 };

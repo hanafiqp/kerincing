@@ -88,6 +88,6 @@ export default {
   parts: { base: null, receipt: "base", top: "receipt", stub: "receipt", mark: null },
   motion: [
     { verb: "slide", by: [0, 2.4], hold: 50, sfx: "rustle", part: "base" },
-    { part: "mark", verb: "spin", pivot: [35.6, 34.6], turns: 1, duration: 620, sfx: "jingle", delay: 150 },
+    { part: "mark", verb: "spin", pivot: [35.6, 34.6], turns: 1, duration: 620, sfx: "coin", delay: 150 },
   ],
 };

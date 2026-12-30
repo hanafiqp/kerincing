@@ -22,7 +22,7 @@ export default {
   ${each((d, dot, n) => `<path data-part="row${n}" class="s lt" d="${d}"/><circle data-part="dot${n}" class="s lt" ${dot}/>`)}`,
   parts: { row1: null, row2: null, row3: null, dot1: null, dot2: null, dot3: null },
   motion: [1, 2, 3].flatMap((n) => [
-    { verb: "pop", part: `dot${n}`, scale: 1.5, delay: (n - 1) * 130, tone: "none", sfx: "bubble" },
-    { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 20, material: n === 3 ? "switch" : "none", delay: (n - 1) * 130 + 40 },
+    { verb: "pop", part: `dot${n}`, scale: 1.5, delay: (n - 1) * 130, tone: "none", sfx: n === 1 ? "dots" : "none" },
+    { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 20, material: "none", delay: (n - 1) * 130 + 40 },
   ]),
 };

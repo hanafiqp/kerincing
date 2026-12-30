@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "arrow-up-left", label: "Arrow up left", group: "Basic arrows", story: "Arrow whistles to the corner", color: "#F06595",
+  name: "arrow-up-left", label: "Arrow up left", group: "Basic arrows", story: "Arrow flies up to the corner", color: "#F06595",
   body: "ui", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="arrow">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "whistle" },
+    { verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "rise" },
   ],
 };

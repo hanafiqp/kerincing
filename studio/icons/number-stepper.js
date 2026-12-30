@@ -33,7 +33,7 @@ export default {
   <g data-part="digit"><path d="${ONE}"/></g>`,
   parts: { plus: null, digit: null },
   motion: [
-    { verb: "pop", part: "plus", scale: 1.5, tone: "none", sfx: "click" },
-    { verb: "slide", part: "digit", by: [0, -2], hold: 0, material: "switch", delay: 120 },
+    { verb: "pop", part: "plus", scale: 1.5, tone: "none", sfx: "stepup" },
+    { verb: "slide", part: "digit", by: [0, -2], hold: 0, material: "switch", delay: 120, sfx: "none" },
   ],
 };

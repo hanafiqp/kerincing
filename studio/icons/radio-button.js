@@ -18,7 +18,7 @@ export default {
     <g data-part="dot"><path class="s lt" d="${DOT}"/></g></g>`,
   parts: { rim: null, dot: "rim" },
   motion: [
-    { verb: "press", part: "rim", depth: 1.4 },
-    { verb: "pop", part: "dot", scale: 0.15, delay: 60 },
+    { verb: "press", part: "rim", depth: 1.4, sfx: "ping" },
+    { verb: "pop", part: "dot", scale: 0.15, delay: 60, sfx: "none" },
   ],
 };

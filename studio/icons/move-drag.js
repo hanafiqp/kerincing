@@ -34,5 +34,5 @@ export default {
   ${ARMS.map(([n, d]) => `<g data-part="${n}"><path class="s" d="${d}"/></g>`).join("")}
   <path class="s lt" d="${HUB}"/>`,
   parts: { up: null, right: null, down: null, left: null },
-  motion: ARMS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 260, material: "none", ...(i ? {} : { sfx: "swoosh" }) })),
+  motion: ARMS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 260, material: "none", ...(i ? {} : { sfx: "nudge" }) })),
 };

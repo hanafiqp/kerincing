@@ -57,7 +57,7 @@ export default {
     </g>`,
   parts: { base: null, box: "base", lid: "box", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "chop", part: "base" },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

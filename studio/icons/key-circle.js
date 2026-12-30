@@ -32,6 +32,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "pop", part: "face1", scale: 1.06, tone: "none", sfx: "none" },
-    { part: "mark", verb: "ring", pivot: [24, 24], amp: 24, cycles: 1, tone: "none", sfx: "jingle", delay: 150 },
+    { part: "mark", verb: "ring", pivot: [24, 24], amp: 24, cycles: 1, tone: "none", sfx: "turn", delay: 150 },
   ],
 };

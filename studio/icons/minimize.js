@@ -32,7 +32,7 @@ export default {
   <g data-part="down"><path class="s" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [-2, 2], hold: 180, material: "switch" },
-    { verb: "slide", part: "down", by: [2, -2], hold: 180, material: "switch" },
+    { verb: "slide", sfx: "shrink", part: "up", by: [-2, 2], hold: 180, material: "switch" },
+    { verb: "slide", sfx: "none", part: "down", by: [2, -2], hold: 180, material: "switch" },
   ],
 };

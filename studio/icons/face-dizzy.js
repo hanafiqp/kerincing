@@ -46,6 +46,6 @@ export default {
     </g>`,
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
-    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "whistle" },
+    { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1100, sfx: "loop" },
   ],
 };

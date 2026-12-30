@@ -41,6 +41,6 @@ export default {
     </g>`,
   parts: { ring: null, core: null },
   motion: [
-    { verb: "spin", part: "ring", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "chirp" },
+    { verb: "spin", part: "ring", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "loop" },
   ],
 };

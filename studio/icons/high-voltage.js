@@ -28,6 +28,6 @@ export default {
     </g>`,
   parts: { all: null, sign: "all" },
   motion: [
-    { verb: "pop", part: "all", scale: 1.06, sfx: "buzz" },
+    { verb: "pop", part: "all", scale: 1.06, sfx: "zap" },
   ],
 };

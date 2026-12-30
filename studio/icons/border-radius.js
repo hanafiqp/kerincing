@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { arc: null, dot: null },
   motion: [
-    { verb: "slide", part: "dot", by: [-4, -4], hold: 160, sfx: "squeak" },
+    { verb: "slide", part: "dot", by: [-4, -4], hold: 160, sfx: "round" },
   ],
 };

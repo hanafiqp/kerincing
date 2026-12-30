@@ -21,7 +21,7 @@ export default {
   <g data-part="head"><path class="s ac" d="${HEAD}"/><circle class="dot" cx="11" cy="12" r="1.6"/><path d="${NAV}"/></g>`,
   parts: { page: null, head: null },
   motion: [
-    { verb: "open", part: "head", hinge: [24, 7], mode: "fold", axis: "y", fold: 1.6, hold: 260 },
+    { verb: "open", part: "head", hinge: [24, 7], mode: "fold", axis: "y", fold: 1.6, hold: 260, sfx: "latch" },
     { verb: "open", part: "page", hinge: [24, 41], mode: "fold", axis: "y", fold: 0.68, hold: 260, sfx: "none" },
   ],
 };

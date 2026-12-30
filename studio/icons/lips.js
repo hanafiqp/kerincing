@@ -37,7 +37,7 @@ export default {
     </g>`,
   parts: { all: null, low: "all", top: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 2.4, sfx: "squeak" },
+    { verb: "press", part: "all", depth: 2.4, sfx: "pop" },
     { verb: "pop", part: "all", scale: 1.1, sfx: "none" },
   ],
 };

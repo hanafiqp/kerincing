@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { stick: null, olive: null, pit: null },
   motion: [
-    { verb: "spin", part: "olive", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "squeak" },
+    { verb: "spin", part: "olive", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "pop" },
     { verb: "pop", part: "pit", scale: 1.2, sfx: "none" },
   ],
 };

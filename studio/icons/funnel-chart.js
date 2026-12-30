@@ -18,8 +18,8 @@ export default {
   <g data-part="s1"><path class="s" d="${S1}"/></g><g data-part="s2"><path class="s" d="${S2}"/></g><g data-part="s3"><path class="s ac" d="${S3}"/></g>`,
   parts: { s1: null, s2: null, s3: null },
   motion: [
-    { verb: "press", part: "s1", depth: 3 },
-    { verb: "press", part: "s2", depth: 3, delay: 130 },
-    { verb: "pop", part: "s3", scale: 1.22, delay: 280, tone: "none", sfx: "coin" },
+    { verb: "press", part: "s1", depth: 3, sfx: "fall" },
+    { verb: "press", part: "s2", depth: 3, delay: 130, sfx: "none" },
+    { verb: "pop", part: "s3", scale: 1.22, delay: 280, tone: "none", sfx: "none" },
   ],
 };

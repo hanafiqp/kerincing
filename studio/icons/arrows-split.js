@@ -24,6 +24,6 @@ export default {
   <g data-part="fork"><path class="s" d="${FORK}"/></g>`,
   parts: { fork: null },
   motion: [
-    { verb: "pop", part: "fork", scale: 1.1, origin: "50% 100%", tone: "none", sfx: "swoosh" },
+    { verb: "pop", part: "fork", scale: 1.1, origin: "50% 100%", tone: "none", sfx: "split" },
   ],
 };

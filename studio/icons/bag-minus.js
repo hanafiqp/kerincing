@@ -59,7 +59,7 @@ export default {
     </g>`,
   parts: { base: null, bag: "base", item: "bag", mark: null },
   motion: [
-    { verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "rustle", part: "base" },
+    { verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "touch", part: "base" },
     { verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150 },
   ],
 };

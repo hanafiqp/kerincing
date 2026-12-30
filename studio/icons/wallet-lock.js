@@ -85,7 +85,7 @@ export default {
     </g>`,
   parts: { base: null, card: "base", body: "base", flap: "base", snap: "flap", mark: null, shackle: "mark" },
   motion: [
-    { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "squeak", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "clasp", part: "base" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

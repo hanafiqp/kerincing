@@ -44,7 +44,7 @@ export default {
     </g>`,
   parts: { frame: null, bar: null, tip: null },
   motion: [
-    { verb: "slide", part: "bar", by: [1.8, 0], hold: 50, material: "drawer" },
+    { verb: "slide", part: "bar", by: [1.8, 0], hold: 50, material: "drawer", sfx: "grow" },
     { verb: "slide", part: "tip", by: [-1.6, 0], hold: 120, sfx: "none" },
   ],
 };

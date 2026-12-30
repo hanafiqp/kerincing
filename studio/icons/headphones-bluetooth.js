@@ -83,6 +83,6 @@ export default {
   parts: { base: null, waveL: "base", waveR: "base", phones: "base", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "music", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "connect", delay: 150 },
   ],
 };

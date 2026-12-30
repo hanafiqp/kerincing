@@ -41,7 +41,7 @@ export default {
     </g>`,
   parts: { c1: null, c2: null, c3: null },
   motion: [
-    { verb: "slide", part: "c1", by: [3, 0], hold: 40, material: "switch", delay: 0 },
+    { verb: "slide", part: "c1", by: [3, 0], hold: 40, material: "switch", delay: 0, sfx: "rows" },
     { verb: "slide", part: "c2", by: [3, 0], hold: 40, sfx: "none", delay: 90 },
     { verb: "slide", part: "c3", by: [3, 0], hold: 40, sfx: "none", delay: 180 },
   ],

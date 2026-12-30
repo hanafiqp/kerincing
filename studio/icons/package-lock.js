@@ -68,7 +68,7 @@ export default {
     </g>`,
   parts: { base: null, box: "base", lid: "box", mark: null, shackle: "mark" },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "chop", part: "base" },
-    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, material: "switch", delay: 150 },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
+    { verb: "slide", part: "shackle", by: [0, -3], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

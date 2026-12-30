@@ -81,6 +81,6 @@ export default {
   parts: { base: null, waveL: "base", waveR: "base", box: "base", cone: "box", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "boot", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "beep", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.3, beats: 2, gap: 160, sfx: "connect", delay: 150 },
   ],
 };

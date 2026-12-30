@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { h: null, num: null },
   motion: [
-    { verb: "press", part: "h", depth: 2, sfx: "bubble" },
+    { verb: "press", part: "h", depth: 2, sfx: "key" },
     { verb: "pop", part: "num", scale: 1.2, sfx: "none", delay: 130 },
   ],
 };

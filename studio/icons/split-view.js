@@ -25,7 +25,7 @@ export default {
   <g data-part="handle"><path class="s lt" d="${HANDLE}"/></g>`,
   parts: { right: null, handle: null },
   motion: [
-    { verb: "open", part: "right", hinge: [43, 24], mode: "fold", axis: "x", fold: 1.45, hold: 260 },
+    { verb: "open", part: "right", hinge: [43, 24], mode: "fold", axis: "x", fold: 1.45, hold: 260, sfx: "latch" },
     { verb: "open", part: "handle", hinge: [24, 24], angle: 0, lift: [-8.5, 0], hold: 260, sfx: "none" },
   ],
 };

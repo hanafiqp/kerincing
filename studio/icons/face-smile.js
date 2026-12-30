@@ -46,7 +46,7 @@ export default {
     </g>`,
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 7, cycles: 2, tone: "none", sfx: "chirp" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 7, cycles: 2, tone: "none", sfx: "success" },
     { verb: "open", part: "eyes", hinge: [24, 19.4], mode: "fold", fold: 0.15, hold: 30, material: "soft", sfx: "none", delay: 120 },
   ],
 };

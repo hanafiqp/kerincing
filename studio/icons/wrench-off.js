@@ -61,7 +61,7 @@ export default {
     </g>`,
   parts: { base: null, wrench: "base", mark: null },
   motion: [
-    { verb: "ring", pivot: [13.75, 13.75], amp: 12, cycles: 1, tone: "none", sfx: "clink", part: "base" },
-    { verb: "pop", part: "mark", scale: 1.1, origin: "100% 0%", sfx: "remove", delay: 150 },
+    { verb: "ring", pivot: [13.75, 13.75], amp: 12, cycles: 1, tone: "none", sfx: "touch", part: "base" },
+    { verb: "pop", part: "mark", scale: 1.1, origin: "100% 0%", sfx: "off", delay: 150 },
   ],
 };

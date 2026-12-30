@@ -72,6 +72,6 @@ export default {
   parts: { base: null, rays: "base", shutter: "base", flashGlow: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "shutter", part: "base" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

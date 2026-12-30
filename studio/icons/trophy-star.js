@@ -45,6 +45,6 @@ export default {
     </g>`,
   parts: { all: null, ears: "all", cup: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "brass" },
   ],
 };

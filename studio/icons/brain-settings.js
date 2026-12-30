@@ -60,6 +60,6 @@ export default {
   parts: { base: null, left: "base", right: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "squish", part: "base" },
-    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "spin", part: "mark", pivot: [35.6, 34.6], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

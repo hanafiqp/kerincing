@@ -41,6 +41,6 @@ export default {
     </g>`,
   parts: { rows: null, arrows: null },
   motion: [
-    { verb: "pop", part: "arrows", scale: 0.8, sfx: "squish" },
+    { verb: "pop", part: "arrows", scale: 0.8, sfx: "shrink" },
   ],
 };

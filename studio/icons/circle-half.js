@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { back: null, half: null },
   motion: [
-    { verb: "spin", part: "half", pivot: [24, 24], turns: 1, duration: 700, sfx: "click" },
+    { verb: "spin", part: "half", pivot: [24, 24], turns: 1, duration: 700, sfx: "round" },
   ],
 };

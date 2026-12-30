@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "triangle", label: "Triangle", group: "Basics", story: "Rings like the instrument", color: "#FFB020",
+  name: "triangle", label: "Triangle", group: "Basics", story: "Taps its three corners", color: "#FFB020",
   body: "metal", size: 0.6,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760 },
+    { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760, sfx: "corners" },
   ],
 };

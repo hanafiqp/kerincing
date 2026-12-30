@@ -22,5 +22,5 @@ export default {
   <path d="${LEGS}"/><path class="s lt" d="${SHEET}"/>${bars(`class="s ac"`)}
   <path class="s" d="${RAIL}"/>`,
   parts: { bar1: null, bar2: null, bar3: null },
-  motion: BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 30], mode: "fold", fold: 0.3, hold: 60, delay: i * 170 })),
+  motion: BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 30], mode: "fold", fold: 0.3, hold: 60, delay: i * 170, sfx: i ? "none" : "count" })),
 };

@@ -24,7 +24,7 @@ export default ({ draw }) => {
   const put = (name, story, color, parts, motion, more = {}) => draw(name, "Basic arrows", story, color, 0.8, parts, motion, more);
   const at = (pts, deg) => turn(pts, deg);
 
-  put("arrow-up-left", "Arrow whistles to the corner", P, [["arrow", bent([[40, 40], [7, 7]])]], [{ verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "whistle" }]);
+  put("arrow-up-left", "Arrow flies up to the corner", P, [["arrow", bent([[40, 40], [7, 7]])]], [{ verb: "slide", part: "arrow", by: [-3, -3], hold: 120, sfx: "whistle" }]);
   put("arrow-down-right", "Arrow darts to the corner", B, [["arrow", bent([[8, 8], [41, 41]])]], [{ verb: "slide", part: "arrow", by: [3, 3], hold: 120, sfx: "drop" }]);
   const BAR = [[6.5, 4.5], [41.5, 4.5], [41.5, 12], [6.5, 12]], LOW = BAR.map(([x, y]) => [x, y + 31.6]);
   for (const d of ["left", "right"]) put(`arrow-${d}-to-line`, `Arrow flies ${d} and bumps the bar`, COL[d], [["bar", poly(at(BAR, DEG[d]), 3), T], ["arrow", poly(at([[24, 16], [39, 31], [30, 31], [30, 43.5], [18, 43.5], [18, 31], [9, 31]], DEG[d]), 2.6)]], [{ verb: "slide", part: "arrow", by: go(DEG[d], 3), hold: 140, material: "whoosh" }, { verb: "slide", part: "bar", by: go(DEG[d], 2), hold: 60, material: "switch", delay: 220 }]);

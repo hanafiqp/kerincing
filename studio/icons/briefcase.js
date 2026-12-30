@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { case: null },
   motion: [
-    { verb: "ring", part: "case", pivot: [24, 6], amp: 6, cycles: 1, tone: "none", sfx: "squeak" },
+    { verb: "ring", part: "case", pivot: [24, 6], amp: 6, cycles: 1, tone: "none", sfx: "clasp" },
   ],
 };

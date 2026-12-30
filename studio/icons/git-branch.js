@@ -24,6 +24,6 @@ export default {
   parts: { branch: null, trunk: null, end: "trunk" },
   glass: { front: ["trunk"], back: ["branch"] },
   motion: [
-    { verb: "pop", part: "branch", scale: 0.1, origin: "8% 85%" },
+    { verb: "pop", part: "branch", scale: 0.1, origin: "8% 85%", sfx: "split" },
   ],
 };

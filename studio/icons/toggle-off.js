@@ -25,7 +25,7 @@ export default {
   <g data-part="knob"><path class="s" d="${KNOB}"/></g>`,
   parts: { on: null, knob: null },
   motion: [
-    { verb: "slide", part: "knob", by: [15, 0], hold: 480, material: "switch" },
+    { verb: "slide", part: "knob", by: [15, 0], hold: 480, material: "switch", sfx: "stepdown" },
     { verb: "light", glow: "on", hold: 360, tone: "none" },
   ],
 };

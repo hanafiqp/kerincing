@@ -9,7 +9,7 @@ const dia = (cx, cy, r = 2.4) => `M${cx} ${cy - r} L${cx + r * 0.75} ${cy} L${cx
 const HOLES = [dia(16.5, 30.5), dia(24, 30.5), dia(31.5, 30.5)].join(" ");
 const SUN = "M30 17 A5.5 5.5 0 1 1 41 17 A5.5 5.5 0 1 1 30 17 Z";
 export default {
-  name: "stupa", label: "Stupa", group: "Indonesia", story: "Sun rises behind the stupa, birds wake", color: C.base, accent: C.sun,
+  name: "stupa", label: "Stupa", group: "Indonesia", story: "Sun rises behind the stupa", color: C.base, accent: C.sun,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="sun">${solid(SUN, { base: C.sun, shade: C.sunShade }, 0)}
     <g data-part="rays" opacity="0" stroke="${C.sun}" stroke-width="2" stroke-linecap="round"><path d="M35.5 8 V6"/><path d="M42 11 L43.5 9.6"/><path d="M44 17 H46"/></g></g>
@@ -31,7 +31,7 @@ export default {
   <path class="s" d="${TOP}"/><path class="s" d="${BELL}"/><path class="s lt" d="${HOLES}"/><path class="s" d="${BASE}"/>`,
   parts: { sun: null, rays: "sun" },
   motion: [
-    { verb: "slide", sfx: "chirp", part: "sun", by: [0, -5], hold: 700, material: "whoosh" },
+    { verb: "slide", sfx: "grow", part: "sun", by: [0, -5], hold: 700, material: "whoosh" },
     { verb: "light", glow: "rays", hold: 450, tone: "none", delay: 220 },
   ],
 };

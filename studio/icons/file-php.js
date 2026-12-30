@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "file-php", label: "File PHP", group: "File types", story: "Trumpets", color: "#7A82C9", accent: "#B9C7E2",
+  name: "file-php", label: "File PHP", group: "File types", story: "Types a line of PHP", color: "#7A82C9", accent: "#B9C7E2",
   body: "paper", size: 0.25,
   glass: { front: ["band"], back: ["page"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -44,6 +44,6 @@ export default {
   parts: { page: null, band: null },
   motion: [
     { verb: "press", part: "page", depth: 1.4, sfx: "none" },
-    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "band", by: [2.4, 0], hold: 50, sfx: "typing" },
   ],
 };

@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { ring: null, bar: null },
   motion: [
-    { verb: "press", part: "bar", depth: 4, sfx: "boot" },
+    { verb: "press", part: "bar", depth: 4, sfx: "on" },
     { verb: "pop", part: "ring", scale: 1.08, delay: 120, sfx: "none" },
   ],
 };

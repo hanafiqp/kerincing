@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { axis: null, a: null, b: null },
   motion: [
-    { verb: "slide", part: "a", by: [-3, 0], hold: 50, sfx: "rustle" },
+    { verb: "slide", part: "a", by: [-3, 0], hold: 50, sfx: "same" },
     { verb: "slide", part: "b", by: [3, 0], hold: 50, sfx: "none", delay: 110 },
   ],
 };

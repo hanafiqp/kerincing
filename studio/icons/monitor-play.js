@@ -68,7 +68,7 @@ export default {
     </g>`,
   parts: { base: null, screenOn: "base", power: "base", led: "power", mark: null },
   motion: [
-    { verb: "press", depth: 1.6, sfx: "boot", part: "base" },
-    { part: "mark", verb: "pop", scale: 1.3, sfx: "chirp", delay: 150 },
+    { verb: "press", depth: 1.6, sfx: "touch", part: "base" },
+    { part: "mark", verb: "pop", scale: 1.3, sfx: "play", delay: 150 },
   ],
 };

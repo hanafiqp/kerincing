@@ -32,6 +32,6 @@ export default {
     </g>`,
   parts: { all: null, page: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], amp: 5, cycles: 2, tone: "none", sfx: "rasp" },
+    { verb: "ring", part: "all", pivot: [24, 24], amp: 5, cycles: 2, tone: "none", sfx: "write" },
   ],
 };

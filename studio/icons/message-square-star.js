@@ -27,7 +27,7 @@ export default {
     </g>`,
   parts: { bubble: null, mark: "bubble" },
   motion: [
-    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "bubble" },
+    { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },
     { verb: "spin", part: "mark", pivot: [24, 20.400000000000002], turns: 1, duration: 700, sfx: "sparkle", delay: 150 },
   ],
 };

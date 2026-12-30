@@ -55,7 +55,7 @@ export default {
     </g>`,
   parts: { base: null, glass: "base", glint: "glass", mark: null },
   motion: [
-    { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base" },
+    { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

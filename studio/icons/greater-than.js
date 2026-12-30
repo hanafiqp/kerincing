@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "slide", by: [4, 0], hold: 60, sfx: "boing" },
+    { part: "sign", verb: "slide", by: [4, 0], hold: 60, sfx: "greater" },
   ],
 };

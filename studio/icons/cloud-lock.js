@@ -40,6 +40,6 @@ export default {
   parts: { cloud: null, mark: "cloud", shackle: "mark" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },
-    { verb: "slide", part: "shackle", by: [0, -3.354], hold: 320, material: "switch", delay: 150 },
+    { verb: "slide", part: "shackle", by: [0, -3.354], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

@@ -46,6 +46,6 @@ export default {
     </g>`,
   parts: { steps: null, person: null },
   motion: [
-    { verb: "slide", part: "person", by: [0, -3], hold: 50, sfx: "trumpet" },
+    { verb: "slide", part: "person", by: [0, -3], hold: 50, sfx: "brass" },
   ],
 };

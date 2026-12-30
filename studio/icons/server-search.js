@@ -61,6 +61,6 @@ export default {
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none" },
     { verb: "pop", part: "led2", scale: 1.45, delay: 130, sfx: "none" },
-    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, material: "whoosh", delay: 150 },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
   ],
 };

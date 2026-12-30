@@ -48,6 +48,6 @@ export default {
     </g>`,
   parts: { all: null, hat: "all", band: "all", brim: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 43], amp: 9, cycles: 2, tone: "none", sfx: "hoot" },
+    { verb: "ring", part: "all", pivot: [24, 43], amp: 9, cycles: 2, tone: "none", sfx: "sparkle" },
   ],
 };

@@ -26,8 +26,8 @@ export default {
   parts: { board: null, bar1: null, bar2: null, bar3: null, glass: null },
   glass: { front: ["glass"], back: ["board"] },
   motion: [
-    { verb: "slide", part: "glass", by: [-15, -5], hold: 380, material: "none", sfx: "swoosh" },
+    { verb: "slide", part: "glass", by: [-15, -5], hold: 380, material: "none", sfx: "look" },
     { verb: "pop", part: "bar1", scale: 1.15, origin: "50% 100%", delay: 300, tone: "none", sfx: "none" },
-    { verb: "pop", part: "bar3", scale: 1.1, origin: "50% 100%", delay: 860, tone: "none", sfx: "clink" },
+    { verb: "pop", part: "bar3", scale: 1.1, origin: "50% 100%", delay: 860, tone: "none", sfx: "none" },
   ],
 };

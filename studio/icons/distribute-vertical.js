@@ -36,7 +36,7 @@ export default {
     </g>`,
   parts: { sides: null, mid: null },
   motion: [
-    { verb: "slide", part: "mid", by: [0, -3], hold: 60, material: "leather" },
+    { verb: "slide", part: "mid", by: [0, -3], hold: 60, material: "leather", sfx: "dots" },
     { verb: "slide", part: "mid", by: [0, 3], hold: 60, sfx: "none", delay: 330 },
   ],
 };

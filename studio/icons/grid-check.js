@@ -71,7 +71,7 @@ export default {
     </g>`,
   parts: { base: null, tl: "base", tr: "base", br: "base", bl: "base", mark: null },
   motion: [
-    { verb: "pop", part: "tl", scale: 1.16, tone: "pop" },
+    { verb: "pop", part: "tl", scale: 1.16, tone: "pop", sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150 },
   ],
 };

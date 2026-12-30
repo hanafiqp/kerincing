@@ -37,7 +37,7 @@ export default {
   <g data-part="ring"><path class="s ac" d="${RING}"/></g>`,
   parts: { pointer: null, ring: null },
   motion: [
-    { verb: "spin", part: "ring", pivot: [34, 34], turns: 2, duration: 1200, sound: "whirr" },
+    { verb: "spin", part: "ring", pivot: [34, 34], turns: 2, duration: 1200, sound: "whirr", sfx: "loop" },
   ],
   glass: { front: ["pointer"], back: ["ring"] },
 };

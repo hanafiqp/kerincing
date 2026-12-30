@@ -59,7 +59,7 @@ export default {
     </g>`,
   parts: { base: null, far: "base", mid: "base", dot: "base", mark: null },
   motion: [
-    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "beep", part: "base" },
-    { verb: "spin", part: "mark", pivot: [36.4, 35], turns: 1, duration: 900, sound: "whirr", delay: 150 },
+    { verb: "pop", scale: 1.08, origin: "50% 90%", sfx: "touch", part: "base" },
+    { verb: "spin", part: "mark", pivot: [36.4, 35], turns: 1, duration: 900, sfx: "cog", delay: 150 },
   ],
 };

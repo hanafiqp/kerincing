@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { bar: null, chevron: null },
   motion: [
-    { verb: "slide", part: "chevron", by: [3.4, 0], hold: 60, material: "switch" },
-    { verb: "slide", part: "bar", by: [1.8, 0], hold: 40, sfx: "click", delay: 150 },
+    { verb: "slide", part: "chevron", by: [3.4, 0], hold: 60, material: "switch", sfx: "arrive" },
+    { verb: "slide", part: "bar", by: [1.8, 0], hold: 40, sfx: "none", delay: 150 },
   ],
 };

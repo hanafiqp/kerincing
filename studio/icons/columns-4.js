@@ -52,7 +52,7 @@ export default {
     </g>`,
   parts: { c1: null, c2: null, c3: null, c4: null },
   motion: [
-    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "snip", delay: 0 },
+    { verb: "slide", part: "c1", by: [0, -3], hold: 40, sfx: "rows", delay: 0 },
     { verb: "slide", part: "c2", by: [0, -3], hold: 40, sfx: "none", delay: 90 },
     { verb: "slide", part: "c3", by: [0, -3], hold: 40, sfx: "none", delay: 180 },
     { verb: "slide", part: "c4", by: [0, -3], hold: 40, sfx: "none", delay: 270 },

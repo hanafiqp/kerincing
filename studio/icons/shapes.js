@@ -42,8 +42,8 @@ export default {
     </g>`,
   parts: { square: null, dot: null, tip: null },
   motion: [
-    { verb: "slide", part: "tip", by: [0, -3.4], hold: 30, delay: 0, sfx: "pop" },
-    { verb: "slide", part: "dot", by: [0, -3.4], hold: 30, delay: 120, sfx: "bubble" },
-    { verb: "slide", part: "square", by: [0, -3.4], hold: 30, delay: 240, sfx: "chop" },
+    { verb: "slide", part: "tip", by: [0, -3.4], hold: 30, delay: 0, sfx: "corners" },
+    { verb: "slide", part: "dot", by: [0, -3.4], hold: 30, delay: 120, sfx: "none" },
+    { verb: "slide", part: "square", by: [0, -3.4], hold: 30, delay: 240, sfx: "none" },
   ],
 };

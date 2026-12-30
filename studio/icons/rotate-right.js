@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { arrow: null },
   motion: [
-    { verb: "spin", part: "arrow", pivot: [24, 25], turns: 1, duration: 820, sound: "whirr" },
+    { verb: "spin", part: "arrow", pivot: [24, 25], turns: 1, duration: 820, sound: "whirr", sfx: "loop" },
   ],
 };

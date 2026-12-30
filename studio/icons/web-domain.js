@@ -22,7 +22,7 @@ export default {
   parts: { ball: null, turn: null, address: null, name: "address" },
   glass: { front: ["address"], back: ["ball"] },
   motion: [
-    { verb: "open", sfx: "swoosh", part: "turn", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, hold: 60, material: "soft" },
-    { verb: "open", sfx: "typing", part: "name", hinge: [18.5, 24], mode: "fold", axis: "x", fold: 0.1, hold: 120, delay: 420 },
+    { verb: "open", part: "turn", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, hold: 60, material: "soft", sfx: "typing" },
+    { verb: "open", part: "name", hinge: [18.5, 24], mode: "fold", axis: "x", fold: 0.1, hold: 120, delay: 420, sfx: "none" },
   ],
 };
