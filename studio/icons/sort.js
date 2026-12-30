@@ -29,9 +29,9 @@ export default {
   <g data-part="arrow"><path class="s ac" d="${ARROW}"/></g>`,
   parts: { bar1: null, bar2: null, bar3: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3.5], hold: 360, material: "none" },
-    { verb: "pop", part: "bar1", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 120 },
-    { verb: "pop", part: "bar2", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 220 },
-    { verb: "pop", part: "bar3", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 320 },
+    { verb: "slide", sfx: "updown", part: "arrow", by: [0, 3.5], hold: 360, material: "none" },
+    { verb: "pop", sfx: "none", part: "bar1", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 120 },
+    { verb: "pop", sfx: "none", part: "bar2", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 220 },
+    { verb: "pop", sfx: "none", part: "bar3", scale: 1.12, origin: "0% 50%", tone: "pop", delay: 320 },
   ],
 };

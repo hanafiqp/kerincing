@@ -32,6 +32,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },
-    { part: "mark", verb: "pop", scale: 1.2, sfx: "coin", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.2, sfx: "coin", delay: 150, sfxAt: 0 },
   ],
 };

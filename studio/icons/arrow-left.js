@@ -22,5 +22,5 @@ export default {
   line: `
   <g data-part="arrow"><path class="s" d="${ARROW}"/></g>`,
   parts: { arrow: null },
-  motion: [{ verb: "slide", part: "arrow", by: [-4, 0], hold: 200, material: "whoosh" }],
+  motion: [{ verb: "slide", sfx: "glide", part: "arrow", by: [-4, 0], hold: 200, material: "whoosh" }],
 };

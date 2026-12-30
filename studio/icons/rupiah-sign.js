@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "rupiah-sign", label: "Rupiah sign", group: "Basics", story: "Lands with a clink", color: "#2FC274",
+  name: "rupiah-sign", label: "Rupiah sign", group: "Basics", story: "Lands like a coin", color: "#2FC274",
   body: "ui", size: 0.5,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "slide", by: [0, -4], hold: 40, sfx: "coin" },
+    { part: "sign", verb: "slide", by: [0, -4], hold: 40, sfx: "coin", sfxAt: 0 },
   ],
 };

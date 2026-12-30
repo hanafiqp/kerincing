@@ -37,13 +37,13 @@ const at = (b) => (b.x == null ? {} : { pan: b.x, panTo: b.x });
 // The desk puts the low knock under it (body, audio.js).
 function mallet(s, t, f, { d = 0.2, gain = 0.2, to, ...place } = {}) {
   s.tone(t, f, d, { gain, attack: 0.002, ...(to && { to }), ...place });
-  s.tone(t, f * 4, d * 0.22, { gain: gain * 0.16, attack: 0.001, ...place });
+  s.tone(t, f * 4, d * 0.3, { gain: gain * 0.3, attack: 0.001, ...place });
   s.noise(t, 0.016, { f: 4600, q: 0.7, gain: gain * 0.95, attack: 0.001, ...place }); // the air around the touch
 }
 // A small dry touch: a key, a tick, a fingertip.
 function tick(s, t, { f = 300, gain = 0.2, ...place } = {}) {
   s.tone(t, f, 0.055, { to: f * 0.8, gain, attack: 0.0015, ...place });
-  s.tone(t, f * 5.1, 0.016, { gain: gain * 0.3, attack: 0.001, ...place });
+  s.tone(t, f * 5.1, 0.022, { gain: gain * 0.5, attack: 0.001, ...place });
   s.noise(t, 0.016, { f: 4200, q: 0.8, gain: gain * 1.1, ...place });
 }
 const L = { pan: -0.5 }, R = { pan: 0.5 };

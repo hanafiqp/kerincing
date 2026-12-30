@@ -34,5 +34,5 @@ export default {
   line: `
   <g data-part="arrows"><path class="s" d="${arrow(-165, -40, 10, 16.5, 6.5, 20)}"/><path class="s" d="${arrow(15, 140, 10, 16.5, 6.5, 20)}"/></g>`,
   parts: { arrows: null },
-  motion: [{ verb: "spin", part: "arrows", pivot: [CX, CY], turns: 1, duration: 950, sound: "whoosh" }],
+  motion: [{ verb: "spin", sfx: "loop", part: "arrows", pivot: [CX, CY], turns: 1, duration: 950, sound: "whoosh" }],
 };

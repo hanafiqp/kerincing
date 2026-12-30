@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "omega", label: "Omega", group: "Basics", story: "Hums", color: "#FF8F4A",
+  name: "omega", label: "Omega", group: "Basics", story: "Swells, round and calm", color: "#FF8F4A",
   body: "ui", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">

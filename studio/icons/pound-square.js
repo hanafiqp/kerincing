@@ -30,6 +30,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },
-    { part: "mark", verb: "ring", pivot: [24, 24], amp: 10, cycles: 2, tone: "none", sfx: "coin", delay: 150 },
+    { part: "mark", verb: "ring", pivot: [24, 24], amp: 10, cycles: 2, tone: "none", sfx: "coin", delay: 150, sfxAt: 0 },
   ],
 };

@@ -30,7 +30,7 @@ export default {
     <path data-part="glint" d="M14.5 11 V19 M10.5 15 H18.5" opacity="0"/></g>`,
   parts: { glass: null, glint: "glass" },
   motion: [
-    { verb: "ring", part: "glass", pivot: [41, 41], style: "swing", amp: 9, cycles: 2, tone: "none" },
-    { verb: "light", glow: "glint", hold: 360, tone: "ping", delay: 520 },
+    { verb: "ring", sfx: "look", part: "glass", pivot: [41, 41], style: "swing", amp: 9, cycles: 2, tone: "none" },
+    { verb: "light", sfx: "none", glow: "glint", hold: 360, tone: "ping", delay: 520 },
   ],
 };

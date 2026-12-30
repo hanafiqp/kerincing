@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { CREATURES, FOR_SIGNS, SOUNDS, STEPS } from "./scheme.mjs";
+import { CREATURES, FOR_SIGNS, SOUNDS, STEPS, THINGS } from "./scheme.mjs";
 import { isSign, timeFor } from "../../studio/bodies.js";
 import { EXACT, presets } from "../../studio/sounds.js";
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
@@ -61,9 +61,19 @@ test("a sign has one length and one pitch, short, on every icon", () => {
 test("same meaning, same sound; another meaning, another sound", () => {
   const of = (n) => JSON.stringify(sounds(n));
   for (const sign of ["plus", "minus", "x", "check", "equal", "divide", "slash", "more", "percent"]) for (const on of ["square", "circle"]) if (icons[sign] && icons[`${sign}-${on}`]) assert.equal(of(`${sign}-${on}`), of(sign), `${sign} on a ${on}`);
-  // The notes themselves, not only the name of the sound.
-  const notes = (n) => JSON.stringify([...new Set(played(icons[n]).heard.filter((e) => e[0] === "tone").map((e) => e[2]))].sort());
-  for (const [bare, sign] of [["plus", "plus"], ["percent", "percent"], ["dollar-sign", "dollar"], ["euro-sign", "euro"], ["equal", "equal"], ["divide", "divide"]]) for (const on of ["square", "circle"]) assert.equal(notes(`${sign}-${on}`), notes(bare), `${sign} on a ${on}`);
+  // The notes themselves, not only the name of the sound. Sparkles fall as they like; a letter or digit keeps its own note.
+  const notes = (n) => [...new Set(played(icons[n]).heard.filter((e) => e[0] === "tone").map((e) => e[2]))].sort((x, y) => x - y);
+  let pairs = 0;
+  for (const name of Object.keys(icons)) {
+    const m = name.match(/^(.+)-(square|circle)$/), bare = m && [m[1], `${m[1]}-sign`].find((n) => icons[n]);
+    if (!bare || name.startsWith("message") || THINGS.has(bare)) continue;
+    pairs++;
+    if (/^(letter|number)-/.test(name)) { const own = Math.max(...icons[bare].motion.map((s) => s.pitch)); assert.ok(own > 0 && notes(name).includes(own) && notes(bare).includes(own), `${name} has another note than ${bare}`); } else {
+      assert.equal(sounds(name).join(), sounds(bare).join(), `${name} and ${bare}`);
+      if (!sounds(bare).some((s) => ["sparkle", "rustle"].includes(s))) assert.deepEqual(notes(name), notes(bare), `${name} and ${bare}`);
+    }
+  }
+  assert.ok(pairs > 100, `${pairs} pairs`);
   const five = ["backspace", "braces", "divide", "not-equal", "plus-minus", "plus", "minus", "equal", "x", "check"].map(of);
   assert.equal(new Set(five).size, five.length, five.join(" "));
   // Not only by name: what is played differs too.

@@ -28,6 +28,9 @@ export const SOUNDS = {
   ...say("fall", "arrow-down-right arrow-down-from-line arrow-down-to-dot corner-left-down corner-right-down u-turn-down teardrop"),
   ...say("glide", "arrow-left-from-line arrow-right-from-line arrow-left-to-line arrow-right-to-line corner-down-left corner-up-right u-turn-left u-turn-right chevron-first chevron-last"),
   ...say("look", "move-diagonal move-diagonal-2 move-horizontal move-vertical"),
+  // The same signs drawn by hand, without a button around them
+  ...say("rise", "arrow-up arrow-up-right"), ...say("fall", "arrow-down arrow-down-left"), ...say("glide", "arrow-left arrow-right"), ...say("stepup", "chevron-up"), ...say("stepdown", "chevron-down bookmark"), ...say("step", "chevron-left chevron-right chevrons-left chevrons-right"),
+  ...say("drop", "download"), ...say("sent", "upload"), ...say("grow", "maximize"), ...say("shrink", "minimize"), ...say("pause", "pause"), ...say("pair", "quote"), ...say("ping", "record"), ...say("loop", "refresh"), ...say("look", "search"), ...say("updown", "sort"), ...say("sparkle", "star"), ...say("halt", "stop"), ...say("signal", "wifi"),
   // How full: one note for every bar
   ...say("level", "battery-medium battery-high battery-full signal-low signal-medium signal-high signal-full"), ...say("alert", "battery-warning battery-low"),
 
@@ -43,6 +46,9 @@ export const SOUNDS = {
 // Steps where a second sound belongs to the story: a list, one for each step.
 export const STEPS = { "check-double": ["step", "success"] };
 
+// Things that have a fuller sound of their own when they are drawn big, without a button around them.
+export const THINGS = new Set("bell camera heart home key terminal".split(" "));
+
 // Sounds that are an animal's own voice, and the only icons that may use them besides those named here.
 export const CREATURES = {
   meow: "cat pet-carrier", woof: "dog fox paw-print", howl: "wolf", roar: "lion tiger dragon zodiac-leo", growl: "bear", moo: "cow barn zodiac-taurus", baa: "sheep zodiac-capricorn", bleat: "goat zodiac-aries",
@@ -55,7 +61,12 @@ export const FOR_SIGNS = new Set("none touch key erase pair same clash split upd
 
 const basic = (icon) => icon.group.startsWith("Basic");
 // Gives a made icon its sounds. Returns the motion.
-export function scored(icon) {
+export const scored = (icon) => {
+  const motion = heard(icon);
+  // A money sign is no falling coin: it rings at once.
+  return basic(icon) ? motion.map((m) => (m.sfx === "coin" ? { ...m, sfxAt: 0 } : m)) : motion;
+};
+function heard(icon) {
   const { name, motion } = icon, list = STEPS[name], one = SOUNDS[name];
   if (list) return motion.map((m, i) => ({ ...m, sfx: list[i] }));
   if (one) {

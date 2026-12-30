@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cylinder", label: "Cylinder", group: "Basic shapes", story: "Top rings like a tin", color: "#3F9BFF",
+  name: "cylinder", label: "Cylinder", group: "Basic shapes", story: "Top presses down", color: "#3F9BFF",
   body: "metal", size: 1,
   glass: { front: ["can"], back: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

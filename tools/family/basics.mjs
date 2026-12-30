@@ -38,7 +38,7 @@ export default ({ icons, shades, layer, stack }) => {
   one("circle", "Circle", "Pops like a bubble", "#3F9BFF", 1, disc(24, 24, 19.4), { verb: "pop", part: "sign", scale: 1.12, sfx: "boing" });
   one("square", "Square", "Tips onto a corner", "#FF8F4A", 1, box(6, 6, 36, 36, 7), { verb: "ring", part: "sign", pivot: M, amp: 14, cycles: 1, tone: "none" }, "wood");
   icons.square.motion[0].sfx = "chop";
-  one("triangle", "Triangle", "Rings like the instrument", "#FFB020", 0.6, ngon(3, 24.6, -90, 7, 28), { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760 }, "metal");
+  one("triangle", "Triangle", "Taps its three corners", "#FFB020", 0.6, ngon(3, 24.6, -90, 7, 28), { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760 }, "metal");
   one("hexagon", "Hexagon", "Turns like a nut", "#FFC021", 1.2, ngon(6, 21.4, -90, 5), { verb: "spin", part: "sign", pivot: M, turns: 1, duration: 800, sfx: "jingle" });
   one("rhombus", "Rhombus", "Glints", "#FF6FA5", 0.7, ngon(4, 22, 0, 6), { verb: "pop", part: "sign", scale: 1.14, sfx: "clink" }, "glass");
 

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "yen-sign", label: "Yen sign", group: "Basics", story: "Jingles", color: "#FF5263",
+  name: "yen-sign", label: "Yen sign", group: "Basics", story: "Pays with a coin", color: "#FF5263",
   body: "ui", size: 0.4,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "press", depth: 2, sfx: "coin" },
+    { part: "sign", verb: "press", depth: 2, sfx: "coin", sfxAt: 0 },
   ],
 };

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cent-sign", label: "Cent sign", group: "Basics", story: "Tinkles", color: "#FF8F4A",
+  name: "cent-sign", label: "Cent sign", group: "Basics", story: "Drops like small change", color: "#FF8F4A",
   body: "ui", size: 0.3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="sign">
@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { sign: null },
   motion: [
-    { part: "sign", verb: "slide", by: [0, -4], hold: 30, sfx: "coin" },
+    { part: "sign", verb: "slide", by: [0, -4], hold: 30, sfx: "coin", sfxAt: 0 },
   ],
 };

@@ -33,7 +33,7 @@ export default {
   <g data-part="star"><path class="s" d="${STAR}"/><path data-part="core" class="s lt" d="${CORE}" opacity="0"/></g>`,
   parts: { sparks: null, star: null, core: "star" },
   motion: [
-    { verb: "spin", part: "star", pivot: [CX, CY], turns: 1, duration: 900, sound: "whoosh" },
-    { verb: "light", glow: ["core", "sparks"], hold: 520, tone: "ping", delay: 650 },
+    { verb: "spin", sfx: "sparkle", part: "star", pivot: [CX, CY], turns: 1, duration: 900, sound: "whoosh" },
+    { verb: "light", sfx: "none", glow: ["core", "sparks"], hold: 520, tone: "ping", delay: 650 },
   ],
 };
