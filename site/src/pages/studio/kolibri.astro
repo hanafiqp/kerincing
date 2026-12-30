@@ -1,0 +1,33 @@
+---
+// Icons made only for Kolibri. They live in studio/custom/kolibri/, outside the main set.
+import Base from "../../layouts/Base.astro";
+const files = import.meta.glob("../../../../studio/custom/kolibri/**/*.svg", { query: "?raw", import: "default", eager: true });
+const icons = Object.entries(files).map(([path, svg]) => ({ svg: svg.trim(), solid: path.includes("/solid/"), name: path.split("/").pop().replace(".svg", "") })).sort((a, b) => a.name.localeCompare(b.name));
+const sets = [["Line", "For buttons and lists. Drawn to stay clear at 20 px.", icons.filter((i) => !i.solid)], ["Solid", "For small circles, like the type of an event.", icons.filter((i) => i.solid)]];
+---
+<Base page="custom" title="Kolibri pack | Kerincing Icons" description={`${icons.length} plain icons drawn for the Kolibri trip planner.`}>
+<main class="block pack">
+  <h1>Kolibri pack</h1>
+  <p class="lead">{icons.length} icons made for one app, the Kolibri trip planner. They are still pictures, so they are not in the <a href="/studio/">studio</a>. Click one to copy its SVG.</p>
+  {sets.map(([title, text, list]) => <section><h2>{title} <small>{list.length}</small></h2><p>{text}</p>
+    <ul>{list.map((i) => <li><button type="button" data-name={i.name} aria-label={`Copy ${i.name}`}><Fragment set:html={i.svg} /><span>{i.name}</span></button></li>)}</ul></section>)}
+  <p class="sr" id="said" role="status"></p>
+</main>
+</Base>
+<style is:global>
+  .pack section { margin-top: 44px; } .pack h2 small { color: var(--muted); font-weight: 400; } .pack section > p { color: var(--muted); margin: 4px 0 16px; }
+  .pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+  .pack li button { width: 100%; height: 108px; display: grid; place-items: center; align-content: center; gap: 14px; border-radius: 16px; }
+  .pack li button:hover { background: var(--panel); } .pack li svg { width: 32px; height: 32px; }
+  .pack li span { max-width: 100%; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+<script>
+  const said = document.getElementById("said");
+  for (const b of document.querySelectorAll(".pack li button")) b.addEventListener("click", async () => {
+    const label = b.querySelector("span"), name = b.dataset.name;
+    let done = "Copied";
+    try { await navigator.clipboard.writeText(b.querySelector("svg").outerHTML); } catch { done = "Could not copy"; }
+    label.textContent = done; said.textContent = `${done}: ${name}`;
+    setTimeout(() => { label.textContent = name; }, 1200);
+  });
+</script>
