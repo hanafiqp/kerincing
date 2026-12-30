@@ -49,7 +49,7 @@ export const SOUNDS = {
   ...say("split", "chart-org sitemap list-tree"), ...say("glide", "chart-sankey"), ...say("look", "chart-search"), ...say("cog", "chart-settings settings-gear"), ...say("level", "gauge"),
   ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse"),
   // Text: a key for a letter, a pen for a line, a sweep for what is struck out
-  ...say("typing", "align-left align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-two heading-3 heading-4 heading-5 heading-6"),
+  ...say("typing", "align-left align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-3 heading-4 heading-5 heading-6"),
   ...say("dots", "list-bullet"), ...say("count", "hash-tag list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents sort-9-1 sort-z-a"),
   ...say("swipe", "text-italic text-strikethrough"), ...say("stamp", "text-bold"), ...say("write", "text-underline text-overline text-highlight scribble signature-line"), ...say("erase", "text-clear"),
   ...say("grow", "text-size text-uppercase line-height letter-spacing list-expand"), ...say("shrink", "list-collapse"), ...say("updown", "list-reorder"), ...say("split", "page-break"),
@@ -85,6 +85,7 @@ export const SOUNDS = {
 // Steps where a second sound belongs to the story: a list, one for each step.
 export const STEPS = {
   "check-double": ["step", "success"],
+  "heading-two": ["key", "key"], // it hops twice
   "list-check": ["step", "step", "success"],
   // A window with a mark on it: the window is touched, the mark tells the news.
   ...Object.fromEntries(Object.entries({ x: "deny", check: "success", plus: "add", minus: "remove", off: "off", lock: "latch", search: "look", settings: "cog", code: "typing" }).map(([mark, sound]) => [`browser-${mark}`, ["touch", sound]])),
