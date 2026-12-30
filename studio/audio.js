@@ -249,7 +249,7 @@ export class Voice {
       this._upper = false;
     }
     // Where the low thump goes, if this play gets one: under its first clear note. Lower notes are heavy enough.
-    if (freq > 250 && gain >= 0.07 && dur >= 0.04 && !this._upper && sec < (this._first?.sec ?? Infinity)) this._first = { sec, gain, pan };
+    if (freq > 240 && gain >= 0.07 && dur >= 0.04 && !this._upper && sec < (this._first?.sec ?? Infinity)) this._first = { sec, gain, pan };
     const o = c.createOscillator();
     const g = c.createGain();
     freq *= pack.pitch;

@@ -49,9 +49,9 @@ export const SOUNDS = {
   ...say("split", "chart-org sitemap list-tree"), ...say("glide", "chart-sankey"), ...say("look", "chart-search"), ...say("cog", "chart-settings settings-gear"), ...say("level", "gauge"),
   ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse"),
   // Text: a key for a letter, a pen for a line, a sweep for what is struck out
-  ...say("typing", "align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-two heading-3 heading-4 heading-5 heading-6"),
-  ...say("dots", "list-bullet"), ...say("count", "list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents sort-9-1 sort-z-a"),
-  ...say("swipe", "text-italic text-strikethrough"), ...say("write", "text-underline text-overline text-highlight scribble signature-line"), ...say("erase", "text-clear"),
+  ...say("typing", "align-left align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-two heading-3 heading-4 heading-5 heading-6"),
+  ...say("dots", "list-bullet"), ...say("count", "hash-tag list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents sort-9-1 sort-z-a"),
+  ...say("swipe", "text-italic text-strikethrough"), ...say("stamp", "text-bold"), ...say("write", "text-underline text-overline text-highlight scribble signature-line"), ...say("erase", "text-clear"),
   ...say("grow", "text-size text-uppercase line-height letter-spacing list-expand"), ...say("shrink", "list-collapse"), ...say("updown", "list-reorder"), ...say("split", "page-break"),
   ...say("stepup", "text-align-top"), ...say("step", "text-align-middle"), ...say("stepdown", "text-align-bottom text-wrap"),
   // Arranging shapes
@@ -65,11 +65,11 @@ export const SOUNDS = {
   ...say("rise", "arrow-big-up arrow-curve-up arrow-to-top external-link"), ...say("fall", "arrow-big-down arrow-curve-down arrow-to-bottom"),
   ...say("glide", "arrow-big-left arrow-big-right arrow-elbow-left arrow-elbow-right arrow-exit log-out corner-down-right corner-up-left cursor-arrow"),
   ...say("latch", "arrow-enter log-in"), ...say("split", "arrow-split arrows-split"), ...say("loop", "arrow-loop arrows-cycle arrow-spiral undo redo"), ...say("write", "arrow-zigzag"),
-  ...say("updown", "swap-vertical arrow-left-right chevron-expand"), ...say("grow", "fullscreen zoom-in"), ...say("shrink", "zoom-out"), ...say("look", "move-drag"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
+  ...say("updown", "swap-vertical arrow-left-right chevron-expand"), ...say("grow", "fullscreen zoom-in move-drag"), ...say("shrink", "zoom-out"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
   // Browser, forms, code, cursors, tables
-  ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("typing", "web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
-  ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand hash-tag"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"), ...say("glide", "slider-control"),
-  ...say("pair", "code-block code-braces code-brackets code-slash"), ...say("split", "git-branch git-fork"), ...say("latch", "git-merge"), ...say("updown", "git-compare"), ...say("glide", "git-pull-request"),
+  ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("typing", "code-slash web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
+  ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"), ...say("glide", "slider-control"),
+  ...say("pair", "code-block code-braces code-brackets"), ...say("split", "git-branch git-fork"), ...say("latch", "git-merge"), ...say("updown", "git-compare"), ...say("glide", "git-pull-request"),
   ...say("loop", "cursor-loading loader-spinner"), ...say("add", "copy-plus"), ...say("clasp", "cursor-grab"), ...say("dots", "drag-handle"), ...say("latch", "pin"),
   ...say("rows", "table-column table-row"), ...say("fall", "table-filter"), ...say("latch", "table-freeze table-header table-merge"), ...say("loop", "table-pivot"), ...say("split", "table-split"),
 

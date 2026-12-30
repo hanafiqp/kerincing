@@ -103,7 +103,7 @@ test("a sign has one low thump, under its first clear note; a thing has none", a
     if (!f.endsWith(".js") || f === "index.js" || f === "kit.js") continue;
     const icon = (await import(new URL(f, dir))).default, notes = await notesOf(icon, PACKS.crisp), low = notes.filter(isThump);
     if (!isSign(icon.group)) { assert.equal(low.length, 0, `${icon.name} is a thing`); continue; }
-    const clear = notes.filter((n) => n.hz > 250 && n.gain >= 0.07 && n.dur >= 0.04);
+    const clear = notes.filter((n) => n.hz > 240 && n.gain >= 0.07 && n.dur >= 0.04);
     assert.equal(low.length, clear.length ? 1 : 0, icon.name);
     if (!low.length && icon.group.startsWith("Basic")) for (const m of icon.motion) if (m.sfx && !["none", "touch"].includes(m.sfx)) without.add(m.sfx);
     if (low.length) { signs++; assert.equal(low[0].sec, Math.min(...clear.map((n) => n.sec)), `${icon.name}: the thump is late`); }
@@ -113,6 +113,8 @@ test("a sign has one low thump, under its first clear note; a thing has none", a
   assert.deepEqual([...without].sort(), "clink crunch deny erase heartbeat look motor phone-ring rattle rustle shutter sparkle stamp swipe vibrate write".split(" "));
   const plus = (await import("../../studio/icons/plus.js")).default;
   for (const [name, p] of Object.entries(PACKS)) assert.equal((await notesOf(plus, p)).filter(isThump).length, p.body ? 1 : 0, name);
+  // One key goes down: the weight is under the press, not under the release.
+  assert.deepEqual((await notesOf({ name: "k", group: "Basics", motion: [{ verb: "press", part: "x", sfx: "key" }] }, PACKS.crisp)).filter(isThump).map((n) => n.sec), [0]);
   const own = { name: "own", group: "Basics", play: ({ sound }) => sound.tone(0.1, 500, 0.2, { gain: 0.2 }) }; // one with a play() of its own
   assert.deepEqual((await notesOf(own, PACKS.crisp)).filter(isThump).map((n) => n.sec), [0.1]);
 });

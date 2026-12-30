@@ -55,10 +55,16 @@ test("basic signs use the sounds made for signs", () => {
 });
 test("the other signs too, unless they show a real thing", () => {
   // Quiet by its own setting, or a sound made for signs. A letter rings its own note; Interface has bins, locks and hearts.
-  const made = (m) => (m.sfx ? FOR_SIGNS.has(m.sfx) : m.tone === "none" || m.material === "none");
+  const made = (m) => (m.sfx ? FOR_SIGNS.has(m.sfx) : m.verb === "slide" ? m.material === "none" : ["ring", "light", "pop"].includes(m.verb) && m.tone === "none");
   const other = Object.values(icons).filter((i) => isSign(i.group) && !i.group.startsWith("Basic") && !["Letters", "Interface"].includes(i.group) && !OWN.has(i.name));
   assert.deepEqual(other.filter((i) => !i.motion.every(made)).map((i) => `${i.name}: ${i.motion.map((m) => m.sfx ?? m.verb)}`), []);
   for (const n of OWN) assert.ok(icons[n], n);
+});
+test("family members sound alike, opposites do not", () => {
+  const heard = (n) => JSON.stringify(played(icons[n]).heard), same = (...names) => { for (const n of names) assert.deepEqual(sounds(n), sounds(names[0]), `${n} and ${names[0]}`); };
+  same("align-left", "align-center", "align-right", "align-justify");
+  same("hash-tag", "hash-square", "hash-circle"); same("code-slash", "code-square", "code-circle"); same("move-drag", "move-circle");
+  for (const [a, b] of [["undo", "redo"], ["rotate-left", "rotate-right"], ["panel-left-open", "panel-left-close"], ["zoom-in", "zoom-out"], ["toggle-on", "toggle-off"], ["bring-to-front", "send-to-back"], ["chart-up", "chart-down"]]) assert.notEqual(heard(a), heard(b), `${a} and ${b}`);
 });
 test("a sign has one length and one pitch, short, on every icon", () => {
   for (const s of EXACT) {

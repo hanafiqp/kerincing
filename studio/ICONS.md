@@ -108,7 +108,7 @@ Two different things should not share a sound; check with `node tools/sound/audi
 
 **The sound scheme.** Three rules, kept in `tools/sound/scheme.mjs` and checked by `scheme.test.mjs`:
 1. Same meaning, same sound; another meaning, another sound. A plus sounds the same bare, on a square and on a circle; backspace does not sound like braces.
-2. An animal is heard only where the animal is. A sign (every "Basic ..." group) uses only the sounds made for signs.
+2. An animal is heard only where the animal is. A sign (every "Basic ..." group, and the other groups of an interface: `isSign()` in `studio/bodies.js`) uses only the sounds made for signs. Letters ring their own note, Interface has real things in it, and `OWN` in `scheme.mjs` names the few other exceptions.
 3. An icon is quick: about 1 s for a sign, 1.6 s for a thing. A longer motion first waits less, then moves at most a quarter faster; a sound is never played faster, it fades out. So keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
 
 A sign also gets one short low thump under its first clear note, made by the desk (`thump()` in `audio.js`). Do not add one yourself. A sign with no such note gets none: it is only air (`look`, `swipe`), a rattle, or already low (`deny`, `erase`, `heartbeat`). The full list is in `sound.test.mjs`. A thing gets none: it has a body of its own.

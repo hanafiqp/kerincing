@@ -68,7 +68,7 @@ export const presets = {
   count(s, t) { [392, 440, 494, 587].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.13 + k * 0.025, pan: k * 0.3 - 0.45 })); }, // one on top of the other
   rows(s, t) { [0, 1, 2].forEach((k) => tick(s, t + k * 0.06, { f: 440 - k * 70, gain: 0.2, pan: k * 0.3 - 0.3 })); }, // line, line, line
   dots(s, t) { [587, 659, 587].forEach((f, k) => mallet(s, t + k * 0.075, f, { d: 0.08, gain: 0.15, pan: k * 0.6 - 0.6 })); },
-  loop(s, t) { [[440, 0], [587, 0.8], [440, 0], [587, -0.8]].forEach(([f, pan], k) => s.tone(t + k * 0.06, f, 0.14, { gain: 0.14, attack: 0.012, pan })); }, // round and round the head
+  loop(s, t, dur, i = plain) { const back = /^(undo|rotate-left)/.test(i.object.name) ? -1 : 1; [[440, 0], [587, 0.8], [440, 0], [587, -0.8]].forEach(([f, pan], k) => s.tone(t + k * 0.06, back < 0 ? 1027 - f : f, 0.14, { gain: 0.14, attack: 0.012, pan: pan * back })); }, // round and round the head; back again starts high and turns the other way
   rise(s, t) { s.noise(t, 0.2, { f: 600, f2: 2600, q: 2.2, gain: 0.17, attack: 0.07 }); s.tone(t, 392, 0.17, { to: 740, gain: 0.1, attack: 0.03 }); mallet(s, t + 0.13, 784, { d: 0.17, gain: 0.15 }); }, // up
   fall(s, t) { s.noise(t, 0.18, { f: 2300, f2: 560, q: 2.2, gain: 0.16, attack: 0.05 }); s.tone(t, 587, 0.17, { to: 311, gain: 0.1, attack: 0.02 }); mallet(s, t + 0.13, 294, { d: 0.17, gain: 0.24 }); }, // down
   glide(s, t) { s.noise(t, 0.2, { f: 900, f2: 1700, q: 2.2, gain: 0.18, attack: 0.06 }); mallet(s, t + 0.12, 523, { d: 0.17, gain: 0.16 }); }, // to the side: it is heard on that side
