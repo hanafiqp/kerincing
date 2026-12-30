@@ -54,6 +54,6 @@ export default {
     </g>`,
   parts: { shape: null },
   motion: [
-    { verb: "spin", part: "shape", pivot: [24, 24], turns: 1, duration: 1100, sfx: "loop" },
+    { verb: "spin", part: "shape", pivot: [24, 24], turns: 1, duration: 1100, sfx: "dots" },
   ],
 };

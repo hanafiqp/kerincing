@@ -20,5 +20,5 @@ export default {
   <path class="s" d="${RING}"/>
   <path data-part="dot" class="s" d="${DOT}"/>`,
   parts: { dot: null },
-  motion: [{ verb: "pop", sfx: "ping", part: "dot", scale: 1.25, beats: 2, gap: 160 }],
+  motion: [{ verb: "pop", part: "dot", scale: 1.25, beats: 2, gap: 160, sfx: "rec" }],
 };

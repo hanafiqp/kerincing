@@ -34,6 +34,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },
-    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "updown", delay: 150 },
+    { part: "mark", verb: "slide", by: [0, -3.4], hold: 70, sfx: "swap", delay: 150 },
   ],
 };

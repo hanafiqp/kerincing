@@ -110,7 +110,7 @@ test("a sign has one low thump, under its first clear note; a thing has none", a
   }
   assert.ok(signs > 500, `${signs} signs with a thump`);
   // Only air, or low already. A sound that joins this list has lost its weight by accident.
-  assert.deepEqual([...without].sort(), "clink crunch deny erase heartbeat look motor phone-ring rattle rustle shutter sparkle stamp swipe vibrate write".split(" "));
+  assert.deepEqual([...without].sort(), "clink crunch deny erase flap heartbeat look motor phone-ring rattle shutter sparkle stamp swipe vibrate write".split(" "));
   const plus = (await import("../../studio/icons/plus.js")).default;
   for (const [name, p] of Object.entries(PACKS)) assert.equal((await notesOf(plus, p)).filter(isThump).length, p.body ? 1 : 0, name);
   // One key goes down: the weight is under the press, not under the release.

@@ -107,7 +107,7 @@ Left and right come from the motion by themselves: a hinge on the left lands on 
 Two different things should not share a sound; check with `node tools/sound/audit.mjs --list`.
 
 **The sound scheme.** Three rules, kept in `tools/sound/scheme.mjs` and checked by `scheme.test.mjs`:
-1. Same meaning, same sound; another meaning, another sound. A plus sounds the same bare, on a square and on a circle; backspace does not sound like braces.
+1. Same meaning, same sound; another meaning, another sound. A plus sounds the same bare, on a square and on a circle; backspace does not sound like braces, and two of a thing (check-double, chevrons) not like one. Shapes share a sound, each on its own note; an arrow that turns or stops is heard turning or stopping (the preset reads the way from the icon name).
 2. An animal is heard only where the animal is. A sign (every "Basic ..." group, and the other groups of an interface: `isSign()` in `studio/bodies.js`) uses only the sounds made for signs. Letters ring their own note, Interface has real things in it, and `OWN` in `scheme.mjs` names the few other exceptions.
 3. An icon is quick: about 1 s for a sign, 1.6 s for a thing. A longer motion first waits less, then moves at most a quarter faster; a sound is never played faster, it fades out. So keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
 

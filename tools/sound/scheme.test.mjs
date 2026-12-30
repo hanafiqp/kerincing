@@ -66,6 +66,21 @@ test("family members sound alike, opposites do not", () => {
   same("hash-tag", "hash-square", "hash-circle"); same("code-slash", "code-square", "code-circle"); same("move-drag", "move-circle");
   for (const [a, b] of [["undo", "redo"], ["rotate-left", "rotate-right"], ["panel-left-open", "panel-left-close"], ["zoom-in", "zoom-out"], ["toggle-on", "toggle-off"], ["bring-to-front", "send-to-back"], ["chart-up", "chart-down"]]) assert.notEqual(heard(a), heard(b), `${a} and ${b}`);
 });
+test("in Basic, signs that mean something else share no sound", () => {
+  // Not one note more or less: none of the sounds of the one is in the other.
+  const apart = (...names) => names.forEach((a, k) => names.slice(k + 1).forEach((b) => assert.ok(!sounds(a).some((s) => sounds(b).includes(s)), `${a} and ${b} both sound like ${sounds(a)}`)));
+  apart("check", "check-double"); apart("chevron-up", "chevrons-up"); apart("chevron-down", "chevrons-down"); apart("chevron-left", "chevrons-left");
+  apart("info-square", "record-square", "user-square", "bulb"); apart("key-square", "lock-square", "arrows-merge", "ampersand"); apart("power", "battery-charging");
+  apart("chevron-up", "superscript"); apart("chevron-down", "subscript", "square-root", "bookmark"); apart("refresh", "infinity", "pi", "circle-dashed"); apart("search", "move-horizontal");
+  apart("sort", "plus-minus"); apart("sort-ascending", "sort-descending"); apart("sigma", "hash-square"); apart("percent", "quote"); apart("wifi", "bluetooth"); apart("home-square", "circle"); apart("flag", "mail-square"); apart("star", "asterisk");
+  apart("greater-than", "arrows-out"); apart("less-than", "arrows-in"); apart("arrow-down", "arrow-down-to-dot", "arrow-down-from-line", "corner-left-down", "u-turn-down", "teardrop");
+});
+test("arrows and shapes that share a sound still have their own notes", () => {
+  const heard = (n) => JSON.stringify(played(icons[n]).heard), differ = (...names) => assert.equal(new Set(names.map(heard)).size, names.length, names.join(" "));
+  differ("arrow-up-from-line", "arrow-down-from-line", "arrow-left-from-line"); differ("arrow-down-to-dot", "arrow-left-to-line"); differ("u-turn-up", "u-turn-down", "u-turn-left");
+  differ("corner-left-up", "corner-left-down", "corner-down-left", "corner-up-right"); differ("square", "triangle", "pentagon", "hexagon", "octagon");
+  const shapes = ["square", "rectangle", "rectangle-vertical", "rhombus", "trapezoid", "parallelogram", "square-dashed", "cube"]; assert.ok(new Set(shapes.map(heard)).size >= 5, "four corners, one note");
+});
 test("a sign has one length and one pitch, short, on every icon", () => {
   for (const s of EXACT) {
     let end = 0;

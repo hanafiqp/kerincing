@@ -19,6 +19,6 @@ export default {
     </g>`,
   parts: { rune: null },
   motion: [
-    { verb: "pop", part: "rune", scale: 1.08, sfx: "signal" },
+    { verb: "pop", part: "rune", scale: 1.08, sfx: "connect" },
   ],
 };

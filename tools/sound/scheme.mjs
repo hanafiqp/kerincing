@@ -12,25 +12,60 @@ const say = (sound, names) => Object.fromEntries(names.trim().split(/\s+/).map((
 // Icons by name: the sound of the step that tells the story. The other steps are silent.
 export const SOUNDS = {
   // Basics
-  ...say("erase", "backspace"), ...say("key", "pilcrow"), ...say("pair", "braces brackets parentheses percent"),
+  // Each with a sound of its own. Two of a thing (check-double, chevrons) never sound like one.
+  ...say("checks", "check-double"),
+  ...say("leapup", "chevrons-up"),
+  ...say("leapdown", "chevrons-down"),
+  ...say("leap", "chevrons-left chevrons-right"),
+  ...say("sup", "superscript"),
+  ...say("sub", "subscript"),
+  ...say("root", "square-root"),
+  ...say("tuck", "bookmark"),
+  ...say("card", "club spade"),
+  ...say("ping", "pi omega"),
+  ...say("endless", "infinity"),
+  ...say("round", "flower-shape"),
+  ...say("dots", "circle-dashed"),
+  ...say("percent", "percent"),
+  ...say("rec", "record"),
+  ...say("glow", "bulb"),
+  ...say("greet", "user"),
+  ...say("nudge", "move-horizontal move-vertical move-diagonal move-diagonal-2"),
+  ...say("merge", "arrows-merge git-merge shapes-unite table-merge union-set"),
+  ...say("key", "ampersand asterisk"),
+  ...say("countdown", "sort-descending sort-9-1 sort-z-a"),
+  ...say("hash", "hash-tag"),
+  ...say("tune", "sliders slider-control"),
+  ...say("shutter", "image"),
+  ...say("flap", "flag"),
+  ...say("depart", "arrow-up-from-line arrow-up-from-dot arrow-down-from-line arrow-left-from-line arrow-right-from-line"),
+  ...say("arrive", "arrow-down-to-dot arrow-left-to-line arrow-right-to-line chevron-first chevron-last arrow-to-top arrow-to-bottom"),
+  ...say("bend", "corner-left-up corner-right-up corner-left-down corner-right-down corner-down-left corner-up-right corner-down-right corner-up-left arrow-elbow-left arrow-elbow-right"),
+  ...say("uturn", "u-turn-up u-turn-down u-turn-left u-turn-right"),
+  ...say("drop", "teardrop"),
+  ...say("greater", "greater-than greater-equal"),
+  ...say("lesser", "less-than less-equal"),
+  ...say("corners", "shapes"),
+  ...say("on", "power"),
+  ...say("connect", "bluetooth"),
+  ...say("swap", "sort swap-vertical arrow-left-right chevron-expand git-compare list-reorder"),
+  ...say("erase", "backspace"), ...say("key", "pilcrow"), ...say("pair", "braces brackets parentheses"),
   ...say("same", "equal"), ...say("clash", "not-equal"), ...say("split", "divide"), ...say("updown", "plus-minus"), ...say("near", "approximate tilde arrow-wave"),
-  ...say("grow", "greater-than arrows-out chevrons-left-right"), ...say("shrink", "less-than arrows-in chevrons-down-up chevrons-right-left"),
-  ...say("count", "sigma sort-ascending"), ...say("rows", "sliders sort-descending"), ...say("dots", "more-vertical shapes"),
-  ...say("loop", "infinity pi rotate-left rotate-right circle-dashed flower-shape"), ...say("stamp", "copyright registered"),
-  ...say("coin", "bitcoin-sign cent-sign dollar-sign euro-sign pound-sign rupiah-sign yen-sign"), ...say("latch", "ampersand arrows-merge"),
-  ...say("swipe", "slash"), ...say("charge", "power battery-charging"), ...say("stepup", "superscript caret-up chevrons-up"), ...say("stepdown", "subscript square-root caret-down chevrons-down"),
-  ...say("step", "caret-left caret-right club spade"), ...say("ping", "bulb"), ...say("signal", "bluetooth"), ...say("zap", "zap"), ...say("clasp", "briefcase"),
+  ...say("grow", "arrows-out chevrons-left-right"), ...say("shrink", "arrows-in chevrons-down-up chevrons-right-left"),
+  ...say("count", "sigma sort-ascending"), ...say("dots", "more-vertical"),
+  ...say("loop", "rotate-left rotate-right"), ...say("stamp", "copyright registered"),
+  ...say("coin", "bitcoin-sign cent-sign dollar-sign euro-sign pound-sign rupiah-sign yen-sign"),
+  ...say("swipe", "slash"), ...say("charge", "battery-charging"), ...say("stepup", "caret-up"), ...say("stepdown", "caret-down"),
+  ...say("step", "caret-left caret-right"), ...say("zap", "zap"), ...say("clasp", "briefcase"),
   // Shapes: a tap on every corner, or one round note
   ...say("corners", "square rhombus triangle hexagon pentagon octagon trapezoid parallelogram rectangle rectangle-vertical square-dashed cross-shape cone pyramid-shape cube badge"),
-  ...say("round", "circle omega image squircle oval capsule cylinder semicircle quarter-circle circle-half ring-shape crescent"),
+  ...say("round", "circle squircle oval capsule cylinder semicircle quarter-circle circle-half ring-shape crescent"),
   // Arrows: up rises, down falls, left and right are heard on that side
-  ...say("rise", "arrow-up-left arrow-up-from-line arrow-up-from-dot corner-left-up corner-right-up u-turn-up"),
-  ...say("fall", "arrow-down-right arrow-down-from-line arrow-down-to-dot corner-left-down corner-right-down u-turn-down teardrop"),
-  ...say("glide", "arrow-left-from-line arrow-right-from-line arrow-left-to-line arrow-right-to-line corner-down-left corner-up-right u-turn-left u-turn-right chevron-first chevron-last"),
-  ...say("look", "move-diagonal move-diagonal-2 move-horizontal move-vertical"),
+  ...say("rise", "arrow-up-left"),
+  ...say("fall", "arrow-down-right"),
   // The same signs drawn by hand, without a button around them
-  ...say("rise", "arrow-up arrow-up-right"), ...say("fall", "arrow-down arrow-down-left"), ...say("glide", "arrow-left arrow-right"), ...say("stepup", "chevron-up"), ...say("stepdown", "chevron-down bookmark"), ...say("step", "chevron-left chevron-right chevrons-left chevrons-right"),
-  ...say("drop", "download"), ...say("sent", "upload"), ...say("grow", "maximize"), ...say("shrink", "minimize"), ...say("pause", "pause"), ...say("pair", "quote"), ...say("ping", "record"), ...say("loop", "refresh"), ...say("look", "search"), ...say("updown", "sort"), ...say("sparkle", "star"), ...say("halt", "stop"), ...say("signal", "wifi"),
+  ...say("rise", "arrow-up arrow-up-right"), ...say("fall", "arrow-down arrow-down-left"), ...say("glide", "arrow-left arrow-right"), ...say("stepup", "chevron-up"), ...say("stepdown", "chevron-down"), ...say("step", "chevron-left chevron-right"),
+  ...say("drop", "download"), ...say("sent", "upload"), ...say("grow", "maximize"), ...say("shrink", "minimize"), ...say("pause", "pause"), ...say("pair", "quote"), ...say("loop", "refresh"), ...say("look", "search"), ...say("sparkle", "star"), ...say("halt", "stop"), ...say("signal", "wifi"),
   // How full: one note for every bar
   ...say("level", "battery-medium battery-high battery-full signal-low signal-medium signal-high signal-full"), ...say("alert", "battery-warning battery-low"),
 
@@ -50,28 +85,28 @@ export const SOUNDS = {
   ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse"),
   // Text: a key for a letter, a pen for a line, a sweep for what is struck out
   ...say("typing", "align-left align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-3 heading-4 heading-5 heading-6"),
-  ...say("dots", "list-bullet"), ...say("count", "hash-tag list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents sort-9-1 sort-z-a"),
+  ...say("dots", "list-bullet"), ...say("count", "list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents"),
   ...say("swipe", "text-italic text-strikethrough"), ...say("stamp", "text-bold"), ...say("write", "text-underline text-overline text-highlight scribble signature-line"), ...say("erase", "text-clear"),
-  ...say("grow", "text-size text-uppercase line-height letter-spacing list-expand"), ...say("shrink", "list-collapse"), ...say("updown", "list-reorder"), ...say("split", "page-break"),
+  ...say("grow", "text-size text-uppercase line-height letter-spacing list-expand"), ...say("shrink", "list-collapse"), ...say("split", "page-break"),
   ...say("stepup", "text-align-top"), ...say("step", "text-align-middle"), ...say("stepdown", "text-align-bottom text-wrap"),
   // Arranging shapes
-  ...say("latch", "align-objects-left align-objects-right align-objects-top align-objects-bottom align-objects-center align-objects-middle snap-to-grid shapes-unite group-objects"),
+  ...say("latch", "align-objects-left align-objects-right align-objects-top align-objects-bottom align-objects-center align-objects-middle snap-to-grid group-objects"),
   ...say("split", "shapes-exclude ungroup-objects"), ...say("near", "shapes-intersect"), ...say("dots", "distribute-horizontal distribute-vertical"), ...say("same", "flip-horizontal flip-vertical"),
   ...say("rise", "bring-to-front"), ...say("fall", "send-to-back"), ...say("grow", "margin aspect-ratio"), ...say("shrink", "padding"),
   // Math: a Greek letter is one clear note
-  ...say("ping", "beta delta lambda mu phi theta partial function-sign function-fx variable-x"), ...say("grow", "greater-equal"), ...say("shrink", "less-equal"), ...say("near", "intersect-set"),
-  ...say("latch", "union-set element-of subset-of"), ...say("swipe", "empty-set"), ...say("write", "integral"),
+  ...say("ping", "beta delta lambda mu phi theta partial function-sign function-fx variable-x"), ...say("near", "intersect-set"),
+  ...say("latch", "element-of subset-of"), ...say("swipe", "empty-set"), ...say("write", "integral"),
   // Arrows
-  ...say("rise", "arrow-big-up arrow-curve-up arrow-to-top external-link"), ...say("fall", "arrow-big-down arrow-curve-down arrow-to-bottom"),
-  ...say("glide", "arrow-big-left arrow-big-right arrow-elbow-left arrow-elbow-right arrow-exit log-out corner-down-right corner-up-left cursor-arrow"),
+  ...say("rise", "arrow-big-up arrow-curve-up external-link"), ...say("fall", "arrow-big-down arrow-curve-down"),
+  ...say("glide", "arrow-big-left arrow-big-right arrow-exit log-out cursor-arrow"),
   ...say("latch", "arrow-enter log-in"), ...say("split", "arrow-split arrows-split"), ...say("loop", "arrow-loop arrows-cycle arrow-spiral undo redo"), ...say("write", "arrow-zigzag"),
-  ...say("updown", "swap-vertical arrow-left-right chevron-expand"), ...say("grow", "fullscreen zoom-in move-drag"), ...say("shrink", "zoom-out"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
+  ...say("grow", "fullscreen zoom-in move-drag"), ...say("shrink", "zoom-out"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
   // Browser, forms, code, cursors, tables
   ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("typing", "code-slash web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
-  ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"), ...say("glide", "slider-control"),
-  ...say("pair", "code-block code-braces code-brackets"), ...say("split", "git-branch git-fork"), ...say("latch", "git-merge"), ...say("updown", "git-compare"), ...say("glide", "git-pull-request"),
+  ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"),
+  ...say("pair", "code-block code-braces code-brackets"), ...say("split", "git-branch git-fork"), ...say("glide", "git-pull-request"),
   ...say("loop", "cursor-loading loader-spinner"), ...say("add", "copy-plus"), ...say("clasp", "cursor-grab"), ...say("dots", "drag-handle"), ...say("latch", "pin"),
-  ...say("rows", "table-column table-row"), ...say("fall", "table-filter"), ...say("latch", "table-freeze table-header table-merge"), ...say("loop", "table-pivot"), ...say("split", "table-split"),
+  ...say("rows", "table-column table-row"), ...say("fall", "table-filter"), ...say("latch", "table-freeze table-header"), ...say("loop", "table-pivot"), ...say("split", "table-split"),
 
   // Other groups: sounds that were borrowed from an animal that is not there
   ...say("brass", "crown medal-podium person-podium trophy-star face-party"),
@@ -84,7 +119,6 @@ export const SOUNDS = {
 };
 // Steps where a second sound belongs to the story: a list, one for each step.
 export const STEPS = {
-  "check-double": ["step", "success"],
   "heading-two": ["key", "key"], // it hops twice
   "list-check": ["step", "step", "success"],
   // A window with a mark on it: the window is touched, the mark tells the news.
@@ -104,7 +138,7 @@ export const CREATURES = {
 };
 
 // What the signs of an interface may use: the sounds made for signs, and a few things that everybody knows by ear.
-export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor".split(" "));
+export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor checks leapup leapdown leap sup sub root percent hash greater lesser countdown swap endless merge nudge depart arrive bend uturn on rec glow greet turn knock flap tuck card tune connect".split(" "));
 
 const basic = (icon) => icon.group.startsWith("Basic");
 // Gives a made icon its sounds. Returns the motion.

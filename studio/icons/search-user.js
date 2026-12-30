@@ -62,6 +62,6 @@ export default {
   parts: { base: null, glass: "base", glint: "glass", mark: null, face: "mark" },
   motion: [
     { verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base", sfx: "touch" },
-    { verb: "ring", part: "face", pivot: [37, 37], amp: 16, cycles: 2, tone: "none", sfx: "ping", delay: 150 },
+    { verb: "ring", part: "face", pivot: [37, 37], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

@@ -48,7 +48,13 @@ function tick(s, t, { f = 300, gain = 0.2, ...place } = {}) {
 }
 const L = { pan: -0.5 }, R = { pan: 0.5 };
 // How many corners a shape has: one tap for each.
-const CORNERS = { triangle: 3, "cone": 3, "pyramid-shape": 3, pentagon: 5, hexagon: 6, octagon: 8, badge: 6, "star-four": 4, "star-six": 6, burst: 7 };
+const CORNERS = { shapes: 3, triangle: 3, "cone": 3, "pyramid-shape": 3, pentagon: 5, hexagon: 6, octagon: 8, badge: 6, "star-four": 4, "star-six": 6, burst: 7 };
+
+// Shapes are one family, but a square is no rhombus: each has its own note on a short scale.
+const own = (i) => [1, 1.122, 1.26, 1.335, 1.498, 0.891, 0.794][[...(i.object.name ?? "")].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7) % 7];
+// Where an arrow goes, read from its name: corner-left-down goes left, then down.
+const ways = (i) => (i.object.name ?? "").split("-").filter((w) => ["up", "down", "left", "right"].includes(w));
+const NOTE = { up: 659, down: 330, left: 494, right: 494 }, SIDE = { left: -0.6, right: 0.6 };
 
 export const presets = {
   // ---- signs: what a sign means, not what it looks like ----
@@ -75,8 +81,8 @@ export const presets = {
   step(s, t) { tick(s, t, { f: 370, gain: 0.26 }); }, // one place on
   stepup(s, t) { tick(s, t, { f: 330, gain: 0.18 }); tick(s, t + 0.06, { f: 494, gain: 0.24 }); },
   stepdown(s, t) { tick(s, t, { f: 494, gain: 0.18 }); tick(s, t + 0.06, { f: 330, gain: 0.26 }); },
-  corners(s, t, dur, i = plain) { const n = CORNERS[i.object.name] ?? 4, gap = Math.min(0.055, 0.21 / n); for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI; tick(s, t + k * gap, { f: 392 - 60 * Math.cos(a), gain: k === n - 1 ? 0.26 : 0.17, pan: 0.65 * Math.sin(a) }); } }, // a tap on every corner, going round
-  round(s, t) { mallet(s, t, 440, { d: 0.3, gain: 0.22 }); }, // no corners: one round note
+  corners(s, t, dur, i = plain) { const n = CORNERS[i.object.name] ?? 4, note = own(i), gap = Math.min(0.055, 0.21 / n); for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI; tick(s, t + k * gap, { f: (392 - 60 * Math.cos(a)) * note, gain: k === n - 1 ? 0.26 : 0.17, pan: 0.65 * Math.sin(a) }); } }, // a tap on every corner, going round
+  round(s, t, dur, i = plain) { mallet(s, t, 440 * own(i), { d: 0.3, gain: 0.22 }); }, // no corners: one round note
   stamp(s, t) { s.tone(t, 185, 0.12, { to: 105, gain: 0.42, attack: 0.002 }); s.noise(t, 0.05, { filter: "lowpass", f: 1300, gain: 0.24, attack: 0.001 }); s.noise(t + 0.11, 0.05, { f: 2300, q: 0.8, gain: 0.06, attack: 0.015 }); }, // pressed on paper
   swipe(s, t) { s.noise(t, 0.16, { f: 1100, f2: 4200, q: 1.6, gain: 0.36, attack: 0.05, pan: -0.6, panTo: 0.6 }); s.tone(t + 0.11, 1319, 0.12, { gain: 0.05, attack: 0.002, pan: 0.5 }); }, // one cut from side to side
   play(s, t) { mallet(s, t, 392, { d: 0.09, gain: 0.2 }); mallet(s, t + 0.075, 523, { d: 0.24, gain: 0.2 }); },
@@ -101,6 +107,41 @@ export const presets = {
   hum(s, t, dur) { s.voiced(t, Math.max(0.35, Math.min(0.7, dur * 0.7)), { f: [100, 100, 100], formants: [[200, 1.4, 1], [410, 2, 0.5], [1200, 2, 0.12]], env: [0, 0.8, 1, 0.8, 0], gain: 0.28 }); }, // a transformer
   charge(s, t) { s.tone(t, 262, 0.26, { to: 523, gain: 0.17, attack: 0.03 }); mallet(s, t + 0.2, 784, { d: 0.15, gain: 0.16 }); },
   clasp(s, t) { s.noise(t, 0.09, { f: 620, f2: 420, q: 1.6, gain: 0.2, attack: 0.025 }); tick(s, t + 0.08, { f: 310, gain: 0.3 }); s.tone(t + 0.08, 1850, 0.05, { gain: 0.06, attack: 0.001 }); }, // leather gives, the clasp snaps
+  // Two of a thing is not one of it: two ticks, two hops.
+  checks(s, t) { [[0, 740, 1175, -0.4], [0.17, 880, 1480, 0.4]].forEach(([d, a, b, pan]) => { mallet(s, t + d, a, { d: 0.06, gain: 0.2, pan }); mallet(s, t + d + 0.05, b, { d: 0.13, gain: 0.2, pan }); }); }, // da-ding, da-ding
+  leapup(s, t) { [[0, 330], [0.045, 494], [0.13, 440], [0.175, 659]].forEach(([d, f], k) => tick(s, t + d, { f, gain: k % 2 ? 0.25 : 0.18 })); },
+  leapdown(s, t) { [[0, 659], [0.045, 440], [0.13, 494], [0.175, 330]].forEach(([d, f], k) => tick(s, t + d, { f, gain: k % 2 ? 0.25 : 0.18 })); },
+  leap(s, t) { [0, 0.09].forEach((d, k) => tick(s, t + d, { f: 370 + k * 74, gain: 0.26 })); }, // one place on, and another
+  // Letters above and below the line, a root, a percent
+  sup(s, t) { tick(s, t, { f: 262, gain: 0.28 }); mallet(s, t + 0.09, 1047, { d: 0.14, gain: 0.13 }); },
+  sub(s, t) { tick(s, t, { f: 440, gain: 0.2 }); mallet(s, t + 0.09, 262, { d: 0.18, gain: 0.26 }); },
+  root(s, t) { tick(s, t, { f: 392, gain: 0.18 }); tick(s, t + 0.05, { f: 262, gain: 0.28 }); mallet(s, t + 0.11, 784, { d: 0.24, gain: 0.17 }); }, // down, up, and a long roof
+  percent(s, t) { mallet(s, t, 784, { d: 0.08, gain: 0.17, pan: -0.6 }); s.noise(t + 0.05, 0.1, { f: 3600, f2: 1300, q: 1.6, gain: 0.26, attack: 0.03, pan: 0 }); mallet(s, t + 0.16, 392, { d: 0.14, gain: 0.22, pan: 0.6 }); }, // dot, stroke, dot
+  hash(s, t) { [[0, 330, -0.2], [0.045, 330, 0.2], [0.12, 494, -0.2], [0.165, 494, 0.2]].forEach(([d, f, pan]) => tick(s, t + d, { f, gain: 0.23, pan })); }, // two strokes down, two across
+  greater(s, t) { mallet(s, t, 440, { d: 0.14, gain: 0.3, pan: -0.5 }); mallet(s, t + 0.13, 440, { d: 0.12, gain: 0.08, pan: 0.5 }); }, // the big one is on the left
+  lesser(s, t) { mallet(s, t, 440, { d: 0.12, gain: 0.08, pan: -0.5 }); mallet(s, t + 0.13, 440, { d: 0.16, gain: 0.3, pan: 0.5 }); },
+  countdown(s, t) { [587, 494, 440, 392].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.14 + k * 0.025, pan: 0.45 - k * 0.3 })); }, // count, from the top
+  swap(s, t) { s.tone(t, 392, 0.17, { to: 659, gain: 0.17, attack: 0.012, pan: -0.5, panTo: 0.5 }); s.tone(t + 0.12, 659, 0.17, { to: 392, gain: 0.17, attack: 0.012, pan: 0.5, panTo: -0.5 }); }, // one goes up while the other comes down
+  endless(s, t) { [[440, 659, -0.7, 0], [659, 440, 0, 0.7], [440, 659, 0.7, 0], [659, 440, 0, -0.7]].forEach(([f, to, pan, panTo], k) => s.tone(t + k * 0.075, f, 0.12, { to, gain: 0.15, attack: 0.02, pan, panTo })); }, // round one side, round the other
+  merge(s, t) { mallet(s, t, 659, { d: 0.09, gain: 0.15, pan: -0.8 }); mallet(s, t + 0.03, 784, { d: 0.09, gain: 0.15, pan: 0.8 }); mallet(s, t + 0.13, 392, { d: 0.22, gain: 0.26, pan: 0 }); }, // two become one
+  nudge(s, t) { tick(s, t, { f: 494, gain: 0.22, pan: -0.8 }); s.noise(t + 0.03, 0.12, { f: 900, f2: 1500, q: 1.6, gain: 0.24, attack: 0.04, pan: -0.6, panTo: 0.6 }); tick(s, t + 0.15, { f: 494, gain: 0.22, pan: 0.8 }); }, // from edge to edge
+  // Arrows with a story: off from a line, up against a line, round a corner, and back
+  depart(s, t, dur, i = plain) { const [w] = ways(i), f = { up: 392, down: 587 }[w] ?? 494, to = { up: 784, down: 294 }[w] ?? 587, pan = SIDE[w] ?? 0; tick(s, t, { f: 262, gain: 0.3 }); s.noise(t + 0.03, 0.16, { f: w === "down" ? 2200 : 800, f2: w === "down" ? 700 : 2400, q: 2, gain: 0.2, attack: 0.03, pan: 0, panTo: pan }); s.tone(t + 0.04, f, 0.2, { to, gain: 0.16, attack: 0.012, pan: 0, panTo: pan }); },
+  arrive(s, t, dur, i = plain) { const w = ways(i)[0] ?? { first: "left", last: "right", top: "up", bottom: "down" }[(i.object.name ?? "").split("-").pop()], pan = SIDE[w] ?? 0; s.noise(t, 0.12, { f: w === "down" ? 2200 : 900, f2: w === "down" ? 800 : 2200, q: 2, gain: 0.2, attack: 0.05, pan: -pan, panTo: pan }); tick(s, t + 0.11, { f: { up: 440, down: 262 }[w] ?? 330, gain: 0.36, pan }); s.tone(t + 0.11, 1570, 0.05, { gain: 0.05, attack: 0.001, pan }); },
+  bend(s, t, dur, i = plain) { const w = ways(i), [a, b] = w.length > 1 ? w : [null, w[0]]; mallet(s, t, NOTE[a] ?? 440, { d: 0.08, gain: 0.18, pan: SIDE[a] ?? 0 }); mallet(s, t + 0.1, (NOTE[b] ?? 494) * (a ? 1 : 1.19), { d: 0.2, gain: 0.21, pan: SIDE[b] ?? 0 }); }, // one way, then the other
+  uturn(s, t, dur, i = plain) { const [w] = ways(i), far = w === "down" ? 740 : w === "up" ? 330 : 659, end = { up: 740, down: 294 }[w] ?? 440, pan = SIDE[w] ?? 0; s.tone(t, 440, 0.15, { to: far, gain: 0.17, attack: 0.012, pan, panTo: -pan }); s.tone(t + 0.12, far, 0.2, { to: end, gain: 0.18, attack: 0.02, pan: -pan, panTo: pan }); },
+  // A few things everybody has on a screen
+  on(s, t) { tick(s, t, { f: 330, gain: 0.24 }); s.tone(t + 0.03, 131, 0.28, { to: 392, gain: 0.24, attack: 0.03 }); }, // a click, and the power comes up: the other way round is off
+  rec(s, t) { s.tone(t, 988, 0.17, { gain: 0.15, attack: 0.006 }); s.tone(t, 1976, 0.1, { gain: 0.03, attack: 0.006 }); s.tone(t, 247, 0.12, { gain: 0.2, attack: 0.004 }); }, // beep, it runs
+  glow(s, t) { tick(s, t, { f: 520, gain: 0.2 }); s.tone(t + 0.05, 659, 0.28, { gain: 0.13, attack: 0.07 }); s.tone(t + 0.07, 988, 0.26, { gain: 0.09, attack: 0.09 }); }, // the switch, and warm light
+  greet(s, t) { s.tone(t, 392, 0.12, { to: 494, gain: 0.2, attack: 0.018 }); s.tone(t + 0.12, 523, 0.2, { to: 440, gain: 0.2, attack: 0.018 }); }, // hel-lo
+  turn(s, t) { [0, 0.035, 0.07].forEach((d, k) => { tick(s, t + d, { f: 700 + k * 60, gain: 0.12, pan: k * 0.2 - 0.2 }); }); tick(s, t + 0.16, { f: 294, gain: 0.34 }); s.tone(t + 0.16, 2100, 0.05, { gain: 0.05, attack: 0.001 }); }, // teeth of a key, and the bolt
+  knock(s, t) { [0, 0.12].forEach((d) => { s.tone(t + d, 262, 0.09, { to: 208, gain: 0.34, attack: 0.0015 }); s.tone(t + d, 690, 0.04, { gain: 0.12, attack: 0.001 }); s.noise(t + d, 0.02, { f: 1800, q: 0.8, gain: 0.2 }); }); }, // somebody at the door
+  flap(s, t) { [0, 0.09, 0.18].forEach((d, k) => s.noise(t + d, 0.1, { f: 520 + k * 60, f2: 1100, q: 1.1, gain: 0.42 - k * 0.07, attack: 0.03, pan: k * 0.35 - 0.35 })); }, // cloth in the wind
+  tuck(s, t) { s.noise(t, 0.11, { f: 3000, f2: 1200, q: 1.1, gain: 0.24, attack: 0.02 }); tick(s, t + 0.1, { f: 294, gain: 0.3 }); }, // a ribbon slides between the pages
+  card(s, t) { s.noise(t, 0.05, { f: 3400, q: 0.8, gain: 0.3, attack: 0.004, pan: -0.3 }); tick(s, t + 0.06, { f: 415, gain: 0.26, pan: 0.2 }); }, // a playing card snaps down
+  tune(s, t) { [[0, 392, -0.6], [0.075, 587, 0], [0.15, 466, 0.6]].forEach(([d, f, pan]) => { s.tone(t + d, f * 0.9, 0.09, { to: f, gain: 0.17, attack: 0.008, pan }); tick(s, t + d + 0.03, { f, gain: 0.12, pan }); }); }, // every knob to its own height
+  connect(s, t) { s.tone(t, 988, 0.09, { gain: 0.14, attack: 0.005, pan: -0.6 }); s.tone(t + 0.08, 659, 0.09, { gain: 0.15, attack: 0.005, pan: 0.6 }); s.tone(t + 0.17, 988, 0.18, { gain: 0.13, attack: 0.005, pan: 0 }); s.tone(t + 0.17, 659, 0.18, { gain: 0.13, attack: 0.005, pan: 0 }); }, // one calls, the other answers, then both
   // ---- vehicles ----
   engine(s, t, dur, i = plain) {
     // The motor turns over and revs: one unbroken growl through the bonnet, twice if there is time.
@@ -414,6 +455,6 @@ export const presets = {
 export const LAYERED = new Set(["swoosh", "boing", "squeak", "squish", "pop", "crunch", "rasp", "sparkle", "water", "steam"]);
 
 // The signs and answers: always exactly the same, whatever the icon is called, so a meaning can be learned.
-export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop", "coin"]);
+export const EXACT = new Set(["touch", "key", "erase", "pair", "same", "clash", "split", "updown", "near", "grow", "shrink", "count", "rows", "dots", "loop", "rise", "fall", "glide", "step", "stepup", "stepdown", "corners", "round", "stamp", "swipe", "play", "pause", "halt", "ping", "look", "write", "signal", "level", "off", "cog", "latch", "vibrate", "zap", "charge", "clasp", "success", "add", "remove", "deny", "alert", "query", "sent", "drop", "coin", "checks", "leapup", "leapdown", "leap", "sup", "sub", "root", "percent", "hash", "greater", "lesser", "countdown", "swap", "endless", "merge", "nudge", "depart", "arrive", "bend", "uturn", "on", "rec", "glow", "greet", "turn", "knock", "flap", "tuck", "card", "tune", "connect"]);
 
 export const presetNames = Object.keys(presets);

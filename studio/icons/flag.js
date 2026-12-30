@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { cloth: null, pole: null },
   motion: [
-    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 8, cycles: 3, tone: "none", sfx: "rustle" },
+    { verb: "ring", part: "cloth", pivot: [9, 18], amp: 8, cycles: 3, tone: "none", sfx: "flap" },
   ],
 };

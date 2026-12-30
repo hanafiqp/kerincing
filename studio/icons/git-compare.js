@@ -22,7 +22,7 @@ export default {
   parts: { one: null, two: null },
   glass: { front: ["one"], back: ["two"] },
   motion: [
-    { verb: "slide", part: "one", by: [0, 3.5], hold: 140, material: "switch", sfx: "updown" },
+    { verb: "slide", part: "one", by: [0, 3.5], hold: 140, material: "switch", sfx: "swap" },
     { verb: "slide", part: "two", by: [0, -3.5], hold: 140, material: "none", sfx: "none" },
   ],
 };

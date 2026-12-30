@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { base: null, digit: null },
   motion: [
-    { verb: "slide", part: "digit", by: [0, -3.4], hold: 90, sfx: "stepup" },
+    { verb: "slide", part: "digit", by: [0, -3.4], hold: 90, sfx: "sup" },
   ],
 };

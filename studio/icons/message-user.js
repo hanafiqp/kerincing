@@ -37,6 +37,6 @@ export default {
   parts: { bubble: null, mark: "bubble", face: "mark" },
   motion: [
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "pop" },
-    { verb: "ring", part: "face", pivot: [24, 19.6], amp: 16, cycles: 2, tone: "none", sfx: "ping", delay: 150 },
+    { verb: "ring", part: "face", pivot: [24, 19.6], amp: 16, cycles: 2, tone: "none", sfx: "greet", delay: 150 },
   ],
 };

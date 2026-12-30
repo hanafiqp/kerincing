@@ -48,7 +48,7 @@ export default {
     </g>`,
   parts: { slash: null, ringA: null, ringB: null },
   motion: [
-    { verb: "pop", part: "ringA", scale: 1.22, sfx: "pair" },
+    { verb: "pop", part: "ringA", scale: 1.22, sfx: "percent" },
     { verb: "pop", part: "ringB", scale: 1.22, delay: 140, sfx: "none" },
   ],
 };

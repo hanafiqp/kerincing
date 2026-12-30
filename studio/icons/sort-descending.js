@@ -53,7 +53,7 @@ export default {
     </g>`,
   parts: { row1: null, row2: null, row3: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 3], hold: 120, material: "whoosh", sfx: "rows" },
+    { verb: "slide", part: "arrow", by: [0, 3], hold: 120, material: "whoosh", sfx: "countdown" },
     { verb: "slide", part: "row1", by: [2.6, 0], hold: 30, delay: 80, sfx: "none" },
     { verb: "slide", part: "row2", by: [2.6, 0], hold: 30, delay: 160, sfx: "none" },
     { verb: "slide", part: "row3", by: [2.6, 0], hold: 30, delay: 240, sfx: "none" },

@@ -24,6 +24,6 @@ export default {
   parts: { arrow: null, turn: "arrow" },
   motion: [
     { verb: "slide", part: "arrow", by: [0, -2], hold: 60, material: "none" },
-    { verb: "slide", part: "turn", by: [-3, 0], hold: 200, material: "whoosh", delay: 200, sfx: "glide" },
+    { verb: "slide", part: "turn", by: [-3, 0], hold: 200, material: "whoosh", delay: 200, sfx: "bend" },
   ],
 };

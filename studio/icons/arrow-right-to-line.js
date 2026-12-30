@@ -31,7 +31,7 @@ export default {
     </g>`,
   parts: { bar: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [3, 0], hold: 140, material: "whoosh", sfx: "glide" },
+    { verb: "slide", part: "arrow", by: [3, 0], hold: 140, material: "whoosh", sfx: "arrive" },
     { verb: "slide", part: "bar", by: [2, 0], hold: 60, material: "switch", delay: 220, sfx: "none" },
   ],
 };

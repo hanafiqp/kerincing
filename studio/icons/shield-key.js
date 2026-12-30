@@ -32,6 +32,6 @@ export default {
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { part: "mark", verb: "ring", pivot: [24, 22.6], amp: 24, cycles: 1, tone: "none", sfx: "latch", delay: 150 },
+    { part: "mark", verb: "ring", pivot: [24, 22.6], amp: 24, cycles: 1, tone: "none", sfx: "turn", delay: 150 },
   ],
 };
