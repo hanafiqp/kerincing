@@ -27,4 +27,5 @@ export default {
   <path d="M11 24.5 H22"/><path class="dt" d="M11 31.5 H32"/>`,
   parts: { tab: null },
   motion: [{ verb: "slide", part: "tab", by: [17, 0], hold: 380, material: "switch", sfx: "step" }],
+  pen: { 0: [20.6, 7.4] },
 };

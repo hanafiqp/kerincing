@@ -29,4 +29,5 @@ export default {
     { verb: "open", part: "panel", hinge: [24, 41], mode: "fold", axis: "y", fold: 0, hold: 300, sfx: "latch" },
     { verb: "open", part: "chevron", hinge: [24, 18], angle: 180, hold: 300, sfx: "none" },
   ],
+  pen: { 0: [37.4, 7.4] },
 };

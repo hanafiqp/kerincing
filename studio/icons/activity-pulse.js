@@ -15,4 +15,5 @@ export default {
   <g data-part="pulse"><path class="s" d="${PULSE}"/></g>`,
   parts: { pulse: null },
   motion: [beat(0, "heartbeat"), beat(560, "none"), { verb: "press", part: "pulse", depth: 1, delay: 1180, sfx: "none" }],
+  pen: { 0: "M6 26 H14 L20.2 9.6 L28 38.4 L33 26 H42" },
 };

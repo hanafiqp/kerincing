@@ -28,4 +28,5 @@ export default {
   <path data-part="waves" d="${WAVES}" opacity="0"/>`,
   parts: { led: null, waves: null },
   motion: [{ verb: "light", glow: "led", rays: "waves", blink: 2, hold: 420, sfx: "beep" }],
+  pen: { 0: [17, 6.8] },
 };

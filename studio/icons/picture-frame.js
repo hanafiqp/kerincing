@@ -22,4 +22,5 @@ export default {
   <circle class="dot" cx="24" cy="6.5" r="1.6"/>`,
   parts: { frame: null },
   motion: [{ verb: "ring", part: "frame", pivot: [24, 6.5], style: "swing", amp: 8, cycles: 3, tone: "tick" }],
+  pen: { 1: [38.6, 7.4] },
 };

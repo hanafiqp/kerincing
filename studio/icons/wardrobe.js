@@ -36,4 +36,5 @@ export default {
     { verb: "open", part: "doorL", hinge: [10, 22], mode: "fold", axis: "x", fold: 0.3, hold: 500, material: "hard" },
     { verb: "open", part: "doorR", hinge: [38, 22], mode: "fold", axis: "x", fold: 0.3, hold: 500, material: "hard", delay: 50 },
   ],
+  pen: { 0: [37.4, 7.4] },
 };

@@ -44,4 +44,5 @@ export default {
     { verb: "open", part: "second", hinge: [24, 36], angle: 0, lift: [0, -13], hold: 260, sfx: "none" },
     { verb: "open", part: "arrow", hinge: [36, 11.3], angle: 180, hold: 260, sfx: "none" },
   ],
+  pen: { 0: [54.2, 6.9], 2: [14.6, 6.5] },
 };

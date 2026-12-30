@@ -41,6 +41,7 @@ export default {
     <circle class="dot" cx="37.4" cy="34" r="1.3"/>
     <circle class="dot" cx="34" cy="37.6" r="1.3"/>
     </g>`,
+  pen: { 0: [0.2, 6.8] },
   parts: { long: null, slice: null },
   motion: [
     { verb: "slide", part: "slice", by: [2, 2], hold: 50, sfx: "snip" },

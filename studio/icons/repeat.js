@@ -43,4 +43,5 @@ export default {
   <g data-part="loop"><path class="s" d="${TOP}"/><path class="s" d="${BOTTOM}"/></g>`,
   parts: { loop: null },
   motion: [{ verb: "spin", part: "loop", pivot: [24, 24], turns: 1, dir: 1, duration: 850, sound: "whoosh" }],
+  pen: { 0: "M35.94 14 L7.5 14 L7.5 25.7 M31.26 19.9 L35.94 14 L31.26 8.09", 1: "M12.06 34 L40.5 34 L40.5 22.3 M16.74 28.1 L12.06 34 L16.74 39.91" },
 };

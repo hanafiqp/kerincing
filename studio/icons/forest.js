@@ -29,6 +29,7 @@ export default {
     <g data-part="front">
     <path class="s" d="M17 3.6 L27 18 H23.4 L31 29 H27 L33 38 H20 V44.4 H14 V38 H3 L8 29 H4 L11 18 H7.4 Z"/>
     </g>`,
+  pen: { 1: [8, 7.4] },
   parts: { back: null, front: null },
   motion: [
     { verb: "ring", part: "front", pivot: [17, 44], amp: 5, cycles: 2, tone: "none", sfx: "wind" },

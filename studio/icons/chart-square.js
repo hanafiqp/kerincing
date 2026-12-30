@@ -49,6 +49,7 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1", bar1: "mark", bar2: "mark", bar3: "mark" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },

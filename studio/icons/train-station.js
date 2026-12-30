@@ -30,4 +30,5 @@ export default {
   <path class="s" d="${HALL}"/><path class="s lt" d="${ARCH}"/>`,
   parts: { hand: null },
   motion: [{ verb: "spin", part: "hand", pivot: [24, 16], style: "tick", step: 30, steps: 4, sfx: "train" }],
+  pen: { 4: [38.6, 7.4] },
 };

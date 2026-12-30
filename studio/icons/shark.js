@@ -32,6 +32,7 @@ export default {
     <circle class="dot" cx="13.4" cy="23" r="1.7"/>
     </g>
     </g>`,
+  pen: { 0: [73.4, 7.4], 1: "M34.96 32.57 L26.69 33.31 Q19.72 33.94 12.78 32.97 L5.84 32" },
   parts: { all: null, shark: "all" },
   motion: [
     { verb: "slide", part: "all", by: [-4, 0], hold: 120, sfx: "water" },

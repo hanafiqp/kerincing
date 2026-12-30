@@ -35,6 +35,7 @@ export default {
     <path d="M31.29 25.28 L30.76 27.01 L29.83 28.56 L28.56 29.83 L27.01 30.76 L25.28 31.29"/>
     <circle class="dot" cx="19.6" cy="19.6" r="2.21"/>
     </g>`,
+  pen: { 0: [73.4, 7.4] },
   parts: { ring: null, glass: null },
   motion: [
     { verb: "ring", part: "ring", pivot: [24, 24], amp: 20, cycles: 1, tone: "none", sfx: "shutter" },

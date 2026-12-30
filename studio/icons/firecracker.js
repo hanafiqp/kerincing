@@ -60,6 +60,7 @@ export default {
     <path class="s" d="M30.62 32.69 L40.39 36.24 A2.4 2.4 20 0 1 41.83 39.32 L40.46 43.08 A2.4 2.4 20 0 1 37.38 44.51 L27.61 40.96 A2.4 2.4 20 0 1 26.17 37.88 L27.54 34.12 A2.4 2.4 20 0 1 30.62 32.69 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M24 2.7 L24 44.3", 2: [3.2, 5.6], 3: [3.2, 5.6] },
   parts: { all: null, string: "all", crackers: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 4], style: "rattle", amp: 7, cycles: 5, tone: "none", sfx: "crash" },

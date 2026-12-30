@@ -76,6 +76,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 0: [40.4, 7.4], 2: "M38.75 12.3 L38.75 30.7", 3: "M38.75 12.3 L38.75 30.7", 6: "M6.45 5.42 L41.55 42.58" },
   parts: { base: null, door: "base", wheelB: "base", wheelF: "base", mark: null },
   motion: [
     { verb: "slide", by: [0, -1.6], hold: 50, sfx: "horn", part: "base" },

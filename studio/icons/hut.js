@@ -37,6 +37,7 @@ export default {
     <path class="s ac" d="M22 4 A3 3 0 0 1 26 4 C32 11 39 17 45 21 A2 2 0 0 1 44 25 H4 A2 2 0 0 1 3 21 C9 17 16 11 22 4 Z"/>
     <path d="M18 14 L14 22 M24 13 L24 22 M30 14 L34 22"/>
     </g>`,
+  pen: { 0: [36.8, 6.9], 2: [10.4, 7.4] },
   parts: { body: null, top: null },
   motion: [
     { verb: "ring", part: "top", pivot: [24, 24], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "rustle" },

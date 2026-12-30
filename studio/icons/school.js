@@ -34,4 +34,5 @@ export default {
   <path class="s lt" d="${DOOR}"/>`,
   parts: { bell: null },
   motion: [{ verb: "ring", part: "bell", pivot: [24, 13.6], style: "swing", amp: 20, cycles: 3, tone: "bell", pitch: 988 }],
+  pen: { 3: [42.2, 7.4] },
 };

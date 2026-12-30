@@ -27,4 +27,5 @@ export default {
     { verb: "slide", part: "branch", by: [-3.5, 0], hold: 120, material: "whoosh", sfx: "glide" },
     { verb: "pop", part: "trunk", scale: 1.08, delay: 260, sfx: "none" },
   ],
+  pen: { 0: "M36 37 V16 A5 5 0 0 0 31 11 H23 M28.8 17 L23 11 L28.8 5", 1: [20.6, 5.6], 2: "M12 38.95 L12 9.05", 3: [23, 5.6] },
 };

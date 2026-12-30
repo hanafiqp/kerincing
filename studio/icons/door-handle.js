@@ -32,6 +32,7 @@ export default {
     <g data-part="lever">
     <path class="s" d="M9 13 H38 A5 5 0 0 1 43 18 V20 A2 2 0 0 1 41 22 H14 A5 5 0 0 1 9 17 Z"/>
     </g>`,
+  pen: { 0: [34.4, 7.2], 2: [21.2, 6] },
   parts: { plate: null, lever: null },
   motion: [
     { verb: "ring", part: "lever", pivot: [14, 18], amp: 14, cycles: 1, tone: "none", sfx: "click" },

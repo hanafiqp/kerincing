@@ -32,4 +32,5 @@ export default {
   motion: [
     { verb: "spin", part: "ring", pivot: [24, 24], turns: 2, duration: 1300, sound: "whoosh", sfx: "loop" },
   ],
+  pen: { 0: [11, 7.4] },
 };

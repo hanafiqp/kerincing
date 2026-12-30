@@ -56,6 +56,7 @@ export default {
     <path class="s ac" d="M10 14 A2 2 0 0 1 14 14 L14 30 A2 2 0 0 1 10 30 Z"/>
     <path class="s ac" d="M34 14 A2 2 0 0 1 38 14 L38 30 A2 2 0 0 1 34 30 Z"/>
     </g>`,
+  pen: { 1: [44.6, 6.4], 3: [8, 6.2], 4: "M12 13.5 L12 30.5", 5: "M36 13.5 L36 30.5" },
   parts: { bucket: null, body: null, top: null },
   motion: [
     { verb: "slide", part: "bucket", by: [0, -4], hold: 160, sfx: "water" },

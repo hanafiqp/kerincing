@@ -25,4 +25,5 @@ export default {
   <path class="s ac" d="${SOIL}"/>`,
   parts: { sprout: null },
   motion: [{ verb: "slide", sfx: "pop", sfxAt: 430, part: "sprout", by: [0, 7], hold: 140 }],
+  pen: { 0: "M24 34.2 L24 21.3", 1: "M8.57 12.6 L11.83 15.15 Q15.09 17.7 18.83 19.49 L23.04 21.5", 2: "M39.3 8.15 L36.08 11.39 Q32.87 14.63 29.06 17.15 L24.86 19.94", 3: [33.8, 6.3] },
 };

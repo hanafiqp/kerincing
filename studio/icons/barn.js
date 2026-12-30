@@ -39,4 +39,5 @@ export default {
     { verb: "open", sfx: "moo", sfxAt: 220, part: "doorL", hinge: [13.5, 34], mode: "fold", axis: "x", fold: 0.12, hold: 900, material: "hard" },
     { verb: "open", sfx: "none", part: "doorR", hinge: [34.5, 34], mode: "fold", axis: "x", fold: 0.12, hold: 900, material: "hard" },
   ],
+  pen: { 0: [36.8, 7.4] },
 };

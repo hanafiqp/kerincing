@@ -34,4 +34,5 @@ export default {
     { verb: "pop", sfx: "music", part: "speakerL", scale: 1.14, beats: 3, gap: 130 },
     { verb: "pop", sfx: "none", part: "speakerR", scale: 1.14, beats: 3, gap: 130 },
   ],
+  pen: { 1: [39.8, 7.4] },
 };

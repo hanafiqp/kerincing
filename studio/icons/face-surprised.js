@@ -44,6 +44,7 @@ export default {
     <circle class="dot" cx="24" cy="32" r="4.25"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "pop" },

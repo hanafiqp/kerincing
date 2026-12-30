@@ -45,6 +45,7 @@ export default {
     <path class="s lt" d="M15.6 19 A8.4 8.4 0 1 0 32.4 19 A8.4 8.4 0 1 0 15.6 19 Z"/>
     <circle class="dot" cx="24" cy="19" r="1.7"/>
     </g>`,
+  pen: { 0: "M9.16 25.01 L5.84 44.99", 1: "M38.84 25.01 L42.16 44.99", 2: "M7.3 38 L40.7 38", 3: [29.6, 7.3] },
   parts: { stand: null, drum: null },
   motion: [
     { verb: "press", part: "drum", depth: 2.8, sfx: "boot" },

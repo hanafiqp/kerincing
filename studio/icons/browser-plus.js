@@ -36,6 +36,7 @@ export default {
     <path d="M17.92 28.6 L30.08 28.6 M24 22.52 L24 34.68"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { window: null, mark: "window" },
   motion: [
     { verb: "press", part: "window", depth: 1.6, sfx: "touch" },

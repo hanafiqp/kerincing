@@ -51,6 +51,7 @@ export default {
     <path class="s" d="M22.6 7 A3.4 3.4 0 0 1 25.4 7 L44 15.4 A2 2 0 0 1 44 19 L25.4 27.6 A3.4 3.4 0 0 1 22.6 27.6 L4 19 A2 2 0 0 1 4 15.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M41 17.7 L41 33.3", 2: [42.2, 5.6], 3: [9.8, 6.8] },
   parts: { all: null, tassel: "all", base: "all", board: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -5], hold: 50, sfx: "cheer" },

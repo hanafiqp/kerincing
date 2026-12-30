@@ -30,4 +30,5 @@ export default {
     { verb: "light", sfx: "beep", glow: "beam", hold: 300, tone: "none" },
     { verb: "pop", sfx: "success", part: "pad", scale: 1.08, delay: 900 },
   ],
+  pen: { 0: [59.6, 7.2] },
 };

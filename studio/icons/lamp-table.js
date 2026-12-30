@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M16.4 4 H31.6 A2 2 0 0 1 33.4 5.4 L40 24 A2 2 0 0 1 38 26.6 H10 A2 2 0 0 1 8 24 L14.6 5.4 A2 2 0 0 1 16.4 4 Z"/>
     <path d="M20 10 L17 20.6"/>
     </g>`,
+  pen: { 0: "M24 25 L24 42", 1: "M33.7 41.8 L14.3 41.8", 2: [19.4, 6.8] },
   parts: { stand: null, shade: null },
   motion: [
     { verb: "pop", part: "shade", scale: 1.08, sfx: "click" },

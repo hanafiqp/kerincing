@@ -32,4 +32,5 @@ export default {
   <rect data-part="eq" class="s lt" ${EQ}/>`,
   parts: { screenGlow: null, eq: null },
   motion: [{ verb: "press", sfx: "beep", part: "eq", depth: 1, glow: "screenGlow" }],
+  pen: { 0: [27.2, 7.4] },
 };

@@ -36,4 +36,5 @@ export default {
   <circle class="dot" cx="24" cy="5" r="1.5"/>`,
   parts: { apron: null, ties: "apron" },
   motion: [{ verb: "ring", part: "apron", pivot: [24, 5], style: "swing", amp: 8, cycles: 2, tone: "none", sfx: "rustle", lag: { part: "ties", pivot: [24, 23], amp: 10 } }],
+  pen: { 3: [38.6, 7.4] },
 };

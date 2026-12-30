@@ -33,6 +33,7 @@ export default {
     <g data-part="cell1">
     <path class="s ac" d="M23.48 15.79 Q23.6 14.6 22.76 15.46 L14.24 24.14 Q13.4 25 14.6 25.07 L19.8 25.37 Q20.4 25.4 20.33 26 L19.55 32.21 Q19.4 33.4 20.25 32.55 L28.95 23.85 Q29.8 23 28.6 22.93 L23.4 22.63 Q22.8 22.6 22.86 22 Z"/>
     </g>`,
+  pen: { 1: [15.8, 7.4] },
   parts: { case: null, cell1: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "none" },

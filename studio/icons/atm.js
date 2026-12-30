@@ -39,4 +39,5 @@ export default {
     { verb: "light", sfx: "coin", glow: "screenOn", hold: 900, tone: "ping" },
     { verb: "slide", part: "cash", by: [0, 11], hold: 650, material: "drawer", delay: 200 },
   ],
+  pen: { 0: [48.8, 6.3], 3: [29.6, 7.4] },
 };

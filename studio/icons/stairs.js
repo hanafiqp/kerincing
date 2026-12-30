@@ -23,6 +23,7 @@ export default {
     <path class="s" d="M4 36 H14 V27 H24 V18 H34 V9 H42 A2 2 0 0 1 44 11 V42 A2 2 0 0 1 42 44 H6 A2 2 0 0 1 4 42 Z"/>
     </g>
     </g>`,
+  pen: { 0: [69.8, 7.4] },
   parts: { all: null, body: "all" },
   motion: [
     { verb: "slide", part: "all", by: [3, -3], hold: 50, sfx: "chop", beats: 2 },

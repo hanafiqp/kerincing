@@ -39,4 +39,5 @@ export default {
     { verb: "slide", sfx: "train", part: "carrier", by: [6, -1.1], hold: 700, material: "none" },
     { verb: "ring", part: "cabin", pivot: [24, 8], style: "swing", amp: 6, cycles: 2, tone: "none", delay: 250 },
   ],
+  pen: { 3: [26, 6.5] },
 };

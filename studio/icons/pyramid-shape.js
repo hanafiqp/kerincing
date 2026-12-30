@@ -29,6 +29,7 @@ export default {
     <g data-part="right">
     <path class="s" d="M25.1 6 Q25 4 26.1 5.67 L42.94 31.1 Q44.6 33.6 41.98 35.06 L29.62 41.94 Q27 43.4 26.85 40.4 Z"/>
     </g>`,
+  pen: { 0: [81.2, 6.9], 1: [17.6, 6.5] },
   parts: { left: null, right: null },
   motion: [
     { verb: "slide", part: "right", by: [2, 1.4], hold: 160, material: "drawer", sfx: "corners" },

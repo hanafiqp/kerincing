@@ -59,6 +59,7 @@ export default {
     <g data-part="knob3">
     <path class="s ac" d="M23.1 37 A5.9 5.9 0 1 0 34.9 37 A5.9 5.9 0 1 0 23.1 37 Z"/>
     </g>`,
+  pen: {},
   parts: { tracks: null, knob1: null, knob2: null, knob3: null },
   motion: [
     { verb: "slide", part: "knob1", by: [-9, 0], hold: 120, delay: 0, sfx: "tune" },

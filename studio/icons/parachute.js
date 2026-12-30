@@ -45,6 +45,7 @@ export default {
     <g data-part="load">
     <path class="s ac" d="M19 32 H29 A2.6 2.6 0 0 1 31.6 34.6 V41.8 A2.6 2.6 0 0 1 29 44.4 H19 A2.6 2.6 0 0 1 16.4 41.8 V34.6 A2.6 2.6 0 0 1 19 32 Z"/>
     </g>`,
+  pen: { 0: [40.4, 7.1], 1: "M5.93 20.92 L20.07 37.08", 2: "M42.07 20.92 L27.93 37.08" },
   parts: { canopy: null, lines: null, load: null },
   motion: [
     { verb: "pop", part: "canopy", scale: 1.1, sfx: "rustle" },

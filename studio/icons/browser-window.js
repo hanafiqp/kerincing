@@ -25,6 +25,7 @@ export default {
     <circle class="dot" cx="10.2" cy="12.6" r="1.4"/>
     <circle class="dot" cx="15.8" cy="12.6" r="1.4"/>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { window: null },
   motion: [
     { verb: "press", part: "window", depth: 1.6, sfx: "pop" },

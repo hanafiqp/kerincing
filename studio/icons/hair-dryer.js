@@ -41,4 +41,5 @@ export default {
   <path class="s lt" d="${VENT}"/>`,
   parts: { air: null, button: null, heat: null },
   motion: [{ verb: "light", press: "button", glow: "heat", rays: "air", hold: 800, tone: "hum" }],
+  pen: { 3: [12.8, 5.6], 4: "M17.5 28.3 L17.5 31.7", 7: [6.8, 6.2] },
 };

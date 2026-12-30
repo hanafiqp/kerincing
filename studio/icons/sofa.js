@@ -36,4 +36,5 @@ export default {
   <path class="s" d="${ARM_L}"/><path class="s" d="${ARM_R}"/>`,
   parts: { pillow: null },
   motion: [{ verb: "pop", part: "pillow", scale: 1.22, beats: 2, gap: 90, tone: "beat" }],
+  pen: { 2: [19.4, 6.8], 3: "M11.3 33.25 L36.7 33.25", 4: "M22.7 27.75 L11.3 27.75", 5: "M36.7 27.75 L25.3 27.75" },
 };

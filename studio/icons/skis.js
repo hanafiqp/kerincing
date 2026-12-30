@@ -45,6 +45,7 @@ export default {
     <path class="s ac" d="M20.65 25.4 L28.16 22.67 A2 2 -20 0 1 30.73 23.86 L31.55 26.12 A2 2 -20 0 1 30.35 28.68 L22.84 31.42 A2 2 -20 0 1 20.27 30.22 L19.45 27.97 A2 2 -20 0 1 20.65 25.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [48.8, 6.8], 1: [78.2, 6.8] },
   parts: { all: null, skis: "all", binding: "all" },
   motion: [
     { verb: "slide", part: "all", by: [2, 4], hold: 50, sfx: "skate" },

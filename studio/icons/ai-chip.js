@@ -24,4 +24,5 @@ export default {
     { verb: "spin", sfx: "sparkle", part: "star", pivot: [24, 24], turns: 1, duration: 620 },
     { verb: "pop", sfx: "success", part: "chip", scale: 1.07, delay: 700, tone: "none" },
   ],
+  pen: { 2: [6.8, 5.6] },
 };

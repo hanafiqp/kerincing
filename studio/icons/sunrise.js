@@ -54,6 +54,7 @@ export default {
     <g data-part="sea">
     <path class="s ac" d="M7 33.4 H41 A4 4 0 0 1 45 37.4 V38.4 A4 4 0 0 1 41 42.4 H7 A4 4 0 0 1 3 38.4 V37.4 A4 4 0 0 1 7 33.4 Z"/>
     </g>`,
+  pen: { 1: "M9.15 24 L3.89 22.08", 2: "M14.94 16.46 L11.73 11.87", 3: "M24 13.6 L24 8", 4: "M33.06 16.46 L36.27 11.87", 5: "M38.85 24 L44.11 22.08", 6: [25.4, 6.8] },
   parts: { sun: null, sea: null },
   motion: [
     { verb: "slide", part: "sun", by: [0, -3.4], hold: 300, sfx: "grow" },

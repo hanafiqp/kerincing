@@ -28,4 +28,5 @@ export default {
     <g data-part="latch"><rect class="s lt" ${LATCH}/></g></g>`,
   parts: { plaster: null, body: null, lid: null, latch: "lid" },
   motion: [{ verb: "open", part: "lid", hinge: [5, 22], angle: -22, lift: [0, -1], latches: "latch", reveal: "plaster", revealBy: -7, hold: 380, material: "hard" }],
+  pen: { 0: "M32.7 18 L15.3 18", 1: [45.2, 7.4], 2: "M24 26.63 L24 37.37 M18.63 32 L29.37 32", 3: "M17.72 13.88 L18.07 10.56 Q18.14 9.93 18.6 9.5 Q19.07 9.06 19.69 8.94 L19.83 8.91 Q20.59 8.75 21.37 8.75 L26.63 8.75 Q27.41 8.75 28.17 8.91 Q28.93 9.06 29.42 9.67 L29.52 9.79 Q30.11 10.52 30.15 11.45 L30.26 13.78", 4: [27.2, 6.4] },
 };

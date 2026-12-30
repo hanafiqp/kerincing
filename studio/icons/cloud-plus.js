@@ -27,6 +27,7 @@ export default {
     <path d="M17.52 26.4 L29.68 26.4 M23.6 20.32 L23.6 32.48"/>
     </g>
     </g>`,
+  pen: { 0: [56, 7.4] },
   parts: { cloud: null, mark: "cloud" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },

@@ -20,4 +20,5 @@ export default {
   parts: { a: null, b: null, c: null, d: null, e: null },
   // Each bell swings from where it meets the strap, a moment after its neighbour.
   motion: BELLS.map(([part, x, y, r], i) => ({ verb: "ring", part, pivot: [x, y - r], amp: 26, cycles: 2, delay: i * 45, sfx: i ? "none" : "jingle" })),
+  pen: {},
 };

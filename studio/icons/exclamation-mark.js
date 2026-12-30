@@ -28,6 +28,7 @@ export default {
     <g data-part="dot">
     <path class="s" d="M18.4 39.4 A5.6 5.6 0 1 0 29.6 39.4 A5.6 5.6 0 1 0 18.4 39.4 Z"/>
     </g>`,
+  pen: { 0: "M24 5.5 V27.5" },
   parts: { sign: null, dot: null },
   motion: [
     { verb: "slide", part: "sign", by: [0, -3], hold: 50, sfx: "alert" },

@@ -35,4 +35,5 @@ export default {
     { verb: "press", part: "button", depth: 1.2 },
     { verb: "light", sfx: "steam", glow: "steam", hold: 700, delay: 160 },
   ],
+  pen: { 2: [41, 7.1], 4: [35.6, 6.5] },
 };

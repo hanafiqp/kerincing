@@ -40,6 +40,7 @@ export default {
     <path class="s" d="M21.2 15.7 A2.8 2.8 0 1 0 26.8 15.7 A2.8 2.8 0 1 0 21.2 15.7 Z"/>
     </g>
     </g>`,
+  pen: { 0: [73.4, 7.4] },
   parts: { all: null, ring: "all", spot: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1200, sfx: "wind" },

@@ -26,4 +26,5 @@ export default {
     { verb: "slide", part: "line", by: [3, -3], hold: 260, material: "whoosh", sfx: "rise" },
     { verb: "pop", part: "turn", scale: 1.06, tone: "none", delay: 300, sfx: "none" },
   ],
+  pen: { 0: "M5.5 34.5 L16.6 23.4 L24.4 31.2 L42 13.6 M30 13.2 H42.4 V25.6" },
 };

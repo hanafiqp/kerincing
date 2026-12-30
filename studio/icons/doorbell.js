@@ -43,4 +43,5 @@ export default {
     { verb: "press", part: "button", depth: 1.5, ding: 1318 },
     { verb: "light", glow: "btnGlow", rays: "waves", hold: 600, tone: "none", delay: 70 },
   ],
+  pen: { 1: [24.8, 7.4], 2: "M28.7 11.75 L19.3 11.75" },
 };

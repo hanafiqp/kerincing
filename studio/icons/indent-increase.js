@@ -27,4 +27,5 @@ export default {
     { verb: "slide", part: "row2", by: [-2.5, 0], hold: 120, material: "none", delay: 40 },
     { verb: "slide", part: "row3", by: [-2.5, 0], hold: 120, material: "none", delay: 90, sfx: "none" },
   ],
+  pen: { 0: [35.6, 7.4], 1: "M35.7 11.75 L12.3 11.75 M35.7 37.25 L12.3 37.25", 2: "M35.7 20.25 L25.3 20.25", 3: "M35.7 28.75 L25.3 28.75" },
 };

@@ -30,4 +30,5 @@ export default {
   <g data-part="handset"><path class="s" d="${HANDSET}" transform="translate(0 -1.5)"/></g>`,
   parts: { waveL: null, waveR: null, handset: null },
   motion: [{ verb: "ring", sfx: "phone-ring", part: "handset", pivot: [24, 19], style: "rattle", amp: 7, waves: ["waveL", "waveR"], tone: "phone" }],
+  pen: { 4: [20, 6.4], 7: [29, 6] },
 };

@@ -31,4 +31,5 @@ export default {
   <rect data-part="pageBack" class="s lt" ${SHEET} opacity="0"/>`,
   parts: { page: null, pageBack: null },
   motion: [{ verb: "open", part: "page", hinge: [24, 19], mode: "fold", axis: "y", fold: -0.4, back: "pageBack", hold: 320, material: "paper" }],
+  pen: { 0: [32, 7.4], 4: "M15.5 5.3 L15.5 10.7", 5: "M32.5 5.3 L32.5 10.7" },
 };

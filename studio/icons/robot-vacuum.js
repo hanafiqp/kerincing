@@ -32,6 +32,7 @@ export default {
     <g data-part="button">
     <path class="s ac" d="M18 26 A6 6 0 1 0 30 26 A6 6 0 1 0 18 26 Z"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { body: null, button: null },
   motion: [
     { verb: "spin", part: "body", pivot: [24, 24], turns: 0.25, duration: 620, sfx: "motor" },

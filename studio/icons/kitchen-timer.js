@@ -38,4 +38,5 @@ export default {
     { verb: "spin", part: "hand", pivot: [24, 29.5], turns: 1, duration: 800, sound: "whirr" },
     { verb: "ring", part: "timer", pivot: [24, 43], style: "rattle", amp: 5, tone: "bell", pitch: 2350, delay: 1050 },
   ],
+  pen: { 0: [18.2, 7.3], 1: "M24 5.8 L24 10.2" },
 };

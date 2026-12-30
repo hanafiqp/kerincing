@@ -23,4 +23,5 @@ export default {
     ...TOPS.map((y, i) => ({ verb: "open", part: `bar${i + 1}`, hinge: [10 + i * 14, FLOOR], mode: "fold", fold: 0.45, hold: 40, delay: i * 90, sfx: "none" })),
     { verb: "slide", part: "arrow", by: [-4, -2], hold: 60, material: "none", delay: 180, sfx: "fall" },
   ],
+  pen: { 0: [1.4, 5.6], 1: [2, 5.6], 3: "M5.66 5.08 L38.55 21.53 M28.88 23.46 L38.55 21.53 L34.3 12.63" },
 };

@@ -37,4 +37,5 @@ export default {
     { verb: "press", sfx: "flute", part: "keys", depth: 1.2, hold: 260, glow: "note" },
     { verb: "ring", part: "flute", pivot: [24, 24], style: "swing", amp: 3, cycles: 2, tone: "none" },
   ],
+  pen: { 1: [56, 7.4] },
 };

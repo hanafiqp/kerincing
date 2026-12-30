@@ -31,4 +31,5 @@ export default {
     // Then the lamp switches on with a click.
     { verb: "light", glow: "lamp", delay: 460, hold: 500, sfx: "click" },
   ],
+  pen: { 0: [38.6, 6.5], 2: "M42.7 33.49 L5.3 33.49" },
 };

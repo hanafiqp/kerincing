@@ -45,4 +45,5 @@ export default {
     { verb: "press", part: "pump", depth: 3.5 },
     { verb: "light", glow: "foam", rays: "bubbles", hold: 650, tone: "none", delay: 80 },
   ],
+  pen: { 5: "M36.7 10 L15.3 10", 6: "M18.8 19.75 L29.2 19.75", 7: [27.8, 6.9] },
 };

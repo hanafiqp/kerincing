@@ -26,6 +26,7 @@ export default {
     <path class="dot" d="M25 13.4 C27 19 32 22 32 29 C32 34.6 28.6 38 24 38 C19.4 38 16 34.6 16 29.4 C16 26 18 24 19.6 22 C20 24.4 21 25.4 22.4 25.4 C23.6 21 22.6 17 25 13.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [17.6, 7.4] },
   parts: { all: null, sign: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.06, sfx: "fire" },

@@ -25,4 +25,5 @@ export default {
   <g data-part="foldBack" opacity="0"><path class="s lt" d="${TOP}"/></g>`,
   parts: { fold: null, foldBack: null },
   motion: [{ verb: "open", part: "fold", hinge: [24, 25], mode: "fold", fold: -1.4, back: "foldBack", hold: 360, material: "soft" }],
+  pen: { 0: [45.2, 6.4] },
 };

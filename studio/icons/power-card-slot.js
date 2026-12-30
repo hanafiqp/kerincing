@@ -33,4 +33,5 @@ export default {
     { verb: "slide", part: "card", by: [0, 5], hold: 700, material: "switch" },
     { verb: "light", glow: "led", delay: 120, hold: 450, sfx: "beep" },
   ],
+  pen: { 0: "M14.3 11.5 L33.7 11.5", 1: [6.2, 6], 3: [33.2, 7.4] },
 };

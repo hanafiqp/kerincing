@@ -56,6 +56,7 @@ export default {
     <path d="M21 33 L27 33 M21 37.6 L27 37.6"/>
     </g>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { all: null, filters: "all", mask: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "steam" },

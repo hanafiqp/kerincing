@@ -46,7 +46,8 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
     `class="gap"` (a 2.5-unit background-colored edge), then the shape. Example: wallet flap, chest latch, laptop deck.
   - `class="t2"`: secondary areas shown in the full color in tonal style (optional).
   - `class="lit"`: glow/flash parts (start `opacity="0"`).
-- `line`: strokes only, thin and even: the style sets 2 grid units (1px at 24px, 2px at 48px); style "line" sets 1.25. No fill/stroke attributes.
+- `line`: strokes only, thin and even: the style sets 2 grid units (1px at 24px, 2px at 48px). No fill/stroke attributes.
+  Styles fun, outline and duotone show it as drawn; style "line" shows it with the changes in `pen` (below).
   Never draw two parallel lines closer than 3 units (that reads as a double line); one line per edge.
   - Closed main shapes get `class="s"`: they hide what is behind them, and get the tint in duotone.
   - Inner details are short open paths (`d="M10 18.5 H21"`); tiny solid dots (headlights, rivets, a keyhole) use `class="dot"`:
@@ -64,6 +65,11 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
     `tools/ink/run.sh fun 32 <name1>,<name2>` prints the share per icon (mean of 30, 32 and 34px, so do not tune to one size). To get under budget: merge small pieces into one
     bigger shape, drop detail lines (rays, spokes, sparks: 3 at most, short), and let color fill do the work.
 - `class="dt"` works in every layer: hidden at 24px and under.
+- `pen`: style "line", as one pen would draw it: a check is a single stroke, not the outline of a fat check, and a closed
+  shape has a gap, so its line has two ends. You do not write it by hand. Finish `line`, then run
+  `node tools/pen/run.mjs <name>`, look at `node tools/draw/draw.mjs --style line out.png <name>`, and if a stroke is wrong give
+  the right one in `tools/pen/signs.mjs` (`SIGNS` for a stroke of your own, `KEEP` for a thin body that must stay an outline).
+  What the values mean: `penned()` in `variants.js`. `node --test tools/pen/pen.test.mjs` checks that it is up to date.
 
 ## Parts and attachment (the checker enforces this)
 

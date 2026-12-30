@@ -69,6 +69,7 @@ export default {
     <path class="s" d="M19 39 A5 5 0 1 0 29 39 A5 5 0 1 0 19 39 Z"/>
     <path class="s" d="M34 39 A5 5 0 1 0 44 39 A5 5 0 1 0 34 39 Z"/>
     </g>`,
+  pen: {},
   parts: { a: null, b: null, c: null },
   motion: [
     { verb: "pop", part: "a", scale: 1.12, sfx: "dots", delay: 0 },

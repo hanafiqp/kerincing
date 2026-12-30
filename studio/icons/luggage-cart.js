@@ -50,4 +50,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: [36, 41], turns: 2, duration: 1000, sound: "none" },
     { verb: "ring", part: "bags", pivot: [24, 32], style: "rattle", amp: 3, tone: "none", delay: 80 },
   ],
+  pen: { 2: [5.6, 5.6], 8: "M41.7 34.5 L6.3 34.5" },
 };

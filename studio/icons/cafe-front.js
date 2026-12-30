@@ -36,4 +36,5 @@ export default {
     { verb: "light", glow: "steam", hold: 500, tone: "none", sfx: "steam" },
     { verb: "slide", part: "wisps", by: [0, -2.5], hold: 750, material: "none" },
   ],
+  pen: { 0: [73.4, 7.4], 3: "M40.7 22 L7.3 22" },
 };

@@ -2,22 +2,46 @@
 export const n = (v) => String(+Number(v).toFixed(2)).replace(/^(-?)0\./, "$1.");
 export const disc = (x, y, r) => `M${n(x - r)} ${n(y)} A${n(r)} ${n(r)} 0 1 0 ${n(x + r)} ${n(y)} A${n(r)} ${n(r)} 0 1 0 ${n(x - r)} ${n(y)} Z`;
 export const box = (x, y, w, h, r) => `M${n(x + r)} ${n(y)} H${n(x + w - r)} A${r} ${r} 0 0 1 ${n(x + w)} ${n(y + r)} V${n(y + h - r)} A${r} ${r} 0 0 1 ${n(x + w - r)} ${n(y + h)} H${n(x + r)} A${r} ${r} 0 0 1 ${n(x)} ${n(y + h - r)} V${n(y + r)} A${r} ${r} 0 0 1 ${n(x + r)} ${n(y)} Z`;
+// Shapes that are one stroke of a pen remember it: outline -> { d: the line down its middle, w: how thick it was }.
+// The line style draws that stroke instead of the outline (tools/pen).
+const PEN = new Map(), key = (d) => d.replace(/\s+/g, " ").trim();
+export const stroke = (d, line, w) => { PEN.set(key(d), { d: line, w }); return d; };
+export const strokeOf = (d) => PEN.get(key(d));
+const moved = (from, to, f, k = 1) => { const p = strokeOf(from); return p ? stroke(to, key(f(p.d)), p.w * k) : to; };
+// Points as an open line (or a loop, if it ends where it starts): real corners stay, gentle bends run smooth.
+export const trail = (pts, round = 0) => { // round: how far before a corner it starts to turn
+  const p = pts.filter((q, i) => !i || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 0.05), z = p.at(-1), loop = p.length > 3 && Math.hypot(z[0] - p[0][0], z[1] - p[0][1]) < 0.1, xy = (q) => `${n(q[0])} ${n(q[1])}`;
+  if (loop) p.pop();
+  const N = p.length, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), toward = (a, b, l) => { const k = l / far(a, b); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+  const turnAt = (a, q, c) => { const t = Math.abs(Math.atan2(c[1] - q[1], c[0] - q[0]) - Math.atan2(q[1] - a[1], q[0] - a[0])); return Math.min(t, 2 * Math.PI - t); };
+  // Every bend: where the curve begins, its corner, where it ends. A sharp one is just the corner.
+  const bends = p.map((q, i) => {
+    const a = p[i - 1] ?? (loop ? p[N - 1] : null), c = p[i + 1] ?? (loop ? p[0] : null); if (!a || !c) return [q];
+    const t = turnAt(a, q, c), short = Math.min(far(a, q), far(q, c)), l = t > 0.3 && round > 1.6 ? Math.min(round, short / 2) : t > 0.75 || (t > 0.3 && short > 5) ? 0 : short / 2;
+    return l > 0.05 && t > 0.01 ? [toward(q, a, l), q, toward(q, c, l)] : [q];
+  });
+  let at = bends[0].at(-1), d = `M${xy(at)}`; const line = (q) => { if (far(at, q) > 0.03) d += ` L${xy(q)}`; at = q; };
+  for (const [s, q, e] of loop ? [...bends.slice(1), bends[0]] : bends.slice(1)) { line(s); if (q) { d += ` Q${xy(q)} ${xy(e)}`; at = e; } }
+  return loop ? d + " Z" : d;
+};
 export const cap = (x1, y1, x2, y2, w) => { // a line with round ends, as a shape
   const L = Math.hypot(x2 - x1, y2 - y1) || 1, dx = ((x2 - x1) / L) * (w / 2), dy = ((y2 - y1) / L) * (w / 2), r = n(w / 2);
-  return `M${n(x1 - dy)} ${n(y1 + dx)} A${r} ${r} 0 0 1 ${n(x1 + dy)} ${n(y1 - dx)} L${n(x2 + dy)} ${n(y2 - dx)} A${r} ${r} 0 0 1 ${n(x2 - dy)} ${n(y2 + dx)} Z`;
+  const reach = L > 0.1 ? Math.max(0, w / 2 - 1.5) / (w / 2) : 0, ex = dx * reach, ey = dy * reach; // the pen is thinner, so its line runs a little longer
+  return stroke(`M${n(x1 - dy)} ${n(y1 + dx)} A${r} ${r} 0 0 1 ${n(x1 + dy)} ${n(y1 - dx)} L${n(x2 + dy)} ${n(y2 - dx)} A${r} ${r} 0 0 1 ${n(x2 - dy)} ${n(y2 + dx)} Z`, `M${n(x1 - ex)} ${n(y1 - ey)} L${n(x2 + ex)} ${n(y2 + ey)}`, w);
 };
 export const polar = (x, y, r, a) => [x + r * Math.cos((a * Math.PI) / 180), y + r * Math.sin((a * Math.PI) / 180)];
 export const arc = (x, y, r, a, b) => { const [p, q] = polar(x, y, r, a), [u, v] = polar(x, y, r, b); return `M${n(p)} ${n(q)} A${n(r)} ${n(r)} 0 ${b - a > 180 ? 1 : 0} 1 ${n(u)} ${n(v)}`; };
 export const band = (x, y, r, w, a, b) => { // an arc with thickness, as a shape
   const [p, q] = polar(x, y, r + w / 2, a), [u, v] = polar(x, y, r + w / 2, b), [s, t] = polar(x, y, r - w / 2, b), [k, l] = polar(x, y, r - w / 2, a), big = b - a > 180 ? 1 : 0;
-  return `M${n(p)} ${n(q)} A${n(r + w / 2)} ${n(r + w / 2)} 0 ${big} 1 ${n(u)} ${n(v)} L${n(s)} ${n(t)} A${n(r - w / 2)} ${n(r - w / 2)} 0 ${big} 0 ${n(k)} ${n(l)} Z`;
+  return stroke(`M${n(p)} ${n(q)} A${n(r + w / 2)} ${n(r + w / 2)} 0 ${big} 1 ${n(u)} ${n(v)} L${n(s)} ${n(t)} A${n(r - w / 2)} ${n(r - w / 2)} 0 ${big} 0 ${n(k)} ${n(l)} Z`, arc(x, y, r, a, b), w);
 };
-export const shift = (d, dx, dy) => d.replace(/([MLHVACQ])([^A-Z]*)/g, (_, c, raw) => {
+const slide = (d, dx, dy) => d.replace(/([MLHVACQ])([^A-Z]*)/g, (_, c, raw) => {
   const v = raw.trim().split(/[\s,]+/).map(Number);
   if (c === "H") return `H${n(v[0] + dx)} `; if (c === "V") return `V${n(v[0] + dy)} `;
   if (c === "A") return `A${v.slice(0, 5).join(" ")} ${n(v[5] + dx)} ${n(v[6] + dy)} `;
   return c + v.map((q, i) => n(q + (i % 2 ? dy : dx))).join(" ") + " ";
 });
+export const shift = (d, dx, dy) => moved(d, slide(d, dx, dy), (l) => slide(l, dx, dy));
 export const puff = (cs) => { // a cloud: circles left to right, first and last on the base line
   const meet = ([x1, y1, r1], [x2, y2, r2]) => { const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy), a = (d * d + r1 * r1 - r2 * r2) / (2 * d), h = Math.sqrt(r1 * r1 - a * a), px = x1 + (a * dx) / d, py = y1 + (a * dy) / d, ox = (h * dy) / d, oy = (-h * dx) / d; return py + oy < py - oy ? [px + ox, py + oy] : [px - ox, py - oy]; };
   const a = cs[0], z = cs.at(-1), pts = [[a[0], a[1] + a[2]], ...cs.slice(1).map((c, i) => meet(cs[i], c)), [z[0], z[1] + z[2]]], ang = (p, c) => Math.atan2(p[1] - c[1], p[0] - c[0]);
@@ -36,26 +60,27 @@ export const poly = (pts, r = 4) => pts.map((p, i) => {
 // A line w thick through the points, as a polygon. Ends get radius `end` (or [first, last]), bends `bend`. A line that ends where it starts becomes a ring.
 export const thick = (pts, w, end = w * 0.36, bend = 1.2) => {
   const z = pts.at(-1), closed = pts.length > 3 && Math.hypot(z[0] - pts[0][0], z[1] - pts[0][1]) < 0.01;
-  if (closed) { const p = pts.slice(0, -1), N = p.length, side = (k) => p.map(([x, y], i) => { const a = p[(i + N - 1) % N], b = p[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [x - ((b[1] - a[1]) / l) * k, y + ((b[0] - a[0]) / l) * k]; }); return `${poly(side(w / 2), 9)} ${poly(side(-w / 2).reverse(), 9)}`; }
+  if (closed) { const p = pts.slice(0, -1), N = p.length, side = (k) => p.map(([x, y], i) => { const a = p[(i + N - 1) % N], b = p[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [x - ((b[1] - a[1]) / l) * k, y + ((b[0] - a[0]) / l) * k]; }); return stroke(`${poly(side(w / 2), 9)} ${poly(side(-w / 2).reverse(), 9)}`, trail(pts, 9), w); }
   const L = [], R = [], unit = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / l, (v[0] - u[0]) / l]; };
   pts.forEach((p, i) => {
     const a = pts[i - 1], b = pts[i + 1], u = unit(a ?? p, a ? p : b), v = b ? unit(p, b) : u, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(...m), d = [m[0] / l, m[1] / l], k = w / 2 / (d[0] * u[0] + d[1] * u[1]), r = a && b ? bend : end[a ? 1 : 0] ?? end;
     L.push([p[0] + d[0] * k, p[1] + d[1] * k, r]); R.push([p[0] - d[0] * k, p[1] - d[1] * k, r]);
   });
-  return poly([...L, ...R.reverse()]);
+  return stroke(poly([...L, ...R.reverse()]), trail(pts, bend < 1.6 ? 0 : bend + 1), w);
 };
 // k arms from the middle: a plus is 4, an asterisk 6.
-export const arms = (k, w, R, rot, x = 24, y = 24) => { const pts = [], inner = w / 2 / Math.sin(Math.PI / k); for (let i = 0; i < k; i++) { pts.push(...turn([[x + R, y - w / 2, w * 0.36], [x + R, y + w / 2, w * 0.36]], rot + (360 / k) * i, x, y), ...turn([[x + inner, y, 1.2]], rot + (360 / k) * (i + 0.5), x, y)); } return poly(pts); };
+export const arms = (k, w, R, rot, x = 24, y = 24) => { const pts = [], inner = w / 2 / Math.sin(Math.PI / k); for (let i = 0; i < k; i++) { pts.push(...turn([[x + R, y - w / 2, w * 0.36], [x + R, y + w / 2, w * 0.36]], rot + (360 / k) * i, x, y), ...turn([[x + inner, y, 1.2]], rot + (360 / k) * (i + 0.5), x, y)); } const tips = Array.from({ length: k }, (_, i) => turn([[x + R - 1.5, y]], rot + (360 / k) * i, x, y)[0]), run = (a, b) => `M${n(a[0])} ${n(a[1])} L${n(b[0])} ${n(b[1])}`; return stroke(poly(pts), (k % 2 ? tips.map((t) => run([x, y], t)) : tips.slice(0, k / 2).map((t, i) => run(t, tips[i + k / 2]))).join(" "), w); };
 export const ngon = (k, R, rot, r, y = 24) => poly(Array.from({ length: k }, (_, i) => turn([[24 + R, y]], rot + (360 / k) * i, 24, y)[0]), r);
 export const bow = (x, y, r, a, b, steps = 12) => Array.from({ length: steps + 1 }, (_, i) => { const t = ((a + ((b - a) * i) / steps) * Math.PI) / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)]; });
 export const oval = (x, y, rx, ry, steps = 24) => Array.from({ length: steps + 1 }, (_, i) => { const t = (i / steps) * 2 * Math.PI - Math.PI / 2; return [x + rx * Math.cos(t), y + ry * Math.sin(t)]; });
 // Moves a drawing so that cx, cy lands on x, y, k times as big. Capital path letters only.
-export const place = (d, cx, cy, k, x, y) => d.replace(/([MLHVACQZ])([^A-Z]*)/g, (_, c, raw) => {
+const put = (d, cx, cy, k, x, y) => d.replace(/([MLHVACQZ])([^A-Z]*)/g, (_, c, raw) => {
   const v = raw.trim().split(/[\s,]+/).filter(Boolean).map(Number), X = (q) => n(x + (q - cx) * k), Y = (q) => n(y + (q - cy) * k);
   if (c === "Z") return "Z "; if (c === "H") return `H${X(v[0])} `; if (c === "V") return `V${Y(v[0])} `;
   if (c === "A") return `A${n(v[0] * k)} ${n(v[1] * k)} ${v[2]} ${v[3]} ${v[4]} ${X(v[5])} ${Y(v[6])} `;
   return c + v.map((q, i) => (i % 2 ? Y(q) : X(q))).join(" ") + " ";
 });
+export const place = (d, cx, cy, k, x, y) => moved(d, put(d, cx, cy, k, x, y), (l) => put(l, cx, cy, k, x, y), k);
 // A seal: a disc with k soft bumps round the edge.
 export const seal = (x, y, R, k, dip = 0.1) => { let d = ""; for (let i = 0; i <= k; i++) { const [p, q] = polar(x, y, R * (1 - dip), (360 / k) * i - 90), r = n(((R * Math.PI) / k) * 0.98); d += i ? ` A${r} ${r} 0 0 1 ${n(p)} ${n(q)}` : `M${n(p)} ${n(q)}`; } return d + " Z"; };
 
@@ -80,7 +105,11 @@ const loops = (d) => {
   }
   end(); return out;
 };
-export const union = (...ds) => {
+export const union = (...ds) => { // strokes joined together are still strokes
+  const d = merge(...ds), pens = ds.flat().map(strokeOf);
+  return pens.length && pens.every(Boolean) ? stroke(d, pens.map((p) => p.d).join(" "), Math.max(...pens.map((p) => p.w))) : d;
+};
+const merge = (...ds) => {
   // Each shape turns the same way round, so a hole in one never cuts another. A nudge keeps edges from lying exactly on each other.
   const all = ds.flat().map((d, i) => loops(d).map((l) => l.map(([x, y]) => [x + i * 0.0013, y + i * 0.0017]))), edges = all.flatMap((ls, s) => ls.flatMap((l) => l.map((p, i) => [p, l[(i + 1) % l.length], s])));
   const wind = (ls, x, y) => { let w = 0; for (const l of ls) for (let i = 0; i < l.length; i++) { const [a, b] = l[i], [c, d] = l[(i + 1) % l.length]; if (b > y !== d > y && x < a + ((y - b) * (c - a)) / (d - b)) w += d > b ? 1 : -1; } return w; }, inside = (x, y) => all.some((ls) => wind(ls, x, y) !== 0);
@@ -117,15 +146,16 @@ export const fat = (strokes, w) => {
   const segs = strokes.flatMap((pts) => { const out = [[pts[0]]]; pts.slice(1).forEach((p, i) => { out.at(-1).push(p); const a = pts[i], b = pts[i + 2]; if (!b) return; let t = Math.abs(Math.atan2(b[1] - p[1], b[0] - p[0]) - Math.atan2(p[1] - a[1], p[0] - a[0])); if (Math.min(t, 2 * Math.PI - t) > 0.7) out.push([p]); }); return out; });
   const ends = segs.flatMap((s) => [s[0], s.at(-1)]), met = ([x, y]) => ends.filter(([a, b]) => Math.hypot(a - x, b - y) < 0.1).length > 1;
   const joints = ends.filter((p, i) => met(p) && ends.findIndex(([a, b]) => Math.hypot(a - p[0], b - p[1]) < 0.1) === i);
-  return union(segs.map((s) => thick(s, w, [s[0], s.at(-1)].map((p) => (met(p) ? 0.05 : 3)), 1)), joints.map((p) => disc(...p, w / 2 - 0.02)));
+  return stroke(union(segs.map((s) => thick(s, w, [s[0], s.at(-1)].map((p) => (met(p) ? 0.05 : 3)), 1)), joints.map((p) => disc(...p, w / 2 - 0.02))), strokes.map(trail).join(" "), w);
 };
 // Any path data with its points moved by f. mirror: f turns left into right, so arcs bend the other way. deg: how far f turns it.
-export const remap = (d, f, mirror = false, deg = 0) => { let p = [0, 0]; const s = (q) => f(q).map(n).join(" "); return d.replace(/([MLHVACQZ])([^A-Z]*)/g, (_, c, raw) => {
+const bend = (d, f, mirror, deg) => { let p = [0, 0]; const s = (q) => f(q).map(n).join(" "); return d.replace(/([MLHVACQZ])([^A-Z]*)/g, (_, c, raw) => {
   const v = raw.trim().split(/[\s,]+/).filter(Boolean).map(Number);
   if (c === "Z") return "Z "; if (c === "H") return `L${s((p = [v[0], p[1]]))} `; if (c === "V") return `L${s((p = [p[0], v[0]]))} `;
   if (c === "A") return `A${v[0]} ${v[1]} ${n(v[2] + deg)} ${v[3]} ${mirror ? 1 - v[4] : v[4]} ${s((p = [v[5], v[6]]))} `;
   const out = []; for (let i = 0; i < v.length; i += 2) out.push(s((p = [v[i], v[i + 1]]))); return `${c}${out.join(" ")} `;
 }); };
+export const remap = (d, f, mirror = false, deg = 0) => moved(d, bend(d, f, mirror, deg), (l) => bend(l, f, mirror, deg));
 export const flipX = (d) => remap(d, ([x, y]) => [48 - x, y], true);
 export const flipY = (d) => remap(d, ([x, y]) => [x, 48 - y], true);
 export const rot = (d, deg, x = 24, y = 24) => remap(d, (p) => turn([p], deg, x, y)[0].slice(0, 2), false, deg);

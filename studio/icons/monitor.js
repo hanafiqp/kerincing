@@ -32,4 +32,5 @@ export default {
   <g data-part="power"><path d="M34.5 30.8 H37.5"/><rect data-part="led" class="lit" ${BTN} opacity="0"/></g>`,
   parts: { screenOn: null, power: null, led: "power" },
   motion: [{ verb: "light", sfx: "boot", press: "power", glow: ["screenOn", "led"], flicker: true, hold: 800, tone: "ping" }],
+  pen: { 1: "M33.7 40.75 L14.3 40.75", 2: [39.8, 7.4], 3: [18.2, 6.7] },
 };

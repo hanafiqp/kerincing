@@ -33,4 +33,5 @@ export default {
   <path data-part="leafBack" class="s lt" d="${RIGHT}" opacity="0"/>`,
   parts: { leaf: null, leafBack: null },
   motion: [{ verb: "open", part: "leaf", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, back: "leafBack", hold: 300, material: "paper" }],
+  pen: { 0: [89, 7.4], 1: "M31.75 36.3 L31.75 42.7", 2: [5.6, 6.4] },
 };

@@ -38,4 +38,5 @@ export default {
     { verb: "slide", part: "mop", by: [-2.6, 3.2], hold: 140, material: "drawer" },
     { verb: "ring", part: "bucket", pivot: [24, 42.5], style: "rattle", amp: 2, tone: "none", waves: ["splashL", "splashR"], delay: 220 },
   ],
+  pen: { 6: [37.4, 6.8], 8: "M40.7 21.25 L7.3 21.25" },
 };

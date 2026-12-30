@@ -35,6 +35,7 @@ export default {
     <path class="s" d="M16.4 21.6 C20.6 17.4 22.4 12.4 22.8 7 A4.5 4.5 0 0 1 31.6 7.6 C31.6 11.6 30.6 15 29.4 18 H39 A4.6 4.6 0 0 1 43.4 23.4 L40.2 39.4 A5.4 5.4 0 0 1 34.8 43.6 H20 A3.6 3.6 0 0 1 16.4 40 Z"/>
     </g>
     </g>`,
+  pen: { 1: [41, 7.4] },
   parts: { all: null, cuff: "all", hand: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [12, 42], amp: 10, cycles: 2, tone: "none", sfx: "cheer" },

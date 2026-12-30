@@ -33,4 +33,5 @@ export default {
     { verb: "ring", part: "bag", pivot: [24, 7], style: "swing", amp: 6, cycles: 2, tone: "none" },
     { verb: "slide", sfx: "rustle", part: "item", by: [0, -6], hold: 360, delay: 150, material: "none" },
   ],
+  pen: { 2: [29.6, 7.4] },
 };

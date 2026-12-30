@@ -21,4 +21,5 @@ export default {
     { verb: "slide", part: "num", by: [0, -9], hold: 0, material: "none", sfx: "key", sfxAt: 360 },
     { verb: "press", part: "letter", depth: 1.5, delay: 340, sfx: "none" },
   ],
+  pen: { 0: "M24 9.36 L24 38.63 M8 38.63 L8 9.36 M8 23.75 L24 23.75", 1: [8.6, 5.6] },
 };

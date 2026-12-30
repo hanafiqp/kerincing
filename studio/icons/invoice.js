@@ -43,4 +43,5 @@ export default {
     { verb: "press", part: "stamp", depth: 4.5, material: "stapler" },
     { verb: "light", glow: "tick", hold: 650, tone: "none", delay: 120 },
   ],
+  pen: { 0: [37.4, 7.4], 5: "M19 16.3 L19 19.7", 6: "M24.19 13 L13.81 13", 7: "M24.5 22.75 L13.5 22.75", 8: "M12.3 27.25 L25.7 27.25" },
 };

@@ -43,4 +43,5 @@ export default {
   <g data-part="lid"><circle class="s lt" cx="17.5" cy="19.5" r="2.2"/><path class="s lt" d="${DOME}"/></g>`,
   parts: { steam: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [27.5, 31], angle: 22, lift: [1, -5], hold: 520, reveal: "steam", revealBy: -12, material: "hard" }],
+  pen: { 6: [59, 6.5] },
 };

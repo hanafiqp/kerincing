@@ -33,6 +33,7 @@ export default {
     <g data-part="wrap">
     <path class="s ac" d="M7 23 L12.6 26 L18.4 22.6 L24 26 L29.6 22.6 L35.4 26 L41 23 V41 A3.4 3.4 0 0 1 37.6 44.4 H10.4 A3.4 3.4 0 0 1 7 41 Z"/>
     </g>`,
+  pen: { 0: [18.2, 7.4], 2: [48.2, 7.4] },
   parts: { bar: null, wrap: null },
   motion: [
     { verb: "slide", part: "bar", by: [0, -3], hold: 50, sfx: "crack" },

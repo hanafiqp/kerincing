@@ -43,6 +43,7 @@ export default {
     <g data-part="floor">
     <path class="s" d="M4 45.1 A1.7 1.7 0 0 1 4 41.7 L44 41.7 A1.7 1.7 0 0 1 44 45.1 Z"/>
     </g>`,
+  pen: { 0: [35.6, 7.4], 1: [21.8, 7.4], 3: "M3.8 43.4 L44.2 43.4" },
   parts: { frame: null, leaf: null, floor: null },
   motion: [
     { verb: "ring", part: "leaf", pivot: [8, 44], amp: 4, cycles: 1, tone: "none", sfx: "squeak" },

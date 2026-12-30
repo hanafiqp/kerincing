@@ -31,4 +31,5 @@ export default {
   parts: { wings: null },
   face: { x: 24, y: 11.5, s: 0.5 },
   motion: [{ verb: "open", sfx: "rustle", part: "wings", hinge: [24, 24], mode: "fold", axis: "x", fold: 0.28, hold: 60, material: "soft" }],
+  pen: { 2: [5.6, 5.6], 3: [24.8, 5.6], 5: "M24 10 L24 37.69 M26.82 11.41 L24 10 L21.18 11.41" },
 };

@@ -28,4 +28,5 @@ export default {
     { verb: "spin", part: "mark", pivot: [34, 34], turns: 1, duration: 480, sfx: "add" },
     { verb: "press", part: "box", depth: 2, delay: 300 },
   ],
+  pen: { 0: [102.8, 7.4], 2: [9.8, 6] },
 };

@@ -30,4 +30,5 @@ export default {
   <g data-part="tab"><rect class="s" x="21" y="8.5" width="9.5" height="3.6" rx="1.8"/></g>`,
   parts: { fizz: null, tab: null },
   motion: [{ verb: "open", part: "tab", hinge: [23, 10.3], angle: -40, hold: 420, reveal: "fizz", revealBy: -10, material: "hard" }],
+  pen: { 3: [27.8, 7.3], 4: "M13.65 26.37 L16.05 26.29 Q18.45 26.21 20.83 26.56 L25.62 27.26 Q28.48 27.68 31.38 27.76 L34.28 27.83", 5: "M34.2 10.93 L13.8 10.93", 6: "M29.2 10.3 L22.3 10.3" },
 };

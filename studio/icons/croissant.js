@@ -33,4 +33,5 @@ export default {
   <g data-part="flecks" opacity="0">${CRUMBS.map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`,
   parts: { right: null, left: null, flecks: null },
   motion: [{ verb: "tear", sfx: "rustle", a: "left", b: "right", hingeA: [20, 31], hingeB: [32, 32], angleA: -6, angleB: 14, driftB: [3, 1.5], flecks: "flecks" }],
+  pen: { 0: "M40.03 34.51 L39.52 32.25 Q39 30 39.52 27.75 L40.03 25.49", 2: "M10.03 34.51 L9.52 32.25 Q9 30 9.52 27.75 L10.03 25.49", 3: [30.8, 5.6], 4: [41.6, 5.6] },
 };

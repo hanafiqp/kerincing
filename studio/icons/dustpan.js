@@ -40,6 +40,7 @@ export default {
     <path d="M17 26 L15 38 M24 26 L24 38 M31 26 L33 38"/>
     </g>
     </g>`,
+  pen: { 1: [27.8, 7.4] },
   parts: { all: null, handle: "all", pan: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, 3], hold: 50, sfx: "rustle" },

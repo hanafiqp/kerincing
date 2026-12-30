@@ -38,4 +38,5 @@ export default {
     { verb: "light", glow: "drop", delay: 140, hold: 260, tone: "none" },
     { verb: "slide", part: "drop", by: [0, 2], hold: 200, material: "none", delay: 140 },
   ],
+  pen: { 1: [14, 5.6], 2: [14.6, 5.6], 3: "M15.3 17.25 L32.7 17.25" },
 };

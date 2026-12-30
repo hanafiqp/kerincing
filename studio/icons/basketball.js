@@ -32,4 +32,5 @@ export default {
     { verb: "slide", sfx: "boing", part: "ball", by: [0, -7], hold: 40, material: "none" },
     { verb: "slide", sfx: "boing", part: "ball", by: [0, -3.5], hold: 20, material: "none", delay: 1000 },
   ],
+  pen: {},
 };

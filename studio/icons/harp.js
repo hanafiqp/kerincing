@@ -32,4 +32,5 @@ export default {
     { verb: "ring", sfx: "strum", part: "harp", pivot: [11, 44], style: "swing", amp: 3, cycles: 2 },
     { verb: "light", glow: "note", tone: "none", delay: 120 },
   ],
+  pen: { 1: [83.6, 7.4], 2: [78.8, 6.3] },
 };

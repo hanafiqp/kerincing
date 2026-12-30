@@ -31,4 +31,5 @@ export default {
     { verb: "pop", part: "lens", scale: 0.84, tone: "none", sfx: "shrink" },
     { verb: "pop", part: "sign", scale: 0.7, tone: "none", delay: 60 },
   ],
+  pen: { 0: "M30.6 30.6 L41.6 41.6", 1: [52.4, 6.7], 3: "M14.6 20 H25.4" },
 };

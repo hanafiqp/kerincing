@@ -38,4 +38,5 @@ export default {
   <path class="s" d="${RIM}"/>`,
   parts: { umbrella: null },
   motion: [{ verb: "slide", sfx: "rustle", part: "umbrella", by: [0, -5], hold: 420, material: "drawer" }],
+  pen: { 4: [30.2, 5.8], 5: "M36.7 26 L11.3 26" },
 };

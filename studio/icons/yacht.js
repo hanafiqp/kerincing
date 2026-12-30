@@ -46,6 +46,7 @@ export default {
     <path class="s" d="M4 31 H44 C42 39 37 44 30 44 H17 C10 44 6 39 4 31 Z"/>
     </g>
     </g>`,
+  pen: { 0: [55.4, 5.6], 2: [41.6, 6.7] },
   parts: { all: null, sails: "all", jib: "all", hull: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 42], amp: 8, cycles: 2, tone: "none", sfx: "wind" },

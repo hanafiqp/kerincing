@@ -34,4 +34,5 @@ export default {
     { verb: "pop", part: "bow", scale: 1.35, origin: "50% 100%", tone: "none", sfx: "rustle" },
     { verb: "open", part: "shoe", hinge: [40, 40], angle: 14, hold: 120, material: "soft", sfx: "squeak", sfxAt: 440, delay: 320 },
   ],
+  pen: { 0: [101, 7.4], 3: "M42.7 36.23 L5.3 36.23", 4: "M28.98 6.65 L22.45 12.65 L16.15 7.86" },
 };

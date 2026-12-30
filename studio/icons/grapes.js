@@ -33,4 +33,5 @@ export default {
     { verb: "ring", sfx: "rustle", part: "bunch", pivot: [24, 5], amp: 9, cycles: 2, tone: "none" },
     { verb: "pop", part: "grape", scale: 1.3, tone: "pop", delay: 380 },
   ],
+  pen: { 1: "M37.4 5.85 L26.73 9.08" },
 };

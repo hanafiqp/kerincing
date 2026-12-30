@@ -23,4 +23,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "box", by: [5, 0], hold: 220, material: "none" },
     { verb: "ring", part: "arrow", pivot: [24, 20], style: "swing", amp: 10, cycles: 1, tone: "none", delay: 420 },
   ],
+  pen: { 0: [17.6, 5.6], 2: [5.6, 7.2] },
 };

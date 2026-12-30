@@ -25,6 +25,7 @@ export default {
     <path class="s lt" d="M24 13.51 L27.26 20.11 L34.55 21.17 L29.28 26.31 L30.52 33.58 L24 30.15 L17.48 33.58 L18.72 26.31 L13.45 21.17 L20.74 20.11 Z"/>
     </g>
     </g>`,
+  pen: { 0: [16.4, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },

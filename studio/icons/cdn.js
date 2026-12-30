@@ -44,6 +44,7 @@ export default {
     <path class="s" d="M9.6 22 A14.4 14.4 0 1 0 38.4 22 A14.4 14.4 0 1 0 9.6 22 Z"/>
     <path d="M10.4 22 L37.6 22 M24 8.4 L19 15 L19 29 L24 35.6 M24 8.4 L29 15 L29 29 L24 35.6"/>
     </g>`,
+  pen: { 3: [32.6, 6.5] },
   parts: { ring: null, globe: null },
   motion: [
     { verb: "spin", part: "ring", pivot: [24, 22], turns: 0.334, duration: 800, sfx: "whistle" },

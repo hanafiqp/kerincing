@@ -22,4 +22,5 @@ export default {
     { verb: "ring", part: "f", pivot: [14, 41], amp: 9, cycles: 2, tone: "none" },
     { verb: "pop", part: "x", scale: 1.35, delay: 180, sfx: "ping" },
   ],
+  pen: { 0: [8.6, 7.2], 1: "M41.98 24.36 L27.67 38.89 M42.04 38.78 L27.51 24.47" },
 };

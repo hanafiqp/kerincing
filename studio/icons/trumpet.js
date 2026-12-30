@@ -44,4 +44,5 @@ export default {
     { verb: "press", sfx: "brass", part: "valves", depth: 2.6, hold: 380, glow: "note" },
     { verb: "ring", part: "horn", pivot: [4, 20], style: "swing", amp: 3, cycles: 2, tone: "none", delay: 60 },
   ],
+  pen: { 3: [47, 7.4] },
 };

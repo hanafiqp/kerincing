@@ -52,6 +52,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 0: [18.2, 7.4], 5: "M6.45 5.42 L41.55 42.58" },
   parts: { base: null, card: "base", flash: "card", mark: null },
   motion: [
     { verb: "slide", by: [0, 2], hold: 50, sfx: "click", part: "base" },

@@ -21,4 +21,5 @@ export default {
     <path class="dt" d="M10.2 35.6 A4 3 -20 0 1 13.4 33.8"/></g>`,
   parts: { notes: null },
   motion: [{ verb: "ring", part: "notes", pivot: [24, 42], style: "swing", amp: 9, cycles: 2, tone: "bell", pitch: 784 }],
+  pen: { 0: [101.6, 7.4], 1: "M17.31 35.96 L15.15 36.48 Q13 37 10.85 36.48 L8.69 35.96", 2: "M37.31 31.96 L35.15 32.48 Q33 33 30.85 32.48 L28.69 31.96" },
 };

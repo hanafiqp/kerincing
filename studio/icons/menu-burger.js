@@ -14,4 +14,5 @@ export default {
   ${BARS.map(([n, d]) => `<g data-part="${n}"><path class="${n === "mid" ? "s ac" : "s"}" d="${d}"/></g>`).join("")}`,
   parts: { top: null, mid: null, bottom: null },
   motion: BARS.map(([n], i) => ({ verb: "slide", part: n, by: [3, 0], hold: 220, material: "none", delay: i * 80, ...(i ? {} : { sfx: "rows" }) })),
+  pen: { 0: "M40.7 11.8 L7.3 11.8", 1: "M40.7 24 L7.3 24", 2: "M40.7 36.2 L7.3 36.2" },
 };

@@ -36,4 +36,5 @@ export default {
     { verb: "spin", part: "reel", pivot: [CX, CY], turns: 1, dir: -1, duration: 900, sound: "whirr" },
     { verb: "slide", part: "film", by: [3, 0], hold: 420, material: "none" },
   ],
+  pen: { 0: "M21.3 34.5 L42.7 34.5", 1: [59.6, 7.3] },
 };

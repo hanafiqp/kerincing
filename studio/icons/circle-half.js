@@ -29,6 +29,7 @@ export default {
     <g data-part="half">
     <path class="s" d="M24 4.2 A19.8 19.8 0 0 0 24 43.8 Z"/>
     </g>`,
+  pen: { 0: [69.8, 7.4], 1: [87.2, 7.1] },
   parts: { back: null, half: null },
   motion: [
     { verb: "spin", part: "half", pivot: [24, 24], turns: 1, duration: 700, sfx: "round" },

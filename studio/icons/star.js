@@ -36,4 +36,5 @@ export default {
     { verb: "spin", sfx: "sparkle", part: "star", pivot: [CX, CY], turns: 1, duration: 900, sound: "whoosh" },
     { verb: "light", sfx: "none", glow: ["core", "sparks"], hold: 520, tone: "ping", delay: 650 },
   ],
+  pen: { 1: [15.2, 7.4] },
 };

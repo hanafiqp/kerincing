@@ -56,6 +56,7 @@ export default {
     <path class="s ac" d="M5 24 H43 A1.6 1.6 0 0 1 44.6 25.6 V30.4 A1.6 1.6 0 0 1 43 32 H5 A1.6 1.6 0 0 1 3.4 30.4 V25.6 A1.6 1.6 0 0 1 5 24 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M24 14 L24 11 Q24 8 26.68 6.66 L32 4", 1: [0.2, 6], 3: [2, 6] },
   parts: { all: null, fuse: "all", sticks: "all", band: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.12, sfx: "crash" },

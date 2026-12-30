@@ -28,4 +28,5 @@ export default {
     { verb: "pop", part: "toe4", scale: 1.22, tone: "none", delay: 270 },
     { verb: "pop", sfx: "woof", part: "pad", scale: 1.12, delay: 380 },
   ],
+  pen: { 4: [6.2, 5.6] },
 };

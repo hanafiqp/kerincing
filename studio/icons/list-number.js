@@ -31,4 +31,5 @@ export default {
     { verb: "pop", part: `no${n}`, scale: 1.4, delay: (n - 1) * 230, sfx: n === 1 ? "count" : "none" },
     { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 40, material: "none", delay: (n - 1) * 230 },
   ]),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 13 L22.8 13", 3: "M31.7 24 L22.8 24", 5: "M35.7 35 L22.8 35" },
 };

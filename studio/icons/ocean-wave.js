@@ -28,4 +28,5 @@ export default {
   <path class="s lt" d="${SEA}"/><path class="dt" d="M10 36 H18 M26 37 H34"/>`,
   parts: { crest: null },
   motion: [{ verb: "slide", sfx: "water", part: "crest", by: [4, 0], hold: 260, material: "whoosh" }],
+  pen: { 0: [50.6, 7.4], 1: "M5.11 35.84 L19.08 36.47 Q20.75 36.54 22.37 36.14 Q24 35.75 25.63 36.14 Q27.25 36.54 28.92 36.47 L42.89 35.84" },
 };

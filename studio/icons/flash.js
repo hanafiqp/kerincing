@@ -37,6 +37,7 @@ export default {
     <path class="s ac" d="M17 22 H31 V38 H17 Z"/>
     <path class="s ac" d="M15 37 H33 A2 2 0 0 1 35 39 V42 A2 2 0 0 1 33 44 H15 A2 2 0 0 1 13 42 V39 A2 2 0 0 1 15 37 Z"/>
     </g>`,
+  pen: { 0: [27.8, 6.2], 2: [20, 5.6], 3: "M14.3 40.5 L33.7 40.5" },
   parts: { head: null, neck: null },
   motion: [
     { verb: "pop", part: "head", scale: 1.14, sfx: "shutter" },

@@ -37,6 +37,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.6 42.8 C31.18 39.68 26.5 36.04 26.5 31.88 C26.5 26.42 33.26 25.38 35.6 30.32 C37.94 25.38 44.7 26.42 44.7 31.88 C44.7 36.04 40.02 39.68 35.6 42.8 Z"/>
     </g>`,
+  pen: { 1: [11.6, 6.9], 2: "M19 21 L22 24.6 L26 24.6 L29 21" },
   parts: { bulb: null, mark: null },
   motion: [
     { verb: "ring", part: "bulb", pivot: [24, 44], amp: 8, cycles: 1, tone: "none", sfx: "clink" },

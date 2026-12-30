@@ -31,4 +31,5 @@ export default {
     { verb: "press", sfx: "sent", part: "tray", depth: 1.4 },
     { verb: "slide", sfx: "none", part: "arrow", by: [0, -4], hold: 260, material: "switch", delay: 70 },
   ],
+  pen: { 0: "M24 9.85 L24 38.7 M32.59 18.35 L24 9.85 L15.41 18.35", 1: [55.4, 7.4] },
 };

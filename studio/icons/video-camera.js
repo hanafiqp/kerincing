@@ -35,4 +35,5 @@ export default {
     { verb: "pop", part: "lamp", scale: 1.45, beats: 2, gap: 140, sfx: "beep" },
     { verb: "pop", part: "hood", scale: 1.18, origin: "0% 50%", delay: 120, tone: "none" },
   ],
+  pen: { 0: [9.2, 6.9] },
 };

@@ -55,6 +55,7 @@ export default {
     <path class="s ac" d="M19 25 A5 5 0 1 0 29 25 A5 5 0 1 0 19 25 Z"/>
     <path class="s ac" d="M16.4 44.4 V39.6 A7.6 7.6 0 0 1 31.6 39.6 V44.4 Z"/>
     </g>`,
+  pen: { 1: [26.6, 5.8], 3: [16.4, 5.8] },
   parts: { a: null, b: null, child: null },
   motion: [
     { verb: "slide", part: "a", by: [1.4, 0], hold: 50, sfx: "count" },

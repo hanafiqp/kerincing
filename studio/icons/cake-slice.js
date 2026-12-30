@@ -43,6 +43,7 @@ export default {
     <g data-part="cherry">
     <path class="s ac" d="M25.2 8.6 A4.8 4.8 0 1 0 34.8 8.6 A4.8 4.8 0 1 0 25.2 8.6 Z"/>
     </g>`,
+  pen: { 0: "M4.9 43 L43.1 43", 1: [39.8, 7.4], 2: "M6.3 29.4 L42.1 29.4" },
   parts: { plate: null, cake: null, cherry: null },
   motion: [
     { verb: "slide", part: "cake", by: [0, -3], hold: 50, sfx: "squish" },

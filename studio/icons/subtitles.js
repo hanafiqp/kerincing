@@ -25,4 +25,5 @@ export default {
     { verb: "pop", part: "line1", scale: 1.15, sfx: "typing" },
     { verb: "pop", part: "line2", scale: 1.2, delay: 200, tone: "none" },
   ],
+  pen: { 0: [39.2, 7.4], 1: "M37.7 26 L10.3 26", 2: "M32.7 34 L15.3 34" },
 };

@@ -31,4 +31,5 @@ export default {
   ${SEQ.map((n) => r(WIN[n], 0, ` class="s lt"`) + r(WIN[n], 1.2, ` data-part="${n}" class="lit" opacity="0"`)).join("")}`,
   parts: { winL: null, winT: null, winR: null },
   motion: [{ verb: "light", sequence: SEQ, fill: true, hold: 600, tone: "none", sfx: "sparkle" }],
+  pen: { 1: [30.8, 5.9], 2: [1.4, 6.9] },
 };

@@ -35,4 +35,5 @@ export default {
     <g data-part="binding"><path class="s" d="${BIND}"/><circle class="dot" cx="24" cy="9" r="1.6"/></g></g>`,
   parts: { pad: null, stack: "pad", sheet: "pad", binding: "pad" },
   motion: [{ verb: "tear", a: "binding", b: "sheet", whole: "pad", hingeA: [24, 9], hingeB: [9, 12.5], angleA: -2, angleB: 16, driftB: [2, 5] }],
+  pen: { 3: [18.2, 5.6], 5: [23.6, 6.5] },
 };

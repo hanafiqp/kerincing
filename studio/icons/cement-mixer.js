@@ -58,6 +58,7 @@ export default {
     <circle class="dot" cx="12.6" cy="37.4" r="1.61"/>
     <circle class="dot" cx="35.4" cy="37.4" r="1.61"/>
     </g>`,
+  pen: { 0: [73.4, 6.1], 2: [11.6, 7.4] },
   parts: { drum: null, body: null, wheels: null },
   motion: [
     { verb: "ring", part: "drum", pivot: [17, 20], amp: 8, cycles: 3, tone: "none", sfx: "shaker" },

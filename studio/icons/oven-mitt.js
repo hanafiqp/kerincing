@@ -24,4 +24,5 @@ export default {
   <path class="s lt" d="${CUFF}"/>`,
   parts: { thumb: null },
   motion: [{ verb: "open", part: "thumb", hinge: [16, 28], angle: 34, hold: 260, flop: 0.25, material: "soft", sfx: "rustle" }],
+  pen: { 0: [48.8, 6.6], 2: "M16.75 29.1 L11.42 22.74 L8.82 16.5", 3: [39.2, 5.7] },
 };

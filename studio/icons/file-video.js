@@ -28,6 +28,7 @@ export default {
     <path class="s lt" d="M18.2 20.6 Q18.2 17.8 20.72 19.2 L31.92 25.92 Q34.16 27.6 31.92 29.28 L20.72 36 Q18.2 37.4 18.2 34.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },

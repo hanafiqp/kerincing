@@ -30,6 +30,7 @@ export default {
     <g data-part="sun">
     <path class="s ac" d="M10.5 16.4 A3.9 3.9 0 1 0 18.3 16.4 A3.9 3.9 0 1 0 10.5 16.4 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4] },
   parts: { frame: null, sun: null },
   motion: [
     { verb: "slide", part: "sun", by: [17, 0], hold: 160, sfx: "view" },

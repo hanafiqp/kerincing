@@ -40,6 +40,7 @@ export default {
     <g data-part="mid">
     <path class="s ac" d="M21 3.6 H27 C26.4 9 27 13 28 17 C33 26 33 36 28 44.4 H20 C15 36 15 26 20 17 C21 13 21.6 9 21 3.6 Z"/>
     </g>`,
+  pen: { 0: [9.8, 5.6], 2: [89.6, 6.9] },
   parts: { left: null, right: null, mid: null },
   motion: [
     { verb: "slide", part: "left", by: [-2, 0], hold: 50, sfx: "crunch" },

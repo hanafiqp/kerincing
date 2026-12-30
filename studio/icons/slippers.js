@@ -27,4 +27,5 @@ export default {
     { verb: "slide", part: "left", by: [0, -4], hold: 120, material: "drawer" },
     { verb: "slide", part: "right", by: [0, -4], hold: 120, material: "drawer", delay: 380 },
   ],
+  pen: { 0: [26, 6.3], 3: [27.2, 6.3] },
 };

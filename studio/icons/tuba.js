@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M41.4 17 H42.8 A1.8 1.8 0 0 1 44.6 18.8 V28.2 A1.8 1.8 0 0 1 42.8 30 H41.4 A1.8 1.8 0 0 1 39.6 28.2 V18.8 A1.8 1.8 0 0 1 41.4 17 Z"/>
     <path class="s ac" d="M32 28 H43 A2 2 0 0 1 45 30 V32 A2 2 0 0 1 43 34 H32 A2 2 0 0 1 30 32 V30 A2 2 0 0 1 32 28 Z"/>
     </g>`,
+  pen: { 0: [29.6, 7.4], 1: "M35.5 18.3 L35.5 28.7", 2: "M42.1 18.3 L42.1 28.7", 3: "M31.3 31 L43.7 31" },
   parts: { bell: null, valves: null },
   motion: [
     { verb: "press", part: "valves", depth: 2.4, sfx: "brass" },

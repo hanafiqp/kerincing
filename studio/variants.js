@@ -10,7 +10,7 @@
 //
 //   solid    the icon as drawn
 //   outline  silhouette and key shapes become lines in the icon color
-//   line     the same drawing with a finer pen: light and airy
+//   line     strokes of one pen: a check is one line, a circle is a line whose ends do not meet (the icon's `pen`)
 //   duotone  light fill + line, in the icon color
 //   tonal    one color: the drawing mapped onto shades of the icon color
 //   glass    frosted: the main shape is a pale sheet, what is behind it is dark and blurred through it (glass.js)
@@ -32,9 +32,32 @@ const NS = "http://www.w3.org/2000/svg";
 export const STYLES = ["fun", "solid", "outline", "line", "duotone", "tonal", "glass", "dots", "sticker", "alive", "color"];
 const layerFor = (style) => (style === "color" ? "svg" : ["fun", "outline", "line", "duotone"].includes(style) ? "line" : "glyph");
 
-// Line weight in grid units. 2 (1px at 24, 2px at 48), never under 1px on screen. The line style is
-// lighter at every size: 1.25, never under three quarters of a pixel.
-export const weight = (style, px) => (style === "line" ? Math.max(1.25, px > 0 ? 36 / px : 0) : Math.max(2, px > 0 ? 48 / px : 0)).toFixed(2);
+// The line style: the line drawing with the changes listed in icon.pen put in.
+//   pen: { 0: "M12 24 L20 32", 2: [14.5, 6.5], 5: 0 }
+//   the number  which shape of the line drawing, counted in the order they are written
+//   a path      this stroke, instead of that outline
+//   two numbers the outline runs this far, then leaves a gap this long
+//   both        [drawn, gap, "path"]: a stroke that closes, with its gap
+//   0           the shape is left out
+export const SHAPES = "path, circle, rect, ellipse, polygon, polyline, line";
+const SHAPE = new RegExp(`<(${SHAPES.replaceAll(", ", "|")})\\b([^>]*?)(/?)>`, "g"), OUTLINE = /\s(?:d|x|y|width|height|rx|ry|cx|cy|r|points|x1|y1|x2|y2|stroke-dasharray)="[^"]*"/g;
+export function penned(line, pen = {}) {
+  let i = -1;
+  return line.replace(SHAPE, (was, tag, attrs, end) => {
+    const v = pen[++i];
+    if (v == null) return was;
+    if (v === 0) return `<${tag}${attrs} display="none"${end}>`;
+    const d = Array.isArray(v) ? v[2] : v, gap = Array.isArray(v) ? ` stroke-dasharray="${v[0]} ${v[1]} 999"` : "";
+    if (!d) return `<${tag}${attrs.replace(/\sstroke-dasharray="[^"]*"/, "")}${gap}${end}>`;
+    // A stroke has no inside to fill, so the classes for that go; the others (dt, liq) stay.
+    const kept = attrs.replace(OUTLINE, "").replace(/\sclass="([^"]*)"/, (_, c) => ((c = c.split(/\s+/).filter((k) => !["s", "ac", "a2", "lt"].includes(k)).join(" ")) ? ` class="${c}"` : ""));
+    return `<path${kept} d="${d}"${gap}${end}>`;
+  });
+}
+
+// Line weight in grid units. 2 (1px at 24, 2px at 48), never under 1px on screen. The line style has
+// one line where the others have two, so its pen is wider: 2.6.
+export const weight = (style, px) => Math.max(style === "line" ? 2.6 : 2, px > 0 ? 48 / px : 0).toFixed(2);
 
 // Every style as CSS. Also read by tools/draw, which draws icons without a browser.
 export const STYLE_CSS = `
@@ -61,7 +84,7 @@ export const STYLE_CSS = `
   svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
   /* Detail dots are sized from the line weight, so they stay small and even across icons. */
   svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
-  svg[data-layer=line][data-variant=line] .k-v .dot { r: var(--k-sw); }
+  svg[data-layer=line][data-variant=line] .k-v .dot { r: calc(var(--k-sw) * .72); }
   svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
   svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
   /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
@@ -216,7 +239,7 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   setLayer(svg, w, icon, style);
   const px = size ?? Math.round(svg.getBoundingClientRect().width) ?? 48;
   svg.dataset.variant = style;
-  if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from;
+  if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from.replace("pen", "line");
   else delete svg.dataset.layer;
   svg.toggleAttribute("data-small", px > 0 && px <= 24);
   svg.style.setProperty("--k-sw", `${weight(style, px)}px`);
@@ -257,10 +280,11 @@ function setLayer(svg, w, icon, style) {
   // Auto-derived outline/glyph is never good enough to ship: show it faded and marked until the layer is drawn.
   if (have !== want) svg.dataset.missing = want;
   else delete svg.dataset.missing;
-  if ((w.dataset.from ?? "svg") === have) return;
+  const from = have === "line" && style === "line" ? "pen" : have;
+  if ((w.dataset.from ?? "svg") === from) return;
   for (const a of svg.getAnimations({ subtree: true })) a.cancel();
-  w.innerHTML = have === "svg" ? inner(icon.svg) : icon[have];
-  w.dataset.from = have;
+  w.innerHTML = from === "svg" ? inner(icon.svg) : from === "pen" ? penned(icon.line, icon.pen) : icon[from];
+  w.dataset.from = from;
   delete w.dataset.thin;
 }
 

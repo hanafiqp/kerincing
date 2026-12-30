@@ -23,4 +23,5 @@ export default {
     { verb: "ring", part: "tube", pivot: [24, 4], amp: 11, cycles: 2, tone: "tick" },
     { verb: "slide", part: "bubbles", by: [0, -5], hold: 160, material: "none", sfx: "bubble", delay: 80 },
   ],
+  pen: { 0: [98, 7.4], 2: "M36.2 4 L11.8 4" },
 };

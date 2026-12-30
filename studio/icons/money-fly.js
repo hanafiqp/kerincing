@@ -49,6 +49,7 @@ export default {
     <circle class="dot" cx="37" cy="28" r="1.61"/>
     </g>
     </g>`,
+  pen: { 0: "M14.75 13.45 L9.95 9.28 Q8.15 7.71 6.98 5.62 L5.82 3.54", 1: "M33.25 13.45 L38.05 9.28 Q39.85 7.71 41.02 5.62 L42.18 3.54", 2: [40.4, 7.4] },
   parts: { all: null, wings: "all", note: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "swoosh" },

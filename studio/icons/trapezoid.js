@@ -17,6 +17,7 @@ export default {
     <g data-part="shape">
     <path class="s" d="M12.47 13.34 Q14 9 18.6 9 L29.4 9 Q34 9 35.53 13.34 L43.07 34.66 Q44.6 39 40 39 L8 39 Q3.4 39 4.93 34.66 Z"/>
     </g>`,
+  pen: { 0: [27.2, 7.4] },
   parts: { shape: null },
   motion: [
     { verb: "ring", part: "shape", pivot: [24, 39], amp: 6, cycles: 2, tone: "none", sfx: "corners" },

@@ -32,4 +32,5 @@ export default {
   <g data-part="flap"><path class="s" d="${FLAP_R}"/></g>`,
   parts: { flapBack: null, letter: null, flap: null },
   motion: [{ verb: "open", part: "flap", hinge: [24, 15], mode: "fold", fold: -0.8, back: "flapBack", reveal: "letter", revealBy: -10, hold: 260, material: "paper" }],
+  pen: {},
 };

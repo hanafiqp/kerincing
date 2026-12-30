@@ -35,4 +35,5 @@ export default {
     { verb: "spin", part: "wheelB", pivot: WB, turns: 3, duration: 1100, sound: "none" },
     { verb: "open", sfx: "engine", part: "bike", hinge: [11, 39.5], angle: -14, hold: 520, material: "soft" },
   ],
+  pen: { 1: [21.2, 5.6] },
 };

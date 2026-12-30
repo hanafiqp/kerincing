@@ -32,4 +32,5 @@ export default {
     { verb: "slide", part: "lift", by: [0, -11], hold: 300, material: "none", sfx: "sizzle" },
     { verb: "open", part: "pancake", hinge: [16, 27.5], mode: "fold", fold: -1, hold: 240, material: "soft", delay: 40 },
   ],
+  pen: { 0: "M29.02 33.2 L42.95 22.26", 1: "M28.7 34.75 L5.3 34.75", 3: "M13.6 25.1 L18.4 25.1" },
 };

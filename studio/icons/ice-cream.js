@@ -26,4 +26,5 @@ export default {
     ${CHIPS.slice(0, 3).map(([x, y]) => `<circle class="dot dt" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`,
   parts: { scoop: null },
   motion: [{ verb: "ring", sfx: "boing", part: "scoop", pivot: [24, 26], style: "swing", amp: 10, cycles: 2, tone: "none" }],
+  pen: { 0: [30.8, 5.6], 2: [33.2, 6] },
 };

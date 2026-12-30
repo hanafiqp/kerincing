@@ -30,4 +30,5 @@ export default {
   <path class="s" d="${SILL}"/>`,
   parts: { lowerSash: null },
   motion: [{ verb: "slide", part: "lowerSash", by: [0, -12], hold: 600, material: "drawer" }],
+  pen: { 0: [35, 7.4], 4: "M42.7 42 L5.3 42" },
 };

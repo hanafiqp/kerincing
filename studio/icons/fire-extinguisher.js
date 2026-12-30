@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M20 13 H28 C33 14 35 18 35 22 V41 A3.4 3.4 0 0 1 31.6 44.4 H16.4 A3.4 3.4 0 0 1 13 41 V22 C13 18 15 14 20 13 Z"/>
     <path class="s lt" d="M13.6 25 H34.4 A0.6 0.6 0 0 1 35 25.6 V34.4 A0.6 0.6 0 0 1 34.4 35 H13.6 A0.6 0.6 0 0 1 13 34.4 V25.6 A0.6 0.6 0 0 1 13.6 25 Z"/>
     </g>`,
+  pen: { 0: "M25 9 L32 9 Q36 9 37.98 12.47 L38.02 12.53 Q40 16 40 20 L40 24", 2: [46.4, 6.8] },
   parts: { nozzle: null, tank: null },
   motion: [
     { verb: "press", part: "nozzle", depth: 1.6, sfx: "jet" },

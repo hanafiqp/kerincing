@@ -34,4 +34,5 @@ export default {
     { verb: "ring", sfx: "beep", part: "pager", pivot: [24, 26], style: "rattle", amp: 4, tone: "none" },
     { verb: "light", sfx: "none", glow: "glow", hold: 800, tone: "none", delay: 120 },
   ],
+  pen: { 1: [37.4, 7.4] },
 };

@@ -28,6 +28,7 @@ export default {
     <circle class="s" cx="24" cy="22.6" r="4.22"/>
     </g>
     </g>`,
+  pen: { 0: [14.6, 7.4] },
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },

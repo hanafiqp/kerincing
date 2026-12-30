@@ -29,4 +29,5 @@ export default {
     { verb: "spin", part: "fanA", pivot: [18.4, 23], turns: 3, duration: 1300, sound: "whirr" },
     { verb: "spin", sfx: "wind", part: "fanB", pivot: [34.6, 23], turns: 3, duration: 1300, delay: 90 },
   ],
+  pen: { 0: "M16.3 37.25 L32.7 37.25", 1: [21.8, 7.4], 2: "M6.5 8.3 L6.5 39.7" },
 };

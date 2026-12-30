@@ -43,6 +43,7 @@ export default {
     <path class="s" d="M11.4 6 H17.6 A3.4 3.4 0 0 1 21 9.4 V38.6 A3.4 3.4 0 0 1 17.6 42 H11.4 A3.4 3.4 0 0 1 8 38.6 V9.4 A3.4 3.4 0 0 1 11.4 6 Z"/>
     <circle class="dot" cx="14.5" cy="36" r="1.87"/>
     </g>`,
+  pen: { 0: [18.8, 6.6], 2: [20.6, 6.6] },
   parts: { c3: null, c2: null, c1: null },
   motion: [
     { verb: "ring", part: "c3", pivot: [14.5, 36], amp: 9, cycles: 2, tone: "none", sfx: "rustle" },

@@ -40,4 +40,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: WF, turns: 2, duration: 1000, sound: "none" },
     { verb: "light", glow: "lamp", hold: 500, tone: "none", delay: 150 },
   ],
+  pen: { 1: [49.4, 7.4] },
 };

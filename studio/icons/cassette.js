@@ -42,4 +42,5 @@ export default {
     { verb: "spin", sfx: "music", part: "reelL", pivot: RL, turns: 2, duration: 1400 },
     { verb: "spin", sfx: "none", part: "reelR", pivot: RR, turns: 2, duration: 1400 },
   ],
+  pen: { 0: [40.4, 7.4], 2: "M33.7 35.5 L14.3 35.5" },
 };

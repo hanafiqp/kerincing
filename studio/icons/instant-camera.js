@@ -38,6 +38,7 @@ export default {
     <g data-part="print">
     <path class="s ac" d="M13.8 32.6 H34.2 A1.8 1.8 0 0 1 36 34.4 V42.8 A1.8 1.8 0 0 1 34.2 44.6 H13.8 A1.8 1.8 0 0 1 12 42.8 V34.4 A1.8 1.8 0 0 1 13.8 32.6 Z"/>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { body: null, print: null },
   motion: [
     { verb: "press", part: "body", depth: 1.6, sfx: "shutter" },

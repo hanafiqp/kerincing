@@ -43,6 +43,7 @@ export default {
     <path class="s lt" d="M26 16.6 L17.6 27 H23 L21.4 35 L30.4 24 H25 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M17 4 L17 15", 1: "M31 4 L31 15", 2: [33.8, 7.4] },
   parts: { all: null, prongs: "all", plug: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "snip" },

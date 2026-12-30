@@ -23,4 +23,5 @@ export default {
     ${SPOTS.map(([x, y, r]) => `<circle class="s lt" cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`,
   parts: { cap: null },
   motion: [{ verb: "pop", sfx: "boing", part: "cap", scale: 1.16, origin: "50% 100%", beats: 2, gap: 60 }],
+  pen: { 1: [44.6, 7.1] },
 };

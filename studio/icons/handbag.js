@@ -33,4 +33,5 @@ export default {
   accent: "#FFC94D",
   parts: { inside: null, stick: null, flap: null, clasp: "flap" },
   motion: [{ verb: "open", part: "flap", hinge: [24, 19], mode: "fold", fold: -0.5, back: "inside", pop: "clasp", hold: 420, reveal: "stick", revealBy: -11, material: "leather" }],
+  pen: { 2: "M29 12.3 L29 22.7", 4: [57.2, 7.4] },
 };

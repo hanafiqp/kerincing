@@ -48,4 +48,5 @@ export default {
     { verb: "pop", part: "bear", scale: 0.88, origin: "50% 100%", tone: "none", sfx: "squeak" },
     { verb: "ring", part: "head", pivot: [24, 25], style: "swing", amp: 9, cycles: 2, tone: "none", delay: 140 },
   ],
+  pen: { 8: "M19.7 18.78 L21.81 19.29 Q23.93 19.8 26.06 19.34 L28.34 18.85" },
 };

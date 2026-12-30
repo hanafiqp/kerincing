@@ -34,6 +34,7 @@ export default {
     <g data-part="grass">
     <path class="s ac" d="M3 44.4 C4 37 8 36 11 39 C14 36 17 37 19 40 C22 36 26 36 29 40 C31 37 34 36 37 39 C40 36 44 37 45 44.4 Z"/>
     </g>`,
+  pen: { 0: [54.8, 7.4] },
   parts: { stone: null, grass: null },
   motion: [
     { verb: "press", part: "stone", depth: 1.6, sfx: "touch" },

@@ -48,6 +48,7 @@ export default {
     <path class="s ac" d="M39.14 17.77 A2 2 0 0 1 41.97 14.94 L45.21 18.19 A2 2 0 0 1 42.39 21.01 Z"/>
     <circle class="s lt" cx="35" cy="10.8" r="6.6"/>
     </g>`,
+  pen: { 2: [9.2, 6.9], 3: "M40.2 16 L44.15 19.95" },
   parts: { bell: null, clapper: "bell", mark: null },
   motion: [
     { verb: "ring", part: "bell", pivot: [20.6, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [20.6, 33], amp: 16 } },

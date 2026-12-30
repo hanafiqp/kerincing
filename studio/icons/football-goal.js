@@ -36,6 +36,7 @@ export default {
     <g data-part="frame">
     <path class="s" d="M6.3 43 Q8.7 43 8.7 40.6 L8.7 12.1 Q8.7 10.7 10.1 10.7 L37.9 10.7 Q39.3 10.7 39.3 12.1 L39.3 40.6 Q39.3 43 41.7 43 L42.3 43 Q44.7 43 44.7 40.6 L44.7 6.7 Q44.7 5.3 43.3 5.3 L4.7 5.3 Q3.3 5.3 3.3 6.7 L3.3 40.6 Q3.3 43 5.7 43 Z"/>
     </g>`,
+  pen: { 2: "M6 43 L6 8 L42 8 L42 43" },
   parts: { net: null, frame: null },
   motion: [
     { verb: "press", part: "net", depth: 2, sfx: "cheer" },

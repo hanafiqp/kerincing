@@ -52,6 +52,7 @@ export default {
     <path d="M36.6 7.72 V12.4 L40.02 14.2"/>
     </g>
     </g>`,
+  pen: { 2: [9.2, 6.9] },
   parts: { bell: null, clapper: "bell", mark: null, hands: "mark" },
   motion: [
     { verb: "ring", part: "bell", pivot: [20.6, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [20.6, 33], amp: 16 } },

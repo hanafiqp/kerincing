@@ -17,6 +17,7 @@ export default {
     <g data-part="shape">
     <path class="s" d="M33.7 18.4 A8.9 8.9 0 1 1 33.7 29.6 A8.9 8.9 0 1 1 24 35.2 A8.9 8.9 0 1 1 14.3 29.6 A8.9 8.9 0 1 1 14.3 18.4 A8.9 8.9 0 1 1 24 12.8 A8.9 8.9 0 1 1 33.7 18.4 Z"/>
     </g>`,
+  pen: { 0: [245, 7.4] },
   parts: { shape: null },
   motion: [
     { verb: "spin", part: "shape", pivot: [24, 24], turns: 1, duration: 1000, sfx: "round" },

@@ -25,4 +25,5 @@ export default {
     // One typing patter for the drift; the last line lands without a sound.
     ...(i === 0 ? { sfx: "typing", material: "none" } : { material: "none" }),
   })),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 11.75 L12.3 11.75", 2: "M31.2 20.25 L16.8 20.25", 3: "M33.7 28.75 L14.3 28.75", 4: "M28.7 37.25 L19.3 37.25" },
 };

@@ -38,6 +38,7 @@ export default {
     <circle class="dot" cx="19" cy="10.2" r="1.44"/>
     </g>
     </g>`,
+  pen: { 1: [46.4, 7.4] },
   parts: { all: null, beak: "all", body: "all" },
   motion: [
     { verb: "slide", part: "all", by: [-3, 0], hold: 160, sfx: "water" },

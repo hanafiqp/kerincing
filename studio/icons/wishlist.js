@@ -24,4 +24,5 @@ export default {
   <g data-part="heart"><path class="s" d="${HEART}"/></g>`,
   parts: { heart: null },
   motion: [{ verb: "pop", sfx: "sparkle", part: "heart", scale: 1.22, beats: 2, gap: 120 }],
+  pen: { 0: [23, 7.3], 2: [45.2, 5.6] },
 };

@@ -22,4 +22,5 @@ export default {
   <g data-part="head"><path class="s" d="${HEAD}"/></g>`,
   parts: { head: null },
   motion: [{ verb: "ring", part: "head", pivot: [24, 25], style: "swing", amp: 13, cycles: 2, tone: "none", sfx: "greet" }],
+  pen: { 0: [41, 6.3], 2: [29, 5.6] },
 };

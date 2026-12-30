@@ -30,4 +30,5 @@ export default {
   motion: [
     { verb: "slide", sfx: "rise", part: "arrow", by: [3, -3], hold: 200, material: "whoosh" },
   ],
+  pen: { 0: "M9 39 L39.5 8.5 M17 8.5 H39.5 V31" },
 };

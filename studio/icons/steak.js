@@ -35,4 +35,5 @@ export default {
     { verb: "press", sfx: "none", part: "steak", depth: 1.5 },
     { verb: "light", sfx: "sizzle", glow: "steam", hold: 700, tone: "none", delay: 60 },
   ],
+  pen: { 1: [36.2, 7.3] },
 };

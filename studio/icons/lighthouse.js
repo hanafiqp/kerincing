@@ -41,4 +41,5 @@ export default {
   <rect class="s" x="14" y="17" width="20" height="4.5" rx="2"/>`,
   parts: { rays: null, lampGlow: null },
   motion: [{ verb: "light", glow: "lampGlow", rays: "rays", blink: 2, hold: 500, tone: "hum" }],
+  pen: { 1: [18.8, 5.7], 7: "M32.7 19.25 L15.3 19.25" },
 };

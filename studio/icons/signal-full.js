@@ -50,6 +50,7 @@ export default {
     <g data-part="bar4">
     <path class="s" d="M38.8 6.6 H41.6 A3 3 0 0 1 44.6 9.6 V40.8 A3 3 0 0 1 41.6 43.8 H38.8 A3 3 0 0 1 35.8 40.8 V9.6 A3 3 0 0 1 38.8 6.6 Z"/>
     </g>`,
+  pen: { 2: [62, 5.6], 3: [9.2, 6.3] },
   parts: { bar1: null, bar2: null, bar3: null, bar4: null },
   motion: [
     { verb: "pop", part: "bar1", scale: 1.14, origin: "50% 100%", delay: 0, sfx: "level" },

@@ -37,6 +37,7 @@ export default {
     <circle class="dot" cx="23.6" cy="30.31" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [56, 7.4] },
   parts: { cloud: null, mark: "cloud", shackle: "mark" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },

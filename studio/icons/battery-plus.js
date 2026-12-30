@@ -46,6 +46,7 @@ export default {
     <circle class="s ac" cx="36" cy="34" r="8.7"/>
     <path d="M32.1 34 L39.9 34 M36 30.1 L36 37.9"/>
     </g>`,
+  pen: { 0: [17, 7.4], 1: 0 },
   parts: { base: null, cell1: "base", cell2: "base", cell3: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "touch", part: "base" },

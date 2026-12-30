@@ -17,6 +17,7 @@ export default {
     <g data-part="shape">
     <path class="s" d="M24 3.6 A3 3 0 0 1 26.2 4.7 C33 13.6 39.4 21.4 39.4 29.4 A15.4 15.4 0 0 1 8.6 29.4 C8.6 21.4 15 13.6 21.8 4.7 A3 3 0 0 1 24 3.6 Z"/>
     </g>`,
+  pen: { 0: [11.6, 7.4] },
   parts: { shape: null },
   motion: [
     { verb: "slide", part: "shape", by: [0, 4], hold: 40, sfx: "drip" },

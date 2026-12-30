@@ -39,6 +39,7 @@ export default {
     <path class="s" d="M8 5 A2 2 0 0 1 10 3.4 H38 A2 2 0 0 1 40 5 L38.4 20 H9.6 Z"/>
     <path class="s" d="M9 20.6 H39 A3 3 0 0 1 42 23.6 V25 A3 3 0 0 1 39 28 H9 A3 3 0 0 1 6 25 V23.6 A3 3 0 0 1 9 20.6 Z"/>
     </g>`,
+  pen: { 0: "M11.53 25.63 L34.47 43.37", 1: "M36.47 25.63 L13.53 43.37", 2: [22.4, 6.6], 3: "M40.7 24.3 L7.3 24.3" },
   parts: { legs: null, seat: null },
   motion: [
     { verb: "press", part: "seat", depth: 2.4, sfx: "rustle" },

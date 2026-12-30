@@ -26,4 +26,5 @@ export default {
     <path d="${STRIPES.join(" ")}"/></g>`,
   parts: { salmon: null },
   motion: [{ verb: "open", part: "salmon", hinge: [42, 25], angle: -16, hold: 260, material: "soft", flop: 0.4 }],
+  pen: { 0: [47, 6.6], 1: [31.4, 6.7] },
 };

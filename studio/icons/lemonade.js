@@ -32,4 +32,5 @@ export default {
     <circle class="s lt" cx="${LEMON[0]}" cy="${LEMON[1]}" r="${LEMON[2]}"/></g>`,
   parts: { stream: null, pitcher: null },
   motion: [{ verb: "pour", part: "pitcher", pivot: [26, 26], angle: 30, hold: 850, stream: "stream" }],
+  pen: { 0: "M41.5 17.8 L41.5 42.2", 2: [32.6, 7.4] },
 };

@@ -29,4 +29,5 @@ export default {
   parts: { gustA: null, gustB: null, gustC: null },
   // One wind sound for the whole sweep (the preset lasts at least 0.7 s); the later gusts stay silent so it does not get muddy.
   motion: names.map((n, i) => ({ verb: "slide", ...(i ? { material: "none" } : { sfx: "wind", material: "whoosh" }), part: n, by: [3.5, 0], hold: 160, delay: i * 110 })),
+  pen: { 0: "M3.8 18 L27.19 18 Q28.16 18 29.11 17.78 Q30.05 17.56 30.82 16.97 L31.02 16.82 Q31.86 16.18 32.34 15.25 Q32.82 14.32 32.88 13.28 Q32.94 12.23 32.57 11.25 Q32.19 10.27 31.43 9.55 L31.31 9.43 Q30.55 8.7 29.56 8.37 Q28.57 8.03 27.52 8.14 Q26.48 8.24 25.58 8.78 L22.27 10.76", 1: [42.2, 6.1], 2: [14.6, 5.6] },
 };

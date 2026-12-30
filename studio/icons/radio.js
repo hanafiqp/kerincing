@@ -50,4 +50,5 @@ export default {
     { verb: "slide", part: "needle", by: [5, 0], hold: 120, material: "none" },
     { verb: "ring", sfx: "music", part: "radio", pivot: [24, 42], style: "rattle", amp: 1.5, waves: ["waveL", "waveR"], tone: "none", delay: 800 },
   ],
+  pen: { 4: [35.6, 7.4] },
 };

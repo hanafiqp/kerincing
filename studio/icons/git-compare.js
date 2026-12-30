@@ -25,4 +25,5 @@ export default {
     { verb: "slide", part: "one", by: [0, 3.5], hold: 140, material: "switch", sfx: "swap" },
     { verb: "slide", part: "two", by: [0, -3.5], hold: 140, material: "none", sfx: "none" },
   ],
+  pen: { 0: "M12 11 V31.5 A5.5 5.5 0 0 0 17.5 37 H25 M19.2 31 L25 37 L19.2 43", 1: [23, 5.6], 2: "M36 37 V16.5 A5.5 5.5 0 0 0 30.5 11 H23 M28.8 17 L23 11 L28.8 5", 3: [21.2, 5.6] },
 };

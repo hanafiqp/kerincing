@@ -1,0 +1,11 @@
+drag-handle
+ethereum-sign
+factorial
+fireworks
+gears-pair
+grid-dots
+hand-ok
+more-vertical
+picnic-table
+swim-ring
+wreath

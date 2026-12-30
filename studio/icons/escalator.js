@@ -38,6 +38,7 @@ export default {
     <path class="s ac" d="M12 8.6 A5 5 0 1 0 22 8.6 A5 5 0 1 0 12 8.6 Z"/>
     <path class="s ac" d="M12 27 V20 A5 5 0 0 1 22 20 V22 Z"/>
     </g>`,
+  pen: { 0: [69.8, 7.4] },
   parts: { body: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [2.4, -2.4], hold: 50, sfx: "motor" },

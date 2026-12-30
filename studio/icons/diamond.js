@@ -28,6 +28,7 @@ export default {
     <path class="s" d="M10.55 8.11 Q12.6 5.4 16 5.4 L32 5.4 Q35.4 5.4 37.45 8.11 L43.35 15.89 Q45.4 18.6 43.21 21.2 L26.19 41.4 Q24 44 21.81 41.4 L4.79 21.2 Q2.6 18.6 4.65 15.89 Z"/>
     <path d="M3.6 18.4 L44.4 18.4 M16.4 18.4 L24 42 M31.6 18.4 L24 42 M16.4 18.4 L24 6 M31.6 18.4 L24 6"/>
     </g>`,
+  pen: { 0: [29, 7.4] },
   parts: { gem: null },
   motion: [
     { verb: "ring", part: "gem", pivot: [24, 42], amp: 8, cycles: 1, tone: "none", sfx: "sparkle" },

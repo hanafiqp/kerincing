@@ -37,6 +37,7 @@ export default {
     <g data-part="flame">
     <path class="s ac" d="M25 2.6 C27 9 34 11 34 19 H14 C14 13 17 11 19 8 C20 11 21 12 22.6 12 C24.6 9 23 6 25 2.6 Z"/>
     </g>`,
+  pen: { 0: [36.8, 7.4] },
   parts: { wall: null, flame: null },
   motion: [
     { verb: "pop", part: "flame", scale: 1.14, sfx: "fire", beats: 2 },

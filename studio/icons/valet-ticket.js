@@ -27,4 +27,5 @@ export default {
     <g data-part="stub"><path class="s" d="${STUB}"/><path d="M17 35 H31"/></g></g>`,
   parts: { ticket: null, top: "ticket", stub: "ticket" },
   motion: [{ verb: "tear", a: "top", b: "stub", whole: "ticket", hingeA: [37, 28], hingeB: [11, 28], angleA: -4, angleB: 14, driftB: [1, 3] }],
+  pen: { 0: [26, 6.9], 3: [31.4, 6.1] },
 };

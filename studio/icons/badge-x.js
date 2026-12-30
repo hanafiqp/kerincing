@@ -27,6 +27,7 @@ export default {
     <path d="M18.01 18.01 L29.99 29.99 M29.99 18.01 L18.01 29.99"/>
     </g>
     </g>`,
+  pen: {},
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "spin", part: "face1", pivot: [24, 24], turns: 1, duration: 700, sfx: "touch" },

@@ -29,4 +29,5 @@ export default {
   <g data-part="lid"><path class="s" d="${KNOB}"/><path class="s" d="${LID}"/></g>`,
   parts: { sock: null, body: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [6.5, 21], angle: -24, lift: [0, -1], hold: 380, reveal: "sock", revealBy: -10, material: "soft" }],
+  pen: { 0: "M24.5 15.3 L24.5 23.77 Q24.5 24.23 24.53 24.68 L24.53 24.73 Q24.56 25.14 24.84 25.44 Q25.12 25.74 25.44 25.99 L30.56 29.91", 1: [35.6, 6.9], 4: "M26.2 14 L21.8 14", 5: "M40.2 18.25 L7.8 18.25" },
 };

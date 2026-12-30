@@ -28,4 +28,5 @@ export default {
     { verb: "spin", part: "dial", pivot: [24, 24], style: "tick", step: 30, steps: 3 },
     { verb: "light", glow: "warm", delay: 650, hold: 450, sfx: "beep" },
   ],
+  pen: { 0: [13.4, 7.4] },
 };

@@ -26,6 +26,7 @@ export default {
     <path class="s lt" d="M24 34.72 C18.49 30.83 12.66 26.3 12.66 21.11 C12.66 14.31 21.08 13.01 24 19.17 C26.92 13.01 35.34 14.31 35.34 21.11 C35.34 26.3 29.51 30.83 24 34.72 Z"/>
     </g>
     </g>`,
+  pen: { 0: [32, 7.4] },
   parts: { all: null, card: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "rustle" },

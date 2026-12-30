@@ -49,6 +49,7 @@ export default {
     <path class="s ac" d="M10.6 28 L18 19 L24 26 L28 22 L37.4 31 V32.4 H10.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [36.2, 7.4] },
   parts: { all: null, photo: "all", sun: "all", hill: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "shutter" },

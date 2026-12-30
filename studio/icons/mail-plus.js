@@ -43,6 +43,7 @@ export default {
     <circle class="s ac" cx="36.6" cy="33.8" r="8.7"/>
     <path d="M32.7 33.8 L40.5 33.8 M36.6 29.9 L36.6 37.7"/>
     </g>`,
+  pen: { 0: [41.6, 7.4] },
   parts: { mail: null, flap: null, mark: null },
   motion: [
     { verb: "open", part: "flap", hinge: [24, 7.5], mode: "fold", fold: 0.45, hold: 160, material: "paper" },

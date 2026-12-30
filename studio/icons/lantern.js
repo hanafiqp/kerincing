@@ -47,4 +47,5 @@ export default {
     { verb: "ring", part: "lantern", pivot: [24, 4], style: "swing", amp: 5, cycles: 2, tone: "none" },
     { verb: "light", glow: "glow", rays: "rays", flicker: true, hold: 800, tone: "hum" },
   ],
+  pen: { 4: [31.4, 6], 6: "M25.61 12.77 L24.8 15.82 Q24.23 17.96 24.11 20.17 Q24 22.38 24.11 24.59 L24.11 24.71 Q24.23 27.04 24.83 29.29 L25.61 32.23", 7: "M19.3 9.75 L28.7 9.75", 8: "M19.3 35.25 L28.7 35.25" },
 };

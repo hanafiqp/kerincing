@@ -38,6 +38,7 @@ export default {
     <g data-part="eye">
     <circle class="dot" cx="18.4" cy="12.6" r="1.87"/>
     </g>`,
+  pen: { 0: [14, 7.4] },
   parts: { body: null, wing: null, eye: null },
   motion: [
     { verb: "slide", part: "body", by: [0, -2], hold: 50, sfx: "squeak" },

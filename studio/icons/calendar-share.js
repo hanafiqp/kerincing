@@ -69,6 +69,7 @@ export default {
     <circle class="s lt" cx="32.9" cy="34.6" r="1.4"/>
     <circle class="s lt" cx="38.7" cy="37.6" r="1.4"/>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { board: null, page: null, pins: null, mark: null },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },

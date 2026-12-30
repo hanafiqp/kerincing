@@ -29,4 +29,5 @@ export default {
   <g data-part="land"><path class="s lt" d="${LAND[0]}"/><path class="s lt" d="${LAND[1]}" transform="translate(1 0)"/></g>`,
   parts: { land: null },
   motion: [{ verb: "spin", part: "land", pivot: [24, 20], turns: 1, dir: -1, duration: 1200, sound: "whoosh" }],
+  pen: { 2: [70.4, 6.1] },
 };

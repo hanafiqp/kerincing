@@ -42,4 +42,5 @@ export default {
   motion: [
     { verb: "slide", sfx: "stepup", part: "chevron", by: [0, -4], hold: 200, material: "switch" },
   ],
+  pen: { 0: "M38.05 31.71 L24 18.6 L9.95 31.71" },
 };

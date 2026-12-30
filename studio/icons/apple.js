@@ -33,4 +33,5 @@ export default {
     { verb: "ring", sfx: "rustle", part: "leaf", pivot: [25.5, 10], style: "swing", amp: 18, cycles: 2, tone: "none" },
     { verb: "light", glow: "glint", hold: 300, tone: "ping", delay: 250 },
   ],
+  pen: { 1: "M26.7 9.51 L35.35 6.12", 2: [81.2, 7.2] },
 };

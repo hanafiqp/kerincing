@@ -50,6 +50,7 @@ export default {
     <path class="s ac" d="M24.8 23.4 A3.6 3.6 0 1 0 32 23.4 A3.6 3.6 0 1 0 24.8 23.4 Z"/>
     <path class="s ac" d="M20.4 32 A3 3 0 1 0 26.4 32 A3 3 0 1 0 20.4 32 Z"/>
     </g>`,
+  pen: { 0: [20.6, 7.1], 1: "M5.57 10.28 L12.57 9.24 Q16.31 8.69 20.08 8.51 Q23.86 8.33 27.64 8.49 Q31.42 8.66 35.16 9.21 L42.43 10.27" },
   parts: { slice: null, crust: null, top: null },
   motion: [
     { verb: "slide", part: "slice", by: [0, 3], hold: 50, sfx: "sizzle" },

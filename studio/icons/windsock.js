@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M11 8.6 Q11 6 13.56 6.47 L42.03 11.64 Q44 12 44 14 L44 19 Q44 21 42.03 21.36 L13.56 26.53 Q11 27 11 24.4 Z"/>
     <path class="s lt" d="M20 8 Q20 7.6 20.39 7.67 L27.61 8.93 Q28 9 28 9.4 L28 23.6 Q28 24 27.61 24.07 L20.39 25.33 Q20 25.4 20 25 Z"/>
     </g>`,
+  pen: { 0: "M8 4.2 L8 44.8", 1: [25.4, 6.7] },
   parts: { pole: null, sock: null },
   motion: [
     { verb: "ring", part: "sock", pivot: [10, 16], amp: 7, cycles: 3, tone: "none", sfx: "wind" },

@@ -57,6 +57,7 @@ export default {
     <path class="s" d="M27.4 13 H32.6 A2.4 2.4 0 0 1 35 15.4 V18.6 A2.4 2.4 0 0 1 32.6 21 H27.4 A2.4 2.4 0 0 1 25 18.6 V15.4 A2.4 2.4 0 0 1 27.4 13 Z"/>
     <path class="s lt" d="M17.6 31 A6.4 6.4 0 1 0 30.4 31 A6.4 6.4 0 1 0 17.6 31 Z"/>
     </g>`,
+  pen: { 0: "M2.72 11.16 L16.68 7.84", 1: "M9.6 9.7 L9.6 26.3", 2: "M31.32 7.84 L45.28 11.16", 3: "M38.4 9.7 L38.4 26.3", 4: [33.2, 6.2] },
   parts: { cymbals: null, drums: null },
   motion: [
     { verb: "press", part: "drums", depth: 2, sfx: "chop" },

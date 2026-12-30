@@ -17,6 +17,7 @@ export default {
     <g data-part="sign">
     <path class="s" d="M20.5 9.46 Q24 3.4 27.5 9.46 L41.8 34.24 Q45.3 40.3 38.3 40.3 L9.7 40.3 Q2.7 40.3 6.2 34.24 Z"/>
     </g>`,
+  pen: { 0: [15.8, 7.4] },
   parts: { sign: null },
   motion: [
     { verb: "ring", part: "sign", pivot: [24, 5], amp: 9, cycles: 3, tone: "bell", pitch: 1760, sfx: "corners" },

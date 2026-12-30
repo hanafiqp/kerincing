@@ -39,6 +39,7 @@ export default {
     <g data-part="core">
     <path class="s ac" d="M15.4 24 A8.6 8.6 0 1 0 32.6 24 A8.6 8.6 0 1 0 15.4 24 Z"/>
     </g>`,
+  pen: { 0: "M25.78 7.09 A17 17 0 0 1 39.28 31.45", 1: "M37.4 34.47 A17 17 0 0 1 13.53 37.4", 2: "M10.98 34.93 A17 17 0 0 1 22.22 7.09", 3: [29, 5.6] },
   parts: { ring: null, core: null },
   motion: [
     { verb: "spin", part: "ring", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "loop" },

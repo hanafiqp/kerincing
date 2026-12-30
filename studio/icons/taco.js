@@ -34,4 +34,5 @@ export default {
   <path class="s" d="${SHELL}"/></g>`,
   parts: { filling: null },
   motion: [{ verb: "pop", sfx: "crunch", part: "filling", origin: "50% 100%", scale: 1.16, beats: 2, gap: 90, tone: "none" }],
+  pen: { 2: [57.2, 6] },
 };

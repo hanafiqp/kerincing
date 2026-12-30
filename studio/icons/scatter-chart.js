@@ -19,4 +19,5 @@ export default {
   <path class="s" d="${BOARD}"/><path d="${AXES}"/>${dots(`class="s ac"`)}`,
   parts: { p1: null, p2: null, p3: null, p4: null },
   motion: DOTS.map(([n], i) => ({ verb: "pop", part: n, scale: 1.55, delay: i * 120, tone: "none", sfx: i ? "none" : "dots" })),
+  pen: { 0: [35.6, 7.4] },
 };

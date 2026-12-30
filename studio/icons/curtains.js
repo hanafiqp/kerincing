@@ -32,4 +32,5 @@ export default {
     { verb: "open", part: "left", hinge: [8, 24], mode: "fold", axis: "x", fold: 0.38, hold: 600, material: "soft" },
     { verb: "open", part: "right", hinge: [40, 24], mode: "fold", axis: "x", fold: 0.38, hold: 600, material: "soft" },
   ],
+  pen: { 2: [81.8, 6.7], 4: [21.8, 6.7], 6: "M42.19 7.5 L5.81 7.5" },
 };

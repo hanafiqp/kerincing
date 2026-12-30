@@ -34,6 +34,7 @@ export default {
     <circle class="s ac" cx="35.8" cy="35" r="8.7"/>
     <path d="M31.9 35 L39.7 35 M35.8 31.1 L35.8 38.9"/>
     </g>`,
+  pen: { 0: [17, 7.4] },
   parts: { star: null, mark: null },
   motion: [
     { verb: "ring", part: "star", pivot: [24, 25.6], amp: 10, cycles: 2, tone: "none", sfx: "sparkle" },

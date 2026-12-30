@@ -50,6 +50,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M35.6 38.7 L35.6 30.9 M32.1 34.2 L35.6 30.7 L39.1 34.2"/>
     </g>`,
+  pen: { 0: [69.2, 7.4] },
   parts: { base: null, face0: "base", hands0: "face0", mark: null },
   motion: [
     { verb: "spin", part: "hands0", pivot: [24, 24], style: "tick", step: 90, steps: 4, sfx: "touch" },

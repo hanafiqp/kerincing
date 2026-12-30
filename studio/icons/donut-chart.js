@@ -21,4 +21,5 @@ export default {
   parts: { slice: null },
   glass: { back: ["slice"] },
   motion: [{ verb: "spin", part: "slice", pivot: [X, Y], turns: 1, duration: 850, sound: "whirr", sfx: "loop" }],
+  pen: { 0: [77.6, 7.4] },
 };

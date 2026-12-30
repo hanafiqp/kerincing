@@ -46,6 +46,7 @@ export default {
     <path class="s ac" d="M17.93 24.53 L25.37 29.94 L14.1 41.03 A2 2 36 0 1 10.86 38.68 Z"/>
     </g>
     </g>`,
+  pen: { 0: [2, 5.6], 2: [14.6, 5.6] },
   parts: { all: null, hair: "all", ring: "all", handle: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [12, 42], amp: 12, cycles: 2, tone: "none", sfx: "rustle" },

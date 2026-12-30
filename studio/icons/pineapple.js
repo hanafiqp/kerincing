@@ -28,4 +28,5 @@ export default {
     <path class="s" d="${BODY}"/><path d="M15 27 L27 39 M21 22 L33 34 M33 27 L21 39 M27 22 L15 34"/></g>`,
   parts: { fruit: null, crown: "fruit" },
   motion: [{ verb: "ring", sfx: "rustle", part: "fruit", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "crown", pivot: [24, 20], amp: 13 } }],
+  pen: { 1: [28.4, 5.9] },
 };

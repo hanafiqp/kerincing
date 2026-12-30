@@ -50,6 +50,7 @@ export default {
     <circle class="dot" cx="14" cy="38.4" r="1.61"/>
     <circle class="dot" cx="34" cy="38.4" r="1.61"/>
     </g>`,
+  pen: { 0: [38, 7.4], 1: "M10.3 12.2 L37.7 12.2", 2: "M10.3 24.8 L28.7 24.8" },
   parts: { body: null, wheels: null },
   motion: [
     { verb: "ring", part: "body", pivot: [24, 42], amp: 4, cycles: 2, tone: "none", sfx: "motor" },

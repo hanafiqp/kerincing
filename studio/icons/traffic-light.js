@@ -24,4 +24,5 @@ export default {
   ${LAMPS.map(([n, cy]) => `<circle class="s lt" cx="24" cy="${cy}" r="4.2"/><circle data-part="${n}" class="lit" cx="24" cy="${cy}" r="2.6" opacity="0"/>`).join("")}`,
   parts: { red: null, amber: null, green: null },
   motion: [{ verb: "light", sfx: "beep", sequence: ["red", "amber", "green"], hold: 600, tone: "none" }],
+  pen: { 0: [23.6, 7.4] },
 };

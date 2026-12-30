@@ -29,6 +29,7 @@ export default {
     <path d="M13.5 12.99 L34.5 12.99 M13.5 20.77 L31 20.77 M13.5 28.54 L22.83 28.54"/>
     </g>
     </g>`,
+  pen: { 0: [32, 7.4] },
   parts: { bubble: null, mark: "bubble" },
   motion: [
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "pop" },

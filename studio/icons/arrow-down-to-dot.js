@@ -29,6 +29,7 @@ export default {
     <g data-part="arrow">
     <path class="s" d="M21.8 5 Q18.8 5 18.8 8 L18.8 17.4 Q18.8 18 18.2 18 L13.4 18 Q11 18 12.7 19.7 L22.3 29.3 Q24 31 25.7 29.3 L35.3 19.7 Q37 18 34.6 18 L29.8 18 Q29.2 18 29.2 17.4 L29.2 8 Q29.2 5 26.2 5 Z"/>
     </g>`,
+  pen: { 1: "M24 5 L24 29.4 M11.52 16.92 L24 29.4 L36.48 16.92" },
   parts: { dot: null, arrow: null },
   motion: [
     { verb: "slide", part: "arrow", by: [0, 3.4], hold: 60, sfx: "arrive" },

@@ -33,4 +33,5 @@ export default {
     { verb: "ring", part: "bell", pivot: [24, 7], style: "swing", amp: 15, cycles: 3, tone: "bell", pitch: 1318, lag: { part: "clapper", pivot: [24, 33], amp: 18 } },
     { verb: "pop", part: "badge", scale: 1.4, delay: 120 },
   ],
+  pen: { 2: [9.2, 6.9] },
 };

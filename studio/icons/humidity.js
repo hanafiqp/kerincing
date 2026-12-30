@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M26 29.6 A3.8 3.8 0 1 0 33.6 29.6 A3.8 3.8 0 1 0 26 29.6 Z"/>
     <path class="s ac" d="M38.2 40.6 A3.8 3.8 0 1 0 45.8 40.6 A3.8 3.8 0 1 0 38.2 40.6 Z"/>
     </g>`,
+  pen: { 0: [10.4, 7], 1: "M29.75 43.31 L42.85 26.69" },
   parts: { drop: null, pct: null },
   motion: [
     { verb: "pop", part: "drop", scale: 1.06, sfx: "drop" },

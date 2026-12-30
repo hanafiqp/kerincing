@@ -35,4 +35,5 @@ export default {
     { verb: "pop", part: "corn", origin: "50% 100%", scale: 1.1, beats: 3, gap: 60 },
     { verb: "slide", sfx: "none", part: "kernel", by: [4, -3], hold: 200, delay: 120 },
   ],
+  pen: { 2: [38.6, 6.9], 3: "M19.05 21.2 L19.85 41.78", 4: "M28.95 21.2 L28.14 41.78" },
 };

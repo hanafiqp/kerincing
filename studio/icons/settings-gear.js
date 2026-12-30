@@ -34,4 +34,5 @@ export default {
   <g data-part="gear"><path class="s" d="${GEAR}"/><path class="s lt" d="${disc(6)}"/></g>`,
   parts: { gear: null },
   motion: [{ verb: "spin", part: "gear", pivot: [CX, CY], turns: 1, duration: 1100, sound: "whirr", sfx: "cog" }],
+  pen: { 1: [19.4, 5.6] },
 };

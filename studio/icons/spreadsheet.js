@@ -28,4 +28,5 @@ export default {
   <path d="M21 17 V38 M14.5 24 H33.5 M14.5 31 H33.5"/>`,
   parts: { c1: null, c2: null, c3: null },
   motion: [{ verb: "light", sequence: ["c1", "c2", "c3"], fill: true, hold: 500, tone: "none", sfx: "typing" }],
+  pen: { 0: [31.4, 7.4] },
 };

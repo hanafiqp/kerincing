@@ -59,6 +59,7 @@ export default {
     <path class="s lt" d="M32.79 35.93 V33.63 A2.81 2.81 0 0 1 38.41 33.63 V35.93 L39.32 37 A.51 .51 0 0 1 38.94 37.84 H32.26 A.51 .51 0 0 1 31.88 37 Z"/>
     <path class="s lt" d="M34.43 38.73 H36.77 A1.17 1.17 0 0 1 34.43 38.73 Z"/>
     </g>`,
+  pen: { 3: [3.2, 6.6], 4: 0, 6: [0.2, 5.6] },
   parts: { base: null, watch: "base", heart: "watch", mark: null },
   motion: [
     { verb: "press", depth: 1.8, sfx: "beep", part: "base" },

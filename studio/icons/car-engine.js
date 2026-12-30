@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M13 14 H28 V8 H17 V4.4 H32 V14 L37 18 V37 A3 3 0 0 1 34 40 H18 L13 36 H10 V17 A3 3 0 0 1 13 14 Z"/>
     <path class="s lt" d="M25.4 18.6 L17 28.6 H22.4 L20.6 36 L29.4 25.6 H24 Z"/>
     </g>`,
+  pen: { 1: "M6.4 21.3 L6.4 32.7", 2: [5.6, 7.4] },
   parts: { fan: null, block: null },
   motion: [
     { verb: "ring", part: "block", pivot: [24, 40], style: "rattle", amp: 3, cycles: 5, tone: "none", sfx: "engine" },

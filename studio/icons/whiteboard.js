@@ -40,6 +40,7 @@ export default {
     <path class="s ac" d="M12.93 32.25 A2.2 2.2 0 0 1 17.07 33.75 L13.07 44.75 A2.2 2.2 0 0 1 8.93 43.25 Z"/>
     <path class="s ac" d="M30.93 33.75 A2.2 2.2 0 0 1 35.07 32.25 L39.07 43.25 A2.2 2.2 0 0 1 34.93 44.75 Z"/>
     </g>`,
+  pen: { 0: [41, 7.4], 3: "M15.24 32.34 L10.76 44.66", 4: "M32.76 32.34 L37.24 44.66" },
   parts: { board: null, legs: null },
   motion: [
     { verb: "press", part: "board", depth: 1.8, sfx: "squeak" },

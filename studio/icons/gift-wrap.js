@@ -32,4 +32,5 @@ export default {
     { verb: "spin", part: "cap", pivot: [9, 10], turns: 1, duration: 420, sound: "none" },
     { verb: "pop", part: "bow", scale: 1.3, delay: 380 },
   ],
+  pen: { 0: [42.8, 7.4], 2: [17.6, 6.5] },
 };

@@ -119,6 +119,7 @@ export default {
     <circle class="dot" cx="22" cy="29" r="1.87"/>
     </g>
     </g>`,
+  pen: { 0: "M24 13.2 L24 4.8", 2: "M31.64 16.36 L37.58 10.42", 4: "M34.8 24 L43.2 24", 6: "M31.64 31.64 L37.58 37.58", 8: "M24 34.8 L24 43.2", 10: "M16.36 31.64 L10.42 37.58", 12: "M13.2 24 L4.8 24", 14: "M16.36 16.36 L10.42 10.42" },
   parts: { all: null, spikes: "all", cell: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "squish" },

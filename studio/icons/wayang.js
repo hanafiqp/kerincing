@@ -27,4 +27,5 @@ export default {
     <path d="M24 24.4 V16.5"/><path class="s" d="${GATE}"/></g>`,
   parts: { puppet: null },
   motion: [{ verb: "ring", part: "puppet", pivot: [24, 44], amp: 9, cycles: 2, tone: "tick" }],
+  pen: { 1: [9.8, 7.2] },
 };

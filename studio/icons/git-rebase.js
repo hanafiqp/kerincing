@@ -60,6 +60,7 @@ export default {
     <path class="s ac" d="M33.7 25 A2.3 2.3 0 0 1 38.3 25 L38.3 35 A2.3 2.3 0 0 1 33.7 35 Z"/>
     <path class="s ac" d="M36.56 40.94 Q36 42 35.44 40.94 L31.16 32.86 Q30.6 31.8 31.8 31.8 L40.2 31.8 Q41.4 31.8 40.84 32.86 Z"/>
     </g>`,
+  pen: { 0: "M10 8.2 L10 39.8", 3: "M10 25 L19 25 Q24 25 27.9 21.88 L34 17", 5: "M36 24.2 L36 35.8", 6: "M36 35.8 L36.13 39.84 M31.68 32.79 L36.13 39.84 L40.43 32.91" },
   parts: { base: null, branch: null, arrow: null },
   motion: [
     { verb: "slide", part: "branch", by: [0, -4], hold: 50, sfx: "swoosh" },

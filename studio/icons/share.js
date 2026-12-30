@@ -29,4 +29,5 @@ export default {
   ${N.map(([n, x, y]) => `<circle data-part="${n}" class="lit" cx="${x}" cy="${y}" r="3.2" opacity="0"/>`).join("")}`,
   parts: { dotA: null, dotB: null, dotC: null },
   motion: [{ verb: "light", sequence: ["dotA", "dotB", "dotC"], fill: true, hold: 500, tone: "none", sfx: "spread" }],
+  pen: { 1: [24.2, 5.6], 2: [30.8, 5.6] },
 };

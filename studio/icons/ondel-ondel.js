@@ -36,4 +36,5 @@ export default {
     <path d="M22.6 22.6 Q24 23.6 25.4 22.6"/></g>`,
   parts: { figure: null, crown: "figure" },
   motion: [{ verb: "ring", sfx: "music", part: "figure", pivot: [24, 44], amp: 7, cycles: 2, tone: "none", lag: { part: "crown", pivot: [24, 15], amp: 9 } }],
+  pen: { 0: [19.4, 6.5], 1: "M29.2 26.51 L18.8 26.51" },
 };

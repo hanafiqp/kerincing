@@ -27,4 +27,5 @@ export default {
     { verb: "pop", part: "peach", scale: 1.12, origin: "50% 100%", tone: "pop" },
     { verb: "ring", sfx: "rustle", part: "leaf", pivot: [25.5, 9.5], amp: 16, cycles: 2, tone: "none", delay: 80 },
   ],
+  pen: { 0: [15.8, 7.4], 3: "M38.3 6.03 L26.75 9.13" },
 };

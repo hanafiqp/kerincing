@@ -33,4 +33,5 @@ export default {
   <path class="s" d="${ARM_L}"/><path class="s" d="${ARM_R}"/>`,
   parts: { seat: null, bed: null },
   motion: [{ verb: "open", part: "seat", hinge: [24, 34], mode: "fold", axis: "y", fold: -0.95, back: "bed", hold: 650, material: "soft", sfx: "swoosh" }],
+  pen: { 0: [13.4, 6.7], 1: "M13.3 30.5 L34.7 30.5", 4: "M13.3 27.25 L34.7 27.25" },
 };

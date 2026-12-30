@@ -30,4 +30,5 @@ export default {
   <g data-part="leaves">${LEAVES.map((d) => `<path class="s" d="${d}"/>`).join("")}</g>`,
   parts: { leaves: null },
   motion: [{ verb: "spin", sfx: "sparkle", part: "leaves", pivot: [CX, CY], turns: 1, duration: 900 }],
+  pen: {},
 };

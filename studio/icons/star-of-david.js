@@ -26,6 +26,7 @@ export default {
     <path class="s lt" d="M27.5 16.21 Q28.5 16.21 29 17.07 L32.5 23.13 Q33 24 32.5 24.87 L29 30.93 Q28.5 31.79 27.5 31.79 L20.5 31.79 Q19.5 31.79 19 30.93 L15.5 24.87 Q15 24 15.5 23.13 L19 17.07 Q19.5 16.21 20.5 16.21 Z"/>
     </g>
     </g>`,
+  pen: { 0: [14.6, 7.4] },
   parts: { all: null, star: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 0.167, duration: 800, sfx: "jingle" },

@@ -24,4 +24,5 @@ export default {
     { verb: "open", part: "fingers", mode: "fold", hinge: [29.5, 27], fold: 0.5, hold: 380, material: "soft", sfx: "clasp" },
   ],
   glass: { front: ["palm", "fingers"] },
+  pen: { 1: "M18.7 40.25 L41.8 40.25" },
 };

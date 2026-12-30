@@ -53,6 +53,7 @@ export default {
     <path class="s ac" d="M6.6 28 A4.2 4.2 0 1 0 15 28 A4.2 4.2 0 1 0 6.6 28 Z"/>
     <path class="s ac" d="M33 28 A4.2 4.2 0 1 0 41.4 28 A4.2 4.2 0 1 0 33 28 Z"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null, cheeks: null },
   motion: [
     { verb: "pop", part: "cheeks", scale: 1.3, sfx: "sparkle", beats: 2, gap: 220 },

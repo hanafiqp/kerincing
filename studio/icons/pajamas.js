@@ -35,6 +35,7 @@ export default {
     <g data-part="pants">
     <path class="s ac" d="M12 30 H36 L37 44.4 H27 L24 36 L21 44.4 H11 Z"/>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { top: null, pants: null },
   motion: [
     { verb: "slide", part: "top", by: [0, 2], hold: 50, sfx: "music" },

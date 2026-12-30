@@ -28,4 +28,5 @@ export default {
     { verb: "spin", part: "at", pivot: [24, 24], turns: 1, duration: 700, sound: "whoosh" },
     { verb: "pop", part: "at", scale: 1.15, delay: 820 },
   ],
+  pen: { 0: "M32 16 V26 A5 5 0 0 0 42 26 V24 A18 18 0 1 0 35 38.2 M32 24 A8 8 0 1 1 16 24 A8 8 0 1 1 32 24 Z" },
 };

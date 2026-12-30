@@ -40,6 +40,7 @@ export default {
     <path class="s" d="M19.4 18.6 H28.6 C28.6 27 31 31.6 34 36.4 H14 C17 31.6 19.4 27 19.4 18.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M37.7 40.8 L10.3 40.8", 1: [27.2, 5.6], 2: [17.6, 5.6] },
   parts: { all: null, foot: "all", top: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "chop" },

@@ -43,4 +43,5 @@ export default {
       <path class="s lt" d="${FACE}"/><path class="dt" d="${STAR}"/></g></g>`,
   parts: { medal: null, disc: "medal" },
   motion: [{ verb: "ring", part: "medal", pivot: [24, 4], style: "swing", amp: 7, cycles: 3, tone: "tick", lag: { part: "disc", pivot: [24, 22], amp: 12 } }],
+  pen: { 0: "M14.76 4.31 L23.88 23.3", 1: "M24.12 23.3 L33.24 4.31", 3: [27.8, 5.6], 4: 0 },
 };

@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M26.2 28.6 V38.6 A14.8 14.8 0 0 0 32.4 35 Z"/>
     </g>
     </g>`,
+  pen: { 0: [73.4, 7.4] },
   parts: { all: null, ring: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 1, duration: 1000, sfx: "strum" },

@@ -30,4 +30,5 @@ export default {
     { verb: "light", glow: "leaf", hold: 300, tone: "none", delay: 260 },
     { verb: "slide", part: "leaf", by: [0, 6.5], hold: 560, material: "none", delay: 260 },
   ],
+  pen: { 1: [57.2, 7.4], 3: "M41.6 29.38 L37.62 33.15 L31.98 34.25" },
 };

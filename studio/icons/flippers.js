@@ -29,6 +29,7 @@ export default {
     <g data-part="right">
     <path class="s ac" d="M33 4.79 A6 6 -6 0 0 24.46 9.71 L25.7 17.62 L23.73 40.96 A3 3 -6 0 0 27.68 44.16 L33.82 41.3 L40.41 42.82 A3 3 -6 0 0 43.62 38.87 L37.24 16.41 Z"/>
     </g>`,
+  pen: { 0: [95, 7.2], 1: [86, 7.2] },
   parts: { left: null, right: null },
   motion: [
     { verb: "slide", part: "left", by: [0, -4], hold: 50, sfx: "squish" },

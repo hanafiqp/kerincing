@@ -37,4 +37,5 @@ export default {
   <path class="s" d="${HEAD}"/>`,
   parts: { mist: null, trigger: null },
   motion: [{ verb: "press", part: "trigger", hinge: [17.2, 16], angle: -16, glow: "mist", hold: 160 }],
+  pen: { 2: [24.2, 5.7], 4: "M17.1 16.95 L15.89 24.86", 5: [12.2, 5.6] },
 };

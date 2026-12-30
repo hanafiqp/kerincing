@@ -33,4 +33,5 @@ export default {
     <g data-part="right"><path class="s lt" d="${RIND_R}"/><path class="s" d="${IN_R}"/><circle class="dot" cx="31" cy="22"/></g></g>`,
   parts: { slice: null, left: "slice", right: "slice" },
   motion: [{ verb: "tear", a: "left", b: "right", whole: "slice", hingeA: [24, 35], hingeB: [24, 35], angleA: -9, angleB: 10, driftB: [2, 0] }],
+  pen: { 0: [69.2, 5.8], 3: [69.2, 5.8] },
 };

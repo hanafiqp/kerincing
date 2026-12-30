@@ -60,6 +60,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 7: [26, 7.4] },
   parts: { base: null, w1: "base", w2: "base", mega: "base", trigger: "mega", mark: null },
   motion: [
     { verb: "ring", pivot: [14, 32], amp: 6, cycles: 1, tone: "none", sfx: "touch", part: "base" },

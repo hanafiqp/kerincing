@@ -35,4 +35,5 @@ export default {
     { verb: "ring", part: "fish", pivot: [20, 25], style: "swing", amp: 5, cycles: 2, tone: "none", sfx: "none", lag: { part: "tail", pivot: [32, 25], amp: 18 } },
     { verb: "slide", sfx: "bubble", part: "bubbles", by: [-1, -4], hold: 160, material: "none", delay: 120 },
   ],
+  pen: { 1: [56, 6.3] },
 };

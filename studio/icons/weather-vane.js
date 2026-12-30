@@ -34,6 +34,7 @@ export default {
     <g data-part="arrow">
     <path class="s" d="M4 9 L12 13 H31 V7.4 L45 15.6 L31 23.8 V18.4 H12 L4 22.4 L6.8 15.7 Z"/>
     </g>`,
+  pen: { 0: "M24 14.5 L24 41.5", 2: [38.6, 7.4] },
   parts: { post: null, arrow: null },
   motion: [
     { verb: "ring", part: "arrow", pivot: [24, 16], amp: 13, cycles: 2, tone: "none", sfx: "squeak" },

@@ -32,4 +32,5 @@ export default {
     <g data-part="latch"><rect class="s" x="21.5" y="20" width="5" height="7" rx="1.5"/></g></g>`,
   parts: { body: null, can: null, lid: null, latch: "lid" },
   motion: [{ verb: "open", part: "lid", hinge: [7, 23], angle: -22, lift: [0, -0.5], hold: 500, latches: "latch", reveal: "can", revealBy: -0.6, material: "hard" }],
+  pen: { 2: [53.6, 6.8], 5: [20, 6.1] },
 };

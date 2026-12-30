@@ -35,6 +35,7 @@ export default {
     <path class="s" d="M14 22.4 A10 6 0 0 1 34 22.4 V34.6 A10 10 0 0 1 14 34.6 Z"/>
     <path d="M24 24 L24 34"/>
     </g>`,
+  pen: { 0: [43.4, 7.4], 1: "M11.3 11.8 L36.7 11.8" },
   parts: { mouth: null, tongue: null },
   motion: [
     { verb: "slide", part: "tongue", by: [0, 3], hold: 140, sfx: "slurp" },

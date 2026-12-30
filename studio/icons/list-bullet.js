@@ -25,4 +25,5 @@ export default {
     { verb: "pop", part: `dot${n}`, scale: 1.5, delay: (n - 1) * 130, tone: "none", sfx: n === 1 ? "dots" : "none" },
     { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 20, material: "none", delay: (n - 1) * 130 + 40 },
   ]),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 13 L22.8 13", 3: "M31.7 24 L22.8 24", 5: "M35.7 35 L22.8 35" },
 };

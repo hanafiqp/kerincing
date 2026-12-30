@@ -44,6 +44,7 @@ export default {
     <g data-part="core">
     <path class="s" d="M21.2 5 A2.8 2.8 0 0 1 26.8 5 L26.8 43 A2.8 2.8 0 0 1 21.2 43 Z"/>
     </g>`,
+  pen: { 0: "M6 18 L6 30", 1: "M15 10 L15 38", 2: "M33 10 L33 38", 3: "M42 18 L42 30", 4: "M24 3.7 L24 44.3" },
   parts: { wave: null, core: null },
   motion: [
     { verb: "pop", part: "wave", scale: 1.12, sfx: "reed", beats: 2 },

@@ -46,4 +46,5 @@ export default {
     { verb: "slide", sfx: "pop", part: "cap", by: [0, -7], hold: 520, delay: 950 },
     { verb: "light", glow: "steam", rays: "puffs", hold: 420, tone: "none", delay: 1100 },
   ],
+  pen: { 2: [41.6, 6.2] },
 };

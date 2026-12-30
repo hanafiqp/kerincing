@@ -29,6 +29,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 0: "M11.6 13.8 L35.4 34 M35.4 34 L24 43.4 M24 43.4 L24 4.6 M24 4.6 L35.4 14 M35.4 14 L11.6 34.2", 1: "M6.45 5.42 L41.55 42.58" },
   parts: { rune: null, mark: null },
   motion: [
     { verb: "pop", part: "rune", scale: 1.08, sfx: "touch" },

@@ -44,6 +44,7 @@ export default {
     <path d="M16.6 34 L20.4 31 L24.6 33.2 L31.6 30.2"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, head: "all", eyes: "all", mouth: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 40], amp: 13, cycles: 1, tone: "none", sfx: "query" },

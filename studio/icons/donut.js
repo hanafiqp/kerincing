@@ -32,4 +32,5 @@ export default {
     <path class="dt" d="M16 14.5 l2.4 1.6 M30 15 l2 -2 M27 33 l2.6 .6"/></g>`,
   parts: { icing: null },
   motion: [{ verb: "spin", part: "icing", pivot: [24, 24], turns: 1, duration: 950, sound: "whoosh" }],
+  pen: { 0: [104.5, 6.5, "M43 24 A19 19 0 1 1 5 24 A19 19 0 1 1 43 24 Z"] },
 };

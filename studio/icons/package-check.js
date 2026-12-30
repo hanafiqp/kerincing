@@ -28,4 +28,5 @@ export default {
     { verb: "slide", part: "box", by: [0, -5], hold: 20 },
     { verb: "pop", part: "mark", scale: 1.35, tone: "none", sfx: "success", delay: 420 },
   ],
+  pen: { 0: [102.8, 7.4], 2: [9.8, 6] },
 };

@@ -45,4 +45,5 @@ export default {
     { verb: "press", part: "button", depth: 1.2, glow: "glow" },
     { verb: "pour", part: "head", pivot: [24, 18], angle: 0, stream: "stream", fill: "coffee", hold: 700, delay: 180, sfx: "water" },
   ],
+  pen: { 5: "M18.3 20.75 L29.7 20.75", 7: [5.6, 5.6], 8: "M29.2 35.3 L18.8 35.3" },
 };

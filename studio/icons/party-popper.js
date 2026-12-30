@@ -61,4 +61,5 @@ export default {
     { verb: "light", glow: "confetti", rays: "burst", hold: 600, tone: "none", delay: 70 },
     { verb: "pop", part: "confetti", scale: 1.3, tone: "pop", delay: 70 },
   ],
+  pen: { 0: "M35.12 14 L36.88 14", 2: "M34.12 39 L35.88 39", 4: "M42.12 16 L43.88 16", 9: "M22.5 24.5 L7.64 40.17 M25.07 33.36 L7.64 40.17 L14.62 22.93", 10: "M27 27.46 L14 27.46" },
 };

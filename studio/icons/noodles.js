@@ -49,4 +49,5 @@ export default {
     { verb: "slide", sfx: "slurp", part: "lift", by: [0, -7], hold: 520, material: "none" },
     { verb: "light", glow: "steam", hold: 600, tone: "none", delay: 150 },
   ],
+  pen: { 1: "M38.77 22.07 L31.46 21.78 Q24.15 21.5 16.84 21.77 L9.23 22.06", 4: "M18.3 40.5 L29.7 40.5", 5: [39.8, 6.7] },
 };

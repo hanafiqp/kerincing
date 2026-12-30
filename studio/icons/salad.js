@@ -26,4 +26,5 @@ export default {
   <path class="s lt" d="${BOWL}"/>`,
   parts: { leaves: null },
   motion: [{ verb: "ring", sfx: "rustle", part: "leaves", pivot: [24, 30], style: "rattle", amp: 6, tone: "none" }],
+  pen: { 3: [46.4, 6.7] },
 };

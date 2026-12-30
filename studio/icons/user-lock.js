@@ -54,6 +54,7 @@ export default {
     <path class="s ac" d="M32 33 H40.8 A2.6 2.6 0 0 1 43.4 35.6 V40.8 A2.6 2.6 0 0 1 40.8 43.4 H32 A2.6 2.6 0 0 1 29.4 40.8 V35.6 A2.6 2.6 0 0 1 32 33 Z"/>
     <circle class="dot" cx="36.4" cy="38.1" r="1.4"/>
     </g>`,
+  pen: { 0: [29.6, 6.3], 1: [29, 5.6] },
   parts: { body: null, head: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 9, cycles: 1, tone: "none", sfx: "rustle" },

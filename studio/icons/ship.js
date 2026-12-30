@@ -35,4 +35,5 @@ export default {
     { verb: "slide", part: "smoke", by: [4, -3], hold: 700, material: "none" },
     { verb: "light", glow: "puff", hold: 300, tone: "none", delay: 80 },
   ],
+  pen: { 2: [59.6, 7.4], 3: "M16.3 20 L29.7 20" },
 };

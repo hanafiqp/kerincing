@@ -28,4 +28,5 @@ export default {
     { verb: "pop", part: `tick${n}`, scale: 1.5, delay: (n - 1) * 200, tone: "none", sfx: n === 3 ? "success" : "step" },
     { verb: "press", part: `row${n}`, depth: 1, delay: (n - 1) * 200 + 40, sfx: "none" },
   ]),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 13 L22.8 13", 3: "M31.7 24 L22.8 24", 5: "M35.7 35 L22.8 35" },
 };

@@ -31,4 +31,5 @@ export default {
     { verb: "open", part: "f2", hinge: [12.5, 24.5], mode: "fold", axis: "x", fold: 0.1, hold: 160, sfx: "none" },
     { verb: "press", part: "send", depth: 1.5, delay: 860, sfx: "success" },
   ],
+  pen: { 0: [33.2, 7.4], 1: "M13.8 13.5 L34.2 13.5", 2: "M13.8 24.5 L34.2 24.5", 3: "M34.2 35.5 L22.8 35.5" },
 };

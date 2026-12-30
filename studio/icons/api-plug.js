@@ -24,4 +24,5 @@ export default {
     { verb: "slide", part: "plug", by: [5, 0], hold: 380, material: "switch" },
     { verb: "slide", part: "socket", by: [-4, 0], hold: 380, material: "none", sfx: "none" },
   ],
+  pen: { 1: [30.8, 6.7], 2: [38.6, 6.4] },
 };

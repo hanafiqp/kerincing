@@ -30,4 +30,5 @@ export default {
     { verb: "open", sfx: "none", part: "eyes", hinge: [24, 27.5], mode: "fold", fold: 0.15, hold: 40, delay: 240 },
     { verb: "pop", part: "bulb", scale: 1.35, delay: 480, tone: "none" },
   ],
+  pen: { 4: [17, 7.4] },
 };

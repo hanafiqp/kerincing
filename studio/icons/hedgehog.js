@@ -51,6 +51,7 @@ export default {
     <path class="s ac" d="M14 42.3 A2.3 2.3 0 0 1 14 37.7 L19 37.7 A2.3 2.3 0 0 1 19 42.3 Z"/>
     <path class="s ac" d="M29 42.3 A2.3 2.3 0 0 1 29 37.7 L34 37.7 A2.3 2.3 0 0 1 34 42.3 Z"/>
     </g>`,
+  pen: { 1: [82.4, 6.6], 4: "M13.2 40 L19.8 40", 5: "M28.2 40 L34.8 40" },
   parts: { spikes: null, face: null, feet: null },
   motion: [
     { verb: "pop", part: "spikes", scale: 1.1, sfx: "rasp" },

@@ -39,6 +39,7 @@ export default {
     <path class="s" d="M22.6 17 C15 17.6 10.4 13 10.4 5.4 C18 4.6 23 9.4 22.6 17 Z"/>
     <path class="s" d="M25.6 14 C32.4 14.6 37 10.6 37 4 C30 3.2 25.4 7.4 25.6 14 Z"/>
     </g>`,
+  pen: { 0: [32, 7.1], 1: "M24 26.4 L24 13.6", 2: "M10.63 7.53 L16.55 11.14 L20.43 16.89", 3: "M36.58 5.86 L31.06 9.1 L27.61 13.85" },
   parts: { hand: null, gift: null },
   motion: [
     { verb: "pop", part: "gift", scale: 1.16, sfx: "rustle" },

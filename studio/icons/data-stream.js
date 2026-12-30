@@ -55,6 +55,7 @@ export default {
     <path class="s" d="M4 38.7 A2.7 2.7 0 0 1 4 33.3 L26 33.3 A2.7 2.7 0 0 1 26 38.7 Z"/>
     <path class="s" d="M35 38.7 A2.7 2.7 0 0 1 35 33.3 L40 33.3 A2.7 2.7 0 0 1 40 38.7 Z"/>
     </g>`,
+  pen: { 0: "M2.8 12 L21.2 12", 1: "M27.8 12 L35.2 12", 2: "M11.8 24 L19.2 24", 3: "M25.8 24 L45.2 24", 4: "M2.8 36 L27.2 36", 5: "M33.8 36 L41.2 36" },
   parts: { a: null, b: null, c: null },
   motion: [
     { verb: "slide", part: "a", by: [5, 0], hold: 50, sfx: "water" },

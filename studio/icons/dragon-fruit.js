@@ -76,6 +76,7 @@ export default {
     <circle class="dot" cx="24.4" cy="33" r="1.3"/>
     </g>
     </g>`,
+  pen: { 5: [29.6, 7.4], 6: [39.8, 5.6] },
   parts: { all: null, leaves: "all", fruit: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.08, sfx: "rustle" },

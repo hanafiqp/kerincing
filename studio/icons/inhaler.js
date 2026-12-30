@@ -27,4 +27,5 @@ export default {
     { verb: "press", part: "can", depth: 3.5, hold: 200 },
     { verb: "light", sfx: "steam", glow: "puff", hold: 300, tone: "none", delay: 70 },
   ],
+  pen: { 1: [23.6, 6.9] },
 };

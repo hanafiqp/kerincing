@@ -35,4 +35,5 @@ export default {
     <path d="M18.5 25 C18.5 20 20 17.5 22 16.4"/></g>`,
   parts: { waveL: null, waveR: null, bell: null, clapper: "bell" },
   motion: [{ verb: "ring", part: "bell", pivot: [24, 5], amp: 16, cycles: 3, lag: { part: "clapper", pivot: [24, 28], amp: 20 }, waves: ["waveL", "waveR"], pitch: 1175 }],
+  pen: { 7: [67.4, 6.2], 8: "M37.7 34.75 L10.3 34.75" },
 };

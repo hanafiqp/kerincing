@@ -90,6 +90,7 @@ export default {
     <path class="s ac" d="M29 39 A2.6 2.6 0 1 0 34.2 39 A2.6 2.6 0 1 0 29 39 Z"/>
     <path class="s ac" d="M37 37.6 A2.6 2.6 0 1 0 42.2 37.6 A2.6 2.6 0 1 0 37 37.6 Z"/>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", part: "base" },

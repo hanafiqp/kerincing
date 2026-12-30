@@ -32,4 +32,5 @@ export default {
     // Ratcheting strokes around the nut; tone "tick" clicks at each end of a stroke (every 170 ms).
     { verb: "ring", part: "wrench", pivot: [13.75, 13.75], style: "swing", amp: 14, cycles: 2, tone: "tick" },
   ],
+  pen: { 0: [7.4, 5.6], 1: "M2.37 16.82 L11.49 16.83 Q12.47 16.83 13.34 17.29 Q14.21 17.75 14.7 18.6 L16.7 22.09 Q17.21 22.98 17.21 24 Q17.21 25.02 16.7 25.91 L14.7 29.4 Q14.21 30.25 13.34 30.71 Q12.47 31.17 11.49 31.17 L2.37 31.18", 2: [29, 5.6] },
 };

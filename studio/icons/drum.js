@@ -31,4 +31,5 @@ export default {
     <path d="M26 7 H43.5"/><circle class="dot" cx="25" cy="7" r="1.2"/></g></g>`,
   parts: { drum: null, stick: null },
   motion: [{ verb: "press", part: "stick", hinge: [43, 7], angle: -17, material: "stapler", squash: "drum" }],
+  pen: { 0: [43.4, 6.6], 2: [55.4, 5.6] },
 };

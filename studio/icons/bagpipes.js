@@ -54,6 +54,7 @@ export default {
     <g data-part="chanter">
     <path class="s ac" d="M18.05 33.76 L20.12 34.51 A1.6 1.6 20 0 1 21.08 36.57 L18.07 44.83 A1.6 1.6 20 0 1 16.02 45.79 L13.95 45.04 A1.6 1.6 20 0 1 12.99 42.99 L16 34.72 A1.6 1.6 20 0 1 18.05 33.76 Z"/>
     </g>`,
+  pen: { 0: "M9.77 3.84 L14.22 21.7", 1: "M22.8 3.3 L22.8 19.7", 2: "M36.13 4.85 L31.62 20.62", 3: [34.4, 6.6], 5: "M18.65 35.36 L15.43 44.19" },
   parts: { pipes: null, bag: null, chanter: null },
   motion: [
     { verb: "pop", part: "bag", scale: 1.08, sfx: "reed", duration: 700 },

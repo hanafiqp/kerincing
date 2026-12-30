@@ -45,6 +45,7 @@ export default {
     <g data-part="hot">
     <path class="s ac" d="M28.6 12.6 A6.4 6.4 0 1 0 41.4 12.6 A6.4 6.4 0 1 0 28.6 12.6 Z"/>
     </g>`,
+  pen: { 0: "M24.04 4.39 L23.97 43.61 M43.61 24.04 L4.39 23.97", 3: [20.6, 5.6] },
   parts: { cross: null, dots: null, hot: null },
   motion: [
     { verb: "pop", part: "hot", scale: 1.24, sfx: "corners" },

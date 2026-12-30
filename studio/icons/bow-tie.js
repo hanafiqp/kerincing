@@ -26,4 +26,5 @@ export default {
     <rect class="s" ${KNOT}/></g>`,
   parts: { tie: null },
   motion: [{ verb: "ring", part: "tie", pivot: [24, 24], style: "swing", amp: 12, cycles: 2, tone: "none", sfx: "swoosh" }],
+  pen: { 0: [6.2, 5.6], 1: [21.2, 5.6] },
 };

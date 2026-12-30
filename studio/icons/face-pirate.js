@@ -58,6 +58,7 @@ export default {
     <path class="s ac" d="M25.6 15.4 L38.8 18.4 C38.6 24.4 35.4 26.8 31.8 26.4 C27.6 26 25 21.4 25.6 15.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [80.6, 7.4], 3: "M8 8.6 L40.6 17" },
   parts: { all: null, head: "all", eyes: "all", mouth: "all", patch: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 42], amp: 6, cycles: 2, tone: "none", sfx: "arr" },

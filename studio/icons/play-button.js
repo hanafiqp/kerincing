@@ -30,4 +30,5 @@ export default {
     { verb: "press", part: "button", depth: 1.6 },
     { verb: "pop", part: "tri", scale: 1.3, delay: 110, sfx: "music" },
   ],
+  pen: { 0: [69.2, 7.4] },
 };

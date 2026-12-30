@@ -54,6 +54,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M32.7 31.7 L38.5 37.5 M38.5 31.7 L32.7 37.5"/>
     </g>`,
+  pen: { 1: [81.2, 6.8], 4: [46.4, 5.6] },
   parts: { base: null, pedal: "base", lid: "base", mark: null },
   motion: [
     { verb: "open", part: "lid", hinge: [35.5, 15], angle: 16, hold: 60, material: "hard", sfx: "touch" },

@@ -19,4 +19,5 @@ export default {
     { verb: "slide", part: "middle", by: [0, -2.6], hold: 120, material: "switch", delay: 90, sfx: "none" },
     { verb: "slide", part: "bottom", by: [0, -2.6], hold: 120, material: "switch", delay: 180, sfx: "none" },
   ],
+  pen: {},
 };

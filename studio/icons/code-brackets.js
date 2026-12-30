@@ -20,4 +20,5 @@ export default {
     { verb: "slide", part: "lt", by: [4, 0], hold: 60, material: "switch", sfx: "pair" },
     { verb: "slide", part: "gt", by: [-4, 0], hold: 60, material: "none" },
   ],
+  pen: { 0: "M17.49 38.3 L8.2 24 L17.49 9.7", 1: "M30.51 9.7 L39.8 24 L30.51 38.3" },
 };

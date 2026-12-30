@@ -23,4 +23,5 @@ export default {
   <path class="s" d="${RAIL}"/>`,
   parts: { bar1: null, bar2: null, bar3: null },
   motion: BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 30], mode: "fold", fold: 0.3, hold: 60, delay: i * 170, sfx: i ? "none" : "count" })),
+  pen: { 1: [39.8, 7.4], 2: "M16 23.3 L16 28.7", 3: "M24 19.8 L24 28.7", 4: "M32 15.8 L32 28.7", 5: "M42.7 7.25 L5.3 7.25" },
 };

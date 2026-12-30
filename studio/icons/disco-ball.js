@@ -48,4 +48,5 @@ export default {
     { verb: "ring", sfx: "music", part: "ball", pivot: [24, 4], style: "swing", amp: 5, cycles: 2, tone: "none" },
     { verb: "light", sequence: ["fL", "fC", "fR"], rays: "sparkles", hold: 350, tone: "ping" },
   ],
+  pen: { 8: "M12.64 26 L14.36 26 M13.5 26.86 L13.5 25.14", 9: "M23.14 26 L24.86 26 M24 25.14 L24 26.86", 10: "M33.64 26 L35.36 26 M34.5 25.14 L34.5 26.86" },
 };

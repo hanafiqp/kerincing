@@ -39,4 +39,5 @@ export default {
     { verb: "spin", part: "wheelB", pivot: [20, 40.4], turns: 1, duration: 420, sound: "none" },
     { verb: "spin", part: "wheelF", pivot: [37, 40.4], turns: 1, duration: 420, sound: "none" },
   ],
+  pen: { 6: [34.4, 6.6] },
 };

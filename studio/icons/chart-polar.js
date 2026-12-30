@@ -51,6 +51,7 @@ export default {
     <g data-part="d">
     <path class="s ac" d="M22.4 22.4 H13 A1.6 1.6 0 0 1 11.4 20.6 A11.4 11.4 0 0 1 20.6 11.4 A1.6 1.6 0 0 1 22.4 13 Z"/>
     </g>`,
+  pen: { 0: [32, 5.6], 2: [21.8, 5.6] },
   parts: { a: null, b: null, c: null, d: null },
   motion: [
     { verb: "slide", part: "a", by: [2.4, -2.4], hold: 50, sfx: "loop" },

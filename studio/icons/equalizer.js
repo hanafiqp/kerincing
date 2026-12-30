@@ -23,4 +23,5 @@ export default {
     verb: "open", part: n, hinge: [x + W / 2, FOOT], mode: "fold", fold: FOLD[n], hold: 140,
     ...(DELAY[n] ? { delay: DELAY[n] } : {}), sfx: i === 0 ? "music" : "none",
   })),
+  pen: { 0: "M7.88 20.3 L7.88 40.7", 1: "M18.63 8.3 L18.63 40.7", 2: "M29.38 25.3 L29.38 40.7", 3: "M40.13 14.3 L40.13 40.7" },
 };

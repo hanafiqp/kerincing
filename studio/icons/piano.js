@@ -34,4 +34,5 @@ export default {
   <g data-part="key"><path d="M24 25 V29.5"/></g>`,
   parts: { note: null, key: null },
   motion: [{ verb: "press", part: "key", depth: 1.4, glow: "note", ding: 784 }],
+  pen: { 1: [18.8, 7.4], 2: "M19.3 19.5 L28.7 19.5", 3: "M5.3 28.5 L42.7 28.5" },
 };

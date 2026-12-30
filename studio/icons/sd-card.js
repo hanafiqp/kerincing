@@ -31,4 +31,5 @@ export default {
     { verb: "slide", part: "card", by: [0, -3], hold: 420, material: "switch" },
     { verb: "light", sfx: "success", glow: "flash", hold: 260, delay: 140 },
   ],
+  pen: { 0: [18.2, 7.4] },
 };

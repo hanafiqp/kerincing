@@ -23,4 +23,5 @@ export default {
     { verb: "open", part: "side", hinge: [5, 24], mode: "fold", axis: "x", fold: 0.4, hold: 260, sfx: "latch" },
     { verb: "open", part: "page", hinge: [43, 24], mode: "fold", axis: "x", fold: 1.3, hold: 260, sfx: "none" },
   ],
+  pen: { 0: [22.4, 7.3], 1: [11, 6.2] },
 };

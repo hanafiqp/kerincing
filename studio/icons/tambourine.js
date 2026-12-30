@@ -24,4 +24,5 @@ export default {
     ${J.map(([x, y]) => `<circle class="s ac" ${jingle(x, y)}/>`).join("")}</g></g>`,
   parts: { tambourine: null },
   motion: [{ verb: "ring", sfx: "ice", part: "tambourine", pivot: [24, 40], style: "rattle", amp: 7 }],
+  pen: { 0: [23, 7.4] },
 };

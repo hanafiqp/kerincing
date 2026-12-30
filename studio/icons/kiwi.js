@@ -56,6 +56,7 @@ export default {
     <circle class="dot" cx="27.28" cy="14.98" r="1.3"/>
     <circle class="dot" cx="32.7" cy="19.94" r="1.3"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { skin: null, flesh: null },
   motion: [
     { verb: "spin", part: "flesh", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "snip" },

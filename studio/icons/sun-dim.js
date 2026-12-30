@@ -63,6 +63,7 @@ export default {
     <path class="s" d="M33.89 11.41 A2.7 2.7 0 1 0 39.29 11.41 A2.7 2.7 0 1 0 33.89 11.41 Z"/>
     </g>
     </g>`,
+  pen: { 0: [33.2, 5.6] },
   parts: { all: null, sun: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 0.88, sfx: "click" },

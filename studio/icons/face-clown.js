@@ -48,6 +48,7 @@ export default {
     <g data-part="nose">
     <path class="s ac" d="M19 25.4 A5 5 0 1 0 29 25.4 A5 5 0 1 0 19 25.4 Z"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null, nose: null },
   motion: [
     { verb: "pop", part: "nose", scale: 1.3, sfx: "horn" },

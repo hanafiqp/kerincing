@@ -55,6 +55,7 @@ export default {
     <path class="s ac" d="M31.4 32.8 H40.2 A2.6 2.6 0 0 1 42.8 35.4 V40.6 A2.6 2.6 0 0 1 40.2 43.2 H31.4 A2.6 2.6 0 0 1 28.8 40.6 V35.4 A2.6 2.6 0 0 1 31.4 32.8 Z"/>
     <circle class="dot" cx="35.8" cy="37.9" r="1.4"/>
     </g>`,
+  pen: { 0: [36.2, 7.4] },
   parts: { frame: null, sun: null, mark: null, shackle: "mark" },
   motion: [
     { verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter" },

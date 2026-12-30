@@ -39,6 +39,7 @@ export default {
     <g data-part="top">
     <path class="s ac" d="M3 4 C16 7.4 32 7.4 45 4 L43 13.4 H5 Z"/>
     </g>`,
+  pen: { 0: "M12.4 14.3 L12.4 43.1", 1: "M35.6 14.3 L35.6 43.1", 2: "M7.9 20.7 L40.1 20.7", 3: "M43.92 9.12 L34.04 9.55 Q24.15 9.97 14.26 9.55 L4.08 9.12" },
   parts: { body: null, top: null },
   motion: [
     { verb: "press", part: "top", depth: 2.2, sfx: "chop" },

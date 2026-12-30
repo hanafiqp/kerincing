@@ -44,6 +44,7 @@ export default {
     <path class="dot" d="M11 30 L16 32 L19 30 L24 33 L29 30 L32 32 L37 30 C35 37 30 39.4 24 39.4 C18 39.4 13 37 11 30 Z"/>
     </g>
     </g>`,
+  pen: { 1: [17, 7.4] },
   parts: { all: null, stem: "all", pumpkin: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 43], amp: 8, cycles: 2, tone: "none", sfx: "fire" },

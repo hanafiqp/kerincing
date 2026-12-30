@@ -25,6 +25,7 @@ export default {
     <path class="s lt" d="M28.07 8.36 L13.82 25.45 H22.78 L19.93 36.84 L34.17 19.34 H25.63 Z"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },

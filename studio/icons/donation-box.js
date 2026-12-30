@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M24 39.6 C20.26 36.96 16.3 33.88 16.3 30.36 C16.3 25.74 22.02 24.86 24 29.04 C25.98 24.86 31.7 25.74 31.7 30.36 C31.7 33.88 27.74 36.96 24 39.6 Z"/>
     <path d="M15 21.6 L33 21.6"/>
     </g>`,
+  pen: { 1: [38, 7.4] },
   parts: { coin: null, box: null },
   motion: [
     { verb: "slide", part: "coin", by: [0, 5], hold: 30, sfx: "coin" },

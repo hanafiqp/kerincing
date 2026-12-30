@@ -41,4 +41,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: [35, 36], turns: 1, duration: 700, sound: "none" },
     { verb: "slide", part: "door", by: [-7, 0], hold: 520, material: "drawer", delay: 850 },
   ],
+  pen: { 0: [45.8, 7.4] },
 };

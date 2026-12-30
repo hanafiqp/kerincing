@@ -19,4 +19,5 @@ export default {
     { verb: "slide", sfx: "pair", part: "mark1", by: [0, -6], hold: 0, material: "none" },
     { verb: "slide", sfx: "none", part: "mark2", by: [0, -6], hold: 0, material: "none", delay: 180 },
   ],
+  pen: { 0: [36.8, 6.3], 1: [36.8, 6.3] },
 };

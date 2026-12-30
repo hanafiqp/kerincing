@@ -27,4 +27,5 @@ export default {
     { verb: "pop", part: "row2", scale: 0.5, origin: "0% 50%", tone: "none", sfx: "none", delay: 130 },
     { verb: "pop", part: "row3", scale: 0.5, origin: "0% 50%", tone: "none", sfx: "click", delay: 260 },
   ],
+  pen: { 0: [36.8, 7.4], 2: "M36.2 13 L19.8 13", 4: "M31.2 24 L19.8 24", 6: "M34.2 35 L19.8 35" },
 };

@@ -47,4 +47,5 @@ export default {
     { verb: "slide", part: "lead", by: [-3.6, 0], hold: 330, material: "switch", sfx: "leap" },
     { verb: "slide", sfx: "none", part: "tail", by: [-3.6, 0], hold: 110, material: "switch", delay: 110 },
   ],
+  pen: { 0: "M37.55 9.46 L27.31 24 L37.55 38.54", 1: "M21.55 9.46 L11.31 24 L21.55 38.54" },
 };

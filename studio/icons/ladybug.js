@@ -44,6 +44,7 @@ export default {
     <circle class="dot" cx="16" cy="32.4" r="2.29"/>
     <circle class="dot" cx="32" cy="32.4" r="2.29"/>
     </g>`,
+  pen: { 1: [59.6, 7.3] },
   parts: { head: null, wings: null },
   motion: [
     { verb: "pop", part: "wings", scale: 1.08, sfx: "buzz", beats: 3, gap: 80 },

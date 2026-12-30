@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M19 24 A5 5 0 1 0 29 24 A5 5 0 1 0 19 24 Z"/>
     <path class="s ac" d="M35 40 A5 5 0 1 0 45 40 A5 5 0 1 0 35 40 Z"/>
     </g>`,
+  pen: { 0: "M16.6 4.6 V43.4 M31.4 4.6 V43.4 M4.6 16.6 H43.4 M4.6 31.4 H43.4" },
   parts: { grid: null, marks: null },
   motion: [
     { verb: "pop", part: "marks", scale: 1.22, sfx: "success", beats: 3, gap: 150 },

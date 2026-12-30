@@ -36,4 +36,5 @@ export default {
     <path class="s" d="${PLATE}"/></g>`,
   parts: { bell: null, plunger: "bell" },
   motion: [{ verb: "press", part: "plunger", depth: 2.5, squash: "bell", ding: 1568 }],
+  pen: { 0: [38.6, 7], 1: "M31.7 34.5 L16.3 34.5", 2: "M43.2 24.75 L4.8 24.75", 5: "M39.94 20.25 L22.06 20.25" },
 };

@@ -33,4 +33,5 @@ export default {
     { verb: "pop", sfx: "none", part: "sheep", scale: 1.07, beats: 2, gap: 100, origin: "50% 100%", tone: "none" },
     { verb: "ring", sfx: "baa", part: "head", pivot: [33, 25], style: "swing", amp: 10, cycles: 1, tone: "none", delay: 60 },
   ],
+  pen: { 0: "M14.75 34.3 L14.75 42.2 M26.75 34.3 L26.75 42.2", 2: [12.8, 5.6], 3: "M32.22 19.13 L30.32 18.85 Q29.51 18.73 28.75 19.02 L27.98 19.31" },
 };

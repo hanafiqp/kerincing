@@ -45,6 +45,7 @@ export default {
     <circle class="dot" cx="34.8" cy="38.1" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [0.8, 7.4] },
   parts: { page: null, mark: "page", shackle: "mark" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },

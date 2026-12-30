@@ -35,4 +35,5 @@ export default {
     { verb: "light", sfx: "jet", glow: "flame", flicker: true, hold: 450, tone: "none" },
     { verb: "slide", part: "balloon", by: [0, -3], hold: 500, material: "none", delay: 200 },
   ],
+  pen: { 1: [13.4, 6.8] },
 };

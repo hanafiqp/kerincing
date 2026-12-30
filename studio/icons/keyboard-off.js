@@ -47,6 +47,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M5.33 7.58 A2.3 2.3 0 0 1 8.67 4.42 L42.67 40.42 A2.3 2.3 0 0 1 39.33 43.58 Z"/>
     </g>`,
+  pen: { 0: [39.8, 7.4], 1: "M9.3 20.5 L14.7 20.5", 2: "M21.3 20.5 L26.7 20.5", 3: "M33.3 20.5 L38.7 20.5", 4: "M16.3 29.5 L31.7 29.5", 7: "M6.45 5.42 L41.55 42.58" },
   parts: { base: null, keyA: "base", keyB: "base", keyC: "base", space: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "touch", part: "base" },

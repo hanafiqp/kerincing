@@ -24,4 +24,5 @@ export default {
   motion: [
     { verb: "open", part: "door", hinge: [7.5, 24], mode: "fold", axis: "x", fold: 0.25, hold: 360 },
   ],
+  pen: { 0: [43.4, 7.4] },
 };

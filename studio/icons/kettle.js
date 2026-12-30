@@ -38,4 +38,5 @@ export default {
     { verb: "ring", sfx: "bubble", part: "lid", pivot: [24, 21.5], style: "rattle", amp: 8, tone: "phone" },
     { verb: "light", glow: "steam", rays: "puffs", hold: 800, tone: "none", delay: 120 },
   ],
+  pen: { 3: "M37.19 32.55 L43.34 21.16", 4: [19.4, 6.4] },
 };

@@ -33,4 +33,5 @@ export default {
     <path class="s lt" d="${LABEL}"/><circle class="dot" cx="27" cy="27" r="1"/></g>`,
   parts: { disc: null },
   motion: [{ verb: "spin", sfx: "music", part: "disc", pivot: [27, 27], turns: 2, duration: 1400 }],
+  pen: { 0: [11.6, 6.9], 1: [59.6, 7.3] },
 };

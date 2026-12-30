@@ -25,4 +25,5 @@ export default {
   <path class="s" d="${LOOP}"/><path class="s lt" d="${HOLE}"/>`,
   parts: { back: null, front: null },
   motion: [{ verb: "ring", part: "front", pivot: [30, 17], amp: 15, cycles: 2, tone: "none", sfx: "wind", lag: { part: "back", pivot: [16.5, 17], amp: 13 } }],
+  pen: { 2: "M25.3 33.5 L34.7 33.5", 3: [11, 6.2], 4: "M32.99 11.23 L31.55 11.73 Q30.1 12.23 28.58 12.23 L19.42 12.23 Q17.9 12.23 16.45 11.73 L15.01 11.23" },
 };

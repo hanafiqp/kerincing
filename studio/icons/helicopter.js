@@ -40,4 +40,5 @@ export default {
     { verb: "spin", part: "tail", pivot: TR, turns: 4, duration: 1000, sound: "none" },
     { verb: "slide", part: "heli", by: [0, -4], hold: 450, material: "none", delay: 200 },
   ],
+  pen: { 1: [82.4, 7.3] },
 };

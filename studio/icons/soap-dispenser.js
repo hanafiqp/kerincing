@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M15 18 H33 A5 5 0 0 1 38 23 V40 A4.4 4.4 0 0 1 33.6 44.4 H14.4 A4.4 4.4 0 0 1 10 40 V23 A5 5 0 0 1 15 18 Z"/>
     <path class="s lt" d="M24 24 C26.6 28 29 30 29 33 A5 5 0 0 1 19 33 C19 30 21.4 28 24 24 Z"/>
     </g>`,
+  pen: { 0: "M24 14 L24 8.6 Q24 6 21.4 6 L14 6 Q12 6 12 8 L12 10", 1: "M19.3 14.5 L28.7 14.5", 2: [27.2, 7] },
   parts: { pump: null, bottle: null },
   motion: [
     { verb: "slide", part: "pump", by: [0, 3], hold: 50, sfx: "squish" },

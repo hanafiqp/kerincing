@@ -49,6 +49,7 @@ export default {
     <path class="s ac" d="M16.4 11 L18.46 15.17 L23.06 15.84 L19.73 19.08 L20.51 23.66 L16.4 21.5 L12.29 23.66 L13.07 19.08 L9.74 15.84 L14.34 15.17 Z"/>
     <path class="s ac" d="M31.6 11 L33.66 15.17 L38.26 15.84 L34.93 19.08 L35.71 23.66 L31.6 21.5 L27.49 23.66 L28.27 19.08 L24.94 15.84 L29.54 15.17 Z"/>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { head: null, eyes: null, mouth: null, stars: null },
   motion: [
     { verb: "pop", part: "stars", scale: 1.2, sfx: "sparkle", beats: 2, gap: 200 },

@@ -43,6 +43,7 @@ export default {
     <g data-part="flame">
     <path class="s" d="M38.6 2.6 C44 7 45.6 11 43.6 14.6 C41.6 18 36 18 34.4 14.4 C33 11 36 8 38.6 2.6 Z"/>
     </g>`,
+  pen: { 0: [13.4, 6.6], 2: "M38.85 13.08 L31.08 40.19" },
   parts: { box: null, stick: null, flame: null },
   motion: [
     { verb: "slide", part: "flame", by: [0, -2.4], hold: 50, sfx: "fire" },

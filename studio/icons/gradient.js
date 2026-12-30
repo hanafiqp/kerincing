@@ -32,6 +32,7 @@ export default {
     <path d="M10.4 20 L37.6 20"/>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4], 1: "M10.7 27 L37.3 27", 2: "M10.7 35.1 L37.3 35.1" },
   parts: { all: null, sheet: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, 3], hold: 200, sfx: "wind" },

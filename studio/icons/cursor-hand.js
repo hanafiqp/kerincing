@@ -20,4 +20,5 @@ export default {
     { verb: "press", part: "hand", hinge: [30, 44], angle: -9, hold: 90, sfx: "key" },
     { verb: "press", part: "hand", hinge: [30, 44], angle: -9, hold: 90, sfx: "none", delay: 480 },
   ],
+  pen: { 0: [75.2, 7.4], 3: "M18.7 40.25 L41.8 40.25" },
 };

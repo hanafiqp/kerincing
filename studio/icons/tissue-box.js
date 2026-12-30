@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M12 20 H36 C34 26 14 26 12 20 Z"/>
     <path d="M12 36 L36 36"/>
     </g>`,
+  pen: { 1: [39.8, 7.4], 2: "M34.8 21.59 L29.47 21.92 Q24.14 22.25 18.81 21.93 L13.21 21.6" },
   parts: { tissue: null, box: null },
   motion: [
     { verb: "slide", part: "tissue", by: [0, -4], hold: 50, sfx: "rustle" },

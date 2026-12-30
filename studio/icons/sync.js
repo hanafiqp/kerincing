@@ -13,4 +13,5 @@ export default {
   <g data-part="arrows"><path class="s" d="${TOP}"/><path class="s" d="${BOTTOM}"/></g>`,
   parts: { arrows: null },
   motion: [{ verb: "spin", part: "arrows", pivot: [24, 24], turns: 1, dir: 1, duration: 850, sound: "whoosh" }],
+  pen: { 0: "M11.3 19.4 A13.5 13.5 0 0 1 34 15 L36.6 20.8 M38.7 11.4 L36.6 20.8 L29.4 19.4", 1: "M36.7 28.6 A13.5 13.5 0 0 1 14 33 L11.4 27.2 M9.3 36.6 L11.4 27.2 L18.6 28.6" },
 };

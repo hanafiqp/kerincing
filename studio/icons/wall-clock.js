@@ -26,4 +26,5 @@ export default {
   motion: [
     { verb: "spin", part: "minute", pivot: [24, 24], style: "tick", step: 30, steps: 4 },
   ],
+  pen: { 0: [44, 7.4] },
 };

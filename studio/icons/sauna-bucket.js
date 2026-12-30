@@ -49,4 +49,5 @@ export default {
     { verb: "pour", sfx: "sizzle", part: "ladle", pivot: [25.5, 22], angle: 30, hold: 480, stream: "stream" },
     { verb: "light", glow: "steam", rays: "puffs", hold: 600, tone: "none", delay: 620 },
   ],
+  pen: { 2: "M31.39 39.77 L34.2 40.13 Q37 40.5 39.8 40.13 L42.61 39.77", 5: [4.4, 5.9] },
 };

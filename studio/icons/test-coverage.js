@@ -38,6 +38,7 @@ export default {
     <g data-part="mark">
     <path d="M14 23 L21 30 L33.4 16"/>
     </g>`,
+  pen: { 0: [111.2, 7.4] },
   parts: { shield: null, half: null, mark: null },
   motion: [
     { verb: "pop", part: "half", scale: 1.1, sfx: "success" },

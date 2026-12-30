@@ -45,6 +45,7 @@ export default {
     <path class="s ac" d="M23 4 H28 L31 31 H27.4 L25.4 14 L23.4 31 H20 Z"/>
     <path class="s ac" d="M37.4 4 H39.4 A2 2 0 0 1 41.4 6 V29 A2 2 0 0 1 39.4 31 H37.4 A2 2 0 0 1 35.4 29 V6 A2 2 0 0 1 37.4 4 Z"/>
     </g>`,
+  pen: { 0: [49.4, 6.8], 2: [6.8, 7] },
   parts: { tray: null, knife: null, tweezers: null },
   motion: [
     { verb: "slide", part: "tweezers", by: [0, -3], hold: 50, sfx: "clink" },

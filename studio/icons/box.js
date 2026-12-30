@@ -24,4 +24,5 @@ export default {
   <g data-part="lid"><path class="s" d="${LID_R}"/><path d="M24 13 V22"/></g>`,
   parts: { body: null, gift: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [6, 22], angle: -38, lift: [0, -2], reveal: "gift", revealBy: -6, material: "soft" }],
+  pen: { 0: [39.2, 7], 3: [26, 6.2] },
 };

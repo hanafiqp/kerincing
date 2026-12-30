@@ -27,4 +27,5 @@ export default {
     { verb: "pop", part: "berry", scale: 1.14, origin: "50% 100%", tone: "pop" },
     { verb: "ring", part: "cap", pivot: [24, 15], amp: 14, cycles: 2, tone: "none", delay: 90 },
   ],
+  pen: { 0: [66.8, 6.9] },
 };

@@ -49,6 +49,7 @@ export default {
     <circle class="dot" cx="32" cy="37" r="1.7"/>
     <circle class="dot" cx="36.6" cy="42" r="1.53"/>
     </g>`,
+  pen: { 0: [40.4, 7], 1: "M22 32.3 L22 5.7" },
   parts: { ground: null, flag: null, crater: null },
   motion: [
     { verb: "slide", part: "flag", by: [0, -3], hold: 50, sfx: "chop" },

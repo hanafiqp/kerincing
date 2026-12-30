@@ -43,6 +43,7 @@ export default {
     <path class="s ac" d="M32.4 5 H35.6 A1.4 1.4 0 0 1 37 6.4 V15.6 A1.4 1.4 0 0 1 35.6 17 H32.4 A1.4 1.4 0 0 1 31 15.6 V6.4 A1.4 1.4 0 0 1 32.4 5 Z"/>
     <path class="s ac" d="M22.06 5.73 Q24 4 25.94 5.73 L44.05 21.8 Q45.4 23 43.6 23 L4.4 23 Q2.6 23 3.95 21.8 Z"/>
     </g>`,
+  pen: { 0: [35.6, 7.3], 5: [88.4, 6.8] },
   parts: { body: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -2.6], hold: 50, sfx: "steam" },

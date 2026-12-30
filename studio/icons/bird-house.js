@@ -33,4 +33,5 @@ export default {
     { verb: "light", glow: "bird", hold: 650, tone: "none" },
     { verb: "pop", sfx: "chirp", part: "bird", scale: 1.16, origin: "40% 50%", delay: 120 },
   ],
+  pen: { 0: "M24 38.3 L24 42.7", 1: [38, 6.5], 3: "M7.3 20.6 L24 7.26 L40.7 20.6" },
 };

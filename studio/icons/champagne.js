@@ -47,4 +47,5 @@ export default {
     { verb: "light", glow: "fizz", rays: "spray", hold: 450, tone: "none", delay: 60 },
     { verb: "pop", part: "fizz", scale: 1.4, tone: "pop", delay: 60 },
   ],
+  pen: { 4: [44, 6.4] },
 };

@@ -23,4 +23,5 @@ export default {
     { verb: "slide", part: "node", by: [-9, 0], hold: 80, material: "switch", sfx: "ping" },
     { verb: "pop", part: "node", scale: 1.12, delay: 420, sfx: "none" },
   ],
+  pen: { 0: "M42.7 24 L5.3 24", 1: [48.2, 6.1] },
 };

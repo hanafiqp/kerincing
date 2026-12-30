@@ -40,6 +40,7 @@ export default {
     <path d="M35.6 30.4 L35.6 35.3"/>
     <circle class="dot" cx="35.6" cy="38.6" r="1.4"/>
     </g>`,
+  pen: { 0: [37.4, 7.4], 1: "M11.44 14.44 L19.5 22.5 L11.44 30.56", 2: "M36 31.5 L24 31.5" },
   parts: { base: null, prompt: "base", cursor: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "typing", part: "base" },

@@ -55,6 +55,7 @@ export default {
     <circle class="s ac" cx="36" cy="33.6" r="8.7"/>
     <path d="M32.1 33.6 L39.9 33.6 M36 29.7 L36 37.5"/>
     </g>`,
+  pen: { 0: [35.6, 6.9], 1: 0 },
   parts: { base: null, eye: "base", iris: "eye", mark: null },
   motion: [
     { verb: "open", part: "eye", hinge: [24, 24], mode: "fold", fold: 0.2, hold: 30, material: "soft", sfx: "touch" },

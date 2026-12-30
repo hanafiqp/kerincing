@@ -33,4 +33,5 @@ export default {
     { verb: "slide", part: "buds", by: [0, -5], hold: 550, material: "none" },
     { verb: "light", sfx: "success", glow: "led", hold: 450, delay: 220 },
   ],
+  pen: { 0: [11.6, 6.6], 3: [41.6, 7.1] },
 };

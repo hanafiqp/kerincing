@@ -27,4 +27,5 @@ export default {
     { verb: "open", part: "beam", hinge: [24, 24], angle: 0, lift: [-16.5, 0], hold: 220, sfx: "none" },
     { verb: "light", glow: "beam", blink: 2, hold: 60, delay: 900, tone: "none" },
   ],
+  pen: { 0: [39.2, 7.4] },
 };

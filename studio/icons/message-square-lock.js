@@ -37,6 +37,7 @@ export default {
     <circle class="dot" cx="24" cy="24.32" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { bubble: null, mark: "bubble", shackle: "mark" },
   motion: [
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "touch" },

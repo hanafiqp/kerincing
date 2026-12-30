@@ -28,4 +28,5 @@ export default {
     { verb: "light", glow: "smoke", hold: 420, tone: "none", sfx: "engine" },
     { verb: "slide", part: "puff", by: [2, -3], hold: 700, material: "none" },
   ],
+  pen: { 0: "M37.5 12.3 L37.5 42.7", 1: [39.8, 7.4], 2: "M9.8 33.75 L32.2 33.75", 3: "M41.2 6.82 L39.6 7.11 Q38 7.4 36.4 7.11 L34.8 6.82" },
 };

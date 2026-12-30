@@ -37,4 +37,5 @@ export default {
     { verb: "spin", part: "wheelF", pivot: WF, turns: 2, duration: 1000, sound: "none" },
     { verb: "light", sfx: "horn", glow: "lamp", blink: 1, hold: 250, tone: "none", delay: 1050 },
   ],
+  pen: { 0: [12.8, 7.4] },
 };

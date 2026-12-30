@@ -38,4 +38,5 @@ export default {
     { verb: "slide", part: "straw", by: [0, 3], hold: 260, material: "switch" },
     { verb: "press", part: "box", depth: 0.8, squash: "pack", delay: 520 },
   ],
+  pen: { 1: "M33.5 12.3 L33.5 41.7", 2: "M13.8 12.6 L34.7 12.6", 3: [51.2, 6.7] },
 };

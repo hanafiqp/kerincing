@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M20.6 22.4 A6.4 6.4 0 1 0 33.4 22.4 A6.4 6.4 0 1 0 20.6 22.4 Z"/>
     <path class="s ac" d="M31.2 27.4 A5.8 5.8 0 1 0 42.8 27.4 A5.8 5.8 0 1 0 31.2 27.4 Z"/>
     </g>`,
+  pen: { 0: [60.8, 7.4] },
   parts: { pod: null, peas: null },
   motion: [
     { verb: "slide", part: "peas", by: [2, -2.6], hold: 50, sfx: "pop" },

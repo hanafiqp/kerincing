@@ -29,6 +29,7 @@ export default {
     <g data-part="beater">
     <path class="s ac" d="M42.6 11.3 A2.2 2.2 0 0 1 45.4 14.7 L28.4 28.7 A2.2 2.2 0 0 1 25.6 25.3 Z"/>
     </g>`,
+  pen: { 0: "M31 40 L11 40 Q6 40 8.36 35.59 L20.24 13.41 Q22.6 9 25.06 13.35 L39 38", 1: "M44.54 12.56 L26.46 27.44" },
   parts: { triangle: null, beater: null },
   motion: [
     { verb: "ring", part: "triangle", pivot: [22, 9], amp: 9, cycles: 2, tone: "none", sfx: "jingle" },

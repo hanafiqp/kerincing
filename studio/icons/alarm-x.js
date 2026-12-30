@@ -104,6 +104,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M32.7 31.7 L38.5 37.5 M38.5 31.7 L32.7 37.5"/>
     </g>`,
+  pen: { 8: [0.2, 6.4], 9: 0 },
   parts: { base: null, waveL: "base", waveR: "base", clock: "base", mark: null },
   motion: [
     { verb: "ring", part: "clock", pivot: [24, 44], style: "rattle", amp: 6, cycles: 3, tone: "none", sfx: "touch" },

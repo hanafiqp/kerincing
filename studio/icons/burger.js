@@ -40,4 +40,5 @@ export default {
     ${SEEDS.map(([x, y]) => `<circle class="dot dt" cx="${x}" cy="${y}" r="1"/>`).join("")}</g>`,
   parts: { bun: null },
   motion: [{ verb: "open", sfx: "sizzle", part: "bun", hinge: [41, 23], angle: -14, lift: [0, -3], hold: 520, material: "soft" }],
+  pen: { 1: "M40.7 38.39 L7.3 38.39", 3: [37.4, 6.6] },
 };

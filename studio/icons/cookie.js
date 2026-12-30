@@ -44,6 +44,7 @@ export default {
     <g data-part="crumb">
     <path class="s ac" d="M33.6 9 A3.4 3.4 0 1 0 40.4 9 A3.4 3.4 0 1 0 33.6 9 Z"/>
     </g>`,
+  pen: { 0: [83.6, 7.4] },
   parts: { cookie: null, crumb: null },
   motion: [
     { verb: "press", part: "cookie", depth: 2, sfx: "crunch" },

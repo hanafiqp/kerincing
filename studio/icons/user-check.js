@@ -45,6 +45,7 @@ export default {
     <circle class="s ac" cx="36.4" cy="34.6" r="8.7"/>
     <path d="M32.5 34.9 L35.1 37.5 L40.3 31.8"/>
     </g>`,
+  pen: { 0: [26.6, 6.3], 2: [46.4, 5.6] },
   parts: { body: null, head: null, mark: null },
   motion: [
     { verb: "ring", part: "head", pivot: [21, 24], amp: 9, cycles: 1, tone: "none", sfx: "rustle" },

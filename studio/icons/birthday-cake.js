@@ -53,4 +53,5 @@ export default {
 `,
   parts: { rays: null, flames: null },
   motion: [{ verb: "light", sfx: "music", glow: "flames", rays: "rays", flicker: true, hold: 800, tone: "none" }],
+  pen: { 1: "M14.5 12.8 L14.5 22.2", 3: "M24 12.8 L24 22.2", 5: "M33.5 12.8 L33.5 22.2", 10: [35.6, 6.9], 11: "M37.7 26.43 L33.65 26.43 L24.35 26.43 L23.65 26.43 L14.35 26.43 L10.3 26.43" },
 };

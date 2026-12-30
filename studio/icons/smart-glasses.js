@@ -54,6 +54,7 @@ export default {
     <path d="M8 30 L12.6 25 M31.4 30 L36 25"/>
     </g>
     </g>`,
+  pen: { 0: "M5 22 L8 12 L13 11", 1: "M43 22 L40 12 L35 11", 2: [25.4, 5.6], 3: [17, 5.6] },
   parts: { all: null, arms: "all", glasses: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, 2.4], hold: 50, sfx: "beep" },

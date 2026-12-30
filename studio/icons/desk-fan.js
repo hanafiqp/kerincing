@@ -31,4 +31,5 @@ export default {
   <g data-part="blades">${blades(' class="s"', BLADE_L)}</g>`,
   parts: { blades: null },
   motion: [{ verb: "spin", part: "blades", pivot: [CX, CY], turns: 2, duration: 1100, sound: "whoosh" }],
+  pen: { 1: "M33.7 41 L14.3 41", 2: [54.2, 6.9], 3: "M25.34 17.96 L24.78 14.59 Q24.44 12.54 24.89 10.51 L25.34 8.48", 4: "M25.34 17.96 L24.78 14.59 Q24.44 12.54 24.89 10.51 L25.34 8.48", 5: "M25.34 17.96 L24.78 14.59 Q24.44 12.54 24.89 10.51 L25.34 8.48" },
 };

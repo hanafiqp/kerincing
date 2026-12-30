@@ -36,4 +36,5 @@ export default {
     { verb: "slide", part: "left", by: [-3, 0], hold: 240, material: "whoosh", sfx: "swap" },
     { verb: "slide", part: "right", by: [3, 0], hold: 240, material: "whoosh", delay: 120, sfx: "none" },
   ],
+  pen: { 0: "M7.44 14.2 L40.7 14.2 M15.74 6.04 L7.44 14.2 L15.74 22.36", 1: "M40.56 33.8 L7.3 33.8 M32.26 41.96 L40.56 33.8 L32.26 25.64" },
 };

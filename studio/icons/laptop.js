@@ -28,4 +28,5 @@ export default {
   <g data-part="shell" opacity="0"><path class="s" d="${SCREEN}"/><circle class="dot" cx="24" cy="20" r="2"/></g>`,
   parts: { screen: null, glare: "screen", deck: null, shell: null },
   motion: [{ verb: "open", sfx: "boot", part: "screen", hinge: [24, 31], mode: "fold", fold: -0.24, back: "shell", hold: 180, flash: "glare", material: "hard" }],
+  pen: { 0: [34.4, 7.4], 3: "M5.3 33.98 L42.7 33.98" },
 };

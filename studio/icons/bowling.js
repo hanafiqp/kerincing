@@ -29,4 +29,5 @@ export default {
     { verb: "spin", part: "roll", pivot: [BX, BY], turns: 1, duration: 520, sound: "whoosh" },
     { verb: "ring", sfx: "chop", part: "pin", pivot: [34, 42.5], style: "swing", amp: 14, cycles: 2, tone: "none", delay: 260 },
   ],
+  pen: { 0: [26.6, 6.6], 2: [32, 5.6] },
 };

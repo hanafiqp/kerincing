@@ -47,4 +47,5 @@ export default {
     { verb: "ring", part: "moon", pivot: [21, 25], amp: 10, cycles: 2, tone: "none" },
     { verb: "light", glow: T, blink: 2, hold: 300, tone: "ping", delay: 150 },
   ],
+  pen: { 3: [85.4, 6.9] },
 };

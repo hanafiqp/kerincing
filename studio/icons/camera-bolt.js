@@ -62,6 +62,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M38.1 25.85 L29.35 36.35 H34.85 L33.1 43.35 L41.85 32.6 H36.6 Z"/>
     </g>`,
+  pen: { 2: [117.8, 7.4] },
   parts: { base: null, rays: "base", shutter: "base", flashGlow: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "shutter", part: "base" },

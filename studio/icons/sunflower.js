@@ -30,4 +30,5 @@ export default {
   <g data-part="head"><path class="s" d="${HEAD}"/><path class="s lt" d="${DISC}"/></g>`,
   parts: { head: null },
   motion: [{ verb: "open", sfx: "sparkle", part: "head", hinge: [24, 19], mode: "fold", axis: "x", fold: 0.66, hold: 520, material: "soft" }],
+  pen: { 1: [26, 5.6], 4: [20, 5.6] },
 };

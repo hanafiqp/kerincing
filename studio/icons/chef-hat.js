@@ -27,4 +27,5 @@ export default {
     { verb: "slide", part: "hat", by: [0, -4], material: "none", hold: 140 },
     { verb: "pop", sfx: "boing", part: "puff", scale: 1.14, origin: "50% 100%", delay: 60 },
   ],
+  pen: { 0: [41, 6.6] },
 };

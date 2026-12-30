@@ -43,4 +43,5 @@ export default {
   <g data-part="bloom"><path class="s" d="${BLOOM}"/><path d="${SWIRL}"/></g>`,
   parts: { bloom: null },
   motion: [{ verb: "pop", tone: "beat", part: "bloom", scale: 1.16, beats: 2, gap: 60, origin: "50% 80%" }],
+  pen: { 1: "M39.39 32.72 L32.37 36.38 L25.09 37.49", 2: [60.2, 6.1] },
 };

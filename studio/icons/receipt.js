@@ -33,4 +33,5 @@ export default {
   </g></g>`,
   parts: { receipt: null, top: "receipt", stub: "receipt" },
   motion: [{ verb: "tear", a: "top", b: "stub", whole: "receipt", hingeA: [36, 29.5], hingeB: [12, 30], angleA: -3, angleB: 14, driftB: [1, 3] }],
+  pen: { 0: [24.2, 6.9], 3: "M30.7 24 L17.3 24" },
 };

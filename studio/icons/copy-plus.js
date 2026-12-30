@@ -37,4 +37,5 @@ export default {
     { verb: "slide", part: "copy", by: [-6, -6], hold: 60, material: "none", sfx: "add" },
     { verb: "pop", part: "plus", scale: 1.2, tone: "pop", delay: 520, sfx: "none" },
   ],
+  pen: { 0: [9.2, 7.1], 1: [30.2, 7.1] },
 };

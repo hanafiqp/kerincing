@@ -22,4 +22,5 @@ export default {
     <g data-part="right"><path class="s" d="${RIGHT}"/><path class="s lt" d="${EAR}"/><path class="dt" d="M28.5 19 H33"/></g></g>`,
   parts: { sheet: null, left: "sheet", right: "sheet" },
   motion: [{ verb: "tear", a: "left", b: "right", whole: "sheet", hingeA: [11, 43], hingeB: [37, 43], angleA: -9, angleB: 13, driftB: [3, 2] }],
+  pen: { 0: [92, 7.3], 2: [24.2, 7] },
 };

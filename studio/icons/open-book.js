@@ -40,6 +40,7 @@ export default {
     <path class="s" d="M25 11 C30 6 37 6 42 8 V38 C37 36 30 36 25 40 Z"/>
     <path d="M11 16 L18 17 M11 24 L18 25 M30 17 L37 16 M30 25 L37 24"/>
     </g>`,
+  pen: { 0: [75.2, 7.4], 1: [6.8, 6.8] },
   parts: { cover: null, pages: null },
   motion: [
     { verb: "slide", part: "pages", by: [0, -3], hold: 50, sfx: "rustle" },

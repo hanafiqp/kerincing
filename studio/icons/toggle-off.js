@@ -28,4 +28,5 @@ export default {
     { verb: "slide", part: "knob", by: [15, 0], hold: 480, material: "switch", sfx: "stepdown" },
     { verb: "light", glow: "on", hold: 360, tone: "none" },
   ],
+  pen: { 0: [23, 7.4] },
 };

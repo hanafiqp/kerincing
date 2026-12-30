@@ -45,4 +45,5 @@ export default {
   <path class="s" d="${DROPS}"/>`,
   parts: { rain: null, cloud: null },
   motion: [{ verb: "pour", sfx: "rain", part: "cloud", pivot: [24, 26], angle: -4, hold: 800, stream: "rain" }],
+  pen: { 1: [38, 6.4] },
 };

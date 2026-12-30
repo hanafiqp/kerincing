@@ -22,4 +22,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "plane", by: [6, -6], hold: 220, material: "whoosh" },
     { verb: "light", sfx: "none", glow: "trail", hold: 250, tone: "none", delay: 60 },
   ],
+  pen: { 2: [83.6, 7.1], 3: [12.8, 6.3] },
 };

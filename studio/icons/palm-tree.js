@@ -44,4 +44,5 @@ export default {
   <path class="s lt" d="${SAND_L}"/>`,
   parts: { tree: null, fronds: "tree" },
   motion: [{ verb: "ring", sfx: "rustle", part: "tree", pivot: [21, 41], amp: 4, cycles: 3, tone: "none", lag: { part: "fronds", pivot: [27, 14], amp: 9 } }],
+  pen: { 0: [42.8, 5.6], 1: [35.6, 5.6], 2: "M25.79 13.44 L20.53 9.37 Q17.49 7.02 13.99 5.45 L10.48 3.87", 3: "M28.34 13.59 L33.95 9.03 Q36.55 6.92 39.65 5.66 L42.76 4.4", 6: "M6.01 40.5 L14.94 39.75 Q23.87 39 32.8 39.73 L41.98 40.47" },
 };

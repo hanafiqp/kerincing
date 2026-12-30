@@ -40,6 +40,7 @@ export default {
     <path class="s ac" d="M29.53 40.87 L29.95 35.64 L39.43 26.16 Q40.98 24.61 42.54 26.16 L44.24 27.86 Q45.79 29.42 44.24 30.97 L34.76 40.45 Z"/>
     <path class="dt" d="M29.95 35.64 L34.76 40.45"/>
     </g>`,
+  pen: { 0: [41, 7.4] },
   parts: { mail: null, flap: null, mark: null },
   motion: [
     { verb: "open", part: "flap", hinge: [24, 7.5], mode: "fold", fold: 0.45, hold: 160, material: "paper" },

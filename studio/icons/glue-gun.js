@@ -43,6 +43,7 @@ export default {
     <g data-part="drop">
     <path class="s ac" d="M2 24 A3 3 0 1 0 8 24 A3 3 0 1 0 2 24 Z"/>
     </g>`,
+  pen: { 1: [19.4, 7.4] },
   parts: { stick: null, gun: null, drop: null },
   motion: [
     { verb: "slide", part: "drop", by: [0, 5], hold: 50, sfx: "click" },

@@ -30,4 +30,5 @@ export default {
     { verb: "open", sfx: "music", part: "lid", hinge: [5, 24], angle: -24, lift: [0, -1], hold: 950, material: "hard" },
     { verb: "ring", part: "tune", pivot: [22, 22], amp: 14, cycles: 2, pitch: 1760, delay: 300 },
   ],
+  pen: { 1: "M42.5 28.3 L42.5 35.7", 2: [50, 6.6], 6: [25.4, 6.3] },
 };

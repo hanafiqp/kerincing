@@ -41,4 +41,5 @@ export default {
     { verb: "ring", part: "cage", pivot: [24, 4], style: "swing", amp: 8, cycles: 2, tone: "none", sfx: "none" },
     { verb: "pop", sfx: "chirp", part: "bird", scale: 1.1, beats: 2, gap: 80, origin: "50% 100%", tone: "none", delay: 100 },
   ],
+  pen: { 1: [62.6, 7.1], 5: "M8.3 39 L39.7 39" },
 };

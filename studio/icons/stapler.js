@@ -21,4 +21,5 @@ export default {
   <circle class="s lt" cx="9.5" cy="33" r="3.4"/>`,
   parts: { arm: null },
   motion: [{ verb: "press", part: "arm", hinge: [9.5, 33], angle: 9, material: "stapler" }],
+  pen: { 0: [24.2, 6.2], 1: [17, 6] },
 };

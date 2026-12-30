@@ -37,4 +37,5 @@ export default {
     { verb: "light", sfx: "beep", glow: "lamp", hold: 500 },
     { verb: "spin", part: "rotor", pivot: [HX, HY], turns: 1 / 3, duration: 520, sound: "whirr", delay: 260 },
   ],
+  pen: { 0: [35, 6.9], 3: "M42.7 22 L26.8 22", 4: "M20.65 34.73 L28.6 20.96", 5: "M20.65 9.27 L28.6 23.04" },
 };

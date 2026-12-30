@@ -29,4 +29,5 @@ export default {
   <path class="s" d="${BOWL}"/><ellipse class="s lt" ${FIELD}/>`,
   parts: { lampL: null, lampR: null },
   motion: [{ verb: "light", glow: ["lampL", "lampR"], flicker: true, hold: 700, tone: "none", sfx: "cheer" }],
+  pen: { 0: "M8.5 9.3 L8.5 24.7", 1: "M39.5 9.3 L39.5 24.7", 6: [42.8, 7.1], 7: "M37.7 24.95 L10.3 24.95" },
 };

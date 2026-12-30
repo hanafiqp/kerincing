@@ -29,4 +29,5 @@ export default {
     ...BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 32], mode: "fold", fold: 0.3, hold: 0, delay: i * 110, sfx: "none" })),
     { verb: "pop", part: "target", scale: 1.2, delay: 560, tone: "none", sfx: "success" },
   ],
+  pen: { 0: [35, 7.4], 1: "M11.5 22.3 L11.5 30.7", 2: "M19.5 16.3 L19.5 30.7", 3: "M27.5 10.3 L27.5 30.7" },
 };

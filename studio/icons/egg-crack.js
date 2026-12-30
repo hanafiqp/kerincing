@@ -40,6 +40,7 @@ export default {
     <g data-part="top">
     <path class="s" d="M7.6 19.4 C9.6 10.4 16.6 3.4 24 3.4 C31.4 3.4 38.4 10.4 40.4 19.4 L35 24 L29.6 18.4 L24 24 L18.4 18.4 L13 24 Z"/>
     </g>`,
+  pen: { 0: [48.8, 7.3], 2: [33.8, 6.7] },
   parts: { low: null, yolk: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 160, sfx: "crack" },

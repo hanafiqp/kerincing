@@ -38,4 +38,5 @@ export default {
     { verb: "open", part: "land", hinge: [22, 22], mode: "fold", axis: "x", fold: -1, hold: 260, sfx: "swoosh" },
     { verb: "spin", part: "hand", pivot: [35, 35], style: "tick", step: 30, steps: 3, delay: 300 },
   ],
+  pen: { 0: [78.2, 7.3] },
 };

@@ -37,4 +37,5 @@ export default {
     { verb: "slide", part: "garnish", by: [-3, 4], material: "none", hold: 300 },
     { verb: "light", sfx: "water", glow: "splash", hold: 220, tone: "none", delay: 220 },
   ],
+  pen: { 4: "M24 30.3 L24 38.7", 5: "M15.33 41.83 L19.66 41.51 Q24 41.2 28.34 41.51 L32.67 41.83", 6: [11.6, 6.7] },
 };

@@ -29,4 +29,5 @@ export default {
     { verb: "open", part: "sheet", hinge: [CX, 36.75], mode: "fold", axis: "x", fold: 0.42, hold: 220, material: "soft" },
     { verb: "spin", part: "swirl", pivot: [CX, CY], turns: 1, dir: 1, duration: 520, sound: "none" },
   ],
+  pen: { 0: "M15.3 36.75 L42.7 36.75", 2: [34.4, 5.6] },
 };

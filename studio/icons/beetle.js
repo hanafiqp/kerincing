@@ -70,6 +70,7 @@ export default {
     <path d="M13 23 L35 23 M24 24 L24 42"/>
     </g>
     </g>`,
+  pen: { 0: "M24 14 L24 11 Q24 8 21.67 6.1 L18.6 3.6", 1: "M23.53 8.38 L29.87 3.22", 2: "M11.34 22.21 L4.06 17.79", 3: "M12.29 36.72 L6.11 42.68", 4: "M36.66 22.21 L43.94 17.79", 5: "M35.71 36.72 L41.89 42.68", 6: [5.6, 6.8] },
   parts: { all: null, horn: "all", legs: "all", body: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "crunch" },

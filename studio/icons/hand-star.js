@@ -29,6 +29,7 @@ export default {
     <g data-part="gift">
     <path class="s" d="M24 2.2 L27.64 9.58 L35.79 10.77 L29.9 16.52 L31.29 24.63 L24 20.8 L16.71 24.63 L18.1 16.52 L12.21 10.77 L20.36 9.58 Z"/>
     </g>`,
+  pen: { 0: [32, 7.1] },
   parts: { hand: null, gift: null },
   motion: [
     { verb: "spin", part: "gift", pivot: [24, 14.6], turns: 0.4, duration: 800, sfx: "sparkle" },

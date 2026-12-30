@@ -53,6 +53,7 @@ export default {
     <g data-part="low">
     <path class="s" d="M4 32 C4 40 12 44 24 44 C36 44 44 40 44 32 V28 H38 V34 H10 V28 H4 Z"/>
     </g>`,
+  pen: { 3: [36.8, 7.4], 4: [46.4, 7.4] },
   parts: { teeth: null, top: null, low: null },
   motion: [
     { verb: "slide", part: "top", by: [0, 2], hold: 50, sfx: "chop", beats: 2 },

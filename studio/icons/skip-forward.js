@@ -30,4 +30,5 @@ export default {
     { verb: "slide", part: "tri", by: [3, 0], hold: 140, sfx: "swoosh" },
     { verb: "slide", part: "bar", by: [2, 0], hold: 60, delay: 230, material: "switch" },
   ],
+  pen: { 0: [18.8, 6.3], 1: [9.2, 5.8] },
 };

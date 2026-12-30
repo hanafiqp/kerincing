@@ -39,4 +39,5 @@ export default {
     { verb: "ring", part: "brush", pivot: [33.5, 27], style: "rattle", amp: 9, tone: "none" },
     { verb: "light", glow: "spark", rays: "spark2", hold: 450, tone: "ping", delay: 950 },
   ],
+  pen: { 0: [45.8, 6.4], 1: [31.4, 6.8], 5: "M28.8 22.75 L38.2 22.75", 6: "M39.7 17.75 L27.3 17.75" },
 };

@@ -39,6 +39,7 @@ export default {
     <path class="s" d="M8 12 C14 24 34 24 40 12 L41 17 C39 31 33 36 24 36 C15 36 9 31 7 17 Z"/>
     <path d="M17 23 L16 32 M24 24.4 L24 34 M31 23 L32 32"/>
     </g>`,
+  pen: { 0: "M5.8 6.3 L5.8 43.1", 1: "M42.2 6.3 L42.2 43.1" },
   parts: { posts: null, bed: null },
   motion: [
     { verb: "ring", part: "bed", pivot: [24, 8], amp: 8, cycles: 2, tone: "none", sfx: "wind" },

@@ -47,6 +47,7 @@ export default {
     <circle class="dot" cx="15" cy="30.6" r="1.7"/>
     <circle class="dot" cx="26" cy="11.4" r="1.7"/>
     </g>`,
+  pen: { 0: [15.8, 7.4] },
   parts: { wall: null, nucleus: null, bits: null },
   motion: [
     { verb: "slide", part: "nucleus", by: [-4, -2], hold: 260, sfx: "bubble" },

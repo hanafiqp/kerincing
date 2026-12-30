@@ -43,4 +43,5 @@ export default {
     { verb: "spin", part: "wheelB", pivot: WB, turns: 2, duration: 1000, sound: "none" },
     { verb: "spin", part: "wheelF", pivot: WF, turns: 2, duration: 1000, sound: "none" },
   ],
+  pen: { 0: "M19.3 12.55 L28.7 12.55", 3: [46.4, 7.2], 4: "M18.8 19.75 L32.1 19.75" },
 };

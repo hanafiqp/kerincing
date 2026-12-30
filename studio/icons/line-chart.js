@@ -29,4 +29,5 @@ export default {
     { verb: "slide", part: "leg2", by: leg(2), hold: 330, delay: 220, material: "none" },
     { verb: "slide", part: "leg1", by: leg(1), hold: 20, delay: 420, material: "whoosh", sfx: "none" },
   ],
+  pen: { 0: [47, 7.4], 1: "M11.45 31.21 L19 21.5 L26.5 27 L35.52 14.26" },
 };

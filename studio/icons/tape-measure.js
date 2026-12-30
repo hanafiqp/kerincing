@@ -32,4 +32,5 @@ export default {
     // The thumb presses the lock to release it: bottoms out at 530 + 70 = 600 ms, the moment the tape snaps back.
     { verb: "press", part: "lock", depth: 1.5, delay: 530 },
   ],
+  pen: { 0: "M23.3 33.75 L38.2 33.75", 2: "M40.5 31.3 L40.5 37.7", 3: "M15.3 8 L20.7 8", 4: [26, 7] },
 };

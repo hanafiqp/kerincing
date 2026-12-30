@@ -60,6 +60,7 @@ export default {
     <path d="M8 22 L16 22 M20 19 L28 19 M32 22 L40 22"/>
     </g>
     </g>`,
+  pen: { 3: [59, 6.1], 5: [25.4, 6.1] },
   parts: { all: null, tips: "all", sticks: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "click" },

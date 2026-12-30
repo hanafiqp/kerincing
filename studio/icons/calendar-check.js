@@ -29,4 +29,5 @@ export default {
     { verb: "press", part: "page", depth: 1.6, sfx: "none" },
     { verb: "pop", part: "check", scale: 1.4, tone: "none", sfx: "success", delay: 60 },
   ],
+  pen: { 0: [45.2, 7.4], 2: "M15.7 5.3 L15.7 11.2", 3: "M32.3 5.3 L32.3 11.2", 4: "M33.39 20.61 L21 33 L14.61 26.61" },
 };

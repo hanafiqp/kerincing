@@ -17,4 +17,5 @@ export default {
   parts: { letter: null },
   // Swells from its baseline, like ink spreading as the weight goes up.
   motion: [{ verb: "pop", part: "letter", scale: 1.2, origin: "50% 100%", tone: "beat", sfx: "stamp" }],
+  pen: { 0: [24.8, 7.4] },
 };

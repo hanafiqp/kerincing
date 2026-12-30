@@ -28,4 +28,5 @@ export default {
   <g data-part="coinBack" opacity="0"><path class="s lt" d="${disc(3.4)}"/><circle class="dot" cx="24" cy="12.5" r="1"/></g>`,
   parts: { coin: null, coinBack: null },
   motion: [{ verb: "open", sfx: "coin", part: "coin", hinge: [24, 12.5], mode: "fold", axis: "x", fold: -1, back: "coinBack", hold: 420, material: "hard" }],
+  pen: { 0: [39.2, 7.3], 1: "M18 20.3 L18 37.7", 2: "M30 20.3 L30 37.7", 3: "M42.2 41.5 L5.8 41.5", 4: [9.8, 6.5] },
 };

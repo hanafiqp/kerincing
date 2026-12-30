@@ -45,6 +45,7 @@ export default {
     <g data-part="pearl">
     <path class="s ac" d="M17.6 27 A6.4 6.4 0 1 0 30.4 27 A6.4 6.4 0 1 0 17.6 27 Z"/>
     </g>`,
+  pen: { 0: [42.8, 7.1], 2: [32, 6.6] },
   parts: { top: null, low: null, pearl: null },
   motion: [
     { verb: "ring", part: "top", pivot: [24, 30], amp: -8, cycles: 1, tone: "none", material: "drawer" },

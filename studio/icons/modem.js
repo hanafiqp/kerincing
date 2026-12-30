@@ -46,6 +46,7 @@ export default {
     <circle class="dot" cx="18" cy="32.6" r="1.87"/>
     <circle class="dot" cx="25" cy="32.6" r="1.87"/>
     </g>`,
+  pen: { 0: "M11 4.3 L11 24.7", 1: "M37 4.3 L37 24.7", 2: [36.2, 7.4] },
   parts: { horns: null, box: null },
   motion: [
     { verb: "press", part: "box", depth: 1.8, sfx: "beep" },

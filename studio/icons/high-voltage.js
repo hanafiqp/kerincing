@@ -26,6 +26,7 @@ export default {
     <path class="dot" d="M26.6 13 L17 27.4 H23 L20.8 38.4 L31.6 23.4 H25.4 Z"/>
     </g>
     </g>`,
+  pen: { 0: [18.2, 7.4] },
   parts: { all: null, sign: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.06, sfx: "zap" },

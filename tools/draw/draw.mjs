@@ -9,7 +9,7 @@
 import { createRequire } from "node:module";
 import { readdirSync } from "node:fs";
 import { parse, matrix, mul } from "./tree.mjs";
-import { STYLE_CSS, softMarkup, weight } from "../../studio/variants.js";
+import { STYLE_CSS, penned, softMarkup, weight } from "../../studio/variants.js";
 import { edgeSlope, glassMarkup, sortGlass } from "../../studio/glass.js";
 import { checkIcon, runMotion } from "../../studio/verbs.js";
 import { spring } from "../../studio/easing.js";
@@ -101,7 +101,7 @@ const FUN = `<filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%"><fe
 const STICKER = `<filter id="k-sticker" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 const layerOf = (st) => (st === "color" ? "svg" : /outline|^line$|duotone|fun/.test(st) ? "line" : "glyph");
 async function cell(icon, style, px, ms, scale = dpr) {
-  const layer = layerOf(style), tree = parse(icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale);
+  const layer = layerOf(style), tree = parse(style === "line" ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale);
   const vars = { "--c": icon.color, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
   if (style === "fun") { defs = FUN; wrap = "url(#k-fun)"; }
@@ -131,6 +131,8 @@ function problems(icon, file) {
       if (layer === "glyph" && Math.max(b.width, b.height) < 34) errs.push(`glyph is only ${Math.max(b.width, b.height).toFixed(0)} units long; reach at least 36`);
     } catch (e) { errs.push(`${layer}: ${e.message}`); }
   }
+  try { if (icon.line) errs.push(...checkIcon(icon, parse(penned(icon.line, icon.pen))).map((e) => `pen: ${e}`)); } catch (e) { errs.push(`pen: ${e.message}`); }
+  if (!icon.pen) errs.push("pen is missing; run node tools/pen/run.mjs");
   if (icon.name !== file) errs.push(`name "${icon.name}" is not the file name`);
   // Older icons take body and size from their group; a new group has no such entry, so its icons must say.
   const old = icon.group in GROUPS;

@@ -57,6 +57,7 @@ export default {
     <circle class="dot" cx="12.6" cy="37.4" r="1.61"/>
     <circle class="dot" cx="35.4" cy="37.4" r="1.61"/>
     </g>`,
+  pen: { 0: "M5.2 9.42 L32.65 12.31 M4.47 16.38 L31.92 19.27 M10.49 9.78 L9.72 17.14 M18.45 10.61 L17.68 17.97 M26.41 11.45 L25.63 18.81", 1: [48.2, 7.4] },
   parts: { ladder: null, body: null, wheels: null },
   motion: [
     { verb: "ring", part: "ladder", pivot: [26, 18], amp: -8, cycles: 1, tone: "none", sfx: "siren" },

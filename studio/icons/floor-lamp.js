@@ -33,4 +33,5 @@ export default {
     { verb: "slide", part: "chain", by: [0, 3], hold: 70, material: "switch" },
     { verb: "light", glow: ["shadeGlow", "pool"], hold: 900, tone: "none", delay: 120 },
   ],
+  pen: { 1: "M24 17.3 L24 38.7", 2: "M13.8 41.05 L34.2 41.05", 5: [14, 5.6] },
 };

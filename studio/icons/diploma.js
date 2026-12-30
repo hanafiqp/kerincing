@@ -38,6 +38,7 @@ export default {
     <path class="s ac" d="M29 30 H39 V44.6 L34 40.6 L29 44.6 Z"/>
     <path class="s ac" d="M27.4 28 A6.6 6.6 0 1 0 40.6 28 A6.6 6.6 0 1 0 27.4 28 Z"/>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { scroll: null, ribbon: null },
   motion: [
     { verb: "slide", part: "scroll", by: [0, -2.4], hold: 50, sfx: "rustle" },

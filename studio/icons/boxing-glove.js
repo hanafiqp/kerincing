@@ -28,4 +28,5 @@ export default {
     { verb: "slide", sfx: "swoosh", part: "glove", by: [4, 0], hold: 160, material: "none" },
     { verb: "pop", part: "fist", scale: 1.12, tone: "beat", delay: 200 },
   ],
+  pen: { 1: "M15.8 36.5 L34.2 36.5", 2: [23.6, 6.6], 3: "M17.98 24.25 L14.18 22.55 L12.7 17.27" },
 };

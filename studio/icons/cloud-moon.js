@@ -29,6 +29,7 @@ export default {
     <g data-part="cloud">
     <path class="s" d="M13.22 43 A8.48 8.48 0 0 1 12.8 26.05 A10.600000000000001 10.600000000000001 0 0 1 33.25 22.55 A10.600000000000001 10.600000000000001 0 1 1 37.18 43 Z"/>
     </g>`,
+  pen: { 0: [2, 6], 1: [59.6, 7.4] },
   parts: { moon: null, cloud: null },
   motion: [
     { verb: "ring", part: "moon", pivot: [16, 15], amp: 10, cycles: 2, tone: "none", sfx: "wind" },

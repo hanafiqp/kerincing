@@ -22,6 +22,7 @@ export default {
     <path class="s lt" d="M12.74 17.12 L30.88 35.26 A13.2 13.2 0 0 1 12.74 17.12 Z"/>
     <path class="s lt" d="M17.12 12.74 L35.26 30.88 A13.2 13.2 0 0 0 17.12 12.74 Z"/>
     </g>`,
+  pen: { 0: [106.4, 7.4] },
   parts: { sign: null },
   motion: [
     { verb: "press", part: "sign", depth: 2.4 },

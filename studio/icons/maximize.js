@@ -35,4 +35,5 @@ export default {
     { verb: "slide", sfx: "grow", part: "up", by: [2.5, -2.5], hold: 260, material: "none" },
     { verb: "slide", sfx: "none", part: "down", by: [-2.5, 2.5], hold: 260, material: "none" },
   ],
+  pen: { 0: "M27 21 L41.6 6.4 M31 6 H42 V17", 1: "M21 27 L6.4 41.6 M17 42 H6 V31" },
 };

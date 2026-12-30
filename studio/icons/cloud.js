@@ -41,4 +41,5 @@ export default {
     { verb: "ring", part: "front", pivot: [22, 46], amp: 5, cycles: 2, tone: "none", sfx: "swoosh" },
     { verb: "ring", part: "back", pivot: [33, 46], amp: -7, cycles: 2, tone: "none", delay: 120 },
   ],
+  pen: { 1: [60.8, 6.9] },
 };

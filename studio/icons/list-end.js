@@ -45,6 +45,7 @@ export default {
     <g data-part="last">
     <path class="s" d="M7.8 33.4 H11.2 A2.8 2.8 0 0 1 14 36.2 V37 A2.8 2.8 0 0 1 11.2 39.8 H7.8 A2.8 2.8 0 0 1 5 37 V36.2 A2.8 2.8 0 0 1 7.8 33.4 Z"/>
     </g>`,
+  pen: { 0: "M41.7 9.2 L6.3 9.2", 1: "M41.7 20.2 L6.3 20.2", 2: "M42 28 L42 36.6 L21 36.6 M27 30.4 L20 36.6 L27 42.8", 3: "M12.7 36.6 L6.3 36.6" },
   parts: { rows: null, arrow: null, last: null },
   motion: [
     { verb: "slide", part: "arrow", by: [-3, 0], hold: 50, sfx: "sent" },

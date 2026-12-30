@@ -47,6 +47,7 @@ export default {
     <circle class="dot" cx="11" cy="15" r="1.7"/>
     <circle class="dot" cx="20" cy="15" r="1.7"/>
     </g>`,
+  pen: { 0: [23, 6.4], 4: [15.2, 6.5] },
   parts: { sad: null, happy: null },
   motion: [
     { verb: "ring", part: "happy", pivot: [16, 34], amp: 8, cycles: 2, tone: "none", sfx: "cheer" },

@@ -25,4 +25,5 @@ export default {
     verb: "open", part: `row${i + 1}`, hinge: [11, y + 2.75], mode: "fold", axis: "x", fold: k, hold: 140, delay: i * 50,
     sfx: i ? "none" : "typing",
   })),
+  pen: { 0: [35.6, 7.4], 1: "M35.7 11.75 L12.3 11.75", 2: "M35.7 20.25 L12.3 20.25", 3: "M35.7 28.75 L12.3 28.75", 4: "M35.7 37.25 L12.3 37.25" },
 };

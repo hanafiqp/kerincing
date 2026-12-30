@@ -30,4 +30,5 @@ export default {
   <g data-part="tip"><path class="s" d="${TIP}"/></g>`,
   parts: { tip: null },
   motion: [{ verb: "slide", sfx: "success", part: "tip", by: [3, -5], hold: 600, material: "none" }],
+  pen: { 0: [59, 6.2], 1: [15.8, 6] },
 };

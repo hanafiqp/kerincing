@@ -64,6 +64,7 @@ export default {
     <path class="s ac" d="M31 37.6 A6.4 6.4 0 1 0 43.8 37.6 A6.4 6.4 0 1 0 31 37.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M33 20.5 L33 7.5", 2: [32, 6.8] },
   parts: { all: null, mast: "all", body: "all", wheels: "all" },
   motion: [
     { verb: "slide", part: "all", by: [4, 0], hold: 120, sfx: "motor" },

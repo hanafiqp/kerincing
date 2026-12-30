@@ -35,6 +35,7 @@ export default {
     <path class="s ac" d="M27.76 16.94 C28.88 22.06 28.83 27.7 26.01 33 C23.66 37.41 20.32 38.58 17.15 36.89 C13.97 35.2 13.07 31.78 15.42 27.36 C18.23 22.07 22.88 18.87 27.76 16.94 Z"/>
     </g>
     </g>`,
+  pen: { 0: [8, 7.4] },
   parts: { all: null, fruit: "all", seeds: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "shaker" },

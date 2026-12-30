@@ -42,6 +42,7 @@ export default {
     <path class="s" d="M31.93 9.03 Q31 6.6 33.36 5.5 L37.64 3.5 Q40 2.4 41.03 4.79 L43.97 11.61 Q45 14 42.66 15.14 L37.94 17.46 Q35.6 18.6 34.67 16.17 Z"/>
     <path d="M17.6 18 L20.6 24"/>
     </g>`,
+  pen: { 0: "M22.94 26.39 L12.66 44.61", 1: "M24.06 26.39 L34.34 44.61", 2: [19.4, 5.6] },
   parts: { legs: null, tube: null },
   motion: [
     { verb: "ring", part: "tube", pivot: [23, 25], amp: 9, cycles: 1, tone: "none", sfx: "cog" },

@@ -41,6 +41,7 @@ export default {
     <path class="s lt" d="M12.4 35.4 H20.6 A1.4 1.4 0 0 1 22 36.8 V41 A1.4 1.4 0 0 1 20.6 42.4 H12.4 A1.4 1.4 0 0 1 11 41 V36.8 A1.4 1.4 0 0 1 12.4 35.4 Z"/>
     <path class="s lt" d="M27.4 35.4 H35.6 A1.4 1.4 0 0 1 37 36.8 V41 A1.4 1.4 0 0 1 35.6 42.4 H27.4 A1.4 1.4 0 0 1 26 41 V36.8 A1.4 1.4 0 0 1 27.4 35.4 Z"/>
     </g>`,
+  pen: { 0: [31.4, 6.9], 1: [45.8, 7.4] },
   parts: { roof: null, shelves: null },
   motion: [
     { verb: "press", part: "shelves", depth: 1.8, sfx: "chop" },

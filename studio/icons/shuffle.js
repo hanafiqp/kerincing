@@ -49,4 +49,5 @@ export default {
     { verb: "slide", part: "down", by: [3, 0], hold: 160, sfx: "rustle" },
     { verb: "slide", part: "up", by: [3, 0], hold: 160, delay: 120, material: "none" },
   ],
+  pen: { 0: "M5.5 14 H12.5 Q14.3 14 15.4 15.5 L27.4 32.5 Q28.5 34 30.3 34 H41 M35.8 28.8 L41 34 L35.8 39.2", 1: "M5.5 34 H12.5 Q14.3 34 15.4 32.5 L27.4 15.5 Q28.5 14 30.3 14 H41 M35.8 8.8 L41 14 L35.8 19.2" },
 };

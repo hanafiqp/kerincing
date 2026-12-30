@@ -35,4 +35,5 @@ export default {
   <path class="s" d="${BASIN}"/>`,
   parts: { spray: null },
   motion: [{ verb: "pop", part: "spray", scale: 1.3, beats: 2, gap: 140, origin: "50% 100%", tone: "none", sfx: "water" }],
+  pen: { 4: "M33.99 21.86 L30.19 22.47 Q26.96 23 23.67 22.99 Q20.39 22.98 17.19 22.35 L13.99 21.72", 5: [39.8, 6.5] },
 };

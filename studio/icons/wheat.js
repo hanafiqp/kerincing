@@ -55,6 +55,7 @@ export default {
     <path class="s" d="M25.6 37 C32.6 36.6 36.6 32.6 36.6 26.6 C30 26.6 26 30.6 25.6 37 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M24 37.3 L24 45.7", 1: "M22.63 4.88 L23.32 6.77 Q24 8.66 23.35 10.56 L22.66 12.57" },
   parts: { all: null, stem: "all", ears: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 45], amp: 9, cycles: 2, tone: "none", sfx: "wind" },

@@ -62,6 +62,7 @@ export default {
     <circle class="s ac" cx="35.8" cy="34.6" r="8.7"/>
     <path d="M31.7 34.6 L39.5 34.6 M36.2 31.1 L39.7 34.6 L36.2 38.1"/>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { board: null, page: null, pins: null, mark: null },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },

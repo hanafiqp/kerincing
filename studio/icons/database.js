@@ -31,6 +31,7 @@ export default {
     <g data-part="top">
     <path class="s lt" d="M7 10.4 A17 6 0 1 0 41 10.4 A17 6 0 1 0 7 10.4 Z"/>
     </g>`,
+  pen: { 0: [53, 7.4] },
   parts: { can: null, top: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },

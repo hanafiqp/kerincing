@@ -43,6 +43,7 @@ export default {
     <path class="s ac" d="M28.73 41.47 L29.15 36.24 L38.63 26.76 Q40.18 25.21 41.74 26.76 L43.44 28.46 Q44.99 30.02 43.44 31.57 L33.96 41.05 Z"/>
     <path class="dt" d="M29.15 36.24 L33.96 41.05"/>
     </g>`,
+  pen: { 0: [33.8, 7.4] },
   parts: { frame: null, sun: null, mark: null },
   motion: [
     { verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter" },

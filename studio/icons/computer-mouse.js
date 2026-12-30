@@ -29,4 +29,5 @@ export default {
     { verb: "press", sfx: "typing", part: "left", depth: 1.2, glow: "leftGlow" },
     { verb: "slide", part: "wheel", by: [0, 1.5], hold: 120, material: "switch", delay: 420 },
   ],
+  pen: { 0: [10.4, 7.3], 4: "M24 11.8 L24 17.2" },
 };

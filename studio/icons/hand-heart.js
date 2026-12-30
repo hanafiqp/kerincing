@@ -29,6 +29,7 @@ export default {
     <g data-part="gift">
     <path class="s" d="M24 25.72 C18.49 21.83 12.66 17.3 12.66 12.11 C12.66 5.31 21.08 4.01 24 10.17 C26.92 4.01 35.34 5.31 35.34 12.11 C35.34 17.3 29.51 21.83 24 25.72 Z"/>
     </g>`,
+  pen: { 0: [32, 7.1], 1: [46.4, 5.6] },
   parts: { hand: null, gift: null },
   motion: [
     { verb: "pop", part: "gift", scale: 1.16, sfx: "heartbeat", beats: 2 },

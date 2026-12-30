@@ -50,6 +50,7 @@ export default {
     <path class="s" d="M26.49 39.18 A1.9 1.9 0 0 1 29.91 40.82 L27.51 45.82 A1.9 1.9 0 0 1 24.09 44.18 Z"/>
     <path class="s" d="M35.49 37.58 A1.9 1.9 0 0 1 38.91 39.22 L36.51 44.22 A1.9 1.9 0 0 1 33.09 42.58 Z"/>
     </g>`,
+  pen: { 1: [54.8, 7.4], 2: "M19.37 38.04 L16.63 43.76", 3: "M28.37 39.64 L25.63 45.36", 4: "M37.37 38.04 L34.63 43.76" },
   parts: { moon: null, cloud: null, drops: null },
   motion: [
     { verb: "ring", part: "moon", pivot: [16, 15], amp: 10, cycles: 2, tone: "none", sfx: "none" },

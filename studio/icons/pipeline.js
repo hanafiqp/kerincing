@@ -26,4 +26,5 @@ export default {
     { verb: "light", sequence: ["one", "two", "three"], fill: true, hold: 420, tone: "beep" },
     { verb: "pop", part: "last", scale: 1.12, tone: "none", sfx: "success", delay: 900 },
   ],
+  pen: { 0: [59, 5.6], 4: [11.6, 5.7] },
 };

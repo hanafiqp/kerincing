@@ -17,6 +17,7 @@ export default {
     <g data-part="sign">
     <path class="s" d="M9 18.2 H39 A4.6 4.6 0 0 1 43.6 22.8 V25.2 A4.6 4.6 0 0 1 39 29.8 H9 A4.6 4.6 0 0 1 4.4 25.2 V22.8 A4.6 4.6 0 0 1 9 18.2 Z"/>
     </g>`,
+  pen: { 0: "M6 24 H42" },
   parts: { sign: null },
   motion: [
     { verb: "slide", part: "sign", by: [-5, 0], hold: 80, sfx: "remove" },

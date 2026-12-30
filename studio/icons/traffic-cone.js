@@ -23,4 +23,5 @@ export default {
     // Rocks on its base after a bump, dying away every 170 ms; a rubbery boing on the bump.
     { verb: "ring", part: "cone", pivot: [24, 43], style: "swing", amp: 10, cycles: 2, tone: "none", sfx: "boing" },
   ],
+  pen: { 0: "M41.7 40 L6.3 40", 2: "M29.76 16.5 L18.24 16.5", 3: "M33.2 27.5 L14.8 27.5" },
 };

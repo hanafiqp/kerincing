@@ -17,4 +17,5 @@ export default {
   <g data-part="bag"><path class="s" d="${BAG}"/><path class="s ac" d="${PANEL}"/></g>`,
   parts: { bag: null },
   motion: [{ verb: "open", part: "bag", hinge: [24, 43], mode: "fold", axis: "y", fold: 0.74, hold: 260, material: "soft", sfx: "squish" }],
+  pen: { 0: [19.4, 7.4] },
 };

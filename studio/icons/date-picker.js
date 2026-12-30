@@ -39,4 +39,5 @@ export default {
     { verb: "press", part: "next", depth: 1, sfx: "step" },
     { verb: "slide", part: "pick", by: [15.3, 0], hold: 320, material: "switch", delay: 60, sfx: "none" },
   ],
+  pen: { 0: [50, 7.4] },
 };

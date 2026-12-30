@@ -20,4 +20,5 @@ export default {
     <path d="${MAJOR.map((x) => `M${x} 16 V22.5`).join(" ")}"/></g>`,
   parts: { ruler: null },
   motion: [{ verb: "ring", sfx: "boing", part: "ruler", pivot: [10, 24], style: "swing", amp: 9, cycles: 4, tone: "none" }],
+  pen: { 0: [39.8, 7.3] },
 };

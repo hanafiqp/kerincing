@@ -33,4 +33,5 @@ export default {
     { verb: "slide", part: "person", by: [3, 0], hold: 700, material: "none" },
     { verb: "light", sfx: "beep", glow: "lamp", rays: "rays", blink: 2, hold: 300, delay: 200 },
   ],
+  pen: { 1: [12.2, 5.6], 2: "M9.5 41.7 L9.5 13.5 L38.5 13.5 L38.5 41.7" },
 };

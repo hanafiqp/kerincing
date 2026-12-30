@@ -34,4 +34,5 @@ export default {
     <path class="s" d="${ARM_L}"/><path class="s" d="${ARM_R}"/></g>`,
   parts: { chair: null, cushion: "chair" },
   motion: [{ verb: "press", part: "cushion", depth: 2.6, hold: 420, squash: "chair", sfx: "boing", sfxAt: 40 }],
+  pen: { 2: [19.4, 7], 4: "M13.8 35 L34.2 35" },
 };

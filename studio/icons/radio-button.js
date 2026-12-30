@@ -21,4 +21,5 @@ export default {
     { verb: "press", part: "rim", depth: 1.4, sfx: "ping" },
     { verb: "pop", part: "dot", scale: 0.15, delay: 60, sfx: "none" },
   ],
+  pen: { 0: [41.6, 7.4] },
 };

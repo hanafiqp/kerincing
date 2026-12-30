@@ -28,6 +28,7 @@ export default {
     <path class="s" d="M38.21 41.88 Q38.3 43.08 37.26 42.48 L22.7 34.03 Q21.66 33.43 22.68 32.8 L35.91 24.53 Q36.92 23.89 37.01 25.09 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M11 4 L27.24 10.84 Q30 12 27.35 13.4 L15.65 19.6 Q13 21 15.68 22.34 L31 30", 1: "M31 30 L37.22 41.23 M23.09 33.74 L37.22 41.23 L36.72 25.35" },
   parts: { all: null, arrow: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 8, cycles: 3, tone: "none", sfx: "write" },

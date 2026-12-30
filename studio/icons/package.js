@@ -26,4 +26,5 @@ export default {
     { verb: "open", part: "lid", hinge: [7, 14.4], angle: -24, lift: [0, -1], hold: 260 },
     { verb: "press", part: "box", depth: 1.4, delay: 600, sfx: "none" },
   ],
+  pen: { 0: [47.6, 7.4], 3: 0 },
 };

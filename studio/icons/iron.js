@@ -46,4 +46,5 @@ export default {
     { verb: "slide", part: "iron", by: [-4, 0], hold: 380, material: "drawer" },
     { verb: "light", sfx: "sizzle", glow: "lamp", rays: "steam", hold: 450, tone: "none", delay: 200 },
   ],
+  pen: { 3: "M41.7 35.25 L5.8 35.25", 4: [6.2, 6.8] },
 };

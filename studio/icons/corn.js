@@ -27,4 +27,5 @@ export default {
     { verb: "open", sfx: "rustle", part: "huskL", hinge: [22, 43], angle: -13, hold: 420, material: "soft" },
     { verb: "open", part: "huskR", hinge: [26, 43], angle: 13, hold: 420, material: "soft", delay: 40 },
   ],
+  pen: { 0: [8, 6.3], 2: "M24.33 42.87 L20.92 38.77 Q17.52 34.67 14.89 30.04 L8.5 18.78", 3: "M23.67 42.87 L27.08 38.77 Q30.48 34.67 33.11 30.04 L39.5 18.78" },
 };

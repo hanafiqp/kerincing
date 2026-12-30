@@ -23,4 +23,5 @@ export default {
   <path class="s" d="${HILLS}"/>`,
   parts: { sun: null },
   motion: [{ verb: "slide", part: "sun", by: [0, -5], hold: 520, material: "none", sfx: "sparkle" }],
+  pen: { 0: [32, 7.4] },
 };

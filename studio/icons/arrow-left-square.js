@@ -27,6 +27,7 @@ export default {
     <path d="M32.2 24 L16.6 24 M23.2 31 L16.2 24 L23.2 17"/>
     </g>
     </g>`,
+  pen: { 0: [35.6, 7.4] },
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },

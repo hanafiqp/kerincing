@@ -28,4 +28,5 @@ export default {
   <path class="dt" d="${WAVE}"/>`,
   parts: { ramp: null },
   motion: [{ verb: "open", sfx: "ship-horn", part: "ramp", hinge: [38.2, 36], angle: 62, hold: 650, material: "hard" }],
+  pen: { 0: [48.2, 7.4], 1: "M13.3 20.75 L28.7 20.75" },
 };

@@ -37,4 +37,5 @@ export default {
     <path class="s" d="${WING}"/></g></g>`,
   parts: { plane: null },
   motion: [{ verb: "slide", sfx: "jet", part: "plane", by: [4, 5], hold: 420, material: "none" }],
+  pen: { 0: "M42.7 41 L5.3 41", 3: [23.6, 7.1] },
 };

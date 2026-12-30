@@ -32,4 +32,5 @@ export default {
   <g data-part="lid"><path class="s" d="${BOX}"/><path class="s lt" d="${SLICE}"/></g>`,
   parts: { lidBack: null, lid: null },
   motion: [{ verb: "open", part: "lid", hinge: [24, 13], mode: "fold", fold: -0.32, back: "lidBack", hold: 600, material: "soft" }],
+  pen: { 5: [33.2, 5.6] },
 };

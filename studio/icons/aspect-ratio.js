@@ -27,6 +27,7 @@ export default {
     <path d="M11 23 L11 17 L17 17 M37 25 L37 31 L31 31"/>
     </g>
     </g>`,
+  pen: { 0: [41, 7.4] },
   parts: { all: null, frame: "all" },
   motion: [
     { verb: "pop", part: "all", scale: 1.07, material: "leather", sfx: "grow" },

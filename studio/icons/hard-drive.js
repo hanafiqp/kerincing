@@ -37,4 +37,5 @@ export default {
     { verb: "spin", part: "platter", pivot: [24, 20], turns: 2, duration: 1100 },
     { verb: "ring", part: "arm", pivot: [32, 37.5], style: "swing", amp: 12, cycles: 2, tone: "tick", delay: 200 },
   ],
+  pen: { 0: [32, 7.4], 5: "M36.5 31.25 L21 31.25" },
 };

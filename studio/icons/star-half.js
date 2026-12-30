@@ -29,6 +29,7 @@ export default {
     <g data-part="half">
     <path class="s" d="M24 3.6 Q24 3.2 23.82 3.56 L17.59 16.18 Q17.42 16.54 17.02 16.6 L3.09 18.62 Q2.7 18.68 2.98 18.96 L13.06 28.78 Q13.35 29.06 13.28 29.46 L10.9 43.33 Q10.83 43.72 11.19 43.54 L23.82 36.89 Q24 36.8 24 36.6 Z"/>
     </g>`,
+  pen: { 0: [17, 7.4] },
   parts: { back: null, half: null },
   motion: [
     { verb: "pop", part: "half", scale: 1.14, sfx: "sparkle" },

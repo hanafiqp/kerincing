@@ -30,6 +30,7 @@ export default {
     <circle class="s lt" cx="22.04" cy="24.84" r="6.76"/>
     </g>
     </g>`,
+  pen: { 0: [56, 7.4] },
   parts: { cloud: null, mark: "cloud" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },

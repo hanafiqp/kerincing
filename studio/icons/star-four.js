@@ -17,6 +17,7 @@ export default {
     <g data-part="shape">
     <path class="s" d="M24 2.8 C26.4 15 33 21.6 45.2 24 C33 26.4 26.4 33 24 45.2 C21.6 33 15 26.4 2.8 24 C15 21.6 21.6 15 24 2.8 Z"/>
     </g>`,
+  pen: { 0: [14, 7.4] },
   parts: { shape: null },
   motion: [
     { verb: "pop", part: "shape", scale: 1.2, sfx: "sparkle" },

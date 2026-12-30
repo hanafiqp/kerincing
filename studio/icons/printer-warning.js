@@ -69,6 +69,7 @@ export default {
     <path d="M35.6 30.4 L35.6 35.3"/>
     <circle class="dot" cx="35.6" cy="38.6" r="1.4"/>
     </g>`,
+  pen: { 4: [11.6, 7.4] },
   parts: { base: null, page: "base", led: "base", mark: null },
   motion: [
     { verb: "press", depth: 1.6, sfx: "motor", part: "base" },

@@ -45,6 +45,7 @@ export default {
     <path d="M10 26 L38 26"/>
     <circle class="dot" cx="33" cy="34" r="2.04"/>
     </g>`,
+  pen: { 0: "M13.23 5.42 L15.65 22.66", 1: "M25 4.3 L25 21.7", 2: "M36.63 6.41 L34.49 21.67", 3: [35, 7.4] },
   parts: { pens: null, bag: null },
   motion: [
     { verb: "slide", part: "pens", by: [0, -3], hold: 50, material: "zip" },

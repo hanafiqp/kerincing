@@ -34,6 +34,7 @@ export default {
     <path d="M24 16 L24 30 M24 16 L13 26 M24 16 L35 26"/>
     </g>
     </g>`,
+  pen: { 0: [31.4, 7.2] },
   parts: { all: null, rind: "all", flesh: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2.4, sfx: "squish" },

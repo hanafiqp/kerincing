@@ -32,6 +32,7 @@ export default {
     <path class="s lt" d="M24 24 C20.6 31.4 15.6 36 8.6 37.4 A20.4 20.4 0 0 1 3.8 26.4 C10 22.6 17 21.8 24 24 Z"/>
     </g>
     </g>`,
+  pen: { 0: [72.2, 7.4] },
   parts: { all: null, ball: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -5], hold: 50, sfx: "boing" },

@@ -28,4 +28,5 @@ export default {
     { verb: "spin", part: "hands", pivot: [25, 24], dir: -1, turns: 2, duration: 1000, sound: "whirr" },
     { verb: "spin", part: "rim", pivot: [25, 24], dir: -1, turns: 1, duration: 1000, sound: "none" },
   ],
+  pen: { 0: 0, 1: "M10.2 29.4 A15.7 15.7 0 1 0 12.1 15 L8.6 20 M8.4 13.4 L8.4 20.4 L15 17.8" },
 };

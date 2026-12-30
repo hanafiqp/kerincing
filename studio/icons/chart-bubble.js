@@ -51,6 +51,7 @@ export default {
     <g data-part="low">
     <path class="s ac" d="M30.4 33.4 A4.6 4.6 0 1 0 39.6 33.4 A4.6 4.6 0 1 0 30.4 33.4 Z"/>
     </g>`,
+  pen: { 0: "M5.4 4 L5.4 40 Q5.4 42.6 8 42.6 L44 42.6", 1: [36.8, 5.6] },
   parts: { axis: null, big: null, mid: null, low: null },
   motion: [
     { verb: "pop", part: "big", scale: 1.12, sfx: "bubble" },

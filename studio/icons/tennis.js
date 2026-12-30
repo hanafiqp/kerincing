@@ -34,4 +34,5 @@ export default {
     { verb: "ring", sfx: "swoosh", part: "racket", pivot: [24, 44], style: "swing", amp: 22, cycles: 1, tone: "none" },
     { verb: "slide", sfx: "pop", part: "ball", by: [2, -10], hold: 120, material: "none", delay: 150 },
   ],
+  pen: { 0: "M24 28.3 L24 42.7", 1: [13.4, 5.8] },
 };

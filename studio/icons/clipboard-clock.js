@@ -75,6 +75,7 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 0: [29.6, 7.4], 1: 0 },
   parts: { base: null, sheet: "base", clip: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip", sfx: "touch" },

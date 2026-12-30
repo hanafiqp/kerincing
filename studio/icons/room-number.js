@@ -27,4 +27,5 @@ export default {
   <ellipse cx="24" cy="24.1" rx="3.2" ry="5.2"/>`,
   parts: { glow: null },
   motion: [{ verb: "light", glow: "glow", flicker: true, hold: 650, tone: "ping" }],
+  pen: { 0: [35.6, 7.4] },
 };

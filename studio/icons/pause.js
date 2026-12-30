@@ -17,4 +17,5 @@ export default {
   parts: { bars: null, left: "bars", right: "bars" },
   // Press and hold = the music stands still for a moment; the button clicks in and out.
   motion: [{ verb: "press", sfx: "pause", part: "bars", depth: 2, hold: 420, squash: ["left", "right"] }],
+  pen: { 0: [11, 6.2], 1: [11, 6.2] },
 };

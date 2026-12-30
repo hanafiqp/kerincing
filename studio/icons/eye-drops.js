@@ -33,4 +33,5 @@ export default {
     { verb: "light", sfx: "water", glow: "drop", hold: 220, tone: "none", delay: 100 },
     { verb: "slide", part: "dropFall", by: [0, 4.5], hold: 420, material: "none", delay: 160 },
   ],
+  pen: { 0: [32, 6.1], 5: [15.8, 5.6] },
 };

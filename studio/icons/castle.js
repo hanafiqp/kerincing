@@ -46,4 +46,5 @@ export default {
     { verb: "open", part: "doorR", hinge: [29, 36], mode: "fold", axis: "x", fold: 0.2, hold: 500, material: "hard", sfx: "none" },
     { verb: "ring", part: "flag", pivot: [24.5, 9], style: "rattle", amp: 10, cycles: 4, tone: "none" },
   ],
+  pen: { 3: [20.6, 6.5], 4: [53, 6.5], 6: "M21.5 40.71 L21.54 32.21 Q21.54 31.57 21.81 30.98 Q22.08 30.39 22.61 30.02 L23.9 29.12" },
 };

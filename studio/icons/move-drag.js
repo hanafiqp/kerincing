@@ -35,4 +35,5 @@ export default {
   <path class="s lt" d="${HUB}"/>`,
   parts: { up: null, right: null, down: null, left: null },
   motion: ARMS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 260, material: "none", ...(i ? {} : { sfx: "nudge" }) })),
+  pen: { 0: "M24 7.83 L24 22.7 M30.39 13.21 L24 7.83 L17.61 13.21", 1: "M40.17 24 L25.3 24 M34.79 30.39 L40.17 24 L34.79 17.61", 2: "M24 40.17 L24 25.3 M17.61 34.79 L24 40.17 L30.39 34.79", 3: "M7.83 24 L22.7 24 M13.21 17.61 L7.83 24 L13.21 30.39" },
 };

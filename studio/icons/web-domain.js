@@ -25,4 +25,5 @@ export default {
     { verb: "open", part: "turn", hinge: [24, 24], mode: "fold", axis: "x", fold: -1, hold: 60, material: "soft", sfx: "typing" },
     { verb: "open", part: "name", hinge: [18.5, 24], mode: "fold", axis: "x", fold: 0.1, hold: 120, delay: 420, sfx: "none" },
   ],
+  pen: { 0: [98.6, 7.4] },
 };

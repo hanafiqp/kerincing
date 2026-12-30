@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M4 37 C10 30.6 38 30.6 44 37 C44 41 36 44 24 44 C12 44 4 41 4 37 Z"/>
     <circle class="dot" cx="13.4" cy="37.6" r="2.21"/>
     </g>`,
+  pen: { 0: "M26 3.5 L26 36.5", 1: [9.8, 5.6], 2: [32, 6.4] },
   parts: { flag: null, green: null },
   motion: [
     { verb: "ring", part: "flag", pivot: [26, 36], amp: 7, cycles: 2, tone: "none", sfx: "wind" },

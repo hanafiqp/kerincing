@@ -22,4 +22,5 @@ export default {
   ${tiles(' class="s ac"')}`,
   parts: { app1: null, app2: null, app3: null },
   motion: [{ verb: "light", sfx: "boot", sequence: ["app1", "app2", "app3"], fill: true, hold: 600 }],
+  pen: { 0: [39.8, 7.4], 1: 0 },
 };

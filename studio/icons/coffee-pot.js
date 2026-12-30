@@ -45,4 +45,5 @@ export default {
   <g data-part="lid"><path class="s" d="${LID_L}"/></g>`,
   parts: { steam: null, lid: null },
   motion: [{ verb: "open", sfx: "bubble", part: "lid", hinge: [13, 10.5], angle: -22, hold: 520, reveal: "steam", revealBy: -9, material: "hard" }],
+  pen: { 4: [44, 7.4] },
 };

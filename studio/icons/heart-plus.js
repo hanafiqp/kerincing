@@ -34,6 +34,7 @@ export default {
     <circle class="s ac" cx="35.8" cy="34.4" r="8.7"/>
     <path d="M31.9 34.4 L39.7 34.4 M35.8 30.5 L35.8 38.3"/>
     </g>`,
+  pen: { 0: [78.8, 7.4] },
   parts: { heart: null, mark: null },
   motion: [
     { verb: "pop", part: "heart", scale: 1.12, tone: "beat", beats: 2, gap: 190 },

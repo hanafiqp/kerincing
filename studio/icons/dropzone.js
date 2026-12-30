@@ -23,4 +23,5 @@ export default {
   motion: [
     { verb: "slide", part: "file", by: [0, -9], hold: 160, material: "none", sfx: "pop", sfxAt: 520 },
   ],
+  pen: { 0: [36.8, 7.4] },
 };

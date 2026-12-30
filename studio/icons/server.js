@@ -38,6 +38,7 @@ export default {
     <path d="M20 34 H30"/>
     <circle data-part="led2" class="s lt" cx="11.6" cy="34" r="2.5"/>
     </g>`,
+  pen: { 0: [23, 7.3], 3: [37.4, 7.3] },
   parts: { unit1: null, led1: "unit1", unit2: null, led2: "unit2" },
   motion: [
     { verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "beep" },

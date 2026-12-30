@@ -47,6 +47,7 @@ export default {
     <path class="s ac" d="M24 18 L36 31.6 L41.6 26 L28 14.6 Z"/>
     <path class="s ac" d="M24 18 L10.4 29.6 L5 24 L18.4 12 Z"/>
     </g>`,
+  pen: { 0: [20.6, 6], 2: "M21.25 18.96 L10.08 8.08", 3: [27.8, 5.6], 4: "M26.75 17.04 L37.92 27.92" },
   parts: { body: null, top: null },
   motion: [
     { verb: "spin", part: "top", pivot: [24, 18], turns: 1, duration: 1200, sfx: "wind" },

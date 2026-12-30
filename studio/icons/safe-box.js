@@ -36,4 +36,5 @@ export default {
     { verb: "spin", part: "dial", pivot: [DX, DY], style: "tick", step: 45, steps: 3 },
     { verb: "spin", part: "handle", pivot: [HX, HY], turns: 0.25, duration: 450, sound: "none", delay: 820 },
   ],
+  pen: { 1: [35.6, 7.4] },
 };

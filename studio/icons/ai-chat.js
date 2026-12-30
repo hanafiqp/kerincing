@@ -20,4 +20,5 @@ export default {
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%" },
     { verb: "pop", sfx: "sparkle", part: "star", scale: 1.15, delay: 330, tone: "none" },
   ],
+  pen: { 0: [38, 7.4] },
 };

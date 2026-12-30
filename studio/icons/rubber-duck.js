@@ -29,4 +29,5 @@ export default {
   parts: { duck: null, head: "duck" },
   face: { part: "head", x: 30, y: 16, s: 0.6 },
   motion: [{ verb: "ring", sfx: "squeak", part: "duck", pivot: [24, 41.5], amp: 8, cycles: 3, tone: "bell", pitch: 1760, lag: { part: "head", pivot: [29, 24.5], amp: 10 } }],
+  pen: { 1: [33.2, 6.6] },
 };

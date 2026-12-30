@@ -29,4 +29,5 @@ export default {
   motion: [
     { verb: "pop", sfx: "rustle", part: "bale", scale: 1.08, beats: 2, gap: 120, origin: "50% 100%" },
   ],
+  pen: { 0: [52.4, 7.4] },
 };

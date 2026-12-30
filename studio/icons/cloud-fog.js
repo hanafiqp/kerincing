@@ -34,6 +34,7 @@ export default {
     <path class="s ac" d="M9 37.4 A2 2 0 0 1 9 33.4 L32 33.4 A2 2 0 0 1 32 37.4 Z"/>
     <path class="s ac" d="M17 44.4 A2 2 0 0 1 17 40.4 L40 40.4 A2 2 0 0 1 40 44.4 Z"/>
     </g>`,
+  pen: { 0: [70.4, 7.4], 1: "M8.5 35.4 L32.5 35.4", 2: "M16.5 42.4 L40.5 42.4" },
   parts: { cloud: null, low: null },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 180, sfx: "wind" },

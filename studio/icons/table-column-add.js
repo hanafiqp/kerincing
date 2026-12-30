@@ -31,4 +31,5 @@ export default {
     { verb: "slide", part: "fresh", by: [4, 0], hold: 60, material: "drawer" },
     { verb: "pop", sfx: "add", part: "badge", scale: 1.28, delay: 460, tone: "none" },
   ],
+  pen: { 0: [99.2, 7.4] },
 };

@@ -35,4 +35,5 @@ export default {
     { verb: "slide", part: "prev", by: [6, 0], grow: 0.7, hold: 360, material: "none" },
     { verb: "slide", part: "now", by: [9.5, 0], hold: 360, material: "switch", sfx: "none" },
   ],
+  pen: { 0: [47, 5.6], 2: [25.4, 6.4] },
 };

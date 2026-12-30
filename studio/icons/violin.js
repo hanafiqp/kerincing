@@ -39,4 +39,5 @@ export default {
     { verb: "slide", sfx: "bow", part: "bow", by: [4, -1.3], hold: 380, material: "none" },
     { verb: "ring", part: "violin", pivot: [19, 43], style: "swing", amp: 3, cycles: 2, tone: "none" },
   ],
+  pen: { 0: [5.6, 7.1], 1: "M19 8.8 L19 25.7", 3: "M43.7 34 L5.3 34" },
 };

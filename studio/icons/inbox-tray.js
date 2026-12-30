@@ -21,4 +21,5 @@ export default {
   <path class="s" d="${FRONT}"/>`,
   parts: { letter: null },
   motion: [{ verb: "slide", part: "letter", by: [0, -7], hold: 260, material: "none", sfx: "rustle" }],
+  pen: { 1: [6.8, 6.4], 3: [20.6, 7.4] },
 };

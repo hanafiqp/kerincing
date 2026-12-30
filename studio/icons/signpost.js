@@ -25,4 +25,5 @@ export default {
     { verb: "open", part: "up", hinge: [24, 14.5], mode: "fold", axis: "x", fold: -1, hold: 450, material: "hard", sfx: "swoosh" },
     { verb: "open", part: "down", hinge: [24, 26.5], mode: "fold", axis: "x", fold: -1, hold: 450, material: "hard", sfx: "none", delay: 160 },
   ],
+  pen: {},
 };

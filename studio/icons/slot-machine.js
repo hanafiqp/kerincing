@@ -47,4 +47,5 @@ export default {
     { verb: "light", sequence: ["r1", "r2", "r3"], fill: true, hold: 450, tone: "beep", delay: 350 },
     { verb: "pop", part: "dome", scale: 1.3, beats: 2, gap: 80, tone: "none", sfx: "coin", delay: 1250 },
   ],
+  pen: { 4: [58.4, 7.4] },
 };

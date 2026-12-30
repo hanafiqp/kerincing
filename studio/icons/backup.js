@@ -40,6 +40,7 @@ export default {
     <path class="s ac" d="M26.7 20 A2.7 2.7 0 0 1 21.3 20 L21.3 10 A2.7 2.7 0 0 1 26.7 10 Z"/>
     <path class="s ac" d="M23.44 2.46 Q24 1.4 24.56 2.46 L30.64 13.94 Q31.2 15 30 15 L18 15 Q16.8 15 17.36 13.94 Z"/>
     </g>`,
+  pen: { 0: [29, 7.4], 3: "M24 21.2 L24 8.8", 4: "M24 8.8 L23.87 3.56 M30.14 13.99 L23.87 3.56 L17.75 13.88" },
   parts: { disk: null, arrow: null },
   motion: [
     { verb: "slide", part: "arrow", by: [0, -4], hold: 50, material: "switch" },

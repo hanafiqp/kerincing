@@ -32,6 +32,7 @@ export default {
     <g data-part="seal">
     <path class="s ac" d="M24 36.1 C19.41 32.86 14.55 29.08 14.55 24.76 C14.55 19.09 21.57 18.01 24 23.14 C26.43 18.01 33.45 19.09 33.45 24.76 C33.45 29.08 28.59 32.86 24 36.1 Z"/>
     </g>`,
+  pen: { 0: [20, 7.4] },
   parts: { letter: null, seal: null },
   motion: [
     { verb: "pop", part: "seal", scale: 1.24, sfx: "heartbeat", beats: 2 },

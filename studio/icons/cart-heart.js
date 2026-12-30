@@ -39,6 +39,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.4 22.6 C30.98 19.48 26.3 15.84 26.3 11.68 C26.3 6.22 33.06 5.18 35.4 10.12 C37.74 5.18 44.5 6.22 44.5 11.68 C44.5 15.84 39.82 19.48 35.4 22.6 Z"/>
     </g>`,
+  pen: { 0: [67.4, 7.4] },
   parts: { cart: null, mark: null },
   motion: [
     { verb: "slide", part: "cart", by: [4, 0], hold: 60, sfx: "rattle" },

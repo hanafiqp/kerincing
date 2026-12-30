@@ -28,6 +28,7 @@ export default {
     <g data-part="lines">
     <path d="M24 9 L24 13.6 M24 20 L24 27 M24 34 L24 40.4"/>
     </g>`,
+  pen: { 0: [23, 7.4] },
   parts: { road: null, lines: null },
   motion: [
     { verb: "slide", part: "lines", by: [0, 3], hold: 50, sfx: "engine" },

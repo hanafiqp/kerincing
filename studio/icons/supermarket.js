@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M8 4 H40 L45 17 A5 5 0 0 1 35.4 18 A5 5 0 0 1 24 18 A5 5 0 0 1 12.6 18 A5 5 0 0 1 3 17 Z"/>
     <path d="M17.6 5.4 L14 16 M30.4 5.4 L34 16"/>
     </g>`,
+  pen: { 0: [44.6, 7.4], 3: [33.8, 7.4] },
   parts: { body: null, top: null },
   motion: [
     { verb: "press", part: "top", depth: 2, sfx: "beep" },

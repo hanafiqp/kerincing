@@ -30,4 +30,5 @@ export default {
     // As it lets go (320 ms) a suction pop and two drops splash out.
     { verb: "light", glow: "drops", delay: 320, hold: 250, tone: "none", sfx: "pop" },
   ],
+  pen: { 1: "M24 5.3 L24 25.7", 2: [30.2, 5.7], 3: "M40.19 39 L7.81 39" },
 };

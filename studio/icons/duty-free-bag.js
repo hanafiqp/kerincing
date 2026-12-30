@@ -33,4 +33,5 @@ export default {
     { verb: "ring", part: "bag", pivot: [24, 8], style: "swing", amp: 7, cycles: 2, tone: "none" },
     { verb: "pop", sfx: "sparkle", part: "tag", scale: 1.3, delay: 300 },
   ],
+  pen: { 2: [30.8, 7.4] },
 };

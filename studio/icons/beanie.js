@@ -45,6 +45,7 @@ export default {
     <g data-part="cuff">
     <path class="s ac" d="M8.4 31 H39.6 A4.4 4.4 0 0 1 44 35.4 V38 A4.4 4.4 0 0 1 39.6 42.4 H8.4 A4.4 4.4 0 0 1 4 38 V35.4 A4.4 4.4 0 0 1 8.4 31 Z"/>
     </g>`,
+  pen: { 1: [38, 6.5], 3: [49.4, 6.8] },
   parts: { pom: null, hat: null, cuff: null },
   motion: [
     { verb: "ring", part: "pom", pivot: [24, 13], style: "rattle", amp: 12, cycles: 3, tone: "none", sfx: "rustle" },

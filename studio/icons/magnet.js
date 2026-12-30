@@ -28,4 +28,5 @@ export default {
     { verb: "light", glow: "field", hold: 500, tone: "none" },
     { verb: "slide", part: "nail", by: [0, -4.5], material: "none", hold: 400, sfx: "clink", sfxAt: 300, delay: 80 },
   ],
+  pen: { 2: [45.8, 7.4], 5: [31.4, 6.7] },
 };

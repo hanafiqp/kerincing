@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M3.4 22 C6 19.4 9 18.4 11 17 C15 10 20 7.4 25 7.4 L30 3.4 L32 9.6 C40 13 43.6 20 43 29 L45.6 34 L38.6 33 L34 36 L35.6 29.6 C34 24.4 30 22 26 21.6 L23 28.6 L18.6 22.4 C13 22.4 8 23.4 3.4 22 Z"/>
     <circle class="dot" cx="15.4" cy="16" r="1.44"/>
     </g>`,
+  pen: { 0: "M4 41 L7.5 39.3 Q11 37.6 14.38 39.53 L14.58 39.65 Q18 41.6 21.5 39.8 Q25 38 28.5 39.8 Q32 41.6 35.5 39.8 L36.53 39.27 Q39 38 41.5 39.2 L44 40.4", 1: [42.2, 7.4] },
   parts: { wave: null, dolphin: null },
   motion: [
     { verb: "ring", part: "dolphin", pivot: [24, 40], amp: 11, cycles: 1, tone: "none", sfx: "squeak" },

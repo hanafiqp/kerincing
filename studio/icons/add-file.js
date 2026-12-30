@@ -24,4 +24,5 @@ export default {
     { verb: "slide", part: "sheet", by: [0, -3], hold: 260, material: "none", sfx: "rustle" },
     { verb: "pop", part: "badge", scale: 1.35, delay: 220 },
   ],
+  pen: { 0: [1.4, 7.4] },
 };

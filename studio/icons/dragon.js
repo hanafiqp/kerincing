@@ -59,6 +59,7 @@ export default {
     <path class="s ac" d="M42 20 L46 23 L42 28 Z"/>
     <path class="s ac" d="M42 31 L46 34 L42 39 Z"/>
     </g>`,
+  pen: { 1: [14.6, 7.4] },
   parts: { fire: null, dragon: null, spikes: null },
   motion: [
     { verb: "slide", part: "fire", by: [-2.4, 0], hold: 50, sfx: "roar" },

@@ -57,6 +57,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.9 L34.3 37.5 L39.5 31.8"/>
     </g>`,
+  pen: { 0: [18.2, 7.4] },
   parts: { base: null, card: "base", flash: "card", mark: null },
   motion: [
     { verb: "slide", by: [0, 2], hold: 50, sfx: "click", part: "base" },

@@ -30,6 +30,7 @@ export default {
     <circle class="dot" cx="24" cy="32.15" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { shield: null, mark: "shield" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },

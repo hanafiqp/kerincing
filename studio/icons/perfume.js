@@ -53,6 +53,7 @@ export default {
     <path class="s" d="M17 17.6 H37 A6 6 0 0 1 43 23.6 V38.4 A6 6 0 0 1 37 44.4 H17 A6 6 0 0 1 11 38.4 V23.6 A6 6 0 0 1 17 17.6 Z"/>
     <path class="s lt" d="M20.8 25 H33.2 A2.4 2.4 0 0 1 35.6 27.4 V33.6 A2.4 2.4 0 0 1 33.2 36 H20.8 A2.4 2.4 0 0 1 18.4 33.6 V27.4 A2.4 2.4 0 0 1 20.8 25 Z"/>
     </g>`,
+  pen: { 4: [30.8, 7.4] },
   parts: { mist: null, cap: null, bottle: null },
   motion: [
     { verb: "press", part: "cap", depth: 2, sfx: "steam" },

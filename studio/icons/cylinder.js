@@ -29,6 +29,7 @@ export default {
     <g data-part="top">
     <path class="s" d="M7 10.6 A17 7 0 1 0 41 10.6 A17 7 0 1 0 7 10.6 Z"/>
     </g>`,
+  pen: { 0: [80.6, 7.4], 1: "M9.29 7.9 L15.19 10.36 L32.81 10.36 L38.71 7.9" },
   parts: { can: null, top: null },
   motion: [
     { verb: "press", part: "top", depth: 2, sfx: "round" },

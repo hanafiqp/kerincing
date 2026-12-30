@@ -36,6 +36,7 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { shield: null, mark: "shield", hands: "mark" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },

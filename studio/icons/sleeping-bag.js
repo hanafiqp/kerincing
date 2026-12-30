@@ -29,6 +29,7 @@ export default {
     <path d="M24 24 L24 40"/>
     </g>
     </g>`,
+  pen: { 0: [24.2, 7.4] },
   parts: { all: null, bag: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, material: "zip" },

@@ -32,6 +32,7 @@ export default {
     <path class="s" d="M9 4 H39 A1.6 1.6 0 0 1 40.4 6 L34 34 H14 L7.6 6 A1.6 1.6 0 0 1 9 4 Z"/>
     <path class="s lt" d="M17.6 17.6 A6.4 6.4 0 1 0 30.4 17.6 A6.4 6.4 0 1 0 17.6 17.6 Z"/>
     </g>`,
+  pen: { 1: [34.4, 7.4] },
   parts: { cap: null, tube: null },
   motion: [
     { verb: "press", part: "tube", depth: 2.4, sfx: "squish" },

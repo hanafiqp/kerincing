@@ -74,6 +74,7 @@ export default {
     <path d="M35.6 29.92 V34.6 L39.02 36.4"/>
     </g>
     </g>`,
+  pen: { 4: [11.6, 7.4], 8: [5.6, 5.6] },
   parts: { base: null, page: "base", led: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "press", depth: 1.6, sfx: "motor", part: "base" },

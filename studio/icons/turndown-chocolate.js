@@ -23,4 +23,5 @@ export default {
   <g data-part="candy"><path class="s" d="${END_L}"/><path class="s" d="${END_R}"/><path class="s" d="${CANDY}"/></g>`,
   parts: { candy: null },
   motion: [{ verb: "pop", sfx: "sparkle", part: "candy", scale: 1.22, beats: 2, gap: 120 }],
+  pen: { 0: [21.8, 7.4] },
 };

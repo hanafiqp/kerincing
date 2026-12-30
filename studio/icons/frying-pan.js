@@ -35,4 +35,5 @@ export default {
     { verb: "pop", part: "toss", scale: 1.35, tone: "none" },
     { verb: "open", sfx: "sizzle", part: "egg", hinge: [19.5, 26.5], mode: "fold", axis: "y", fold: -1, back: "eggBack", hold: 160, material: "soft" },
   ],
+  pen: { 0: "M45.51 11.36 L29.99 21.14", 1: [60.2, 6.6] },
 };

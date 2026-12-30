@@ -32,4 +32,5 @@ export default {
     { verb: "press", sfx: "none", part: "keyB", depth: 1.2, delay: 280 },
     { verb: "press", sfx: "none", part: "space", depth: 1.2, delay: 420 },
   ],
+  pen: { 0: [39.8, 7.4], 1: "M9.3 20.5 L14.7 20.5", 2: "M21.3 20.5 L26.7 20.5", 3: "M33.3 20.5 L38.7 20.5", 4: "M16.3 29.5 L31.7 29.5" },
 };

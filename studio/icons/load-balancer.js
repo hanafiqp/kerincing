@@ -59,6 +59,7 @@ export default {
     <path class="s" d="M21.4 32 H26.4 A3 3 0 0 1 29.4 35 V40.6 A3 3 0 0 1 26.4 43.6 H21.4 A3 3 0 0 1 18.4 40.6 V35 A3 3 0 0 1 21.4 32 Z"/>
     <path class="s" d="M37 32 H42 A3 3 0 0 1 45 35 V40.6 A3 3 0 0 1 42 43.6 H37 A3 3 0 0 1 34 40.6 V35 A3 3 0 0 1 37 32 Z"/>
     </g>`,
+  pen: { 0: "M24 13.5 L24 32.5 M7.5 25 L40.5 25 M8 24.5 L8 33.5 M40 24.5 L40 33.5", 1: [12.2, 5.8] },
   parts: { lines: null, top: null, low: null },
   motion: [
     { verb: "press", part: "top", depth: 1.6, sfx: "beep" },

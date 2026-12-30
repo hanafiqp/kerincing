@@ -30,4 +30,5 @@ export default {
     <path class="s lt" d="${LID}"/></g>`,
   parts: { shaker: null },
   motion: [{ verb: "ring", sfx: "ice", part: "shaker", pivot: [24, 26], style: "swing", amp: 16, cycles: 4, tone: "tick" }],
+  pen: { 0: [31.4, 6.1] },
 };

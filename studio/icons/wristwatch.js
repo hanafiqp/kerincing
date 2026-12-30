@@ -40,4 +40,5 @@ export default {
   <path d="M24 24 V17.5 M24 24 L28 26.3"/><circle class="dot" cx="24" cy="24" r="2"/>`,
   parts: { crown: null, glow: null },
   motion: [{ verb: "light", glow: "glow", press: "crown", hold: 650, sfx: "beep" }],
+  pen: { 3: [78.2, 6.2], 4: 0 },
 };

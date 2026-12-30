@@ -27,4 +27,5 @@ export default {
     { verb: "open", part: "hat", hinge: [41, 22], angle: 13, hold: 320, material: "soft", sfx: "shrink" },
     { verb: "slide", sfx: "none", part: "glasses", by: [0, -2.5], hold: 200, delay: 160, material: "none" },
   ],
+  pen: { 0: [17, 5.7], 3: [6.2, 5.6] },
 };

@@ -19,4 +19,5 @@ export default {
     { verb: "slide", part: "prompt", by: [2.5, 0], hold: 60, material: "none", sfx: "typing" },
     { verb: "light", glow: "cursor", blink: 3, hold: 200, tone: "none", delay: 200 },
   ],
+  pen: { 0: [38.6, 7.4], 1: "M11.44 14.44 L19.5 22.5 L11.44 30.56", 2: "M36 31.5 L24 31.5" },
 };

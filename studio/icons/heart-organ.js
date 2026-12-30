@@ -37,6 +37,7 @@ export default {
     <path class="s" d="M12 14.6 C16 11.6 20 13 23 16 C27 11 37 11.6 40.4 18.6 C44.4 27 37 39 26.6 44 A4 4 0 0 1 22.4 43.6 C13 37.6 5 30 6 21.4 C6.4 18.4 9 16 12 14.6 Z"/>
     <path d="M27 24 L31 29 L30.4 34"/>
     </g>`,
+  pen: { 0: "M20 19.7 L20 4.3", 1: "M28.8 19.69 L30.6 4.71", 2: [28.4, 7.4] },
   parts: { veins: null, heart: null },
   motion: [
     { verb: "pop", part: "heart", scale: 1.12, sfx: "heartbeat", beats: 2 },

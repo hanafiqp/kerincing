@@ -21,4 +21,5 @@ export default {
   <g data-part="pit"><path class="s" d="${PIT}"/></g>`,
   parts: { pit: null },
   motion: [{ verb: "slide", sfx: "pop", part: "pit", by: [0, -7], hold: 260, material: "none" }],
+  pen: { 0: [12.2, 7.4], 1: 0 },
 };

@@ -53,6 +53,7 @@ export default {
     <path class="s ac" d="M38.14 39.97 A2 2 0 0 1 40.97 37.14 L44.21 40.39 A2 2 0 0 1 41.39 43.21 Z"/>
     <circle class="s lt" cx="34" cy="33" r="6.6"/>
     </g>`,
+  pen: { 1: "M38.7 37.5 L12.3 37.5", 2: [32.6, 7.4], 4: "M39.2 38.2 L43.15 42.15" },
   parts: { pages: null, cover: null, mark: null },
   motion: [
     { verb: "open", part: "cover", hinge: [7, 24], mode: "fold", axis: "x", fold: 0.86, hold: 60, material: "paper", sfx: "touch" },

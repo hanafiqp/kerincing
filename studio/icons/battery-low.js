@@ -33,6 +33,7 @@ export default {
     <g data-part="level">
     <path class="s ac" d="M11.6 17.4 H13.6 A2 2 0 0 1 15.6 19.4 V28.6 A2 2 0 0 1 13.6 30.6 H11.6 A2 2 0 0 1 9.6 28.6 V19.4 A2 2 0 0 1 11.6 17.4 Z"/>
     </g>`,
+  pen: { 0: "M42.1 19.9 L42.1 28.1", 1: [15.8, 7.4], 2: [29.6, 6.5], 3: "M12.6 18.7 L12.6 29.3" },
   parts: { case: null, level: null },
   motion: [
     { verb: "press", part: "case", depth: 1.4, sfx: "none" },

@@ -40,6 +40,7 @@ export default {
     <path class="s ac" d="M21.8 14 A2.2 2.2 0 0 1 26.2 14 L26.2 29 A2.2 2.2 0 0 1 21.8 29 Z"/>
     <path class="s ac" d="M17 9.4 A7 7 0 1 0 31 9.4 A7 7 0 1 0 17 9.4 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4], 2: "M24 13.3 L24 29.7" },
   parts: { plate: null, stick: null },
   motion: [
     { verb: "slide", part: "stick", by: [0, 4], hold: 50, sfx: "clink" },

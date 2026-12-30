@@ -36,4 +36,5 @@ export default {
     { verb: "press", part: "key", depth: 1.4 },
     { verb: "slide", part: "tape", by: [0, -3.5], hold: 520, material: "zip", delay: 110 },
   ],
+  pen: { 2: [33.2, 7.4], 3: "M11.3 25 L36.7 25" },
 };

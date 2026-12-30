@@ -24,4 +24,5 @@ export default {
   <path d="${GRID}"/><path class="s" d="${HEAD}"/>`,
   parts: { r1: null, r2: null },
   motion: [{ verb: "light", sequence: ["r1", "r2"], fill: true, hold: 420, tone: "beep" }],
+  pen: { 0: [66.2, 7.4] },
 };

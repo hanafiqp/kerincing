@@ -27,4 +27,5 @@ export default {
     { verb: "spin", part: "rays", pivot: [24, 24], turns: 0.25, duration: 1600, sound: "none" },
     { verb: "light", glow: "core", hold: 900, tone: "ping" },
   ],
+  pen: { 0: "M24 5.4 V9.8", 1: "M24 5.4 V9.8", 2: "M24 5.4 V9.8", 3: "M24 5.4 V9.8", 4: "M24 5.4 V9.8", 5: "M24 5.4 V9.8", 6: "M24 5.4 V9.8", 7: "M24 5.4 V9.8", 8: [30.8, 5.6] },
 };

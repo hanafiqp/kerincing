@@ -33,4 +33,5 @@ export default {
     { verb: "press", sfx: "crash", sfxAt: 85, part: "stick", hinge: [44, 4], angle: -16, material: "stapler" },
     { verb: "ring", part: "plate", pivot: [24, 21], style: "swing", amp: 7, cycles: 3, tone: "none", delay: 80 },
   ],
+  pen: { 1: [31.4, 6.3], 2: "M19.28 19.29 L21.6 18.37 Q23.92 17.45 26.27 18.31 L28.75 19.22", 3: "M44.2 9 L32.3 9" },
 };

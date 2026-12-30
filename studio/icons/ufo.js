@@ -55,6 +55,7 @@ export default {
     <circle class="dot" cx="36" cy="22" r="1.7"/>
     </g>
     </g>`,
+  pen: { 0: [24.2, 6], 2: [26.6, 6.8] },
   parts: { all: null, beam: "all", dome: "all", dish: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -3.4], hold: 160, sfx: "reed" },

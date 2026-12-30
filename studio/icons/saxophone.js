@@ -35,4 +35,5 @@ export default {
     { verb: "press", sfx: "reed", part: "keys", depth: 1, hold: 420, glow: "note" },
     { verb: "ring", part: "sax", pivot: [24, 43], style: "swing", amp: 5, cycles: 2, tone: "none" },
   ],
+  pen: { 1: [93.2, 7.4], 3: "M43.2 20.45 L30.3 20.45" },
 };

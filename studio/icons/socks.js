@@ -28,4 +28,5 @@ export default {
     { verb: "ring", part: "left", pivot: [10, 7.6], amp: 13, cycles: 2, tone: "none", sfx: "wind" },
     { verb: "ring", part: "right", pivot: [31, 8], amp: 13, cycles: 2, tone: "none", sfx: "none", delay: 170 },
   ],
+  pen: { 1: [66.2, 6.3], 2: "M16.87 28.8 L17.88 34.61 L15.29 39.89", 4: "M10 5.3 L10 11.7", 5: [67.4, 6.3], 6: "M16.87 28.8 L17.88 34.61 L15.29 39.89", 8: "M10 5.3 L10 11.7" },
 };

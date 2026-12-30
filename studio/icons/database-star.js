@@ -43,6 +43,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M35.8 24.8 L38.86 30.99 L45.69 31.99 L40.75 36.81 L41.91 43.61 L35.8 40.4 L29.69 43.61 L30.85 36.81 L25.91 31.99 L32.74 30.99 Z"/>
     </g>`,
+  pen: { 0: [39.8, 7.4] },
   parts: { can: null, top: null, mark: null },
   motion: [
     { verb: "slide", part: "top", by: [0, -3.4], hold: 120, material: "drawer" },

@@ -43,6 +43,7 @@ export default {
     <g data-part="slice">
     <path class="s" d="M12 14.6 C12 8 18 5 23 8 C27 10.4 25 14.6 21.4 14.6 Z"/>
     </g>`,
+  pen: { 0: [47.6, 6.6], 1: [35, 6.7] },
   parts: { dish: null, butter: null, slice: null },
   motion: [
     { verb: "slide", part: "slice", by: [-3, -2], hold: 50, sfx: "squish" },

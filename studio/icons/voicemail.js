@@ -39,4 +39,5 @@ export default {
     { verb: "spin", part: "reelL", pivot: [15.5, CY], turns: 2, duration: 1000, sound: "whirr", delay: 200 },
     { verb: "spin", part: "reelR", pivot: [26, CY], turns: 2, duration: 1000, sound: "none", delay: 200 },
   ],
+  pen: { 0: [37.4, 7.4], 4: "M15.5 24.04 L15.5 24.96 M15.04 24.5 L15.96 24.5", 6: "M25.54 24.5 L26.46 24.5 M26 24.04 L26 24.96" },
 };

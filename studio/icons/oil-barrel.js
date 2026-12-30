@@ -30,6 +30,7 @@ export default {
     <path d="M10 12 L38 12 M10 36 L38 36"/>
     </g>
     </g>`,
+  pen: { 0: [19.4, 7.4] },
   parts: { all: null, barrel: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 44], amp: 6, cycles: 2, tone: "none", sfx: "water" },

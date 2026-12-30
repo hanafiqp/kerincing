@@ -49,6 +49,7 @@ export default {
     <path class="s" d="M26.4 21 A4.6 4.6 0 1 0 35.6 21 A4.6 4.6 0 1 0 26.4 21 Z"/>
     <path class="s" d="M35.4 28 A4 4 0 1 0 43.4 28 A4 4 0 1 0 35.4 28 Z"/>
     </g>`,
+  pen: { 0: "M9 5 L9 36.4 Q9 39 11.6 39 L43 39", 1: "M8.65 39.35 L20.35 27.65" },
   parts: { axes: null, points: null },
   motion: [
     { verb: "pop", part: "points", scale: 1.2, sfx: "dots", beats: 2 },

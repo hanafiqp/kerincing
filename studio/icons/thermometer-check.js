@@ -49,6 +49,7 @@ export default {
     <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
     <path d="M31.7 34.9 L34.3 37.5 L39.5 31.8"/>
     </g>`,
+  pen: { 0: [40.4, 6.9], 1: "M24 15.3 L24 31.7", 4: [46.4, 5.6] },
   parts: { base: null, thermo: "base", mercury: "thermo", mark: null },
   motion: [
     { verb: "slide", by: [0, -2.4], hold: 50, sfx: "bubble", part: "base" },

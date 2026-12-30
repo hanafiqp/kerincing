@@ -49,6 +49,7 @@ export default {
     <path class="s" d="M28 15.2 H41 A3 3 0 0 1 44 18.2 V20.8 A3 3 0 0 1 41 23.8 H28 A3 3 0 0 1 25 20.8 V18.2 A3 3 0 0 1 28 15.2 Z"/>
     <path class="s" d="M28 5.8 H41 A3 3 0 0 1 44 8.8 V11.4 A3 3 0 0 1 41 14.4 H28 A3 3 0 0 1 25 11.4 V8.8 A3 3 0 0 1 28 5.8 Z"/>
     </g>`,
+  pen: { 0: [27.2, 5.6], 1: [5.6, 5.6] },
   parts: { left: null, right: null },
   motion: [
     { verb: "slide", part: "right", by: [0, -3], hold: 50, sfx: "coin" },

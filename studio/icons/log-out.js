@@ -45,4 +45,5 @@ export default {
     { verb: "open", part: "leaf", mode: "fold", axis: "x", hinge: [5, 24], fold: 0.6, hold: 120, delay: 120, sfx: "glide" },
   ],
   glass: { front: ["leaf"], back: ["way", "arrow"] },
+  pen: { 0: [109.4, 7.4], 1: "M42.61 22 L21.3 22 M34.7 30.96 L42.61 22 L34.7 13.04", 2: [84.8, 6.7] },
 };

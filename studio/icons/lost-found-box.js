@@ -34,4 +34,5 @@ export default {
     { verb: "open", sfx: "rustle", part: "flapL", hinge: [6.5, 22], angle: -55, hold: 520, reveal: "teddy", revealBy: -10, material: "soft" },
     { verb: "open", part: "flapR", hinge: [41.5, 22], angle: 55, hold: 520, material: "paper" },
   ],
+  pen: { 5: [36.8, 7.2], 7: "M7.8 19.5 L22.2 19.5", 8: "M25.8 19.5 L40.2 19.5" },
 };

@@ -35,6 +35,7 @@ export default {
     <g data-part="main">
     <path class="s ac" d="M10 9 H38 A2 2 0 0 1 40 11 V20.6 A2 2 0 0 1 38 22.6 H10 A2 2 0 0 1 8 20.6 V11 A2 2 0 0 1 10 9 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4] },
   parts: { frame: null, main: null },
   motion: [
     { verb: "pop", part: "main", scale: 1.05, sfx: "merge" },

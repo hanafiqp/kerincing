@@ -32,4 +32,5 @@ export default {
   <path class="s" d="${BOOK}"/><rect class="s lt" ${LABEL}/>`,
   parts: { ribbon: null },
   motion: [{ verb: "slide", part: "ribbon", by: [0, 3.5], hold: 260, material: "drawer", sfx: "tuck" }],
+  pen: { 1: [29.6, 7.4] },
 };

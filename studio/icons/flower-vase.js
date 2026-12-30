@@ -46,4 +46,5 @@ export default {
   <path class="dt" d="M15 39.5 H33"/>`,
   parts: { flower: null, head: "flower" },
   motion: [{ verb: "ring", part: "flower", pivot: [24, 27], amp: 10, cycles: 3, tone: "none", sfx: "rustle", lag: { part: "head", pivot: [FX, 21], amp: 14 } }],
+  pen: { 1: "M30.93 20.55 L25.18 24.43", 4: [15.2, 5.6], 5: "M29.2 27.8 L18.8 27.8" },
 };

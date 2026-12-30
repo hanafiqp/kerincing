@@ -39,4 +39,5 @@ export default {
     <rect class="s" x="8" y="8" width="32" height="7" rx="3.5"/></g>`,
   parts: { chime: null, tubes: "chime" },
   motion: [{ verb: "ring", part: "chime", pivot: [24, 4.5], amp: 7, cycles: 3, pitch: 1568, lag: { part: "tubes", pivot: [24, 14], amp: 14 } }],
+  pen: { 1: "M13.5 14.3 L13.5 31.7", 2: "M24 14.3 L24 27.2", 3: "M34.5 14.3 L34.5 35.7", 5: "M22.26 35.42 L24 36.6 L22.09 41.33", 6: "M38.7 11.5 L9.3 11.5" },
 };

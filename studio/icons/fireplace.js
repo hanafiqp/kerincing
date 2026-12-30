@@ -38,4 +38,5 @@ export default {
     { verb: "pop", part: "flame", scale: 1.22, beats: 2, gap: 60, origin: "50% 100%", tone: "none" },
     { verb: "light", glow: "core", flicker: true, hold: 600, tone: "none", sfx: "fire" },
   ],
+  pen: { 0: [39.2, 7.4], 5: "M30.69 37 L17.31 37", 6: "M5.3 10.5 L42.7 10.5", 7: "M42.7 41.75 L5.3 41.75" },
 };

@@ -43,6 +43,7 @@ export default {
     <g data-part="latch">
     <path class="s ac" d="M21.8 22 H26.2 A2.4 2.4 0 0 1 28.6 24.4 V29.6 A2.4 2.4 0 0 1 26.2 32 H21.8 A2.4 2.4 0 0 1 19.4 29.6 V24.4 A2.4 2.4 0 0 1 21.8 22 Z"/>
     </g>`,
+  pen: { 0: [30.2, 7.4], 2: "M14.6 14.4 L15.34 9.95 Q16 6 20 6 L28 6 Q32 6 32.66 9.95 L33.4 14.4" },
   parts: { box: null, handle: null, latch: null },
   motion: [
     { verb: "slide", part: "handle", by: [0, -2.4], hold: 50, sfx: "click" },

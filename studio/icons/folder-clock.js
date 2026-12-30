@@ -51,6 +51,7 @@ export default {
     <path d="M36 29.72 V34.4 L39.42 36.2"/>
     </g>
     </g>`,
+  pen: { 0: [21.2, 7.4] },
   parts: { back: null, front: null, mark: null, hands: "mark" },
   motion: [
     { verb: "open", part: "front", hinge: [23, 41], mode: "fold", fold: 0.72, hold: 260, material: "paper" },

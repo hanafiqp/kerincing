@@ -52,4 +52,5 @@ export default {
     { verb: "open", sfx: "none", part: "wingR", hinge: [25.5, 18], angle: -26, hold: 520 },
     { verb: "ring", part: "beetle", pivot: [24, 28], style: "rattle", amp: 3, tone: "none", delay: 150 },
   ],
+  pen: {},
 };

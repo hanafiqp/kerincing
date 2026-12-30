@@ -32,6 +32,7 @@ export default {
     <g data-part="base">
     <path class="s" d="M3.4 30 C8 36 26 37 32 28 H37 L41 22 L44.6 24 V39 A4 4 0 0 1 40.6 43 H7.4 A4 4 0 0 1 3.4 39 Z"/>
     </g>`,
+  pen: { 0: [50.6, 6.5], 2: [50, 7.4] },
   parts: { roll: null, base: null },
   motion: [
     { verb: "spin", part: "roll", pivot: [18, 20], turns: 0.4, duration: 800, sfx: "rasp" },

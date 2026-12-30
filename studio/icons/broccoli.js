@@ -24,4 +24,5 @@ export default {
     <g data-part="head"><path class="s" d="${HEAD}"/><path d="${FLORET_LINE}"/></g></g>`,
   parts: { plant: null, head: "plant" },
   motion: [{ verb: "ring", sfx: "rustle", part: "plant", pivot: [24, 44], amp: 6, cycles: 3, tone: "none", lag: { part: "head", pivot: [24, 28], amp: 11 } }],
+  pen: { 1: [41.6, 7.3] },
 };

@@ -15,4 +15,5 @@ export default {
   parts: { letter: null },
   // No verb skews, so the letter turns on its foot: upright, then back to its slant.
   motion: [{ verb: "press", part: "letter", hinge: [19.5, 42], angle: -16, hold: 260, sfx: "swipe", sfxAt: 260 }],
+  pen: { 0: [32, 7.4] },
 };

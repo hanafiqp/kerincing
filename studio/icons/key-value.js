@@ -27,4 +27,5 @@ export default {
     { verb: "open", sfx: "none", part: "v1", hinge: [27, 20], mode: "fold", axis: "x", fold: 0.1, hold: 120, delay: 120 },
     { verb: "open", sfx: "beep", part: "v2", hinge: [27, 28], mode: "fold", axis: "x", fold: 0.1, hold: 200, delay: 200 },
   ],
+  pen: { 0: [39.2, 7.4], 1: [19.4, 6.6] },
 };

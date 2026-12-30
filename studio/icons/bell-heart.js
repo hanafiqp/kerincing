@@ -41,6 +41,7 @@ export default {
     <g data-part="mark">
     <path class="s ac" d="M36.6 20.6 C32.18 17.48 27.5 13.84 27.5 9.68 C27.5 4.22 34.26 3.18 36.6 8.12 C38.94 3.18 45.7 4.22 45.7 9.68 C45.7 13.84 41.02 17.48 36.6 20.6 Z"/>
     </g>`,
+  pen: { 2: [9.2, 6.9] },
   parts: { bell: null, clapper: "bell", mark: null },
   motion: [
     { verb: "ring", part: "bell", pivot: [20.6, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [20.6, 33], amp: 16 } },

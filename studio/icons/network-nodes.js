@@ -34,4 +34,5 @@ export default {
     { verb: "pop", part: "n3", scale: 1.25, delay: 460, tone: "none" },
     { verb: "pop", part: "n4", scale: 1.25, delay: 560, tone: "none" },
   ],
+  pen: {},
 };

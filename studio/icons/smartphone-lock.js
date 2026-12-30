@@ -94,6 +94,7 @@ export default {
     <path class="s ac" d="M30.6 33 H39.4 A2.6 2.6 0 0 1 42 35.6 V40.8 A2.6 2.6 0 0 1 39.4 43.4 H30.6 A2.6 2.6 0 0 1 28 40.8 V35.6 A2.6 2.6 0 0 1 30.6 33 Z"/>
     <circle class="dot" cx="35" cy="38.1" r="1.4"/>
     </g>`,
+  pen: { 4: [3.2, 7.4] },
   parts: { base: null, waveL: "base", waveR: "base", phone: "base", glow: "phone", mark: null, shackle: "mark" },
   motion: [
     { verb: "ring", pivot: [24, 24], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", style: "rattle", part: "base" },

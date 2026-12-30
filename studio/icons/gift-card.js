@@ -26,4 +26,5 @@ export default {
   <path class="s lt" d="${SLEEVE}"/><path class="dt" d="M10.5 38 H18"/>`,
   parts: { card: null },
   motion: [{ verb: "slide", part: "card", by: [0, -6], hold: 600, material: "drawer" }],
+  pen: { 0: [26, 7.1], 3: [36.8, 7] },
 };

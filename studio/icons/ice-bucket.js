@@ -33,4 +33,5 @@ export default {
   <path class="s lt" d="${RIM}"/>`,
   parts: { ice: null },
   motion: [{ verb: "ring", part: "ice", pivot: [24, 22], style: "rattle", amp: 7, tone: "bell", pitch: 2637 }],
+  pen: { 6: [37.4, 6.7], 8: "M40.95 22.25 L7.05 22.25" },
 };

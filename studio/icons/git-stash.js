@@ -37,6 +37,7 @@ export default {
     <path class="s ac" d="M21.5 4 A2.5 2.5 0 0 1 26.5 4 L26.5 18 A2.5 2.5 0 0 1 21.5 18 Z"/>
     <path class="s ac" d="M24.56 21.94 Q24 23 23.44 21.94 L19.16 13.86 Q18.6 12.8 19.8 12.8 L28.2 12.8 Q29.4 12.8 28.84 13.86 Z"/>
     </g>`,
+  pen: { 0: [39.8, 7.4], 2: "M24 3 L24 19", 3: "M24 19 L24.13 20.84 M19.68 13.79 L24.13 20.84 L28.43 13.91" },
   parts: { box: null, change: null },
   motion: [
     { verb: "slide", part: "change", by: [0, 5], hold: 50, material: "drawer" },

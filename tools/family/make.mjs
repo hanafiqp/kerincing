@@ -8,6 +8,7 @@ import { n, disc, box, cap, polar, arc, band, shift, puff, gear, star, heart, pe
 import { STROKES } from "./marks.mjs";
 import { maker } from "./thing.mjs";
 import { scored } from "../sound/scheme.mjs";
+import { penOf, penText } from "../pen/pen.mjs";
 
 // ---------- marks ----------
 // lines: [x1, y1, x2, y2] around 0,0, about 8 units across. col: colors to try, the first that is not close to the base.
@@ -281,6 +282,7 @@ export default {
     ${tidy(i.glyph)}\`,
   line: \`
     ${tidy(i.line)}\`,
+  pen: ${penText(i.pen)},
   parts: ${obj(i.parts)},
   motion: [
 ${i.motion.map((m) => `    ${obj(m)},`).join("\n")}
@@ -294,6 +296,7 @@ const only = process.argv[2]?.split(",");
 const lost = only?.filter((name) => !icons[name]) ?? [];
 if (lost.length) throw new Error(`no such icon in these families: ${lost.join(", ")}`);
 let count = 0;
+for (const i of Object.values(icons)) i.pen = penOf(i); // the line style: tools/pen
 for (const i of Object.values(icons)) i.motion = scored(i); // who sounds like what: tools/sound/scheme.mjs
 for (const i of Object.values(icons)) if (!only || only.includes(i.name)) { writeFileSync(new URL(`../../studio/icons/${i.name}.js`, import.meta.url), file(i)); count++; }
 // A full run also takes away the files of icons that were renamed or dropped here.

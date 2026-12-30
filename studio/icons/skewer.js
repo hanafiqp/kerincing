@@ -51,6 +51,7 @@ export default {
     <path class="s ac" d="M23.9 16.34 L31.56 22.77 A3.6 3.6 40 0 1 32 27.84 L30.59 29.53 A3.6 3.6 40 0 1 25.52 29.97 L17.86 23.54 A3.6 3.6 40 0 1 17.41 18.47 L18.83 16.79 A3.6 3.6 40 0 1 23.9 16.34 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M38.14 7.15 L9.6 41.16" },
   parts: { all: null, stick: "all", meat: "all", onion: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "sizzle" },

@@ -43,6 +43,7 @@ export default {
     <circle class="dot" cx="19" cy="25" r="2.89"/>
     </g>
     </g>`,
+  pen: { 0: "M26 27 L38 27 Q42 27 42 31 L42 34 Q42 38 38 38 L27 38", 1: "M26.8 32.4 L42.2 32.4", 2: [14.6, 7.4] },
   parts: { all: null, mask: "all", helmet: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2.4, sfx: "crunch" },

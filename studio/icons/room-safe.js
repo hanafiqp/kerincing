@@ -37,4 +37,5 @@ export default {
     { verb: "spin", part: "dial", pivot: [27, 23.5], turns: 1, dir: 1, duration: 700, sound: "whirr" },
     { verb: "open", part: "door", hinge: [10, 23.5], mode: "fold", axis: "x", fold: 0.24, hold: 500, material: "hard", delay: 850 },
   ],
+  pen: { 0: [38.6, 7.4], 2: "M34.2 34.5 L22.3 34.5 M31.2 30 L25.3 30" },
 };

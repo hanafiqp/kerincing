@@ -33,4 +33,5 @@ export default {
     // Two latches click up (0 and 70 ms), the lid tips up 240-480 ms, tools rise with it; thud and two clicks as it shuts.
     { verb: "open", part: "lid", hinge: [43, 23], angle: 25, latches: ["latchL", "latchR"], reveal: "tools", revealBy: -9, hold: 420, material: "hard" },
   ],
+  pen: { 2: [45.2, 7.4], 3: "M31.51 14.74 L31.47 12.17 Q31.45 11.44 31.13 10.79 L30.81 10.13 L29.61 9.82 Q28.41 9.5 27.17 9.5 L19.22 9.53 Q18.5 9.54 17.84 9.84 Q17.19 10.13 16.87 10.78 Q16.55 11.44 16.53 12.17 L16.49 14.74", 4: [7.4, 6.5] },
 };

@@ -42,6 +42,7 @@ export default {
     <g data-part="tip">
     <path class="s" d="M15.13 18.67 Q13.6 20.26 15.19 21.78 L16.77 23.31 Q17.49 24 16.77 24.69 L15.19 26.22 Q13.6 27.74 15.13 29.33 L15.27 29.47 Q16.8 31.06 18.38 29.53 L23.39 24.69 Q24.11 24 23.39 23.31 L18.38 18.47 Q16.8 16.94 15.27 18.53 Z"/>
     </g>`,
+  pen: { 2: [10.4, 5.7], 3: "M15.2 18.6 L20.8 24 L15.2 29.4" },
   parts: { frame: null, bar: null, tip: null },
   motion: [
     { verb: "slide", part: "bar", by: [-1.8, 0], hold: 50, material: "zip", sfx: "shrink" },

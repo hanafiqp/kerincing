@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "lever", by: [0, -8.5], hold: 420, material: "switch" },
     { verb: "light", glow: "glow", rays: "rays", delay: 90, hold: 250, tone: "none" },
   ],
+  pen: { 1: [23.6, 7.4] },
 };

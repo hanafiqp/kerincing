@@ -44,6 +44,7 @@ export default {
     <path class="s" d="M19 3.4 H29 A5 5 0 0 1 34 8.4 V16.4 A5 5 0 0 1 29 21.4 H19 A5 5 0 0 1 14 16.4 V8.4 A5 5 0 0 1 19 3.4 Z"/>
     <path class="s" d="M9 21 H39 A3 3 0 0 1 42 24 V25.6 A3 3 0 0 1 39 28.6 H9 A3 3 0 0 1 6 25.6 V24 A3 3 0 0 1 9 21 Z"/>
     </g>`,
+  pen: { 0: "M15.28 27.25 L8.72 44.75", 1: "M32.72 27.25 L39.28 44.75", 2: "M12.6 37 L35.4 37", 3: [15.8, 5.6], 4: "M40.7 24.8 L7.3 24.8" },
   parts: { legs: null, seat: null },
   motion: [
     { verb: "press", part: "seat", depth: 2, sfx: "chop" },

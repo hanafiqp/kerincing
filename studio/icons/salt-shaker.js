@@ -33,4 +33,5 @@ export default {
     <circle class="dot dt" cx="20" cy="11.5" r="1"/><circle class="dot dt" cx="24" cy="10.2" r="1"/><circle class="dot dt" cx="28" cy="11.5" r="1"/></g>`,
   parts: { grains: null, shaker: null },
   motion: [{ verb: "pour", part: "shaker", pivot: [24, 22], angle: 135, hold: 900, stream: "grains" }],
+  pen: { 3: [30.2, 6.1], 5: [23, 5.6] },
 };

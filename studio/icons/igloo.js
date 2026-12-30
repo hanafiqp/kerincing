@@ -44,6 +44,7 @@ export default {
     <path class="s lt" d="M28.4 44 V36.6 A4.6 4.6 0 0 1 37.6 36.6 V44 Z"/>
     </g>
     </g>`,
+  pen: { 0: [91.4, 7.3] },
   parts: { all: null, body: "all", top: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "ice" },

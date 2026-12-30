@@ -35,4 +35,5 @@ export default {
     { verb: "open", sfx: "steam", part: "tab", hinge: [26.5, 9.7], angle: -40, hold: 500, material: "hard" },
     { verb: "light", glow: "fizz", hold: 450, tone: "none", delay: 120 },
   ],
+  pen: { 3: [22.4, 7], 4: "M17.3 9.53 L30.7 9.53", 6: "M20.3 9.7 L26.2 9.7" },
 };

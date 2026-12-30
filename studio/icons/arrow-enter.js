@@ -34,6 +34,7 @@ export default {
     <path class="s" d="M4 27 A3 3 0 0 1 4 21 L22 21 A3 3 0 0 1 22 27 Z"/>
     <path class="s" d="M31.74 23.44 Q32.8 24 31.74 24.56 L17.88 31.9 Q16.82 32.46 16.82 31.26 L16.82 16.74 Q16.82 15.54 17.88 16.1 Z"/>
     </g>`,
+  pen: { 0: "M27 6.4 L37 6.4 Q41 6.4 41 10.4 L41 37.6 Q41 41.6 37 41.6 L27 41.6", 1: "M2.5 24 L23.5 24", 2: "M23.5 24 L30.64 24.13 M17.83 16.59 L30.64 24.13 L17.95 31.52" },
   parts: { door: null, arrow: null },
   motion: [
     { verb: "slide", part: "arrow", by: [4, 0], hold: 50, material: "drawer", sfx: "latch" },

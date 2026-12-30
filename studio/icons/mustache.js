@@ -23,6 +23,7 @@ export default {
     <path class="s" d="M24 17.6 C28 12 37 13.4 39 20 C40 23.4 42.6 24.4 45.4 23.4 C44.4 31 37 35.4 30.6 33.6 C27.4 32.6 25.4 30.6 24 28 C22.6 30.6 20.6 32.6 17.4 33.6 C11 35.4 3.6 31 2.6 23.4 C5.4 24.4 8 23.4 9 20 C11 13.4 20 12 24 17.6 Z"/>
     </g>
     </g>`,
+  pen: { 0: [12.8, 7.4] },
   parts: { all: null, hair: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], amp: 9, cycles: 2, tone: "none", sfx: "rustle" },

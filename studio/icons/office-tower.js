@@ -31,4 +31,5 @@ export default {
   ${FLOORS.map(([n, y]) => band(y, ` data-part="${n}" class="lit" opacity="0"`)).join("")}`,
   parts: { floor1: null, floor2: null, floor3: null },
   motion: [{ verb: "light", sequence: ["floor1", "floor2", "floor3"], fill: true, hold: 600, tone: "none", sfx: "typing" }],
+  pen: { 2: [27.2, 7.4], 3: [31.4, 6.5] },
 };

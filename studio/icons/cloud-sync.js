@@ -31,6 +31,7 @@ export default {
     <path d="M16.76 23.91 A7.28 7.28 0 0 1 30.86 26.91 M33.97 22.21 L30.86 26.91 L26.98 24.45 M30.44 28.89 A7.28 7.28 0 0 1 16.34 25.89 M13.23 30.59 L16.34 25.89 L20.22 28.35"/>
     </g>
     </g>`,
+  pen: { 0: [51.8, 7.4] },
   parts: { cloud: null, mark: "cloud" },
   motion: [
     { verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh" },

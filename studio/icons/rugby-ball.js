@@ -29,6 +29,7 @@ export default {
     <path d="M31.07 16.93 L16.93 31.07 M24.71 17.64 L30.36 23.29 M21.17 21.17 L26.83 26.83 M17.64 24.71 L23.29 30.36"/>
     </g>
     </g>`,
+  pen: { 0: [2, 7.4] },
   parts: { all: null, ball: "all" },
   motion: [
     { verb: "spin", part: "all", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "boot" },

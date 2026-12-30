@@ -27,4 +27,5 @@ export default {
   <g data-part="clip"><path class="s" d="${CLIP}"/></g>`,
   parts: { sheet: null, clip: null },
   motion: [{ verb: "open", part: "clip", hinge: [24, 4], mode: "fold", axis: "y", fold: 0.4, hold: 300, reveal: "sheet", revealBy: -3, material: "hard" }],
+  pen: { 0: [30.2, 7.4], 1: 0 },
 };

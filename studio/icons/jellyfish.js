@@ -45,6 +45,7 @@ export default {
     <circle class="dot" cx="18" cy="15.6" r="1.7"/>
     <circle class="dot" cx="30" cy="15.6" r="1.7"/>
     </g>`,
+  pen: { 0: "M14 24 L12.72 27.74 Q11.6 31 13.3 34 Q15 37 13.88 40.26 L12.6 44", 1: "M24 24 L22.8 27.5 Q21.6 31 23.79 33.98 Q26 37 24.77 40.51 L23.4 44.4", 2: "M34 24 L35.28 27.74 Q36.4 31 34.7 34 Q33 37 34.12 40.26 L35.4 44", 3: [11.6, 7.3] },
   parts: { arms: null, bell: null },
   motion: [
     { verb: "slide", part: "bell", by: [0, -4], hold: 160, sfx: "bubble" },

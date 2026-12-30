@@ -24,4 +24,5 @@ export default {
   <g data-part="front"><path class="s" d="${FRONT}"/><path class="dt" d="M10 36.5 H18"/></g>`,
   parts: { paper: null, front: null },
   motion: [{ verb: "open", part: "front", hinge: [24, 42], mode: "fold", fold: 0.55, hold: 300, reveal: "paper", revealBy: -5, material: "paper" }],
+  pen: { 0: [0.2, 7.4], 3: [65, 7.4] },
 };

@@ -60,6 +60,7 @@ export default {
     <path class="s ac" d="M21.4 4 A2.6 2.6 0 1 0 26.6 4 A2.6 2.6 0 1 0 21.4 4 Z"/>
     </g>
     </g>`,
+  pen: { 1: [41.6, 7.4], 5: "M24 9.5 L24 4.5" },
   parts: { all: null, tail: "all", head: "all", horn: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 4, cycles: 3, tone: "none", sfx: "beep" },

@@ -38,6 +38,7 @@ export default {
     <path class="s lt" d="M19.01 23.73 L25.14 28.87 A1.6 1.6 40 0 1 25.33 31.12 L18.78 38.94 A1.6 1.6 40 0 1 16.52 39.13 L10.39 33.99 A1.6 1.6 40 0 1 10.2 31.74 L16.75 23.92 A1.6 1.6 40 0 1 19.01 23.73 Z"/>
     </g>
     </g>`,
+  pen: { 1: [14.6, 7] },
   parts: { all: null, cork: "all", bottle: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [16, 40], amp: 8, cycles: 2, tone: "none", sfx: "water" },

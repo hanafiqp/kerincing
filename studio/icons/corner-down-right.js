@@ -26,4 +26,5 @@ export default {
     { verb: "slide", part: "arrow", by: [0, 2.5], hold: 60, material: "none" },
     { verb: "slide", part: "turn", by: [3, 0], hold: 200, material: "whoosh", delay: 200, sfx: "bend" },
   ],
+  pen: { 0: "M40.56 30 L10.75 30 L10.75 5.8 M31.23 40.57 L40.56 30 L31.23 19.43" },
 };

@@ -29,6 +29,7 @@ export default {
     <g data-part="drops">
     <path class="s ac" d="M26.76 27.79 Q27.12 26.4 26.18 27.49 L17.74 37.31 Q16.8 38.4 18.24 38.51 L22.88 38.85 Q23.28 38.88 23.17 39.27 L21.5 45.41 Q21.12 46.8 22.05 45.7 L30.75 35.42 Q31.68 34.32 30.24 34.21 L25.6 33.87 Q25.2 33.84 25.3 33.45 Z"/>
     </g>`,
+  pen: { 0: [70.4, 7.4] },
   parts: { cloud: null, drops: null },
   motion: [
     { verb: "ring", part: "cloud", pivot: [24, 24], style: "rattle", amp: 2, cycles: 3, tone: "none", sfx: "thunder", delay: 140 },

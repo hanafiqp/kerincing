@@ -37,6 +37,7 @@ export default {
     <path class="s ac" d="M10 25.6 H20.4 A2 2 0 0 1 22.4 27.6 V37 A2 2 0 0 1 20.4 39 H10 A2 2 0 0 1 8 37 V27.6 A2 2 0 0 1 10 25.6 Z"/>
     <path class="s ac" d="M27.6 25.6 H38 A2 2 0 0 1 40 27.6 V37 A2 2 0 0 1 38 39 H27.6 A2 2 0 0 1 25.6 37 V27.6 A2 2 0 0 1 27.6 25.6 Z"/>
     </g>`,
+  pen: { 0: [39.2, 7.4] },
   parts: { frame: null, main: null },
   motion: [
     { verb: "pop", part: "main", scale: 1.06, sfx: "split" },

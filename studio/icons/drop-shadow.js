@@ -29,6 +29,7 @@ export default {
     <g data-part="sheet">
     <path class="s" d="M10 4 H29 A6 6 0 0 1 35 10 V29 A6 6 0 0 1 29 35 H10 A6 6 0 0 1 4 29 V10 A6 6 0 0 1 10 4 Z"/>
     </g>`,
+  pen: { 0: [30.2, 7.4], 1: [9.8, 7.4] },
   parts: { shade: null, sheet: null },
   motion: [
     { verb: "slide", part: "sheet", by: [-3, -3], hold: 200, sfx: "swoosh" },

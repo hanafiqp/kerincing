@@ -54,4 +54,5 @@ export default {
     { verb: "slide", part: "copy", by: [-6, -6], hold: 60, material: "none", sfx: "rustle" },
     { verb: "pop", part: "check", scale: 1.2, tone: "none", sfx: "success", delay: 520 },
   ],
+  pen: { 0: [9.2, 7.1], 1: [32, 7.1], 3: "M23.22 32.91 L27.03 36.67 L34.88 28.82" },
 };

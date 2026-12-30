@@ -35,4 +35,5 @@ export default {
     { verb: "slide", part: "move", by: [9, 0], material: "none", hold: 450 },
     { verb: "slide", part: "pawn", by: [0, -6], material: "switch", hold: 140 },
   ],
+  pen: { 0: [38, 7.4] },
 };

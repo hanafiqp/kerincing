@@ -31,4 +31,5 @@ export default {
   parts: { stream: null, cup: null },
   // Tilted -22deg about (20, 20), the spout tip lands near (5, 12): the stream starts there.
   motion: [{ verb: "pour", part: "cup", pivot: [20, 20], angle: -22, hold: 750, stream: "stream" }],
+  pen: { 2: [13.4, 7.4] },
 };

@@ -28,4 +28,5 @@ export default {
     { verb: "slide", part: "sheet", by: [4, -2], hold: 380, material: "none", sfx: "rustle" },
     { verb: "pop", part: "label", scale: 1.25, delay: 260 },
   ],
+  pen: { 0: [26, 7.4] },
 };

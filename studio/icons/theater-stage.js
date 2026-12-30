@@ -45,6 +45,7 @@ export default {
     <path class="s" d="M4 15 H15.4 C15.4 24 11 31 4 34 Z"/>
     <path class="s" d="M44 15 H32.6 C32.6 24 37 31 44 34 Z"/>
     </g>`,
+  pen: { 0: "M4.9 40.7 L43.1 40.7", 1: [31.4, 7.4], 2: [17.6, 5.6] },
   parts: { floor: null, top: null, curtains: null },
   motion: [
     { verb: "slide", part: "curtains", by: [0, -3], hold: 50, sfx: "cheer" },

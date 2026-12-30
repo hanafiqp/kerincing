@@ -23,4 +23,5 @@ export default {
     { verb: "spin", part: "ring", pivot: [24, 24], turns: 0.25, duration: 500, sound: "none" },
     { verb: "pop", part: "dot", scale: 1.5, beats: 2, gap: 120, delay: 450, tone: "none", sfx: "beep" },
   ],
+  pen: { 4: [51.8, 6.4] },
 };

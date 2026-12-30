@@ -46,6 +46,7 @@ export default {
     <g data-part="low">
     <path class="s ac" d="M7 38.6 A5.4 5.4 0 1 0 17.8 38.6 A5.4 5.4 0 1 0 7 38.6 Z"/>
     </g>`,
+  pen: { 0: [45.2, 6.1], 2: [34.4, 5.6] },
   parts: { big: null, mid: null, low: null },
   motion: [
     { verb: "slide", part: "big", by: [2.4, 1.4], hold: 50, sfx: "bubble" },

@@ -29,4 +29,5 @@ export default {
     <g data-part="latch"><rect class="s lt" x="20.5" y="21" width="7" height="8.5" rx="2.6"/><circle class="dot dt" cx="24" cy="25.5" r="1.2"/></g></g>`,
   parts: { body: null, coins: null, lid: null, latch: "lid" },
   motion: [{ verb: "open", part: "lid", hinge: [7, 25], angle: -20, lift: [0, -1], latches: "latch", reveal: "coins", revealBy: -6, material: "hard" }],
+  pen: { 0: [39.2, 6.9], 5: [29, 6.3] },
 };

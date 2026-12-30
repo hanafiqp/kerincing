@@ -25,4 +25,5 @@ export default {
     { verb: "open", part: "straps", hinge: [24, 20], mode: "fold", fold: 1.32, hold: 260, sfx: "boing", sfxAt: 590 },
     { verb: "pop", part: "suit", scale: 1.05, tone: "none", delay: 600 },
   ],
+  pen: { 2: [50, 7.3], 3: "M33.71 28.95 L28.65 29.49 Q23.86 30 19.07 29.47 L14.28 28.94" },
 };

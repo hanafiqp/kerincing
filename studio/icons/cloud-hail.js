@@ -39,6 +39,7 @@ export default {
     <path class="s ac" d="M21 40.6 A3 3 0 1 0 27 40.6 A3 3 0 1 0 21 40.6 Z"/>
     <path class="s ac" d="M31.4 36 A3 3 0 1 0 37.4 36 A3 3 0 1 0 31.4 36 Z"/>
     </g>`,
+  pen: { 0: [70.4, 7.4] },
   parts: { cloud: null, drops: null },
   motion: [
     { verb: "press", part: "cloud", depth: 1.4, sfx: "rattle" },

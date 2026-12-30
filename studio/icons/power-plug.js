@@ -40,4 +40,5 @@ export default {
     { verb: "slide", part: "plug", by: [0, -3], hold: 700, material: "switch" },
     { verb: "light", glow: "sparks", blink: 1, hold: 300, tone: "hum", delay: 90 },
   ],
+  pen: { 3: "M18.75 4.3 L18.75 11.7", 4: "M29.25 4.3 L29.25 11.7", 5: "M24 36.3 L24 43.7", 6: [23.6, 6.4] },
 };

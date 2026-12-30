@@ -29,6 +29,7 @@ export default {
     <g data-part="data">
     <path class="s ac" d="M22.61 12.44 Q24 11 25.5 12.32 L34.5 20.28 Q36 21.6 35.13 23.4 L30.87 32.2 Q30 34 28 34.1 L19.4 34.5 Q17.4 34.6 16.79 32.69 L14.01 23.91 Q13.4 22 14.79 20.56 Z"/>
     </g>`,
+  pen: { 0: [15.2, 7.4] },
   parts: { web: null, data: null },
   motion: [
     { verb: "pop", part: "data", scale: 1.16, sfx: "corners" },

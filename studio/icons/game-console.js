@@ -32,4 +32,5 @@ export default {
     { verb: "press", sfx: "coin", part: "btnA", depth: 1.2 },
     { verb: "light", glow: "screenGlow", blink: 1, hold: 300, tone: "none", delay: 60 },
   ],
+  pen: { 0: [21.2, 7.4] },
 };

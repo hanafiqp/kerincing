@@ -50,6 +50,7 @@ export default {
     <path class="s lt" d="M18 20.6 C21 21 24 22 27 22.4 V30 C24 29.6 21 28.6 18 28 Z"/>
     </g>
     </g>`,
+  pen: { 0: "M8 3.2 L8 45.2", 1: [24.2, 7.4], 3: "M39 13.5 L39 10.04 L42.5 9.3" },
   parts: { all: null, pole: "all", flag: "all" },
   motion: [
     { verb: "ring", part: "all", pivot: [8, 44], amp: 10, cycles: 3, tone: "none", sfx: "cheer" },

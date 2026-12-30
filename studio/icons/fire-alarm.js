@@ -41,6 +41,7 @@ export default {
     <g data-part="light">
     <path d="M14 38.6 L34 38.6"/>
     </g>`,
+  pen: { 0: [38.6, 7.4] },
   parts: { plate: null, bell: null, light: null },
   motion: [
     { verb: "ring", part: "bell", pivot: [24, 22], style: "rattle", amp: 9, cycles: 5, tone: "none", sfx: "alert" },

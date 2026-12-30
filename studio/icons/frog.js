@@ -36,4 +36,5 @@ export default {
   parts: { sac: null },
   face: { x: 24, y: 13.5, s: 3.6 },
   motion: [{ verb: "pop", sfx: "croak", part: "sac", scale: 1.6, beats: 2, gap: 140, tone: "pop" }],
+  pen: { 2: [41, 6.3], 7: "M20.42 34.69 L22.17 34.35 Q23.91 34 25.66 34.31 L27.6 34.65" },
 };

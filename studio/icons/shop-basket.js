@@ -30,4 +30,5 @@ export default {
   <g data-part="handle"><path d="${HANDLE_L}"/></g>`,
   parts: { apple: null, handle: null },
   motion: [{ verb: "open", part: "handle", hinge: [24, 21], mode: "fold", fold: -0.55, hold: 380, reveal: "apple", revealBy: -5, material: "hard" }],
+  pen: { 1: [38, 6.9], 3: "M7.3 21.75 L40.7 21.75" },
 };

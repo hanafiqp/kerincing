@@ -39,4 +39,5 @@ export default {
   <circle data-part="button" class="s lt" cx="37.5" cy="30.5" r="2.6"/>`,
   parts: { glow: null, screen: null, button: null },
   motion: [{ verb: "press", part: "button", depth: 1, glow: ["glow", "screen"], ding: 1760 }],
+  pen: { 0: [40.4, 7.4], 1: [22.4, 6], 3: "M25.43 28.13 L22.46 28.56 Q19.5 29 16.54 28.56 L13.57 28.13" },
 };

@@ -37,4 +37,5 @@ export default {
     { verb: "ring", part: "head", pivot: [24, 41], style: "swing", amp: 5, cycles: 1, tone: "none", sfx: "none" },
     { verb: "pop", sfx: "oink", part: "snout", scale: 1.22, beats: 2, gap: 90, delay: 60 },
   ],
+  pen: { 2: [48.8, 6.8] },
 };

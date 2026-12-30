@@ -29,6 +29,7 @@ export default {
     <circle class="dot" cx="26.4" cy="17" r="1.36"/>
     </g>
     </g>`,
+  pen: { 0: [30.8, 7.4] },
   parts: { all: null, bat: "all" },
   motion: [
     { verb: "slide", part: "all", by: [0, -4], hold: 50, sfx: "squeak" },

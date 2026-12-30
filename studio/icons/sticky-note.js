@@ -25,6 +25,7 @@ export default {
     <path class="s lt" d="M5 29.4 H14.2 A4.4 4.4 0 0 1 18.6 33.8 V43 Z"/>
     <path d="M13.4 14.6 H34.6 M13.4 21.6 H28"/>
     </g>`,
+  pen: { 0: [37.4, 7.4] },
   parts: { note: null },
   motion: [
     { verb: "open", part: "note", hinge: [24, 5], mode: "fold", fold: 0.86, hold: 60, material: "paper" },

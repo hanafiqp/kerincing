@@ -41,4 +41,5 @@ export default {
     { verb: "slide", part: "cube", by: [0, 17], hold: 260, material: "none" },
     { verb: "light", sfx: "water", glow: "splash", hold: 200, tone: "none", delay: 250 },
   ],
+  pen: { 0: "M40.7 38.5 L5.3 38.5", 2: "M8.3 20.04 L33.7 20.04", 6: [66.8, 5.9] },
 };

@@ -46,6 +46,7 @@ export default {
     <circle class="dot" cx="24" cy="32.51" r="1.4"/>
     </g>
     </g>`,
+  pen: { 0: [20.6, 7.4] },
   parts: { window: null, mark: "window", shackle: "mark" },
   motion: [
     { verb: "press", part: "window", depth: 1.6, sfx: "touch" },

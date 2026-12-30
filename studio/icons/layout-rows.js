@@ -30,4 +30,5 @@ export default {
     { verb: "open", part: "two", hinge: [24, 24], angle: 0, lift: [0, 6.6], hold: 240, sfx: "none" },
     { verb: "open", part: "three", hinge: [24, 41], mode: "fold", axis: "y", fold: 0.42, hold: 240, sfx: "none" },
   ],
+  pen: { 0: [53.6, 6.7], 2: [19.4, 6.7] },
 };

@@ -22,4 +22,5 @@ export default {
     { verb: "slide", part: "gt", by: [3, 0], hold: 260, material: "none", sfx: "none" },
     { verb: "ring", part: "slash", pivot: [24, 24], amp: 24, cycles: 1, tone: "tick", delay: 120, sfx: "none" },
   ],
+  pen: { 0: "M13.42 35.67 L7 24 L13.42 12.33", 1: "M34.58 12.33 L41 24 L34.58 35.67", 2: "M20.61 40.37 L27.39 7.63" },
 };

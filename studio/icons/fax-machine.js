@@ -38,4 +38,5 @@ export default {
     { verb: "press", sfx: "beep", part: "key", depth: 1.4 },
     { verb: "slide", sfx: "rustle", part: "page", by: [0, 9], hold: 420, delay: 220 },
   ],
+  pen: { 2: [39.2, 7.4], 3: "M7.25 19.34 L7.25 14.97 L8.2 14.24 Q9.15 13.5 10.35 13.5 L16.65 13.5 Q17.85 13.5 18.8 14.24 L19.75 14.97 L19.75 19.34", 4: "M23.3 26.5 L36.2 26.5" },
 };

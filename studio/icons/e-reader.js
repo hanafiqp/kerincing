@@ -25,4 +25,5 @@ export default {
   <g data-part="page"><rect class="s lt" ${SCREEN}/><path d="M17 14 H31 M17 19.5 H31"/><path class="dt" d="M17 25 H31 M17 30.5 H25.5"/></g>`,
   parts: { page: null },
   motion: [{ verb: "open", sfx: "swoosh", part: "page", hinge: [13, 22], mode: "fold", axis: "x", fold: 0.06, hold: 140 }],
+  pen: { 0: [29.6, 7.4] },
 };

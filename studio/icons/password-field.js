@@ -29,4 +29,5 @@ export default {
     { verb: "pop", part: "d4", scale: 1.6, tone: "none", delay: 390 },
     { verb: "light", glow: "caret", blink: 3, hold: 250, tone: "none" },
   ],
+  pen: { 0: [20.6, 7.4] },
 };

@@ -35,6 +35,7 @@ export default {
     <path class="s lt" d="M20.6 14 H27.4 L28 18 H20 Z"/>
     <path d="M24 25 L24 34"/>
     </g>`,
+  pen: { 1: [11.6, 7.4], 2: "M26.7 16 L21.3 16" },
   parts: { flame: null, ship: null },
   motion: [
     { verb: "slide", part: "ship", by: [0, -5], hold: 50, sfx: "jet" },

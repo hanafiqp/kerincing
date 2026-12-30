@@ -34,6 +34,7 @@ export default {
     <circle class="s ac" cx="36" cy="35.4" r="8.7"/>
     <path d="M32.1 35.7 L34.7 38.3 L39.9 32.6"/>
     </g>`,
+  pen: { 0: "M11.6 13.8 L35.4 34 M35.4 34 L24 43.4 M24 43.4 L24 4.6 M24 4.6 L35.4 14 M35.4 14 L11.6 34.2", 1: [46.4, 5.6] },
   parts: { rune: null, mark: null },
   motion: [
     { verb: "pop", part: "rune", scale: 1.08, sfx: "touch" },

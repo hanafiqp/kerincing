@@ -28,4 +28,5 @@ export default {
   <g data-part="flake"><path class="s" d="${STAR_L}"/><path class="s lt" d="${HUB}"/></g>`,
   parts: { flake: null },
   motion: [{ verb: "spin", part: "flake", pivot: [24, 24], turns: 0.5, duration: 1500, sound: "whoosh" }],
+  pen: { 0: "M23.97 5.3 L24.03 29.55 M24.03 18.45 L23.97 42.7 M28.82 21.26 L7.86 33.27 M40.14 33.27 L19.18 21.26 M7.86 14.73 L28.82 26.74 M19.18 26.74 L40.14 14.73" },
 };

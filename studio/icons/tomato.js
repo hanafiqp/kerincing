@@ -20,4 +20,5 @@ export default {
     <path d="M24 5.5 V10"/><path class="s lt" d="${STAR}"/></g></g>`,
   parts: { tomato: null, squish: "tomato" },
   motion: [{ verb: "press", sfx: "squeak", part: "tomato", depth: 2, squash: "squish" }],
+  pen: { 0: [16.4, 7.4] },
 };

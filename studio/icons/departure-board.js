@@ -32,4 +32,5 @@ export default {
   <g data-part="slat"><path class="s lt" d="${SLAT}"/><path d="M12.5 30 H19"/></g>`,
   parts: { back: null, slat: null },
   motion: [{ verb: "open", sfx: "typing", part: "slat", hinge: [24, 30], mode: "fold", fold: -1, back: "back", hold: 480, material: "paper" }],
+  pen: { 1: [38, 7.4], 2: 0 },
 };

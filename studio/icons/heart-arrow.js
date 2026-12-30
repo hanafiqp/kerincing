@@ -39,6 +39,7 @@ export default {
     <g data-part="heart">
     <path class="s" d="M24 38.8 C16.18 33.28 7.9 26.84 7.9 19.48 C7.9 9.82 19.86 7.98 24 16.72 C28.14 7.98 40.1 9.82 40.1 19.48 C40.1 26.84 31.82 33.28 24 38.8 Z"/>
     </g>`,
+  pen: { 0: "M5.64 41.34 L42.36 6.66", 1: "M42.36 6.66 L43.57 4.42 M43.24 12.58 L43.57 4.42 L36 4.94", 3: [72.8, 6.9] },
   parts: { arrow: null, heart: null },
   motion: [
     { verb: "pop", part: "heart", scale: 1.14, sfx: "heartbeat", beats: 2 },

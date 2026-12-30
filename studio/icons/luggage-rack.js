@@ -30,4 +30,5 @@ export default {
     <path class="s lt" d="${BAG}"/></g>`,
   parts: { top: null, bag: null },
   motion: [{ verb: "press", part: "bag", depth: 3, squash: "top", sfx: "boing" }],
+  pen: { 0: "M33.53 24.77 L13.47 40.73", 1: "M14.47 24.77 L34.53 40.73", 2: "M40.7 24 L7.3 24", 4: [27.2, 6.2] },
 };

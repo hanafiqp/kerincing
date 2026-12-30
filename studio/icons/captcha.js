@@ -34,4 +34,5 @@ export default {
     { verb: "open", part: "check", hinge: [11.4, 24], mode: "fold", axis: "x", fold: 0, hold: 120, sfx: "success", sfxAt: 440 },
     { verb: "ring", part: "robot", pivot: [32.5, 34], style: "swing", amp: 12, cycles: 2, tone: "none", delay: 560, sfx: "none" },
   ],
+  pen: { 0: [36.8, 7.4] },
 };

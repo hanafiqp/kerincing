@@ -28,4 +28,5 @@ export default {
   <path class="s lt" d="${LABEL}"/>`,
   parts: { handle: null },
   motion: [{ verb: "slide", part: "handle", by: [0, -6], hold: 480, material: "switch" }],
+  pen: { 1: "M31.2 11 L16.8 11", 4: [26.6, 6.7] },
 };

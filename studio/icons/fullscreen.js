@@ -33,4 +33,5 @@ export default {
     ...CORNERS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 300, material: "none", ...(i ? {} : { sfx: "grow" }) })),
     { verb: "pop", part: "screen", scale: 1.3, tone: "none", delay: 40 },
   ],
+  pen: { 0: "M8.6 18.2 L8.6 8.6 L18.2 8.6", 1: "M39.4 18.2 L39.4 8.6 L29.8 8.6", 2: "M8.6 29.8 L8.6 39.4 L18.2 39.4", 3: "M39.4 29.8 L39.4 39.4 L29.8 39.4", 4: [14, 5.6] },
 };

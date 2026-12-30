@@ -33,4 +33,5 @@ export default {
     { verb: "open", part: "cloth", hinge: [14, 17], mode: "fold", axis: "x", fold: 0.55, hold: 260, material: "soft", sfx: "wind" },
     { verb: "pop", part: "clock", scale: 1.3, beats: 2, gap: 90, tone: "none", sfx: "beep", delay: 520 },
   ],
+  pen: { 0: "M12.5 7.3 L12.5 38.7", 2: "M6.3 41.01 L18.7 41.01", 3: [16.4, 6.5] },
 };

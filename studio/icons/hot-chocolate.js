@@ -37,4 +37,5 @@ export default {
     { verb: "pop", sfx: "bubble", part: "mallows", scale: 1.14, beats: 2, gap: 90, origin: "50% 100%" },
     { verb: "light", glow: "steam", rays: "puffs", hold: 800, tone: "none", delay: 300 },
   ],
+  pen: { 5: [52.4, 6.5] },
 };

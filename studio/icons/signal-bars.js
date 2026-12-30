@@ -13,4 +13,5 @@ export default {
   parts: { b1: null, b2: null, b3: null, b4: null },
   glass: { front: ["b4"], back: ["b1", "b2", "b3"] },
   motion: BARS.map((b, i) => ({ verb: "pop", part: b.n, scale: 1.14, origin: "50% 100%", delay: i * 130, tone: i === 3 ? "pop" : "none", ...(i === 0 && { sfx: "beep" }) })),
+  pen: { 0: "M7.7 32.3 L7.7 40.7", 1: "M18.6 24.3 L18.6 40.7", 2: "M29.5 15.8 L29.5 40.7", 3: "M40.4 7.3 L40.4 40.7" },
 };

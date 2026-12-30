@@ -36,4 +36,5 @@ export default {
     { verb: "open", part: "leafL", hinge: [13, 26], angle: -50, hold: 600, material: "hard", sfx: "ship-horn" },
     { verb: "open", part: "leafR", hinge: [35, 26], angle: 50, hold: 600, material: "hard", sfx: "none" },
   ],
+  pen: { 2: [39.2, 6], 3: [44, 6], 4: "M8.5 15.3 L8.5 19.7", 5: "M39.5 15.3 L39.5 19.7", 6: "M5.16 40.83 L7.58 40.54 Q10 40.25 12.42 40.54 L17 41.08 Q24 41.92 31 41.08 L35.58 40.54 Q38 40.25 40.42 40.54 L42.84 40.83" },
 };

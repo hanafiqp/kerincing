@@ -33,6 +33,7 @@ export default {
     <path class="s" d="M20.4 14 H27.6 L34 35 L24 45 L14 35 Z"/>
     <path d="M19 27 L27.6 20.6 M18.4 36 L31 27"/>
     </g>`,
+  pen: { 1: [30.8, 6] },
   parts: { knot: null, tie: null },
   motion: [
     { verb: "slide", part: "knot", by: [0, -2], hold: 50, material: "soft" },

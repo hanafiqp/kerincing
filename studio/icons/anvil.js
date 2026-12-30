@@ -26,6 +26,7 @@ export default {
     <path d="M14 14.4 L36 14.4"/>
     </g>
     </g>`,
+  pen: { 0: [30.8, 7.4] },
   parts: { all: null, anvil: "all" },
   motion: [
     { verb: "press", part: "all", depth: 2, sfx: "clink" },

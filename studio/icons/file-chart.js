@@ -52,6 +52,7 @@ export default {
     </g>
     </g>
     </g>`,
+  pen: { 0: [35, 7.4] },
   parts: { page: null, mark: "page", bar1: "mark", bar2: "mark", bar3: "mark" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
