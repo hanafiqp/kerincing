@@ -15,6 +15,7 @@ import { calm, underline } from "./string.js";
 import { dots } from "./dots.js";
 import { onPlays, playsOf, tally, words } from "./plays.js";
 import { glass } from "./glass.js";
+import { inPack } from "../pack.js";
 import { dropWaiting, glassPicture, hidePicture, showPicture, warmUp } from "./glass-sheet.js";
 
 const $ = (id) => document.getElementById(id);
@@ -247,6 +248,13 @@ function drawChosen() {
   $("preview").setAttribute("aria-label", `Play ${icon.label}`);
   $("name").textContent = icon.label;
   $("story").textContent = icon.story;
+  const twin = inPack(icon.name);
+  $("twin").hidden = !twin;
+  if (twin) {
+    $("twin").href = `/studio/kolibri/#${twin.icon.name}`;
+    $("twin").firstElementChild.innerHTML = twin.icon.svg;
+    $("twin").lastElementChild.textContent = twin.same ? "In the Kolibri pack" : `Kolibri pack: ${twin.icon.name}`;
+  }
   showPlays();
 }
 function drawLooks() {

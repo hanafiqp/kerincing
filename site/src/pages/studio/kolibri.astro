@@ -1,33 +1,76 @@
 ---
 // Icons made only for Kolibri. They live in studio/custom/kolibri/, outside the main set.
 import Base from "../../layouts/Base.astro";
-const files = import.meta.glob("../../../../studio/custom/kolibri/**/*.svg", { query: "?raw", import: "default", eager: true });
-const icons = Object.entries(files).map(([path, svg]) => ({ svg: svg.trim(), solid: path.includes("/solid/"), name: path.split("/").pop().replace(".svg", "") })).sort((a, b) => a.name.localeCompare(b.name));
-const sets = [["Line", "For buttons and lists. Drawn to stay clear at 20 px.", icons.filter((i) => !i.solid)], ["Solid", "For small circles, like the type of an event.", icons.filter((i) => i.solid)]];
+import { all } from "../../../../studio/icons/index.js";
+import { pack, similar } from "../../pack.js";
+const sets = [["Line", "For buttons and lists. Drawn to stay clear at 20 px.", pack.filter((i) => !i.solid)], ["Solid", "For small circles, like the type of an event.", pack.filter((i) => i.solid)]];
+const kin = Object.fromEntries(pack.map((i) => [i.name, similar(i.name, all).map(({ name, label, group }) => ({ name, label, group }))]));
+const peeks = ["map-pin", "suitcase", "kolibri", "camera", "ticket"].map((n) => pack.find((i) => i.name === n));
 ---
-<Base page="custom" title="Kolibri pack | Kerincing Icons" description={`${icons.length} plain icons drawn for the Kolibri trip planner.`}>
+<Base page="custom" title="Kolibri pack | Kerincing Icons" description={`${pack.length} plain icons drawn for the Kolibri trip planner.`}>
 <main class="block pack">
-  <h1>Kolibri pack</h1>
-  <p class="lead">{icons.length} icons made for one app, the Kolibri trip planner. They are still pictures, so they are not in the <a href="/studio/">studio</a>. Click one to copy its SVG.</p>
+  <div class="cover">
+    <div><h1>Kolibri pack</h1><p class="lead">{pack.length} icons made for one app, the Kolibri trip planner. They are still pictures, without motion or sound. Click one to see what is like it in the <a href="/studio/">studio</a>.</p></div>
+    <div class="folder open" style="--f:#ffd21f" aria-hidden="true"><div class="case"><div class="back"></div>{peeks.map((i, n) => <span class="peek" style={`--i:${n - 2}`} set:html={i.svg} />)}<div class="front"><b>Kolibri</b><span>{pack.length} icons</span></div></div></div>
+  </div>
   {sets.map(([title, text, list]) => <section><h2>{title} <small>{list.length}</small></h2><p>{text}</p>
-    <ul>{list.map((i) => <li><button type="button" data-name={i.name} aria-label={`Copy ${i.name}`}><Fragment set:html={i.svg} /><span>{i.name}</span></button></li>)}</ul></section>)}
-  <p class="sr" id="said" role="status"></p>
+    <ul>{list.map((i) => <li><button type="button" data-name={i.name} data-set={title} aria-pressed="false"><Fragment set:html={i.svg} /><span>{i.name}</span></button></li>)}</ul></section>)}
 </main>
+<aside class="kin" id="kin" aria-label="Chosen icon" hidden>
+  <span class="big" id="big"></span>
+  <div class="who"><b id="who"></b><span id="set"></span><button type="button" class="button" id="copy">Copy SVG</button></div>
+  <div class="like" id="like"><p>Similar in the studio</p><div id="kins"></div></div>
+  <button type="button" class="shut" id="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
+</aside>
+<p class="sr" id="said" role="status"></p>
+<script type="application/json" id="data" is:inline set:html={JSON.stringify(kin)} />
 </Base>
 <style is:global>
+  .pack { padding-bottom: 240px; }
+  .cover { display: flex; align-items: center; justify-content: space-between; gap: 32px 64px; flex-wrap: wrap; } .cover > div:first-child { flex: 1 1 380px; }
+  .cover .folder { --w: 230px; flex: 0 0 var(--w); margin: 74px 30px 0; } .cover .front { text-align: left; } .cover .peek svg { width: 16cqw; height: 16cqw; }
   .pack section { margin-top: 44px; } .pack h2 small { color: var(--muted); font-weight: 400; } .pack section > p { color: var(--muted); margin: 4px 0 16px; }
   .pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
   .pack li button { width: 100%; height: 108px; display: grid; place-items: center; align-content: center; gap: 14px; border-radius: 16px; }
-  .pack li button:hover { background: var(--panel); } .pack li svg { width: 32px; height: 32px; }
+  .pack li button:hover, .pack li [aria-pressed="true"] { background: var(--panel); } .pack li [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--strap); } .pack li svg { width: 32px; height: 32px; }
   .pack li span { max-width: 100%; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kin { position: fixed; z-index: 6; left: 50%; bottom: 18px; translate: -50% 0; width: min(780px, calc(100vw - 24px)); display: grid; grid-template-columns: 112px 160px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 56px 16px 16px; border-radius: 26px; background: var(--page); box-shadow: 0 0 0 1px var(--line), 0 18px 50px -14px rgb(23 24 28 / .35); }
+  .kin .big { display: grid; place-items: center; height: 112px; border-radius: 18px; background: #ffe14d; } .kin .big svg { width: 60px; height: 60px; }
+  .kin .who { display: grid; justify-items: start; gap: 2px; } .kin .who b { font-size: 19px; line-height: 1.2; overflow-wrap: anywhere; } .kin .who span { color: var(--muted); font-size: 14px; } .kin .who .button { margin-top: 10px; min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+  .kin .like p { color: var(--muted); font-size: 14px; margin: 0 0 6px; } .kin .like > div { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .kin .like a { flex: none; width: 78px; display: grid; justify-items: center; gap: 6px; padding: 8px 4px; border-radius: 14px; text-decoration: none; color: var(--ink); --k-ko: var(--page); --k-paper: var(--page); } .kin .like a:hover { background: var(--panel); }
+  .kin .like i { width: 40px; height: 40px; } .kin .like svg { width: 40px; height: 40px; } .kin .like small { max-width: 100%; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kin .shut { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; } .kin .shut:hover { background: var(--panel); } .kin .shut svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  @media (max-width: 640px) { .kin { grid-template-columns: 84px minmax(0, 1fr); gap: 12px 14px; padding: 14px; } .kin .big { height: 84px; } .kin .big svg { width: 46px; height: 46px; } .kin .who { padding-right: 40px; } .kin .like { grid-column: 1 / -1; } .cover .folder { margin-left: 0; } }
 </style>
 <script>
-  const said = document.getElementById("said");
-  for (const b of document.querySelectorAll(".pack li button")) b.addEventListener("click", async () => {
-    const label = b.querySelector("span"), name = b.dataset.name;
-    let done = "Copied";
-    try { await navigator.clipboard.writeText(b.querySelector("svg").outerHTML); } catch { done = "Could not copy"; }
-    label.textContent = done; said.textContent = `${done}: ${name}`;
-    setTimeout(() => { label.textContent = name; }, 1200);
+  import { load } from "virtual:icons";
+  const $ = (id) => document.getElementById(id), kin = JSON.parse($("data").textContent), buttons = [...document.querySelectorAll(".pack li button")];
+  let now;
+  async function open(b, { move = false } = {}) {
+    now = b;
+    for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+    const name = b.dataset.name;
+    $("big").innerHTML = b.querySelector("svg").outerHTML; $("who").textContent = name; $("set").textContent = b.dataset.set; $("copy").textContent = "Copy SVG";
+    $("kins").replaceChildren(...kin[name].map(({ name: n, label }) => {
+      const a = Object.assign(document.createElement("a"), { href: `/studio/?icon=${n}` }), s = document.createElement("small");
+      s.textContent = label; a.append(document.createElement("i"), s); return a;
+    }));
+    $("like").hidden = !kin[name].length; $("kin").hidden = false; $("kins").scrollLeft = 0;
+    history.replaceState(null, "", `#${name}`);
+    if (move) b.scrollIntoView({ block: "center" });
+    // The drawings of the main set come only when they are needed.
+    const links = [...$("kins").children];
+    await Promise.all(kin[name].map(async ({ name: n, group }, i) => { const icon = (await load(group)).find((x) => x.name === n); if (now === b) links[i].firstElementChild.innerHTML = icon.svg; })).catch(() => {});
+  }
+  for (const b of buttons) b.addEventListener("click", () => open(b));
+  const shut = () => { const b = now; now = undefined; $("kin").hidden = true; for (const x of buttons) x.setAttribute("aria-pressed", "false"); history.replaceState(null, "", location.pathname + location.search); b?.focus({ preventScroll: true }); };
+  $("shut").addEventListener("click", shut);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && now) shut(); });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(now.querySelector("svg").outerHTML); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Could not copy"; }
+    $("said").textContent = `${$("copy").textContent}: ${now.dataset.name}`;
   });
+  const asked = () => { const b = buttons.find((x) => x.dataset.name === decodeURIComponent(location.hash.slice(1))); if (b && b !== now) open(b, { move: true }); };
+  asked(); addEventListener("hashchange", asked);
 </script>
