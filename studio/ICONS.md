@@ -103,7 +103,7 @@ Two steps may move the same part: while a step waits for its `delay`, and after 
 and many presets take their sound from it, so a wooden door and a fridge differ although both use `open`.
 Bodies (studio/bodies.js): `wood` `metal` `glass` `ceramic` `plastic` `rubber` `paper` `cloth` `leather` `stone` `plant` `food` `water` `creature` `ui` (things on a screen).
 `size` 1 = held in one hand, 0.4 = a coin, 2.5 = a door or fridge, 3 to 4 = a vehicle. Without them the group decides, which is only a rough guess.
-Left and right come from the motion by themselves: a hinge on the left lands on the right, a swing alternates, vehicles pass by. Named sounds land when the part lands.
+Left and right come from the motion by themselves: a slide to the right is heard on the right (`wayOf` in `bodies.js`; the direction counts, not the distance), a hinge on the left lands on the right, a swing alternates, vehicles pass by. Named sounds land when the part lands.
 Two different things should not share a sound; check with `node tools/sound/audit.mjs --list`.
 
 **The sound scheme.** Three rules, kept in `tools/sound/scheme.mjs` and checked by `scheme.test.mjs`:

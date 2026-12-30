@@ -161,32 +161,37 @@ const STEPS = [-5, -3, 0, 2, 4, 7].map((n) => 2 ** (n / 12));
 // Wraps a sound output so a preset plays with this object's character, along its motion.
 // length: how long the preset itself sounds, so a passing car crosses over while it is heard.
 // exact: a sign or an answer, played the same on every icon.
-export function placed(s, name, o, cues, t0, length, exact = false) {
+// way: the side the whole icon moves to (wayOf below). Everything leans to that side, also a sound with a place of its own.
+export function placed(s, name, o, cues, t0, length, exact = false, way = 0) {
   const next = o.seed();
   const tune = exact ? 1 : TUNES.has(name) ? STEPS[Math.floor(next() * STEPS.length)] : o.tune * (o.size ** -0.12);
   const passing = PASSING.has(name), spread = AROUND[name] ?? 0;
   const len = Math.max(0.3, length);
   const moves = cues.filter((c) => c.dur), hits = cues.filter((c) => c.hit);
-  const from = moves[0] && moves[0].x1 < moves[0].x0 ? 1 : -1; // the way the thing itself moves
+  const from = way ? -Math.sign(way) : moves[0] && moves[0].x1 < moves[0].x0 ? 1 : -1; // where it comes from
   const along = (sec) => clamp((sec - t0) / len, 0, 1);
   const x = (sec) => {
-    if (passing) return from * (0.85 - 1.7 * along(sec));
+    if (passing) return from * (0.35 - 1.2 * along(sec)); // it is heard longest where it goes
     const m = moves.find((c) => sec >= c.t && sec <= c.t + c.dur);
-    if (m) return m.x0 + (m.x1 - m.x0) * ((sec - m.t) / m.dur);
+    if (m) { const k = (sec - m.t) / m.dur; return m.x0 + (m.x1 - m.x0) * (m.out ? 1 - (1 - k) ** 3 : k); } // it leaves fast, like the part does
     const past = cues.filter((c) => c.t <= sec).pop();
     return past ? past.x1 ?? past.x : 0;
   };
-  const near = (sec) => (passing ? 0.4 + 0.75 * Math.sin(Math.PI * clamp(0.12 + along(sec) * 0.8, 0, 1)) : 1);
+  const near = (sec) => (passing ? 0.4 + 0.75 * Math.sin(Math.PI * (0.08 + 0.84 * along(sec) ** 1.4)) : 1);
   const doppler = (sec) => (passing ? 1.055 - 0.11 * along(sec) ** 1.5 : 1);
   // Its own tempo, counted from the last landing, so a sound meant for a landing falls right on it.
   const lands = hits.map((h) => h.t + t0);
   const when = (sec) => { const from0 = lands.filter((h) => h <= sec + 1e-4).pop() ?? t0; return from0 + (sec - from0) * (passing || exact ? 1 : o.tempo); };
   const place = (sec, d) => {
     const w = spread ? (Math.random() * 2 - 1) * spread : 0;
-    return { pan: clamp(x(sec) + w, -1, 1), panTo: clamp(x(sec + d) + w * 0.6, -1, 1) };
+    const m = d < 0.07 && moves.find((c) => c.out && sec >= c.t - 0.001 && sec <= c.t + c.dur); // a touch is too short to travel: it is where the part goes
+    if (m) return { pan: m.x1, panTo: m.x1 };
+    // A sound is loudest as it starts: a passing one starts nearly in front, or it would be heard where it came from.
+    return { pan: clamp(x(passing ? sec + d * 0.2 : sec) + w, -1, 1), panTo: clamp(x(sec + d) + w * 0.6, -1, 1) };
   };
   // A preset that says where a sound is (pan) keeps it there, unless it also says where it goes (panTo).
-  const spot = (sec, d, p) => ({ ...place(sec, d), ...(p.pan != null && { panTo: p.pan }), ...p });
+  const lean = (v) => (passing ? v : v * (1 - Math.abs(way) / 2) + way / 2);
+  const spot = (sec, d, p) => { const q = { ...place(sec, d), ...(p.pan != null && { panTo: p.pan }), ...p }; return { ...q, pan: lean(q.pan), panTo: lean(q.panTo) }; };
   return {
     hits,
     tone: (sec, f, d, p = {}) => s.tone(when(sec), f * tune * doppler(sec), d, { ...spot(sec, d, p), to: p.to && p.to * tune * doppler(sec + d), gain: (p.gain ?? 0.4) * near(sec) }),
@@ -197,6 +202,15 @@ export function placed(s, name, o, cues, t0, length, exact = false) {
     },
     noise: (sec, d, p = {}) => s.noise(when(sec), d, { ...spot(sec, d, p), f: (p.f ?? 1000) * tune * doppler(sec), f2: p.f2 && p.f2 * tune * doppler(sec + d), gain: (p.gain ?? 0.3) * near(sec) }),
   };
+}
+
+// The side an icon moves to, -0.8 (left) .. 0.8 (right). What counts is the direction, not how far: a sign moves
+// only a few units, and still goes clearly to one side. Parts that move apart, or up and down, give 0.
+export const SIDE = 0.8;
+export function wayOf(motion = []) {
+  let dx = 0, far = 0;
+  for (const { verb, by } of motion) if (verb === "slide" && by) { dx += by[0]; far += Math.hypot(...by); }
+  return far ? (SIDE * dx) / far : 0;
 }
 
 // ---------- how long an icon may take ----------

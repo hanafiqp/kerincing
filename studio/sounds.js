@@ -59,7 +59,7 @@ const HALF = {
 const own = (i) => 2 ** ((HALF[i.object.name] ?? 0) / 12);
 // Where an arrow goes, read from its name: corner-left-down goes left, then down.
 const ways = (i) => (i.object.name ?? "").split("-").filter((w) => ["up", "down", "left", "right"].includes(w));
-const NOTE = { up: 659, down: 330, left: 494, right: 494 }, SIDE = { left: -0.6, right: 0.6 };
+const NOTE = { up: 659, down: 330, left: 494, right: 494 }, SIDE = { left: -0.8, right: 0.8 };
 
 export const presets = {
   // ---- signs: what a sign means, not what it looks like ----
@@ -67,7 +67,7 @@ export const presets = {
   // or pace per icon (EXACT). tools/sound/scheme.mjs says which sign gets which.
   touch(s, t, dur, i = plain) { if (i.obj) i.obj.tap(t, { gain: 1.1, pitch: 0.6 }); else tick(s, t); }, // a finger on the thing: its own material
   key(s, t) { tick(s, t, { f: 250, gain: 0.3 }); tick(s, t + 0.075, { f: 390, gain: 0.08 }); }, // one key down, and up again
-  erase(s, t) { tick(s, t, { f: 235, gain: 0.32, pan: 0.2 }); s.noise(t + 0.05, 0.13, { f: 2100, f2: 700, q: 1.8, gain: 0.16, attack: 0.03, pan: 0.3, panTo: -0.6 }); }, // one key, and the letter is swept off to the left
+  erase(s, t) { tick(s, t, { f: 235, gain: 0.32, pan: 0 }); s.noise(t + 0.05, 0.13, { f: 2100, f2: 700, q: 1.8, gain: 0.16, attack: 0.03, pan: 0.2, panTo: -0.8 }); }, // one key, and the letter is swept off to the left
   pair(s, t, dur, i = plain) { const f = { braces: 294, brackets: 370, parentheses: 440 }[i.object.name] ?? 330; tick(s, t, { f, gain: 0.24, ...L }); tick(s, t + 0.085, { f: f * 0.84, gain: 0.24, ...R }); }, // open on the left, close on the right
   same(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 523, { d: 0.18, ...R }); }, // twice the very same
   clash(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 370, { d: 0.22, ...R }); s.tone(t + 0.11, 392, 0.22, { gain: 0.18, attack: 0.002, ...R }); }, // the second does not fit the first
@@ -79,7 +79,7 @@ export const presets = {
   count(s, t) { [392, 440, 494, 587].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.13 + k * 0.025, pan: k * 0.3 - 0.45 })); }, // one on top of the other
   rows(s, t) { [0, 1, 2].forEach((k) => tick(s, t + k * 0.06, { f: 440 - k * 70, gain: 0.2, pan: k * 0.3 - 0.3 })); }, // line, line, line
   dots(s, t) { [587, 659, 587].forEach((f, k) => mallet(s, t + k * 0.075, f, { d: 0.08, gain: 0.15, pan: k * 0.6 - 0.6 })); },
-  loop(s, t, dur, i = plain) { const back = /^(undo|rotate-left)/.test(i.object.name) ? -1 : 1; [[440, 0], [587, 0.8], [440, 0], [587, -0.8]].forEach(([f, pan], k) => s.tone(t + k * 0.06, back < 0 ? 1027 - f : f, 0.14, { gain: 0.14, attack: 0.012, pan: pan * back })); }, // round and round the head; back again starts high and turns the other way
+  loop(s, t, dur, i = plain) { const back = /^(undo|rotate-left)/.test(i.object.name) ? -1 : 1; [[440, 0], [587, -0.8], [440, 0], [587, 0.8]].forEach(([f, pan], k) => s.tone(t + k * 0.06, back < 0 ? 1027 - f : f, 0.14, { gain: 0.11 + k * 0.02, attack: 0.012, pan: pan * back })); }, // round and round the head, out on the right; back again starts high and goes out on the left
   rise(s, t) { s.noise(t, 0.2, { f: 600, f2: 2600, q: 2.2, gain: 0.17, attack: 0.07 }); s.tone(t, 392, 0.17, { to: 740, gain: 0.1, attack: 0.03 }); mallet(s, t + 0.13, 784, { d: 0.17, gain: 0.15 }); }, // up
   fall(s, t) { s.noise(t, 0.18, { f: 2300, f2: 560, q: 2.2, gain: 0.16, attack: 0.05 }); s.tone(t, 587, 0.17, { to: 311, gain: 0.1, attack: 0.02 }); mallet(s, t + 0.13, 294, { d: 0.17, gain: 0.24 }); }, // down
   glide(s, t) { s.noise(t, 0.2, { f: 900, f2: 1700, q: 2.2, gain: 0.18, attack: 0.06 }); mallet(s, t + 0.12, 523, { d: 0.17, gain: 0.16 }); }, // to the side: it is heard on that side
@@ -123,8 +123,8 @@ export const presets = {
   root(s, t) { tick(s, t, { f: 392, gain: 0.18 }); tick(s, t + 0.05, { f: 262, gain: 0.28 }); mallet(s, t + 0.11, 784, { d: 0.24, gain: 0.17 }); }, // down, up, and a long roof
   percent(s, t) { mallet(s, t, 784, { d: 0.08, gain: 0.17, pan: -0.6 }); s.noise(t + 0.05, 0.1, { f: 3600, f2: 1300, q: 1.6, gain: 0.26, attack: 0.03, pan: 0 }); mallet(s, t + 0.16, 392, { d: 0.14, gain: 0.22, pan: 0.6 }); }, // dot, stroke, dot
   hash(s, t) { [[0, 330, -0.2], [0.045, 330, 0.2], [0.12, 494, -0.2], [0.165, 494, 0.2]].forEach(([d, f, pan]) => tick(s, t + d, { f, gain: 0.23, pan })); }, // two strokes down, two across
-  greater(s, t) { mallet(s, t, 330, { d: 0.14, gain: 0.3, pan: -0.5 }); mallet(s, t + 0.12, 659, { d: 0.13, gain: 0.11, pan: 0.5 }); }, // the big one is on the left
-  lesser(s, t) { mallet(s, t, 659, { d: 0.1, gain: 0.11, pan: -0.5 }); mallet(s, t + 0.12, 330, { d: 0.18, gain: 0.3, pan: 0.5 }); },
+  greater(s, t) { mallet(s, t, 330, { d: 0.14, gain: 0.3 }); mallet(s, t + 0.12, 659, { d: 0.13, gain: 0.11 }); }, // the big one first
+  lesser(s, t) { mallet(s, t, 659, { d: 0.1, gain: 0.11 }); mallet(s, t + 0.12, 330, { d: 0.18, gain: 0.3 }); },
   spread(s, t) { mallet(s, t, 523, { d: 0.1, gain: 0.24, pan: -0.6 }); mallet(s, t + 0.09, 659, { d: 0.18, gain: 0.16, pan: 0.5 }); mallet(s, t + 0.13, 784, { d: 0.2, gain: 0.16, pan: 0.8 }); }, // one tells the others
   countdown(s, t) { [587, 494, 440, 392].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.14 + k * 0.025, pan: 0.45 - k * 0.3 })); }, // count, from the top
   swap(s, t) { s.tone(t, 392, 0.17, { to: 659, gain: 0.17, attack: 0.012, pan: -0.5, panTo: 0.5 }); s.tone(t + 0.12, 659, 0.17, { to: 392, gain: 0.17, attack: 0.012, pan: 0.5, panTo: -0.5 }); }, // one goes up while the other comes down
@@ -141,10 +141,10 @@ export const presets = {
   drip(s, t) { s.tone(t, 1319, 0.06, { to: 740, gain: 0.14, attack: 0.004 }); s.tone(t + 0.09, 466, 0.13, { to: 1109, gain: 0.26, attack: 0.004 }); }, // plop
   view(s, t) { s.tone(t, 392, 0.17, { to: 784, gain: 0.17, attack: 0.02, pan: -0.5, panTo: 0 }); s.tone(t + 0.15, 784, 0.2, { to: 587, gain: 0.17, attack: 0.02, pan: 0, panTo: 0.5 }); }, // the sun hops over the hills
   // Arrows with a story: off from a line, up against a line, round a corner, and back
-  depart(s, t, dur, i = plain) { const [w] = ways(i), f = { up: 392, down: 587 }[w] ?? 494, to = { up: 784, down: 294 }[w] ?? 587, pan = SIDE[w] ?? 0; tick(s, t, { f: 262, gain: 0.3 }); s.noise(t + 0.03, 0.16, { f: w === "down" ? 2200 : 800, f2: w === "down" ? 700 : 2400, q: 2, gain: 0.2, attack: 0.03, pan: 0, panTo: pan }); s.tone(t + 0.04, f, 0.2, { to, gain: 0.16, attack: 0.012, pan: 0, panTo: pan }); },
-  arrive(s, t, dur, i = plain) { const w = ways(i)[0] ?? { first: "left", last: "right", top: "up", bottom: "down" }[(i.object.name ?? "").split("-").pop()], pan = SIDE[w] ?? 0; s.noise(t, 0.12, { f: w === "down" ? 2200 : 900, f2: w === "down" ? 800 : 2200, q: 2, gain: 0.2, attack: 0.05, pan: -pan, panTo: pan }); tick(s, t + 0.11, { f: { up: 440, down: 262 }[w] ?? 330, gain: 0.36, pan }); s.tone(t + 0.11, 1570, 0.05, { gain: 0.05, attack: 0.001, pan }); },
-  bend(s, t, dur, i = plain) { const w = ways(i), [a, b] = w.length > 1 ? w : [null, w[0]]; mallet(s, t, NOTE[a] ?? 440, { d: 0.08, gain: 0.18, pan: SIDE[a] ?? 0 }); mallet(s, t + 0.1, (NOTE[b] ?? 494) * (a ? 1 : 1.19), { d: 0.2, gain: 0.21, pan: SIDE[b] ?? 0 }); }, // one way, then the other
-  uturn(s, t, dur, i = plain) { const [w] = ways(i), far = w === "down" ? 740 : w === "up" ? 330 : 659, end = { up: 740, down: 294 }[w] ?? 440, pan = SIDE[w] ?? 0; s.tone(t, 440, 0.15, { to: far, gain: 0.17, attack: 0.012, pan, panTo: -pan }); s.tone(t + 0.12, far, 0.2, { to: end, gain: 0.18, attack: 0.02, pan: -pan, panTo: pan }); },
+  depart(s, t, dur, i = plain) { const [w] = ways(i), f = { up: 392, down: 587 }[w] ?? 494, to = { up: 784, down: 294 }[w] ?? 587, pan = SIDE[w] ?? 0; tick(s, t, { f: 262, gain: 0.3 }); s.noise(t + 0.03, 0.16, { f: w === "down" ? 2200 : 800, f2: w === "down" ? 700 : 2400, q: 2, gain: 0.2, attack: 0.03, pan: pan * 0.3, panTo: pan }); s.tone(t + 0.04, f, 0.2, { to, gain: 0.16, attack: 0.012, pan: pan * 0.5, panTo: pan }); },
+  arrive(s, t, dur, i = plain) { const w = ways(i)[0] ?? { first: "left", last: "right", top: "up", bottom: "down" }[(i.object.name ?? "").split("-").pop()], pan = SIDE[w] ?? 0; s.noise(t, 0.12, { f: w === "down" ? 2200 : 900, f2: w === "down" ? 800 : 2200, q: 2, gain: 0.2, attack: 0.05, pan: 0, panTo: pan }); tick(s, t + 0.11, { f: { up: 440, down: 262 }[w] ?? 330, gain: 0.36, pan }); s.tone(t + 0.11, 1570, 0.05, { gain: 0.05, attack: 0.001, pan }); },
+  bend(s, t, dur, i = plain) { const w = ways(i), [a, b] = w.length > 1 ? w : [null, w[0]]; mallet(s, t, NOTE[a] ?? 440, { d: 0.08, gain: 0.18, pan: SIDE[a] ?? 0 }); mallet(s, t + 0.1, (NOTE[b] ?? 494) * (a ? 1 : 1.19), { d: 0.2, gain: 0.21, pan: SIDE[b] ?? (SIDE[a] ?? 0) * 0.6 }); }, // one way, then the other
+  uturn(s, t, dur, i = plain) { const [w] = ways(i), far = w === "down" ? 740 : w === "up" ? 330 : 659, end = { up: 740, down: 294 }[w] ?? 440, pan = SIDE[w] ?? 0; s.tone(t, 440, 0.14, { to: far, gain: 0.09, attack: 0.012, pan: -pan * 0.6, panTo: 0 }); s.tone(t + 0.12, far, 0.2, { to: end, gain: 0.2, attack: 0.02, pan: pan * 0.5, panTo: pan }); }, // round the bend, and out where the head points,
   // A few things everybody has on a screen
   on(s, t) { tick(s, t, { f: 330, gain: 0.24 }); s.tone(t + 0.03, 131, 0.28, { to: 392, gain: 0.24, attack: 0.03 }); }, // a click, and the power comes up: the other way round is off
   rec(s, t) { s.tone(t, 988, 0.17, { gain: 0.15, attack: 0.006 }); s.tone(t, 1976, 0.1, { gain: 0.03, attack: 0.006 }); s.tone(t, 247, 0.12, { gain: 0.2, attack: 0.004 }); }, // beep, it runs

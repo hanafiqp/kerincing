@@ -90,6 +90,43 @@ test("no two Basic signs play the same notes, unless they say the same", () => {
   } finally { Math.random = luck; }
   assert.deepEqual(Object.values(same).filter((s) => s.size > 1 && !family.some((f) => [...s].every((n) => f.has(n)))).map((s) => [...s].join(" ")), []);
 });
+// Where an icon is heard on average, -1 left .. 1 right: the longer and louder a sound, the more it counts.
+const side = (i) => {
+  let all = 0, sum = 0, last;
+  const add = (gain, sec, d, { pan = 0, panTo = pan } = {}) => { const e = gain ** 2 * Math.min(d, 0.3); all += e; sum += e * (pan * 0.6 + panTo * 0.4); if (!last || sec + d >= last.end) last = { end: sec + d, x: panTo }; };
+  const luck = Math.random; Math.random = () => 0.5;
+  try { runIcon({ part: () => null, anim() {}, sound: { fade() {}, tone: (t, _, d, p) => add(p?.gain ?? 0.4, t, d, p), noise: (t, d, p) => add((p?.gain ?? 0.3) / 2, t, d, p), voiced: (t, d, p) => add(p?.gain ?? 0.3, t, d, p) } }, i); } finally { Math.random = luck; }
+  return { mean: sum / all, last: last.x };
+};
+test("what moves to the right is heard on the right", () => {
+  let n = 0;
+  const wrong = [];
+  for (const i of Object.values(icons)) {
+    const by = (i.motion ?? []).map((m) => m.verb === "slide" && m.by);
+    if (!by.length || by.includes(false)) continue; // turns, swings and lids have sides of their own
+    const dx = by.reduce((a, b) => a + b[0], 0), across = by.reduce((a, b) => a + Math.abs(b[0]), 0), up = by.reduce((a, b) => a + Math.abs(b[1]), 0);
+    if (across <= up || Math.abs(dx) < across * 0.9) continue; // up and down, or apart
+    n++;
+    if (["board-game", "face-silent", "sort-descending"].includes(i.name)) continue; // the piece that is heard goes up; a zip runs from side to side; the arrow goes down
+    const x = side(i).mean * Math.sign(dx), least = isSign(i.group) ? 0.2 : 0.05;
+    if (!(x > least)) wrong.push(`${i.name} ${x.toFixed(2)}`);
+  }
+  assert.ok(n > 150, `${n} icons`);
+  assert.deepEqual(wrong, []);
+});
+test("left and right are each other's mirror", () => {
+  let n = 0;
+  for (const i of Object.values(icons)) {
+    if (!/^(arrow|chevron|caret|corner|u-turn)s?-.*right/.test(i.name) && !["arrow-right", "redo", "rotate-right"].includes(i.name)) continue;
+    const twin = icons[{ redo: "undo" }[i.name] ?? i.name.replace("right", "left")];
+    if (!twin || twin === i || /left/.test(i.name)) continue;
+    n++;
+    const r = side(i), l = side(twin);
+    assert.ok(Math.abs(r.mean + l.mean) < 0.12, `${i.name} ${r.mean.toFixed(2)}, ${twin.name} ${l.mean.toFixed(2)}`);
+    assert.ok(r.last > 0.2 && l.last < -0.2, `${i.name} ends at ${r.last.toFixed(2)}, ${twin.name} at ${l.last.toFixed(2)}`);
+  }
+  assert.ok(n >= 15, `${n} pairs`);
+});
 test("a sign has one length and one pitch, short, on every icon", () => {
   for (const s of EXACT) {
     let end = 0;

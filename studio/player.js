@@ -29,6 +29,7 @@ export function stopAllSounds() {
 // How many plays may still be sounding.
 export const sounding = () => voices.size;
 
+// pan: moves the whole sound, -1 left .. 1 right. Leave it at 0 and the motion alone says where things are heard.
 export function trigger(svg, icon, { pan = 0, sound = true, volume = 1, reduced = reducedMotion.matches } = {}) {
   // Stop what this icon was doing.
   const prev = running.get(svg);

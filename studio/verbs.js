@@ -18,7 +18,7 @@
 
 import { spring, ease } from "./easing.js";
 import { EXACT, LAYERED, presets } from "./sounds.js";
-import { objectOf, objectSounds, placed, timeFor, isSign } from "./bodies.js";
+import { objectOf, objectSounds, placed, timeFor, isSign, wayOf, SIDE } from "./bodies.js";
 
 const silent = new Proxy({}, { get: () => () => {} });
 
@@ -494,25 +494,24 @@ const slide = {
     timeline(ctx, part, [[0, "none", ease.out], [tOut, pose], [tBack, pose, back.easing], [end, "none"]]);
     // Heard along the way: out to where the part goes, and back.
     const s = ctx.sound, o = objSounds(ctx), out = tOut / 1000, home = tBack / 1000;
-    const far = Math.max(-0.8, Math.min(0.8, dx / 9)), up = dy < 0 ? 1.7 : 1 / 1.3; // up sounds like rising
-    const travel = (gain, d = out) => { o.rub(0, d, { x1: far, x0: -far * 0.4, rise: up, gain }); o.rub(home, 0.22, { x0: far, x1: 0, rise: 1 / up, gain: gain * 0.8 }); };
+    const far = (SIDE * dx) / (Math.hypot(dx, dy) || 1), up = dy < 0 ? 1.7 : 1 / 1.3; // up sounds like rising
+    const travel = (gain, d = out) => { o.rub(0, d, { x1: far, x0: -far * 0.25, rise: up, gain }); o.rub(home, 0.22, { x0: far, x1: 0, rise: 1 / up, gain: gain * 0.8 }); };
+    o.cue({ t: 0, dur: out, x0: -far * 0.25, x1: far, out: true }); // first, so a named sound follows this one
+    o.cue({ t: home, dur: 0.22, x0: far, x1: 0 });
     if (material === "drawer") {
       travel(1.3);
       o.tap(out, { x: far, pitch: 0.7 });
-      o.hit(home + 0.2, { gain: 0.6 });
+      o.hit(home + 0.2, { gain: 0.6, x: far * 0.5 });
     } else if (material === "whoosh") {
       travel(1.7, out + 0.05);
     } else if (material === "none") {
       // Silent of its own, but a named sound can still follow the part.
-      o.cue({ t: 0, dur: out, x0: -far * 0.4, x1: far });
-      o.cue({ t: home, dur: 0.22, x0: far, x1: 0 });
     } else if (material === "zip") {
-      o.cue({ t: 0, dur: out, x0: -far * 0.4, x1: far });
       for (let i = 0; i < 14; i++) s.noise((i / 14) * out, 0.008, { filter: "highpass", f: 2700 + i * 70, gain: 0.25, pan: far * (i / 7 - 1) });
       for (let i = 0; i < 14; i++) s.noise(home + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3600 - i * 60, gain: 0.2, pan: far * (1 - i / 7) });
     } else {
       o.tap(out * 0.8, { x: far });
-      o.tap(home + 0.06, { x: 0, pitch: 0.88 });
+      o.tap(home + 0.06, { x: far * 0.5, pitch: 0.88 });
     }
     return end;
   },
@@ -557,7 +556,7 @@ export const verbs = { open, press, tear, ring, spin, pour, light, slide, pop };
 // Run every step; `delay` shifts a step's motion and sound together. Returns when the last one ends (ms).
 // `icon` tells what the object is made of (body, size, group, name) and how long it should take; see bodies.js.
 export function runMotion(ctx, motion, icon) {
-  const object = objectOf(icon), most = timeFor(icon);
+  const object = objectOf(icon), most = timeFor(icon), way = wayOf(motion);
   const still = { part: () => null, anim() {}, sound: silent, object, obj: objectSounds(silent, object) };
   const length = (steps) => Math.max(0, ...steps.map((step) => (step.delay ?? 0) + verbs[step.verb].run({ ...still }, step)));
   // Too long? First the waiting gets shorter (hold, gap, delay). Only then, and only a little, does it
@@ -576,7 +575,7 @@ export function runMotion(ctx, motion, icon) {
       for (const q of cues) { q.t *= pace; if (q.dur) q.dur *= pace; }
       cues.sort((a, b) => a.t - b.t);
       const out = later(heard, d / 1000);
-      const s = placed(out, step.sfx, object, cues, t, lengthOf(step.sfx, e), EXACT.has(step.sfx));
+      const s = placed(out, step.sfx, object, cues, t, lengthOf(step.sfx, e), EXACT.has(step.sfx), way);
       // hits: where to land, unless the icon has set the moment itself.
       presets[step.sfx](s, t, e, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
       if (LAYERED.has(step.sfx)) landing(objectSounds(out, object), cues, e);

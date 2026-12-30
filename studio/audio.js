@@ -209,7 +209,7 @@ export class Voice {
     const { pack, _first: n } = this;
     if (!n || !pack.body) return;
     this._upper = true; // plain: no octave above it
-    this.tone(n.sec, 98 / pack.pitch, 0.09, { to: 82 / pack.pitch, gain: Math.min(0.24, n.gain) * pack.body, attack: 0.003, pan: n.pan && n.pan * 0.4 });
+    this.tone(n.sec, 98 / pack.pitch, 0.09, { to: 82 / pack.pitch, gain: Math.min(0.24, n.gain) * pack.body, attack: 0.003, pan: n.pan && n.pan * 0.7 });
     this._upper = false;
   }
 
