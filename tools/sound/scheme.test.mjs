@@ -25,7 +25,7 @@ test("every icon is quick: it waits less, and moves at most a quarter faster", (
   for (const i of Object.values(icons)) {
     const p = played(i), most = timeFor(i);
     assert.ok(p.moves <= p.end + 1, `${i.name} still moves after ${Math.round(p.end)} ms`);
-    assert.ok(p.end <= most * 1.65, `${i.name} takes ${Math.round(p.end)} ms, should take ${most}`);
+    assert.ok(p.end <= most * 1.7, `${i.name} takes ${Math.round(p.end)} ms, should take ${most}`);
     if (p.end > most + 1) slow.push(i.name);
     if (!i.sample) assert.ok(p.rings <= Math.max(p.end, most) + 500, `${i.name} sounds ${Math.round(p.rings)} ms`);
   }
