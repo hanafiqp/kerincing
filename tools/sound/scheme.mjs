@@ -3,7 +3,7 @@
 //   1. Same meaning, same sound; another meaning, another sound. Plus sounds the same bare, on a square
 //      and on a circle. Backspace never sounds like braces.
 //   2. An animal is heard only where the animal is (CREATURES). A sign sounds like a sign.
-//   3. An icon is quick: signs 0.8 s, things 1.2 s (timeFor in studio/bodies.js).
+//   3. An icon is quick: signs about 1 s, things 1.6 s (timeFor in studio/bodies.js). Sounds are never squeezed.
 //
 // The generator (tools/family/make.mjs) applies this table; scheme.test.mjs checks the written icons.
 

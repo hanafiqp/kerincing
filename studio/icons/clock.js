@@ -29,6 +29,6 @@ export default {
     </g>`,
   parts: { face: null, hands: "face" },
   motion: [
-    { verb: "spin", part: "hands", pivot: [24, 24], style: "tick", step: 60, steps: 6 },
+    { verb: "spin", part: "hands", pivot: [24, 24], style: "tick", step: 90, steps: 4 },
   ],
 };

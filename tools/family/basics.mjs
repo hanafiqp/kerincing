@@ -48,7 +48,7 @@ export default ({ icons, shades, layer, stack }) => {
     const t = layer("tracks", C, { main: rows.map(([y]) => box(4.4, y - 2.9, 39.2, 5.8, 2.9)) }), k = stack(...rows.map(([y, x], i) => tint(layer(`knob${i + 1}`, D, { main: disc(x, y, 5.9) }))));
     Object.assign(icons.sliders, { svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${t.svg}${k.svg}</svg>`, glyph: t.glyph + k.glyph, line: `<g data-part="tracks"><path d="${rows.map(([y]) => `M5 ${y} H43`).join(" ")}"/></g>${k.line}` }); }
   { const C = shades("#2FA8F0"), f = disc(24, 24, 19.6), h = [thick([[24, 26], [24, 12]], 4, 1.6), thick([[22.6, 24], [32.6, 29.4]], 4, 1.6)];
-    add("clock", "Clock", "Hands tick round", "#2FA8F0", 0.8, [["face", flat("face", f, C)]], [{ verb: "spin", part: "hands", pivot: M, style: "tick", step: 60, steps: 6 }], {}, "metal");
+    add("clock", "Clock", "Hands tick round", "#2FA8F0", 0.8, [["face", flat("face", f, C)]], [{ verb: "spin", part: "hands", pivot: M, style: "tick", step: 90, steps: 4 }], {}, "metal");
     const i = icons.clock; i.parts.hands = "face";
     i.svg = i.svg.replace("</g></svg>", `<g data-part="hands"><path d="M24 24 V12.6 M24 24 L32.4 28.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g></svg>`);
     i.glyph = i.glyph.replace(/<\/g>$/, `<g data-part="hands">${h.map((d) => `<path class="ko" d="${d}"/>`).join("")}</g></g>`);

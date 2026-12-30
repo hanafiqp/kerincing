@@ -555,26 +555,27 @@ const pop = {
 export const verbs = { open, press, tear, ring, spin, pour, light, slide, pop };
 
 // Run every step; `delay` shifts a step's motion and sound together. Returns when the last one ends (ms).
-// `icon` tells what the object is made of (body, size, group, name) and how long it may take; see bodies.js.
+// `icon` tells what the object is made of (body, size, group, name) and how long it should take; see bodies.js.
 export function runMotion(ctx, motion, icon) {
   const object = objectOf(icon), most = timeFor(icon);
   const still = { part: () => null, anim() {}, sound: silent, object, obj: objectSounds(silent, object) };
-  const whole = Math.max(0, ...motion.map((step) => (step.delay ?? 0) + verbs[step.verb].run({ ...still }, step)));
-  const pace = Math.min(1, most / whole); // everything moves this much closer together
-  const heard = within(ctx.sound, most / 1000);
-  let first = Infinity; // when the first sound is heard
-  const told = Object.fromEntries(Object.entries(heard).map(([kind, play]) => [kind, (sec, ...rest) => { first = Math.min(first, sec); play(sec, ...rest); }]));
-  for (const step of motion) {
-    const c = { part: ctx.part, object, ...paced(ctx.anim, told, (step.delay ?? 0) * pace, pace) };
+  const length = (steps) => Math.max(0, ...steps.map((step) => (step.delay ?? 0) + verbs[step.verb].run({ ...still }, step)));
+  // Too long? First the waiting gets shorter (hold, gap, delay). Only then, and only a little, does it
+  // move faster: a smooth turn at double speed is no longer smooth. Sounds are never played faster.
+  let steps = motion, whole = length(steps);
+  for (const k of [0.75, 0.5, 0.3]) if (whole > most) { steps = motion.map((step) => less(step, k)); whole = length(steps); }
+  const pace = Math.min(1, Math.max(SLOWEST, most / whole)), end = whole * pace;
+  const heard = listen(ctx.sound);
+  for (const step of steps) {
+    const d = (step.delay ?? 0) * pace, c = { part: ctx.part, object, ...paced(ctx.anim, heard, d, pace) };
     if (step.sfx && presets[step.sfx]) {
       // The object's own sound replaces the verb's default sound, but follows its motion:
       // the verb runs silently and leaves cues (what lands when, what moves where).
-      // The sound itself is not played faster, it only starts and lands where the quicker motion does.
       const cues = [], run = verbs[step.verb].run({ ...c, sound: silent, obj: objectSounds(silent, object, cues) }, step);
       const e = (run * pace) / 1000, t = ((step.sfxAt ?? 0) * pace) / 1000; // sfxAt: land the sound on a moment in the motion
       for (const q of cues) { q.t *= pace; if (q.dur) q.dur *= pace; }
       cues.sort((a, b) => a.t - b.t);
-      const out = later(told, ((step.delay ?? 0) * pace) / 1000);
+      const out = later(heard, d / 1000);
       const s = placed(out, step.sfx, object, cues, t, lengthOf(step.sfx, e), EXACT.has(step.sfx));
       // hits: where to land, unless the icon has set the moment itself.
       presets[step.sfx](s, t, e, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
@@ -582,8 +583,21 @@ export function runMotion(ctx, motion, icon) {
     } else verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step);
   }
   // A press is answered at once: when the story is only heard later (a coin on its way down), the thing is touched first.
-  if (first > 0.2 && first < Infinity) objectSounds(heard, object).tap(0, { gain: 0.8, pitch: 0.7 });
-  return whole * pace;
+  if (heard.first > 0.2 && heard.first < Infinity) objectSounds(heard, object).tap(0, { gain: 0.8, pitch: 0.7 });
+  quiet(ctx.sound, heard, Math.max(most, end), icon);
+  return end;
+}
+const SLOWEST = 0.8;
+// The same step with less waiting in it.
+const less = (step, k) => ({ ...step, ...Object.fromEntries(["hold", "gap", "delay"].filter((w) => step[w]).map((w) => [w, step[w] * k])) });
+// A sound that goes on after the motion is not cut or squeezed: it fades out, like a hand turning it down.
+const quiet = (sound, heard, end, icon) => { if (!icon?.sample && heard.last > end / 1000 + 0.1) sound.fade?.(end / 1000 - 0.15, end / 1000 + 0.35); };
+// Passes sounds on, and remembers when the first one starts and the last one ends.
+function listen(s) {
+  const out = { first: Infinity, last: 0 }, note = (sec, dur) => { out.first = Math.min(out.first, sec); out.last = Math.max(out.last, sec + dur); };
+  out.tone = (sec, f, dur, p) => { note(sec, dur); s.tone(sec, f, dur, p); };
+  for (const kind of ["noise", "voiced"]) out[kind] = (sec, dur, p) => { note(sec, dur); s[kind](sec, dur, p); };
+  return out;
 }
 
 // Plays any icon within its time: one that describes its motion, or one of the few with a play() of its own.
@@ -591,8 +605,9 @@ export function runIcon(ctx, icon) {
   if (icon.motion) return runMotion(ctx, icon.motion, icon);
   let whole = 1;
   icon.play({ part: () => null, sound: silent, anim: (_, __, o = {}) => { whole = Math.max(whole, (o.delay ?? 0) + (o.duration ?? 0)); } });
-  const most = timeFor(icon), pace = Math.min(1, most / whole);
-  icon.play({ part: ctx.part, ...paced(ctx.anim, within(ctx.sound, most / 1000), 0, pace) });
+  const most = timeFor(icon), pace = Math.min(1, Math.max(SLOWEST, most / whole)), heard = listen(ctx.sound);
+  icon.play({ part: ctx.part, ...paced(ctx.anim, heard, 0, pace) });
+  quiet(ctx.sound, heard, Math.max(most, whole * pace), icon);
   return whole * pace;
 }
 
@@ -619,22 +634,12 @@ function paced(anim, sound, d, pace) {
     sound: later(sound, d / 1000, pace),
   };
 }
+// Sounds start where the quicker motion is, but keep their own length: squeezed, a soft swoosh becomes a scratch.
 const later = (s, d, pace = 1) => ({
-  tone: (sec, f, dur, p) => s.tone(sec * pace + d, f, dur, p), // a note keeps its length, or it turns into a click
-  noise: (sec, dur, p) => s.noise(sec * pace + d, dur * pace, p),
-  voiced: (sec, dur, p) => s.voiced(sec * pace + d, dur * pace, p),
+  tone: (sec, f, dur, p) => s.tone(sec * pace + d, f, dur, p),
+  noise: (sec, dur, p) => s.noise(sec * pace + d, dur, p),
+  voiced: (sec, dur, p) => s.voiced(sec * pace + d, dur, p),
 });
-// Nothing sounds longer than the icon may take: a note that would, dies away sooner. A recording is never cut.
-// Some tones let a note ring longer than asked (Voice in audio.js), so that is counted in.
-function within(s, end) {
-  const ring = Math.max(1, s.pack?.decay ?? 1);
-  const fit = (sec, dur, play, longer = 1) => { if (sec < end - 0.03) play(Math.min(dur, (end - sec) / longer)); };
-  return {
-    tone: (sec, f, dur, p) => fit(sec, dur, (d) => s.tone(sec, f, d, p), ring),
-    noise: (sec, dur, p) => fit(sec, dur, (d) => s.noise(sec, d, p), Math.sqrt(ring)),
-    voiced: (sec, dur, p) => (p?.sample ? s.voiced(sec, dur, p) : fit(sec, dur, (d) => s.voiced(sec, d, p))),
-  };
-}
 
 // ---------- checker ----------
 

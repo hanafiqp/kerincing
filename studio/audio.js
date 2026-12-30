@@ -401,6 +401,15 @@ export class Voice {
     this.panner.pan.setTargetAtTime(clamp(v), this.c.currentTime, 0.02);
   }
 
+  // Turn the whole play down between these two moments (seconds from its start).
+  fade(from, to) {
+    const g = this.bus.gain;
+    g.setValueAtTime(g.value, this.at(from));
+    g.setTargetAtTime(0, this.at(from), (to - from) / 4);
+    for (const s of this.sources) s.stop(this.at(to) + 0.05);
+    this.end = Math.min(this.end, this.at(to) + 0.05);
+  }
+
   // Fade out fast and stop everything still scheduled.
   stop() {
     const now = this.c.currentTime;

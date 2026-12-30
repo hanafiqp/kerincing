@@ -201,8 +201,8 @@ export function placed(s, name, o, cues, t0, length, exact = false) {
 
 // ---------- how long an icon may take ----------
 
-// An icon answers a press, so it is quick: signs on a screen in 0.8 s, things in 1.2 s, sound included.
-// A longer motion is played faster until it fits. An icon can ask for its own time with `time` (ms).
+// An icon answers a press, so it is quick: signs on a screen in 1 s, things in 1.6 s.
+// A longer motion waits less and moves a little faster (runMotion in verbs.js). An icon can ask for its own time with `time` (ms).
 const SIGNS = new Set(["Align & arrange", "Arrows & navigation", "Browser & web", "Charts", "Chevrons & corners", "Code & git", "Cursors & actions", "Form controls", "Interface", "Layout", "Letters", "Math", "Tables", "Text & lists", "Text format"]);
 export const isSign = (group = "") => group.startsWith("Basic") || SIGNS.has(group);
-export const timeFor = (icon) => icon?.time ?? (isSign(icon?.group) ? 800 : 1200);
+export const timeFor = (icon) => icon?.time ?? (isSign(icon?.group) ? 1000 : 1600);

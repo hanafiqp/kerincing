@@ -109,7 +109,7 @@ Two different things should not share a sound; check with `node tools/sound/audi
 **The sound scheme.** Three rules, kept in `tools/sound/scheme.mjs` and checked by `scheme.test.mjs`:
 1. Same meaning, same sound; another meaning, another sound. A plus sounds the same bare, on a square and on a circle; backspace does not sound like braces.
 2. An animal is heard only where the animal is. A sign (every "Basic ..." group) uses only the sounds made for signs.
-3. An icon is quick: 0.8 s for a sign, 1.2 s for a thing, sound included. A longer motion is played faster until it fits, so keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
+3. An icon is quick: about 1 s for a sign, 1.6 s for a thing. A longer motion first waits less, then moves at most a quarter faster; a sound is never played faster, it fades out. So keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
 
 **Glass style.** The biggest shape of the `glyph` becomes the frosted sheet; smaller shapes lying on it are details; the rest is dark, behind it, and blurred through it.
 If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"], top: ["badge"] }`.
