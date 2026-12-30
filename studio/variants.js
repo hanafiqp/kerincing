@@ -10,7 +10,7 @@
 //
 //   solid    the icon as drawn
 //   outline  silhouette and key shapes become lines in the icon color
-//   line     the same drawing with a pen half as heavy: light and airy
+//   line     the same drawing with a finer pen: light and airy
 //   duotone  light fill + line, in the icon color
 //   tonal    one color: the drawing mapped onto shades of the icon color
 //   glass    frosted: the main shape is a pale sheet, what is behind it is dark and blurred through it (glass.js)
@@ -61,7 +61,7 @@ export const STYLE_CSS = `
   svg[data-layer=line] .k-v * { fill: none; stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
   /* Detail dots are sized from the line weight, so they stay small and even across icons. */
   svg[data-layer=line] .k-v .dot { fill: var(--c); stroke: none; r: calc(var(--k-sw) * .8); }
-  svg[data-layer=line][data-variant=line] .k-v .dot { r: calc(var(--k-sw) * 1.1); }
+  svg[data-layer=line][data-variant=line] .k-v .dot { r: var(--k-sw); }
   svg[data-layer=glyph] .k-v .gap { fill: var(--k-ko, #fff); stroke: var(--k-ko, #fff); stroke-width: 2.5px; }
   svg[data-layer=line] .k-v .s { fill: var(--k-paper, #fff); }
   /* Fun: cartoon look from the line drawing: flat color shapes, navy ink outline, hard drop shadow. */
