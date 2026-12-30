@@ -38,6 +38,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },
-    { part: "mark", verb: "pop", scale: 1.2, sfx: "grow", delay: 150 },
+    { part: "mark", verb: "pop", scale: 1.2, sfx: "nudge", delay: 150 },
   ],
 };

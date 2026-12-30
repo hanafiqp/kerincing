@@ -18,7 +18,7 @@
 
 import { spring, ease } from "./easing.js";
 import { EXACT, LAYERED, presets } from "./sounds.js";
-import { objectOf, objectSounds, placed, timeFor, isSign, wayOf, SIDE } from "./bodies.js";
+import { objectOf, objectSounds, placed, timeFor, isSign, wayOf, toward, SIDE } from "./bodies.js";
 
 const silent = new Proxy({}, { get: () => () => {} });
 
@@ -494,7 +494,7 @@ const slide = {
     timeline(ctx, part, [[0, "none", ease.out], [tOut, pose], [tBack, pose, back.easing], [end, "none"]]);
     // Heard along the way: out to where the part goes, and back.
     const s = ctx.sound, o = objSounds(ctx), out = tOut / 1000, home = tBack / 1000;
-    const far = (SIDE * dx) / (Math.hypot(dx, dy) || 1), up = dy < 0 ? 1.7 : 1 / 1.3; // up sounds like rising
+    const far = ((SIDE * dx) / (Math.hypot(dx, dy) || 1)) * (ctx.apart ?? 1), up = dy < 0 ? 1.7 : 1 / 1.3; // up sounds like rising
     const travel = (gain, d = out) => { o.rub(0, d, { x1: far, x0: -far * 0.25, rise: up, gain }); o.rub(home, 0.22, { x0: far, x1: 0, rise: 1 / up, gain: gain * 0.8 }); };
     o.cue({ t: 0, dur: out, x0: -far * 0.25, x1: far, out: true }); // first, so a named sound follows this one
     o.cue({ t: home, dur: 0.22, x0: far, x1: 0 });
@@ -507,7 +507,7 @@ const slide = {
     } else if (material === "none") {
       // Silent of its own, but a named sound can still follow the part.
     } else if (material === "zip") {
-      for (let i = 0; i < 14; i++) s.noise((i / 14) * out, 0.008, { filter: "highpass", f: 2700 + i * 70, gain: 0.25, pan: far * (i / 7 - 1) });
+      for (let i = 0; i < 14; i++) s.noise((i / 14) * out, 0.008, { filter: "highpass", f: 2700 + i * 70, gain: 0.25, pan: far * (i / 10 - 0.3) });
       for (let i = 0; i < 14; i++) s.noise(home + (i / 14) * 0.25, 0.008, { filter: "highpass", f: 3600 - i * 60, gain: 0.2, pan: far * (1 - i / 7) });
     } else {
       o.tap(out * 0.8, { x: far });
@@ -564,9 +564,12 @@ export function runMotion(ctx, motion, icon) {
   let steps = motion, whole = length(steps);
   for (const k of [0.75, 0.5, 0.3]) if (whole > most) { steps = motion.map((step) => less(step, k)); whole = length(steps); }
   const pace = Math.min(1, Math.max(SLOWEST, most / whole)), end = whole * pace;
+  // Parts that move apart with one sound for all of them: it belongs to no side.
+  const slides = motion.filter((m) => m.verb === "slide" && m.by?.[0]);
+  const apart = slides.length > 1 && slides.filter((m) => (m.sfx ?? m.material) !== "none").length === 1 ? Math.abs(slides.reduce((a, m) => a + m.by[0], 0)) / slides.reduce((a, m) => a + Math.abs(m.by[0]), 0) : 1;
   const heard = listen(ctx.sound);
   for (const step of steps) {
-    const d = (step.delay ?? 0) * pace, c = { part: ctx.part, object, ...paced(ctx.anim, heard, d, pace) };
+    const d = (step.delay ?? 0) * pace, c = { part: ctx.part, object, apart, ...paced(ctx.anim, heard, d, pace) };
     if (step.sfx && presets[step.sfx]) {
       // The object's own sound replaces the verb's default sound, but follows its motion:
       // the verb runs silently and leaves cues (what lands when, what moves where).
@@ -579,13 +582,21 @@ export function runMotion(ctx, motion, icon) {
       // hits: where to land, unless the icon has set the moment itself.
       presets[step.sfx](s, t, e, { object, sample: icon?.sample, hits: step.sfxAt == null ? s.hits : [], obj: objectSounds(s, object) });
       if (LAYERED.has(step.sfx)) landing(objectSounds(out, object), cues, e);
-    } else verbs[step.verb].run({ ...c, obj: objectSounds(c.sound, object) }, step);
+    } else {
+      const sound = way ? leaning(c.sound, way) : c.sound;
+      verbs[step.verb].run({ ...c, sound, obj: objectSounds(sound, object) }, step);
+    }
   }
   // A press is answered at once: when the story is only heard later (a coin on its way down), the thing is touched first.
   if (heard.first > 0.2 && heard.first < Infinity) objectSounds(heard, object).tap(0, { gain: 0.8, pitch: 0.7 });
   quiet(ctx.sound, heard, Math.max(most, end), icon);
   return end;
 }
+// A verb's own sounds, heard toward the side the whole icon goes to.
+const leaning = (s, way) => {
+  const side = (p = {}) => ({ ...p, pan: toward(p.pan ?? 0, way), panTo: toward(p.panTo ?? p.pan ?? 0, way) });
+  return { tone: (sec, f, dur, p) => s.tone(sec, f, dur, side(p)), noise: (sec, dur, p) => s.noise(sec, dur, side(p)), voiced: (sec, dur, p) => s.voiced(sec, dur, side(p)) };
+};
 const SLOWEST = 0.8;
 // The same step with less waiting in it.
 const less = (step, k) => ({ ...step, ...Object.fromEntries(["hold", "gap", "delay"].filter((w) => step[w]).map((w) => [w, step[w] * k])) });

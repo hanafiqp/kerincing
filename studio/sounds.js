@@ -54,7 +54,7 @@ const CORNERS = { shapes: 3, triangle: 3, "cone": 3, "pyramid-shape": 3, pentago
 const HALF = {
   square: 0, rectangle: 3, "rectangle-vertical": 5, "square-dashed": 7, rhombus: -2, trapezoid: 2, parallelogram: -4, cube: -5, "cross-shape": 9, triangle: 4, cone: 7, "pyramid-shape": -3, badge: 5,
   circle: 0, oval: 3, capsule: 1, squircle: 5, semicircle: 7, "quarter-circle": 11, "circle-half": -4, "ring-shape": -5, crescent: 12, cylinder: -7, "flower-shape": 8,
-  alpha: 0, beta: 2, delta: 4, theta: 5, lambda: 7, mu: 9, pi: -2, sigma: -7, phi: 11, omega: -5, partial: -1, spade: 3, kanban: -4, "kanban-square": -4, "layout-kanban": -4, // letters and cards too
+  alpha: 0, beta: 2, delta: 4, theta: 5, lambda: 7, mu: 9, pi: -2, sigma: -7, phi: 11, omega: -5, partial: -1, spade: 3, kanban: -4, "kanban-square": -4, "layout-kanban": -4, "sort-ascending": -5, "sort-descending": -5, pilcrow: 7, // letters, cards and lists too
 };
 const own = (i) => 2 ** ((HALF[i.object.name] ?? 0) / 12);
 // Where an arrow goes, read from its name: corner-left-down goes left, then down.
@@ -66,9 +66,9 @@ export const presets = {
   // Same meaning, same sound. All in one key, all over within a third of a second, never moved in pitch
   // or pace per icon (EXACT). tools/sound/scheme.mjs says which sign gets which.
   touch(s, t, dur, i = plain) { if (i.obj) i.obj.tap(t, { gain: 1.1, pitch: 0.6 }); else tick(s, t); }, // a finger on the thing: its own material
-  key(s, t) { tick(s, t, { f: 250, gain: 0.3 }); tick(s, t + 0.075, { f: 390, gain: 0.08 }); }, // one key down, and up again
+  key(s, t, dur, i = plain) { const k = own(i); tick(s, t, { f: 250 * k, gain: 0.3 }); tick(s, t + 0.075, { f: 390 * k, gain: 0.08 }); }, // one key down, and up again
   erase(s, t) { tick(s, t, { f: 235, gain: 0.32, pan: 0 }); s.noise(t + 0.05, 0.13, { f: 2100, f2: 700, q: 1.8, gain: 0.16, attack: 0.03, pan: 0.2, panTo: -0.8 }); }, // one key, and the letter is swept off to the left
-  pair(s, t, dur, i = plain) { const f = { braces: 294, brackets: 370, parentheses: 440 }[i.object.name] ?? 330; tick(s, t, { f, gain: 0.24, ...L }); tick(s, t + 0.085, { f: f * 0.84, gain: 0.24, ...R }); }, // open on the left, close on the right
+  pair(s, t, dur, i = plain) { const f = [["braces", 294], ["brackets", 370], ["parentheses", 440], ["quote", 494]].find(([n]) => i.object.name?.includes(n))?.[1] ?? 330; tick(s, t, { f, gain: 0.24, ...L }); tick(s, t + 0.085, { f: f * 0.84, gain: 0.24, ...R }); }, // open on the left, close on the right
   same(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 523, { d: 0.18, ...R }); }, // twice the very same
   clash(s, t) { mallet(s, t, 523, { d: 0.13, ...L }); mallet(s, t + 0.11, 370, { d: 0.22, ...R }); s.tone(t + 0.11, 392, 0.22, { gain: 0.18, attack: 0.002, ...R }); }, // the second does not fit the first
   split(s, t) { mallet(s, t, 392, { d: 0.1, gain: 0.24 }); mallet(s, t + 0.1, 784, { d: 0.18, gain: 0.15, pan: -0.8 }); mallet(s, t + 0.125, 784, { d: 0.18, gain: 0.15, pan: 0.8 }); }, // one becomes two
@@ -76,7 +76,7 @@ export const presets = {
   near(s, t) { s.tone(t, 523, 0.3, { to: 545, gain: 0.15, attack: 0.012, pan: -0.5 }); s.tone(t + 0.03, 545, 0.28, { to: 523, gain: 0.15, attack: 0.012, pan: 0.5 }); }, // two notes that almost meet
   grow(s, t) { s.tone(t, 330, 0.22, { to: 660, gain: 0.19, attack: 0.03 }); s.noise(t, 0.2, { f: 700, f2: 2400, q: 1.8, gain: 0.09, attack: 0.08, pan: 0 }); mallet(s, t + 0.16, 660, { d: 0.15, gain: 0.15 }); },
   shrink(s, t) { s.tone(t, 660, 0.2, { to: 330, gain: 0.17, attack: 0.012 }); s.noise(t, 0.17, { f: 2400, f2: 700, q: 1.8, gain: 0.09, attack: 0.03, pan: 0 }); tick(s, t + 0.17, { f: 247, gain: 0.22 }); },
-  count(s, t) { [392, 440, 494, 587].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.13 + k * 0.025, pan: k * 0.3 - 0.45 })); }, // one on top of the other
+  count(s, t, dur, i = plain) { [392, 440, 494, 587].forEach((f, k) => mallet(s, t + k * 0.05, f * own(i), { d: k === 3 ? 0.17 : 0.07, gain: 0.13 + k * 0.025, pan: k * 0.3 - 0.45 })); }, // one on top of the other
   rows(s, t) { [0, 1, 2].forEach((k) => tick(s, t + k * 0.06, { f: 440 - k * 70, gain: 0.2, pan: k * 0.3 - 0.3 })); }, // line, line, line
   dots(s, t) { [587, 659, 587].forEach((f, k) => mallet(s, t + k * 0.075, f, { d: 0.08, gain: 0.15, pan: k * 0.6 - 0.6 })); },
   loop(s, t, dur, i = plain) { const back = /^(undo|rotate-left)/.test(i.object.name) ? -1 : 1; [[440, 0], [587, -0.8], [440, 0], [587, 0.8]].forEach(([f, pan], k) => s.tone(t + k * 0.06, back < 0 ? 1027 - f : f, 0.14, { gain: 0.11 + k * 0.02, attack: 0.012, pan: pan * back })); }, // round and round the head, out on the right; back again starts high and goes out on the left
@@ -126,7 +126,7 @@ export const presets = {
   greater(s, t) { mallet(s, t, 330, { d: 0.14, gain: 0.3 }); mallet(s, t + 0.12, 659, { d: 0.13, gain: 0.11 }); }, // the big one first
   lesser(s, t) { mallet(s, t, 659, { d: 0.1, gain: 0.11 }); mallet(s, t + 0.12, 330, { d: 0.18, gain: 0.3 }); },
   spread(s, t) { mallet(s, t, 523, { d: 0.1, gain: 0.24, pan: -0.6 }); mallet(s, t + 0.09, 659, { d: 0.18, gain: 0.16, pan: 0.5 }); mallet(s, t + 0.13, 784, { d: 0.2, gain: 0.16, pan: 0.8 }); }, // one tells the others
-  countdown(s, t) { [587, 494, 440, 392].forEach((f, k) => mallet(s, t + k * 0.05, f, { d: k === 3 ? 0.17 : 0.07, gain: 0.14 + k * 0.025, pan: 0.45 - k * 0.3 })); }, // count, from the top
+  countdown(s, t, dur, i = plain) { [587, 494, 440, 392].forEach((f, k) => mallet(s, t + k * 0.05, f * own(i), { d: k === 3 ? 0.17 : 0.07, gain: 0.14 + k * 0.025, pan: 0.45 - k * 0.3 })); }, // count, from the top
   swap(s, t) { s.tone(t, 392, 0.17, { to: 659, gain: 0.17, attack: 0.012, pan: -0.5, panTo: 0.5 }); s.tone(t + 0.12, 659, 0.17, { to: 392, gain: 0.17, attack: 0.012, pan: 0.5, panTo: -0.5 }); }, // one goes up while the other comes down
   endless(s, t) { [[440, 659, -0.7, 0], [659, 440, 0, 0.7], [440, 659, 0.7, 0], [659, 440, 0, -0.7]].forEach(([f, to, pan, panTo], k) => s.tone(t + k * 0.075, f, 0.12, { to, gain: 0.15, attack: 0.02, pan, panTo })); }, // round one side, round the other
   merge(s, t) { mallet(s, t, 659, { d: 0.09, gain: 0.15, pan: -0.8 }); mallet(s, t + 0.03, 784, { d: 0.09, gain: 0.15, pan: 0.8 }); mallet(s, t + 0.13, 392, { d: 0.22, gain: 0.26, pan: 0 }); }, // two become one

@@ -93,16 +93,16 @@ export const SOUNDS = {
   ...say("latch", "align-objects-left align-objects-right align-objects-top align-objects-bottom align-objects-center align-objects-middle snap-to-grid group-objects"),
   ...say("split", "shapes-exclude ungroup-objects"), ...say("near", "shapes-intersect"), ...say("dots", "distribute-horizontal distribute-vertical"), ...say("same", "flip-horizontal flip-vertical"),
   ...say("rise", "bring-to-front"), ...say("fall", "send-to-back"), ...say("grow", "margin aspect-ratio"), ...say("shrink", "padding"),
-  // Math: a Greek letter is one clear note
+  // Math: a name for something is one clear note
   ...say("ping", "function-sign function-fx variable-x"), ...say("near", "intersect-set"),
   ...say("latch", "element-of subset-of"), ...say("swipe", "empty-set"), ...say("write", "integral"),
   // Arrows
   ...say("rise", "arrow-big-up arrow-curve-up external-link"), ...say("fall", "arrow-big-down arrow-curve-down"),
   ...say("glide", "arrow-big-left arrow-big-right arrow-exit log-out cursor-arrow"),
   ...say("latch", "arrow-enter log-in"), ...say("split", "arrow-split arrows-split"), ...say("loop", "arrow-loop arrows-cycle arrow-spiral undo redo"), ...say("write", "arrow-zigzag"),
-  ...say("grow", "fullscreen zoom-in move-drag"), ...say("shrink", "zoom-out"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
+  ...say("grow", "fullscreen zoom-in"), ...say("nudge", "move-drag"), ...say("shrink", "zoom-out"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
   // Browser, forms, code, cursors, tables
-  ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("typing", "code-slash web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
+  ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("pair", "code-slash"), ...say("typing", "web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
   ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"),
   ...say("pair", "code-block code-braces code-brackets"), ...say("split", "git-branch git-fork"), ...say("glide", "git-pull-request"),
   ...say("loop", "cursor-loading loader-spinner"), ...say("add", "copy-plus"), ...say("clasp", "cursor-grab"), ...say("dots", "drag-handle"), ...say("latch", "pin"),

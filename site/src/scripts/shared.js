@@ -16,7 +16,7 @@ const changed = [];
 export const onTone = (fn) => { changed.push(fn); };
 
 // For sounds of the page itself (a copy button, the folder). Icons are not placed by where they stand:
-// that would drown the left and right of their own motion.
+// that would drown the left and right of their own motion. Only the strings (chime.js) and the bajaj are.
 export const panOf = (el) => {
   const r = el.getBoundingClientRect();
   return ((r.left + r.width / 2) / innerWidth) * 1.6 - 0.8;

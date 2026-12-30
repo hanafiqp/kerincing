@@ -63,8 +63,8 @@ function mark(kind, x, y, k, on, C, base) {
       question: [{ verb: "ring", part: M, pivot: [x, y + 4 * k], amp: 18, cycles: 2, tone: "none", sfx: "query" }],
       download: [{ verb: "slide", part: M, by: [0, badge ? 3.5 : 4.5], hold: 80, sfx: "drop" }],
       upload: [{ verb: "slide", part: M, by: [0, badge ? -5 : -5], hold: 80, sfx: "sent" }],
-      code: [pop({ sfx: "typing", beats: 2, gap: 190, scale: 1.18 })],
-      text: [{ verb: "slide", part: M, by: [3, 0], hold: 60, sfx: "typing" }],
+      code: [pop({ sfx: "pair", beats: 2, gap: 190, scale: 1.18 })],
+      text: [{ verb: "slide", part: M, by: [3, 0], hold: 60, sfx: "write" }],
     }[kind];
   } else if (STROKES[kind]?.s || STROKES[kind]?.f || STROKES[kind]?.dots) {
     const K = STROKES[kind], w = (badge ? 2.9 : 3.5) * (K.w ?? 1), to = (pts) => pts.map(([a, b]) => [x + a * k, y + b * k]), at = (d) => place(d, 0, 0, k, x, y);

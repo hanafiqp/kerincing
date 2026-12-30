@@ -169,9 +169,10 @@ export function placed(s, name, o, cues, t0, length, exact = false, way = 0) {
   const len = Math.max(0.3, length);
   const moves = cues.filter((c) => c.dur), hits = cues.filter((c) => c.hit);
   const from = way ? -Math.sign(way) : moves[0] && moves[0].x1 < moves[0].x0 ? 1 : -1; // where it comes from
+  const aside = way || moves.some((c) => c.x1 !== c.x0);
   const along = (sec) => clamp((sec - t0) / len, 0, 1);
   const x = (sec) => {
-    if (passing) return from * (0.35 - 1.2 * along(sec)); // it is heard longest where it goes
+    if (passing) return aside ? from * (0.35 - 1.2 * along(sec)) : 0.85 * (2 * along(sec) - 1); // heard longest where it goes; one that only goes up or down just crosses
     const m = moves.find((c) => sec >= c.t && sec <= c.t + c.dur);
     if (m) { const k = (sec - m.t) / m.dur; return m.x0 + (m.x1 - m.x0) * (m.out ? 1 - (1 - k) ** 3 : k); } // it leaves fast, like the part does
     const past = cues.filter((c) => c.t <= sec).pop();
@@ -190,8 +191,7 @@ export function placed(s, name, o, cues, t0, length, exact = false, way = 0) {
     return { pan: clamp(x(passing ? sec + d * 0.2 : sec) + w, -1, 1), panTo: clamp(x(sec + d) + w * 0.6, -1, 1) };
   };
   // A preset that says where a sound is (pan) keeps it there, unless it also says where it goes (panTo).
-  const lean = (v) => (passing ? v : v * (1 - Math.abs(way) / 2) + way / 2);
-  const spot = (sec, d, p) => { const q = { ...place(sec, d), ...(p.pan != null && { panTo: p.pan }), ...p }; return { ...q, pan: lean(q.pan), panTo: lean(q.panTo) }; };
+  const spot = (sec, d, p) => { const q = { ...place(sec, d), ...(p.pan != null && { panTo: p.pan }), ...p }; return passing ? q : { ...q, pan: toward(q.pan, way), panTo: toward(q.panTo, way) }; };
   return {
     hits,
     tone: (sec, f, d, p = {}) => s.tone(when(sec), f * tune * doppler(sec), d, { ...spot(sec, d, p), to: p.to && p.to * tune * doppler(sec + d), gain: (p.gain ?? 0.4) * near(sec) }),
@@ -204,6 +204,8 @@ export function placed(s, name, o, cues, t0, length, exact = false, way = 0) {
   };
 }
 
+// Moves a place (pan) toward the side the whole icon goes to.
+export const toward = (v, way) => v * (1 - Math.abs(way) * 0.75) + way * 0.75;
 // The side an icon moves to, -0.8 (left) .. 0.8 (right). What counts is the direction, not how far: a sign moves
 // only a few units, and still goes clearly to one side. Parts that move apart, or up and down, give 0.
 export const SIDE = 0.8;

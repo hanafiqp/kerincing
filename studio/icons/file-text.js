@@ -35,6 +35,6 @@ export default {
   parts: { page: null, mark: "page" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "slide", part: "mark", by: [3, 0], hold: 60, sfx: "typing", delay: 150 },
+    { verb: "slide", part: "mark", by: [3, 0], hold: 60, sfx: "write", delay: 150 },
   ],
 };

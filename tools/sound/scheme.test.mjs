@@ -78,14 +78,16 @@ test("in Basic, signs that mean something else share no sound", () => {
 test("no two Basic signs play the same notes, unless they say the same", () => {
   const family = ["approximate arrow-wave tilde", "arrow-down arrow-down-left arrow-down-right", "arrow-up arrow-up-left arrow-up-right", "arrow-left arrow-right", "arrow-left-from-line arrow-right-from-line", "arrow-up-from-dot arrow-up-from-line",
     "arrow-left-to-line arrow-right-to-line chevron-first chevron-last", "corner-left-down corner-right-down", "corner-left-up corner-right-up", "u-turn-left u-turn-right", "chevrons-left chevrons-right", "caret-down chevron-down", "caret-up chevron-up", "caret-left caret-right chevron-left chevron-right",
-    "arrows-in chevrons-down-up chevrons-right-left minimize", "arrows-out chevrons-left-right maximize move", "battery-full signal-full", "battery-high signal-high", "battery-medium signal-medium", "battery-low battery-warning exclamation-mark warning", "question question-mark",
-    "bitcoin-sign cent-sign dollar dollar-sign euro euro-sign pound pound-sign rupiah-sign yen-sign", "bolt zap", "chart sort-ascending", "copyright registered", "heart heart-half", "more more-vertical", "refresh rotate-right"].map((f) => new Set(f.split(" ")));
+    "arrows-in chevrons-down-up chevrons-right-left minimize", "arrows-out chevrons-left-right maximize", "move move-horizontal", "diamond star star-four star-half star-six badge-star list-star map-pin-star message-square-star ticket-star", "battery-full signal-full", "battery-high signal-high", "battery-medium signal-medium", "battery-low battery-warning exclamation-mark warning", "question question-mark",
+    "bitcoin-sign cent-sign dollar dollar-sign euro euro-sign pound pound-sign rupiah-sign yen-sign", "bolt zap", "copyright registered", "heart heart-half", "more more-vertical", "refresh rotate-right"].map((f) => new Set(f.split(" ")));
+  family.push(new Set(Object.keys(icons).filter((n) => /^(camera|webcam|image)(-|$)/.test(n)))); // one shutter for every picture taken
   const luck = Math.random, same = {}; Math.random = () => 0.5; // no two sparkles are alike by luck only
   try {
     for (const i of Object.values(icons)) if (i.group.startsWith("Basic")) {
       const notes = [], sound = { fade() {}, pack: PACKS.crisp, tone: (_, f) => notes.push(Math.round(f)), noise: (_, d, p) => notes.push(`n${Math.round(p.f)}`), voiced: (_, d, p) => notes.push(`v${p.f}`) };
       runIcon({ part: () => null, anim() {}, sound }, i);
-      (same[notes.join()] ??= new Set()).add(i.name.replace(/-(square|circle|octagon)$/, ""));
+      const free = i.motion.map((m) => m.sfx).filter((s) => s && s !== "none" && !EXACT.has(s)); // these change in pitch with the icon's name, which does not make them another sound
+      (same[free.join() || notes.join()] ??= new Set()).add(i.name.replace(/-(square|circle|octagon)$/, ""));
     }
   } finally { Math.random = luck; }
   assert.deepEqual(Object.values(same).filter((s) => s.size > 1 && !family.some((f) => [...s].every((n) => f.has(n)))).map((s) => [...s].join(" ")), []);
@@ -99,19 +101,21 @@ const side = (i) => {
   return { mean: sum / all, last: last.x };
 };
 test("what moves to the right is heard on the right", () => {
-  let n = 0;
+  let n = 0, apart = 0;
   const wrong = [];
   for (const i of Object.values(icons)) {
     const by = (i.motion ?? []).map((m) => m.verb === "slide" && m.by);
-    if (!by.length || by.includes(false)) continue; // turns, swings and lids have sides of their own
-    const dx = by.reduce((a, b) => a + b[0], 0), across = by.reduce((a, b) => a + Math.abs(b[0]), 0), up = by.reduce((a, b) => a + Math.abs(b[1]), 0);
+    const slid = by.filter(Boolean), sum = slid.reduce((a, b) => a + b[0], 0), wide = slid.reduce((a, b) => a + Math.abs(b[0]), 0);
+    if (slid.length === by.length && slid.length > 1 && wide && Math.abs(sum) < 0.01) { apart++; const x = side(i).mean; if (Math.abs(x) > (i.motion.filter((m) => m.sfx !== "none").length > 1 ? 0.45 : 0.25)) wrong.push(`${i.name} ${x.toFixed(2)}, but its parts move apart`); continue; }
+    if (!slid.length || (by.includes(false) && !/^(log-in|log-out|cart-heart|list-heart|heart-minus|search-heart|tape-measure)$/.test(i.name))) continue; // turns, swings and lids have sides of their own
+    const dx = sum, across = wide, up = slid.reduce((a, b) => a + Math.abs(b[1]), 0);
     if (across <= up || Math.abs(dx) < across * 0.9) continue; // up and down, or apart
     n++;
-    if (["board-game", "face-silent", "sort-descending"].includes(i.name)) continue; // the piece that is heard goes up; a zip runs from side to side; the arrow goes down
+    if (["board-game", "sort-descending"].includes(i.name)) continue; // what is heard there goes up or down
     const x = side(i).mean * Math.sign(dx), least = isSign(i.group) ? 0.2 : 0.05;
     if (!(x > least)) wrong.push(`${i.name} ${x.toFixed(2)}`);
   }
-  assert.ok(n > 150, `${n} icons`);
+  assert.ok(n > 150 && apart > 15, `${n} icons, ${apart} move apart`);
   assert.deepEqual(wrong, []);
 });
 test("left and right are each other's mirror", () => {
