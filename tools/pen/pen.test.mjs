@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { all } from "../../studio/icons/index.js";
 import { SHAPES, penned, weight } from "../../studio/variants.js";
-import { checkIcon } from "../../studio/verbs.js";
+import { checkIcon, runIcon } from "../../studio/verbs.js";
 import { parse } from "../draw/tree.mjs";
 import { MAIN, pathOf, penOf, penText, runs } from "./pen.mjs";
 import { SHUT, SIGNS } from "./signs.mjs";
@@ -67,6 +67,23 @@ test("the parts stay where they were, so the same motion moves this style too", 
     assert.deepEqual(parts(now), parts(was), i.name);
     assert.deepEqual(checkIcon(i, now), checkIcon(i, was), i.name);
   }
+});
+test("every motion finds its parts in this style, and moves them by real numbers", () => {
+  const sound = new Proxy({}, { get: () => () => {} });
+  const moves = (i, markup) => {
+    const t = parse(markup), out = [], part = (n) => t.querySelector(`[data-part="${n}"]`);
+    const anim = (n, frames, o) => { const el = typeof n === "string" ? part(n) : n; out.push(`${el ? el.attrs["data-part"] ?? "whole" : `no ${n}`} ${JSON.stringify(frames)} ${JSON.stringify(o)}`); return { finished: Promise.resolve(), cancel() {} }; };
+    runIcon({ part, anim, sound, body: t.children[0], svg: t }, i);
+    return out;
+  };
+  let some = 0;
+  for (const i of all) {
+    const got = moves(i, penned(i.line, i.pen)); some += got.length;
+    assert.equal(got.length, moves(i, i.line).length, i.name);
+    for (const g of got) assert.doesNotMatch(g, /NaN|Infinity|undefined/, i.name);
+    assert.deepEqual(got.filter((g) => g.startsWith("no ")).length, moves(i, i.line).filter((g) => g.startsWith("no ")).length, i.name);
+  }
+  assert.ok(some > all.length);
 });
 test("icons differ from each other in this style as they do in outline", () => {
   const twin = (f) => { const m = new Map(); for (const i of all) { const k = f(i).replace(/\s+/g, " "); m.set(k, [...(m.get(k) ?? []), i.name]); } return new Set([...m.values()].filter((v) => v.length > 1).map(String)); };
