@@ -36,6 +36,6 @@ export default {
     </g>`,
   parts: { door: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [4, 0], hold: 50, material: "drawer" },
+    { verb: "slide", part: "arrow", by: [4, 0], hold: 50, material: "drawer", sfx: "glide" },
   ],
 };

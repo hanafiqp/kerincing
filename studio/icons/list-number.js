@@ -28,7 +28,7 @@ export default {
   ${each((d, i, n) => `<path data-part="row${n}" class="s lt" d="${d}"/><path data-part="no${n}" d="${PEN[i]}"/>`)}`,
   parts: { row1: null, row2: null, row3: null, no1: null, no2: null, no3: null },
   motion: [1, 2, 3].flatMap((n) => [
-    { verb: "pop", part: `no${n}`, scale: 1.4, delay: (n - 1) * 230 },
-    { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 40, material: n === 3 ? "switch" : "none", delay: (n - 1) * 230 },
+    { verb: "pop", part: `no${n}`, scale: 1.4, delay: (n - 1) * 230, sfx: n === 1 ? "count" : "none" },
+    { verb: "slide", part: `row${n}`, by: [2.5, 0], hold: 40, material: "none", delay: (n - 1) * 230 },
   ]),
 };

@@ -23,6 +23,6 @@ export default {
   // The lines shrink to their align-left widths, then stretch out to the right edge again.
   motion: ROWS.map(([y, , k], i) => ({
     verb: "open", part: `row${i + 1}`, hinge: [11, y + 2.75], mode: "fold", axis: "x", fold: k, hold: 140, delay: i * 50,
-    ...(i === 3 ? {} : { sfx: i ? "none" : "typing" }), // the last line is heard landing
+    sfx: i ? "none" : "typing",
   })),
 };

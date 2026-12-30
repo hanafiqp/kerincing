@@ -16,7 +16,7 @@ export default {
   parts: { open: null, close: null },
   glass: { front: ["open"], back: ["close"] },
   motion: [
-    { verb: "pop", part: "open", scale: 1.2 },
-    { verb: "pop", part: "close", scale: 1.2, delay: 170, sfx: "click" },
+    { verb: "pop", part: "open", scale: 1.2, sfx: "pair" },
+    { verb: "pop", part: "close", scale: 1.2, delay: 170, sfx: "none" },
   ],
 };

@@ -36,5 +36,5 @@ export default {
   line: `
   <g data-part="hook"><path class="s" d="${HOOK}"/></g>`,
   parts: { hook: null },
-  motion: [{ verb: "spin", part: "hook", pivot: [24.5, 23], turns: 1, dir: 1, duration: 700, sound: "whoosh" }],
+  motion: [{ verb: "spin", part: "hook", pivot: [24.5, 23], turns: 1, dir: 1, duration: 700, sound: "whoosh", sfx: "loop" }],
 };

@@ -46,6 +46,6 @@ export default {
     </g>`,
   parts: { dots: null, block: null },
   motion: [
-    { verb: "slide", part: "block", by: [-3, -3], hold: 90, material: "stapler" },
+    { verb: "slide", part: "block", by: [-3, -3], hold: 90, material: "stapler", sfx: "latch" },
   ],
 };

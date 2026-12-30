@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { a: null, b: null },
   motion: [
-    { verb: "slide", part: "b", by: [-3, -3], hold: 120, sfx: "swoosh" },
+    { verb: "slide", part: "b", by: [-3, -3], hold: 120, sfx: "rise" },
   ],
 };

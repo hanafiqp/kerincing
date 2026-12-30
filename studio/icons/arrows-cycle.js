@@ -30,6 +30,6 @@ export default {
     </g>`,
   parts: { all: null, arrow: "all" },
   motion: [
-    { verb: "spin", part: "all", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "whistle" },
+    { verb: "spin", part: "all", pivot: [24, 24], turns: 0.5, duration: 800, sfx: "loop" },
   ],
 };

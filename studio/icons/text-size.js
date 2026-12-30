@@ -34,6 +34,6 @@ export default {
   // Both stand on the same baseline while they trade sizes.
   motion: [
     { verb: "slide", part: "big", by: [-2, 0], grow: 0.68, hold: 300, material: "none" },
-    { verb: "slide", part: "small", by: [-4, 0], grow: 1.6, hold: 300, material: "none", sfx: "boing" },
+    { verb: "slide", part: "small", by: [-4, 0], grow: 1.6, hold: 300, material: "none", sfx: "grow" },
   ],
 };

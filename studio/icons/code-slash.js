@@ -18,8 +18,8 @@ export default {
   parts: { lt: null, gt: null, slash: null },
   glass: { front: ["lt", "gt"], back: ["slash"] },
   motion: [
-    { verb: "slide", part: "lt", by: [-3, 0], hold: 260, material: "none", sfx: "typing" },
+    { verb: "slide", part: "lt", by: [-3, 0], hold: 260, material: "none", sfx: "pair" },
     { verb: "slide", part: "gt", by: [3, 0], hold: 260, material: "none", sfx: "none" },
-    { verb: "ring", part: "slash", pivot: [24, 24], amp: 24, cycles: 1, tone: "tick", delay: 120 },
+    { verb: "ring", part: "slash", pivot: [24, 24], amp: 24, cycles: 1, tone: "tick", delay: 120, sfx: "none" },
   ],
 };

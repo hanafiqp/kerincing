@@ -24,7 +24,7 @@ export default {
   parts: { hat: null, glasses: null },
   glass: { front: ["hat"], back: ["glasses"] },
   motion: [
-    { verb: "open", sfx: "swoosh", part: "hat", hinge: [41, 22], angle: 13, hold: 320, material: "soft" },
+    { verb: "open", part: "hat", hinge: [41, 22], angle: 13, hold: 320, material: "soft", sfx: "shrink" },
     { verb: "slide", sfx: "none", part: "glasses", by: [0, -2.5], hold: 200, delay: 160, material: "none" },
   ],
 };

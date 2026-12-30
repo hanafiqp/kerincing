@@ -19,7 +19,7 @@ export default {
   parts: { letter: null, bar: null },
   // The line runs back to its left end and is drawn again; the U sits down on it.
   motion: [
-    { verb: "open", part: "bar", hinge: [6, 40.5], mode: "fold", axis: "x", fold: 0.18, hold: 120, sfx: "rasp", sfxAt: 340 },
-    { verb: "press", part: "letter", depth: 1.8, delay: 440 },
+    { verb: "open", part: "bar", hinge: [6, 40.5], mode: "fold", axis: "x", fold: 0.18, hold: 120, sfx: "write" },
+    { verb: "press", part: "letter", depth: 1.8, delay: 440, sfx: "none" },
   ],
 };

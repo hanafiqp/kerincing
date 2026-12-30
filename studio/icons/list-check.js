@@ -25,7 +25,7 @@ export default {
   ${each((d, i, n) => `<path data-part="row${n}" class="s lt" d="${d}"/><g data-part="tick${n}"><path d="${PEN[i]}"/></g>`)}`,
   parts: { row1: null, row2: null, row3: null, tick1: null, tick2: null, tick3: null },
   motion: [1, 2, 3].flatMap((n) => [
-    { verb: "pop", part: `tick${n}`, scale: 1.5, delay: (n - 1) * 200, tone: "none", sfx: n === 3 ? "success" : "click" },
+    { verb: "pop", part: `tick${n}`, scale: 1.5, delay: (n - 1) * 200, tone: "none", sfx: n === 3 ? "success" : "step" },
     { verb: "press", part: `row${n}`, depth: 1, delay: (n - 1) * 200 + 40, sfx: "none" },
   ]),
 };

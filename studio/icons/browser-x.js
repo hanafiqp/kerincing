@@ -38,7 +38,7 @@ export default {
     </g>`,
   parts: { window: null, mark: "window" },
   motion: [
-    { verb: "press", part: "window", depth: 1.6, sfx: "click" },
+    { verb: "press", part: "window", depth: 1.6, sfx: "touch" },
     { verb: "ring", part: "mark", pivot: [24, 28.6], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150 },
   ],
 };

@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { axis: null, data: null },
   motion: [
-    { verb: "slide", part: "data", by: [2, -2.4], hold: 50, sfx: "flute" },
+    { verb: "slide", part: "data", by: [2, -2.4], hold: 50, sfx: "write" },
   ],
 };

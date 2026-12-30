@@ -39,6 +39,6 @@ export default {
     </g>`,
   parts: { frame: null, main: null },
   motion: [
-    { verb: "pop", part: "main", scale: 1.06, sfx: "snip" },
+    { verb: "pop", part: "main", scale: 1.06, sfx: "split" },
   ],
 };

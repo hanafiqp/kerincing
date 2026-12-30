@@ -23,8 +23,8 @@ export default {
   parts: { home: null, k1: null, k2: null },
   glass: { front: ["home"], back: ["k1", "k2"] },
   motion: [
-    { verb: "pop", part: "home", scale: 1.14 },
-    { verb: "pop", part: "k1", sfx: "click", scale: 1.16, delay: 240, tone: "none" },
-    { verb: "pop", part: "k2", sfx: "beep", scale: 1.16, delay: 400, tone: "none" },
+    { verb: "pop", part: "home", scale: 1.14, sfx: "split" },
+    { verb: "pop", part: "k1", scale: 1.16, delay: 240, tone: "none", sfx: "none" },
+    { verb: "pop", part: "k2", scale: 1.16, delay: 400, tone: "none", sfx: "none" },
   ],
 };

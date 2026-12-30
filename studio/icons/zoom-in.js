@@ -38,7 +38,7 @@ export default {
     <g data-part="sign"><path class="s" d="${PLUS}"/></g></g>`,
   parts: { lens: null, sign: "lens" },
   motion: [
-    { verb: "pop", part: "lens", scale: 1.18, tone: "pop" },
+    { verb: "pop", part: "lens", scale: 1.18, tone: "pop", sfx: "grow" },
     { verb: "pop", part: "sign", scale: 1.35, tone: "none", delay: 60 },
   ],
 };

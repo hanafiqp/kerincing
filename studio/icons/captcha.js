@@ -31,7 +31,7 @@ export default {
   <g data-part="robot"><path d="${ROD}"/><path class="s ac" d="${HEAD}"/><circle class="dot" cx="29.8" cy="26" r="1.6"/><circle class="dot" cx="35.2" cy="26" r="1.6"/></g>`,
   parts: { box: null, check: "box", robot: null },
   motion: [
-    { verb: "open", part: "check", hinge: [11.4, 24], mode: "fold", axis: "x", fold: 0, hold: 120, sfx: "click", sfxAt: 440 },
-    { verb: "ring", part: "robot", pivot: [32.5, 34], style: "swing", amp: 12, cycles: 2, tone: "none", sfx: "beep", delay: 560 },
+    { verb: "open", part: "check", hinge: [11.4, 24], mode: "fold", axis: "x", fold: 0, hold: 120, sfx: "success" },
+    { verb: "ring", part: "robot", pivot: [32.5, 34], style: "swing", amp: 12, cycles: 2, tone: "none", delay: 560, sfx: "none" },
   ],
 };

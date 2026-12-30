@@ -36,10 +36,10 @@ export default {
   <g data-part="c2"><path class="s" d="${C2}"/></g>`,
   parts: { a1: null, a2: null, b1: null, b2: null, c1: null, c2: null },
   motion: [
-    { verb: "slide", part: "a2", by: [0, -3.5], hold: 0, material: "drawer" },
+    { verb: "slide", part: "a2", by: [0, -3.5], hold: 0, material: "drawer", sfx: "dots" },
     { verb: "slide", part: "b2", by: [0, -3.5], hold: 0, material: "none", delay: 70 },
     { verb: "slide", part: "c2", by: [0, -3.5], hold: 0, material: "none", delay: 140 },
-    { verb: "slide", part: "a1", by: [0, -3.5], hold: 0, material: "drawer", delay: 210 },
+    { verb: "slide", part: "a1", by: [0, -3.5], hold: 0, material: "drawer", delay: 210, sfx: "none" },
     { verb: "slide", part: "b1", by: [0, -3.5], hold: 0, material: "none", delay: 280 },
     { verb: "slide", part: "c1", by: [0, -3.5], hold: 0, material: "none", delay: 350 },
   ],

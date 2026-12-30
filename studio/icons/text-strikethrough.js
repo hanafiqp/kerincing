@@ -20,7 +20,7 @@ export default {
   glass: { front: ["bar"], back: ["letter"] },
   // The bar pulls back to its left end, then swipes across and knocks the letter.
   motion: [
-    { verb: "open", part: "bar", hinge: [4, 24], mode: "fold", axis: "x", fold: 0.18, hold: 120, sfx: "swoosh", sfxAt: 260 },
+    { verb: "open", part: "bar", hinge: [4, 24], mode: "fold", axis: "x", fold: 0.18, hold: 120, sfx: "swipe" },
     { verb: "pop", part: "letter", scale: 0.92, delay: 440, tone: "none" },
   ],
 };

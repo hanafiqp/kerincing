@@ -84,7 +84,7 @@ export const presets = {
   halt(s, t) { s.tone(t, 220, 0.14, { to: 147, gain: 0.4, attack: 0.002 }); tick(s, t, { f: 330, gain: 0.16 }); },
   ping(s, t) { mallet(s, t, 784, { d: 0.3, gain: 0.2 }); },
   look(s, t) { s.noise(t, 0.13, { f: 800, f2: 1900, q: 2.6, gain: 0.6, attack: 0.05, pan: -0.6, panTo: 0.3 }); s.noise(t + 0.12, 0.13, { f: 1900, f2: 1000, q: 2.6, gain: 0.52, attack: 0.05, pan: 0.5, panTo: -0.2 }); }, // this way, that way
-  write(s, t) { [[0, 1700, 2500], [0.085, 2300, 1500], [0.16, 1800, 2700]].forEach(([d, f, f2], k) => { s.noise(t + d, 0.065, { f, f2, q: 1.6, gain: 0.15, attack: 0.018, pan: k * 0.3 - 0.3 }); s.tone(t + d, 260 - k * 14, 0.04, { gain: 0.05, attack: 0.008 }); }); }, // three strokes of a pencil
+  write(s, t) { [[0, 1700, 2500], [0.085, 2300, 1500], [0.16, 1800, 2700]].forEach(([d, f, f2], k) => { s.noise(t + d, 0.065, { f, f2, q: 1.6, gain: 0.34, attack: 0.018, pan: k * 0.3 - 0.3 }); s.tone(t + d, 260 - k * 14, 0.04, { gain: 0.05, attack: 0.008 }); }); }, // three strokes of a pencil
   signal(s, t) { [587, 784, 1047].forEach((f, k) => s.tone(t + k * 0.065, f, 0.11, { gain: 0.12 + k * 0.02, attack: 0.006, pan: (k % 2 ? 1 : -1) * k * 0.35 })); }, // waves going out
   level(s, t, dur, i = plain) { // one note for every bar that is there, always up the same stair
     const n = { low: 1, medium: 2, high: 3, full: 4 }[i.object.name?.split("-").pop()] ?? 3;

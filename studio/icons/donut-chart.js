@@ -20,5 +20,5 @@ export default {
   <g data-part="slice"><path class="s ac" d="${SLICE}"/></g>`,
   parts: { slice: null },
   glass: { back: ["slice"] },
-  motion: [{ verb: "spin", part: "slice", pivot: [X, Y], turns: 1, duration: 850, sound: "whirr" }],
+  motion: [{ verb: "spin", part: "slice", pivot: [X, Y], turns: 1, duration: 850, sound: "whirr", sfx: "loop" }],
 };

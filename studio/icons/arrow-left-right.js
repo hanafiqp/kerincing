@@ -33,7 +33,7 @@ export default {
   <g data-part="right"><path class="s ac" d="${RIGHT}"/></g>`,
   parts: { left: null, right: null },
   motion: [
-    { verb: "slide", part: "left", by: [-3, 0], hold: 240, material: "whoosh" },
-    { verb: "slide", part: "right", by: [3, 0], hold: 240, material: "whoosh", delay: 120 },
+    { verb: "slide", part: "left", by: [-3, 0], hold: 240, material: "whoosh", sfx: "updown" },
+    { verb: "slide", part: "right", by: [3, 0], hold: 240, material: "whoosh", delay: 120, sfx: "none" },
   ],
 };

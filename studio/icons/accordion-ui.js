@@ -40,7 +40,7 @@ export default {
   <g data-part="second"><path class="s" d="${SECOND}"/><path class="dt" d="${L2}"/><path d="${DOWN}"/></g>`,
   parts: { panel: null, arrow: null, second: null },
   motion: [
-    { verb: "open", part: "panel", hinge: [24, 15.6], mode: "fold", axis: "y", fold: 0, hold: 260 },
+    { verb: "open", part: "panel", hinge: [24, 15.6], mode: "fold", axis: "y", fold: 0, hold: 260, sfx: "stepdown" },
     { verb: "open", part: "second", hinge: [24, 36], angle: 0, lift: [0, -13], hold: 260, sfx: "none" },
     { verb: "open", part: "arrow", hinge: [36, 11.3], angle: 180, hold: 260, sfx: "none" },
   ],

@@ -31,6 +31,6 @@ export default {
     </g>`,
   parts: { ink: null, line: null },
   motion: [
-    { verb: "slide", part: "ink", by: [3, 0], hold: 60, sfx: "rasp" },
+    { verb: "slide", part: "ink", by: [3, 0], hold: 60, sfx: "write" },
   ],
 };

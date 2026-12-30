@@ -20,6 +20,6 @@ export default {
   glass: { front: ["f"], back: ["x"] },
   motion: [
     { verb: "ring", part: "f", pivot: [14, 41], amp: 9, cycles: 2, tone: "none" },
-    { verb: "pop", part: "x", scale: 1.35, delay: 180 },
+    { verb: "pop", part: "x", scale: 1.35, delay: 180, sfx: "ping" },
   ],
 };

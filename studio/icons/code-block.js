@@ -16,7 +16,7 @@ export default {
   <g data-part="block"><path class="s" d="${TILE}"/><path data-part="lt" class="s lt" d="${LT}"/><path data-part="gt" class="s lt" d="${GT}"/></g>`,
   parts: { block: null, lt: "block", gt: "block" },
   motion: [
-    { verb: "press", part: "block", depth: 2 },
+    { verb: "press", part: "block", depth: 2, sfx: "pair" },
     { verb: "slide", part: "lt", by: [-2.5, 0], hold: 220, material: "none", sfx: "none", delay: 90 },
     { verb: "slide", part: "gt", by: [2.5, 0], hold: 220, material: "none", sfx: "none", delay: 90 },
   ],

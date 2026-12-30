@@ -34,17 +34,63 @@ export const SOUNDS = {
   // How full: one note for every bar
   ...say("level", "battery-medium battery-high battery-full signal-low signal-medium signal-high signal-full"), ...say("alert", "battery-warning battery-low"),
 
+  // The rest of the interface (every group isSign() knows, not only Basic). Things on a screen, by what they do.
+  // Layout: a panel locks into place, opens or closes; lines and blocks are counted out
+  ...say("latch", "layout-header layout-footer layout-sidebar layout-navbar layout-center panel-left panel-right panel-top panel-bottom split-view"),
+  ...say("grow", "panel-left-open panel-right-open panel-top-open panel-bottom-open"), ...say("shrink", "panel-left-close panel-right-close panel-top-close panel-bottom-close"),
+  ...say("rows", "layout-columns layout-rows layout-list layout-timeline layout-kanban layout-three-columns columns-2 columns-3 columns-4 rows-2 rows-3 rows-4"),
+  ...say("dots", "layout-grid layout-bento layout-masonry layout-dashboard grid-2x2 grid-2x3 grid-3x2 grid-3x3 grid-dots"),
+  ...say("count", "layout-cards"), ...say("stepdown", "accordion-ui dropdown-select"), ...say("glide", "carousel"), ...say("ping", "layout-hero"), ...say("pop", "modal-window browser-window"), ...say("write", "wireframe"),
+  // Charts: bars stack up, a pen draws the line, a circle goes round
+  ...say("count", "chart-grouped chart-stacked chart-histogram chart-step chart-combo chart-pyramid bar-chart-horizontal presentation-chart leaderboard"),
+  ...say("write", "line-chart area-chart chart-spline chart-sparkline chart-bell-curve chart-box-plot"),
+  ...say("rise", "chart-up trending-up"), ...say("fall", "chart-down trending-down chart-burndown funnel-chart"), ...say("stepdown", "chart-waterfall"),
+  ...say("loop", "donut-chart chart-polar"), ...say("corners", "chart-radar chart-quadrant"), ...say("dots", "chart-treemap heatmap scatter-chart"), ...say("rows", "chart-gantt"),
+  ...say("split", "chart-org sitemap list-tree"), ...say("glide", "chart-sankey"), ...say("look", "chart-search"), ...say("cog", "chart-settings settings-gear"), ...say("level", "gauge"),
+  ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse"),
+  // Text: a key for a letter, a pen for a line, a sweep for what is struck out
+  ...say("typing", "align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-two heading-3 heading-4 heading-5 heading-6"),
+  ...say("dots", "list-bullet"), ...say("count", "list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents sort-9-1 sort-z-a"),
+  ...say("swipe", "text-italic text-strikethrough"), ...say("write", "text-underline text-overline text-highlight scribble signature-line"), ...say("erase", "text-clear"),
+  ...say("grow", "text-size text-uppercase line-height letter-spacing list-expand"), ...say("shrink", "list-collapse"), ...say("updown", "list-reorder"), ...say("split", "page-break"),
+  ...say("stepup", "text-align-top"), ...say("step", "text-align-middle"), ...say("stepdown", "text-align-bottom text-wrap"),
+  // Arranging shapes
+  ...say("latch", "align-objects-left align-objects-right align-objects-top align-objects-bottom align-objects-center align-objects-middle snap-to-grid shapes-unite group-objects"),
+  ...say("split", "shapes-exclude ungroup-objects"), ...say("near", "shapes-intersect"), ...say("dots", "distribute-horizontal distribute-vertical"), ...say("same", "flip-horizontal flip-vertical"),
+  ...say("rise", "bring-to-front"), ...say("fall", "send-to-back"), ...say("grow", "margin aspect-ratio"), ...say("shrink", "padding"),
+  // Math: a Greek letter is one clear note
+  ...say("ping", "beta delta lambda mu phi theta partial function-sign function-fx variable-x"), ...say("grow", "greater-equal"), ...say("shrink", "less-equal"), ...say("near", "intersect-set"),
+  ...say("latch", "union-set element-of subset-of"), ...say("swipe", "empty-set"), ...say("write", "integral"),
+  // Arrows
+  ...say("rise", "arrow-big-up arrow-curve-up arrow-to-top external-link"), ...say("fall", "arrow-big-down arrow-curve-down arrow-to-bottom"),
+  ...say("glide", "arrow-big-left arrow-big-right arrow-elbow-left arrow-elbow-right arrow-exit log-out corner-down-right corner-up-left cursor-arrow"),
+  ...say("latch", "arrow-enter log-in"), ...say("split", "arrow-split arrows-split"), ...say("loop", "arrow-loop arrows-cycle arrow-spiral undo redo"), ...say("write", "arrow-zigzag"),
+  ...say("updown", "swap-vertical arrow-left-right chevron-expand"), ...say("grow", "fullscreen zoom-in"), ...say("shrink", "zoom-out"), ...say("look", "move-drag"), ...say("rows", "menu-burger"), ...say("dots", "more-dots"),
+  // Browser, forms, code, cursors, tables
+  ...say("step", "browser-tabs date-picker table-cell"), ...say("shrink", "incognito"), ...say("typing", "web-domain terminal text-area text-input"), ...say("rise", "web-speed"),
+  ...say("stepup", "toggle-on number-stepper"), ...say("stepdown", "toggle-off"), ...say("key", "button-click command-key cursor-click cursor-hand hash-tag"), ...say("success", "captcha checkbox"), ...say("ping", "radio-button git-commit"), ...say("sparkle", "rating-stars"), ...say("glide", "slider-control"),
+  ...say("pair", "code-block code-braces code-brackets code-slash"), ...say("split", "git-branch git-fork"), ...say("latch", "git-merge"), ...say("updown", "git-compare"), ...say("glide", "git-pull-request"),
+  ...say("loop", "cursor-loading loader-spinner"), ...say("add", "copy-plus"), ...say("clasp", "cursor-grab"), ...say("dots", "drag-handle"), ...say("latch", "pin"),
+  ...say("rows", "table-column table-row"), ...say("fall", "table-filter"), ...say("latch", "table-freeze table-header table-merge"), ...say("loop", "table-pivot"), ...say("split", "table-split"),
+
   // Other groups: sounds that were borrowed from an animal that is not there
   ...say("brass", "crown medal-podium person-podium trophy-star face-party"),
   ...say("zap", "car-battery defibrillator high-voltage"), ...say("hum", "battery-cell light-tube magnet-field power-line"), ...say("sizzle", "tv-retro"),
   ...say("wind", "cave cloud-moon ghost"), ...say("fire", "jack-o-lantern"), ...say("sparkle", "moon-full witch-hat cloud-sun"), ...say("round", "moon-new border-radius"), ...say("touch", "tombstone"),
-  ...say("deny", "face-angry"), ...say("bubble", "face-sick"), ...say("swoosh", "face-cowboy steering-wheel"), ...say("success", "face-smile tic-tac-toe"), ...say("step", "face-nerd grid-3x2"), ...say("shrink", "face-annoyed text-lowercase"),
+  ...say("deny", "face-angry"), ...say("bubble", "face-sick"), ...say("swoosh", "face-cowboy steering-wheel"), ...say("success", "face-smile tic-tac-toe"), ...say("step", "face-nerd"), ...say("shrink", "face-annoyed text-lowercase"),
   ...say("loop", "face-dizzy file-gif lollipop chart-sunburst"), ...say("typing", "file-php"), ...say("grow", "sunrise progress-75"), ...say("ping", "ear alpha"), ...say("signal", "hearing-aid"), ...say("count", "family"), ...say("rise", "hand-point-up"),
   ...say("rustle", "nurse-cap"), ...say("dots", "vector-embedding"), ...say("same", "zodiac-gemini"), ...say("stepdown", "footnote"), ...say("updown", "gender-intersex"), ...say("latch", "periodic-element"),
   ...say("squish", "bacteria cheese-wheel"), ...say("pop", "lips olive"), ...say("boing", "person-stretching"), ...say("cog", "screw telescope"),
 };
 // Steps where a second sound belongs to the story: a list, one for each step.
-export const STEPS = { "check-double": ["step", "success"] };
+export const STEPS = {
+  "check-double": ["step", "success"],
+  "list-check": ["step", "step", "success"],
+  // A window with a mark on it: the window is touched, the mark tells the news.
+  ...Object.fromEntries(Object.entries({ x: "deny", check: "success", plus: "add", minus: "remove", off: "off", lock: "latch", search: "look", settings: "cog", code: "typing" }).map(([mark, sound]) => [`browser-${mark}`, ["touch", sound]])),
+};
+// Signs that keep the sound of the real thing they show.
+export const OWN = new Set("arrow-bounce link-broken".split(" "));
 
 // Things that have a fuller sound of their own when they are drawn big, without a button around them.
 export const THINGS = new Set("bell camera heart home key terminal user".split(" "));

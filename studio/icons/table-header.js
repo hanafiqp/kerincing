@@ -43,6 +43,6 @@ export default {
     </g>`,
   parts: { frame: null, main: null },
   motion: [
-    { verb: "pop", part: "main", scale: 1.08, sfx: "beep" },
+    { verb: "pop", part: "main", scale: 1.08, sfx: "latch" },
   ],
 };

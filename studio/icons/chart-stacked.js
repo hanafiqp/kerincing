@@ -51,6 +51,6 @@ export default {
     </g>`,
   parts: { low: null, high: null },
   motion: [
-    { verb: "slide", part: "high", by: [0, -3], hold: 50, sfx: "chop" },
+    { verb: "slide", part: "high", by: [0, -3], hold: 50, sfx: "count" },
   ],
 };

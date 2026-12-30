@@ -18,7 +18,7 @@ export default {
   <g data-part="num"><path class="s ac" d="${NUM}"/></g>`,
   parts: { letter: null, num: null },
   motion: [
-    { verb: "slide", part: "num", by: [0, -9], hold: 0, material: "none", sfx: "click", sfxAt: 360 },
-    { verb: "press", part: "letter", depth: 1.5, delay: 340 },
+    { verb: "slide", part: "num", by: [0, -9], hold: 0, material: "none", sfx: "key" },
+    { verb: "press", part: "letter", depth: 1.5, delay: 340, sfx: "none" },
   ],
 };

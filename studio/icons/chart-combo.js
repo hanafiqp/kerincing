@@ -41,7 +41,7 @@ export default {
     </g>`,
   parts: { bars: null, line: null },
   motion: [
-    { verb: "slide", part: "line", by: [0, -3], hold: 50, sfx: "whistle" },
+    { verb: "slide", part: "line", by: [0, -3], hold: 50, sfx: "count" },
     { verb: "slide", part: "bars", by: [0, -2], hold: 50, sfx: "none", delay: 90 },
   ],
 };

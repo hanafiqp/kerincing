@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { a: null, b: null, c: null },
   motion: [
-    { verb: "slide", part: "a", by: [4, 0], hold: 50, material: "drawer" },
+    { verb: "slide", part: "a", by: [4, 0], hold: 50, material: "drawer", sfx: "rows" },
     { verb: "slide", part: "b", by: [4, 0], hold: 50, sfx: "none", delay: 90 },
     { verb: "slide", part: "c", by: [-4, 0], hold: 50, sfx: "none", delay: 180 },
   ],

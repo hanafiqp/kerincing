@@ -28,7 +28,7 @@ export default {
     <g data-part="sign"><path class="s" d="${MINUS}"/></g></g>`,
   parts: { lens: null, sign: "lens" },
   motion: [
-    { verb: "pop", part: "lens", scale: 0.84, tone: "none", sfx: "squish" },
+    { verb: "pop", part: "lens", scale: 0.84, tone: "none", sfx: "shrink" },
     { verb: "pop", part: "sign", scale: 0.7, tone: "none", delay: 60 },
   ],
 };

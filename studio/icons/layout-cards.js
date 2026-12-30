@@ -37,6 +37,6 @@ export default {
     </g>`,
   parts: { frame: null, main: null },
   motion: [
-    { verb: "slide", part: "main", by: [0, -2.4], hold: 50, sfx: "swoosh" },
+    { verb: "slide", part: "main", by: [0, -2.4], hold: 50, sfx: "count" },
   ],
 };

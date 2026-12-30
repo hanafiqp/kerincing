@@ -27,7 +27,7 @@ export default {
   <g data-part="down"><path class="s ac" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [0, -3], hold: 280, material: "whoosh", sfx: "swoosh" },
+    { verb: "slide", part: "up", by: [0, -3], hold: 280, material: "whoosh", sfx: "updown" },
     { verb: "slide", part: "down", by: [0, 3], hold: 280, material: "none" },
   ],
 };

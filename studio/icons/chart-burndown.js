@@ -42,6 +42,6 @@ export default {
     </g>`,
   parts: { axis: null, plan: null, data: null },
   motion: [
-    { verb: "slide", part: "data", by: [2.4, 2.4], hold: 50, sfx: "sizzle" },
+    { verb: "slide", part: "data", by: [2.4, 2.4], hold: 50, sfx: "fall" },
   ],
 };

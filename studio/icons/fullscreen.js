@@ -30,7 +30,7 @@ export default {
   <g data-part="screen"><path class="s lt" d="${SCREEN}"/></g>`,
   parts: { cornerTL: null, cornerTR: null, cornerBL: null, cornerBR: null, screen: null },
   motion: [
-    ...CORNERS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 300, material: "none", ...(i ? {} : { sfx: "swoosh" }) })),
+    ...CORNERS.map(([n, , by], i) => ({ verb: "slide", part: n, by, hold: 300, material: "none", ...(i ? {} : { sfx: "grow" }) })),
     { verb: "pop", part: "screen", scale: 1.3, tone: "none", delay: 40 },
   ],
 };

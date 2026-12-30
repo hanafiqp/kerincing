@@ -52,7 +52,7 @@ export default {
     </g>`,
   parts: { lines: null, lead: null, team: null },
   motion: [
-    { verb: "slide", part: "lead", by: [0, 2], hold: 50, sfx: "click" },
+    { verb: "slide", part: "lead", by: [0, 2], hold: 50, sfx: "split" },
     { verb: "slide", part: "team", by: [0, 2.4], hold: 50, sfx: "none", delay: 90 },
   ],
 };

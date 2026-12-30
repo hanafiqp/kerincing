@@ -21,7 +21,7 @@ export default {
   <g data-part="pointer"><path class="s ac" d="${POINTER}"/></g>`,
   parts: { btn: null, pointer: null },
   motion: [
-    { verb: "slide", part: "pointer", by: [1.5, 4.5], hold: 80, material: "whoosh" },
-    { verb: "press", part: "btn", depth: 2.4, delay: 420, hold: 90 },
+    { verb: "slide", part: "pointer", by: [1.5, 4.5], hold: 80, material: "whoosh", sfx: "key" },
+    { verb: "press", part: "btn", depth: 2.4, delay: 420, hold: 90, sfx: "none" },
   ],
 };

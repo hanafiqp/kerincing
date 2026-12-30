@@ -46,5 +46,5 @@ export default {
   <path class="s" d="${BOX}"/>
   <g data-part="arrow"><path class="s ac" d="${ARROW}"/></g>`,
   parts: { arrow: null },
-  motion: [{ verb: "slide", part: "arrow", by: [3, -3], hold: 280, material: "whoosh", sfx: "swoosh" }],
+  motion: [{ verb: "slide", part: "arrow", by: [3, -3], hold: 280, material: "whoosh", sfx: "rise" }],
 };

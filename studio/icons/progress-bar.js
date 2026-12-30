@@ -24,7 +24,7 @@ export default {
     <g data-part="stripes"><path d="${STRIPES}"/></g></g>`,
   parts: { fill: null, stripes: "fill" },
   motion: [
-    { verb: "open", part: "fill", hinge: [4, 24], mode: "fold", axis: "x", fold: 1.46, hold: 420 },
-    { verb: "slide", part: "stripes", by: [2, 0], hold: 420, material: "none", sfx: "success", sfxAt: 240 },
+    { verb: "open", part: "fill", hinge: [4, 24], mode: "fold", axis: "x", fold: 1.46, hold: 420, sfx: "grow" },
+    { verb: "slide", part: "stripes", by: [2, 0], hold: 420, material: "none", sfx: "none" },
   ],
 };

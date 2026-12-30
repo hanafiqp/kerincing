@@ -42,7 +42,7 @@ export default {
     </g>`,
   parts: { window: null, mark: "window" },
   motion: [
-    { verb: "press", part: "window", depth: 1.6, sfx: "click" },
+    { verb: "press", part: "window", depth: 1.6, sfx: "touch" },
     { verb: "pop", part: "mark", scale: 1.18, sfx: "typing", beats: 2, gap: 190, delay: 150 },
   ],
 };

@@ -25,6 +25,6 @@ export default {
     </g>`,
   parts: { all: null, arrow: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "swoosh" },
+    { verb: "slide", part: "all", by: [-4, 0], hold: 50, sfx: "glide" },
   ],
 };

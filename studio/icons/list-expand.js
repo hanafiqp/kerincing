@@ -36,6 +36,6 @@ export default {
     </g>`,
   parts: { rows: null, arrows: null },
   motion: [
-    { verb: "pop", part: "arrows", scale: 1.12, sfx: "boing" },
+    { verb: "pop", part: "arrows", scale: 1.12, sfx: "grow" },
   ],
 };

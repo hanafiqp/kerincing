@@ -20,7 +20,7 @@ export default {
   <g data-part="side"><path class="s ac" d="${SIDE}"/><circle class="dot" cx="10.5" cy="14" r="1.6"/><circle class="dot" cx="10.5" cy="20.5" r="1.6"/><circle class="dot" cx="10.5" cy="27" r="1.6"/></g>`,
   parts: { page: null, side: null },
   motion: [
-    { verb: "open", part: "side", hinge: [5, 24], mode: "fold", axis: "x", fold: 0.4, hold: 260 },
+    { verb: "open", part: "side", hinge: [5, 24], mode: "fold", axis: "x", fold: 0.4, hold: 260, sfx: "latch" },
     { verb: "open", part: "page", hinge: [43, 24], mode: "fold", axis: "x", fold: 1.3, hold: 260, sfx: "none" },
   ],
 };

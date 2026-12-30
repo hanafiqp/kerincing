@@ -44,7 +44,7 @@ export default {
   <g data-part="down"><path class="s" d="${DOWN}"/></g>`,
   parts: { up: null, down: null },
   motion: [
-    { verb: "slide", part: "up", by: [0, -3], hold: 260, material: "switch" },
+    { verb: "slide", part: "up", by: [0, -3], hold: 260, material: "switch", sfx: "updown" },
     { verb: "slide", part: "down", by: [0, 3], hold: 260, material: "switch", sfx: "none" },
   ],
 };

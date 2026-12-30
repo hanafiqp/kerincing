@@ -36,6 +36,6 @@ export default {
     </g>`,
   parts: { rows: null, arrow: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [-3, 0], hold: 50, sfx: "skate" },
+    { verb: "slide", part: "arrow", by: [-3, 0], hold: 50, sfx: "stepdown" },
   ],
 };

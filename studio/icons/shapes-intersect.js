@@ -42,6 +42,6 @@ export default {
     </g>`,
   parts: { a: null, b: null, both: null },
   motion: [
-    { verb: "pop", part: "both", scale: 1.3, sfx: "bubble" },
+    { verb: "pop", part: "both", scale: 1.3, sfx: "near" },
   ],
 };

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { CREATURES, FOR_SIGNS, SOUNDS, STEPS, THINGS } from "./scheme.mjs";
+import { CREATURES, FOR_SIGNS, OWN, SOUNDS, STEPS, THINGS } from "./scheme.mjs";
 import { isSign, timeFor } from "../../studio/bodies.js";
 import { EXACT, presets } from "../../studio/sounds.js";
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
@@ -52,6 +52,13 @@ test("the icons sound as the table says", () => {
 test("basic signs use the sounds made for signs", () => {
   for (const s of FOR_SIGNS) assert.ok(presets[s], `no sound ${s}`);
   for (const i of Object.values(icons)) if (i.group.startsWith("Basic")) for (const s of sounds(i.name)) assert.ok(FOR_SIGNS.has(s), `${i.name} (${i.group}) sounds like ${s}`);
+});
+test("the other signs too, unless they show a real thing", () => {
+  // Quiet by its own setting, or a sound made for signs. A letter rings its own note; Interface has bins, locks and hearts.
+  const made = (m) => (m.sfx ? FOR_SIGNS.has(m.sfx) : m.tone === "none" || m.material === "none");
+  const other = Object.values(icons).filter((i) => isSign(i.group) && !i.group.startsWith("Basic") && !["Letters", "Interface"].includes(i.group) && !OWN.has(i.name));
+  assert.deepEqual(other.filter((i) => !i.motion.every(made)).map((i) => `${i.name}: ${i.motion.map((m) => m.sfx ?? m.verb)}`), []);
+  for (const n of OWN) assert.ok(icons[n], n);
 });
 test("a sign has one length and one pitch, short, on every icon", () => {
   for (const s of EXACT) {

@@ -22,9 +22,7 @@ candidates heard in the listening test become a choice:
 
 ## Depth for things
 
-What makes a bell or a tap feel deep is the note, not the room. Aim for:
+Tried on the concierge bell: three lower bells (520 to 660 Hz, few highs, a long tail) next to the bright one
+(1570 Hz). The bright one was chosen, so do not lower things by rule; let somebody listen first.
 
-- a low register: a small bell near 500 to 700 Hz, not 1500;
-- overtones close above the note (7 to 12 dB under it) and little above 2.5 kHz;
-- a quick drop, then a slow quiet tail;
-- no widening: late copies left and right carve holes in a sound and make it nasal.
+One thing did hold: no widening. Late copies left and right carve holes in a sound and make it nasal.

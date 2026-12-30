@@ -71,7 +71,7 @@ export default {
     </g>`,
   parts: { a: null, b: null, c: null },
   motion: [
-    { verb: "pop", part: "a", scale: 1.12, sfx: "bubble", delay: 0 },
+    { verb: "pop", part: "a", scale: 1.12, sfx: "dots", delay: 0 },
     { verb: "pop", part: "b", scale: 1.12, sfx: "none", delay: 90 },
     { verb: "pop", part: "c", scale: 1.12, sfx: "none", delay: 180 },
   ],

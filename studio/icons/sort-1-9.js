@@ -52,6 +52,6 @@ export default {
     </g>`,
   parts: { arrow: null, top: null, low: null },
   motion: [
-    { verb: "slide", part: "arrow", by: [0, 4], hold: 50, sfx: "typing" },
+    { verb: "slide", part: "arrow", by: [0, 4], hold: 50, sfx: "count" },
   ],
 };

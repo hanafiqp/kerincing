@@ -20,7 +20,7 @@ export default {
   parts: { node: null },
   glass: { front: ["node"] },
   motion: [
-    { verb: "slide", part: "node", by: [-9, 0], hold: 80, material: "switch" },
-    { verb: "pop", part: "node", scale: 1.12, delay: 420, sfx: "click" },
+    { verb: "slide", part: "node", by: [-9, 0], hold: 80, material: "switch", sfx: "ping" },
+    { verb: "pop", part: "node", scale: 1.12, delay: 420, sfx: "none" },
   ],
 };

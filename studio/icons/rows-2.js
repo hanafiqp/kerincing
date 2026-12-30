@@ -30,7 +30,7 @@ export default {
     </g>`,
   parts: { c1: null, c2: null },
   motion: [
-    { verb: "slide", part: "c1", by: [3, 0], hold: 40, material: "drawer", delay: 0 },
+    { verb: "slide", part: "c1", by: [3, 0], hold: 40, material: "drawer", delay: 0, sfx: "rows" },
     { verb: "slide", part: "c2", by: [3, 0], hold: 40, sfx: "none", delay: 90 },
   ],
 };

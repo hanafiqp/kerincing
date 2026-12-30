@@ -16,5 +16,5 @@ export default {
   line: `
   <path class="s" d="${BOARD}"/>${bars(`class="s lt"`)}`,
   parts: { bar1: null, bar2: null, bar3: null },
-  motion: BARS.map(([n, y], i) => ({ verb: "open", part: n, hinge: [11, y + 3.5], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: i * 110 })),
+  motion: BARS.map(([n, y], i) => ({ verb: "open", part: n, hinge: [11, y + 3.5], mode: "fold", axis: "x", fold: 0.3, hold: 60, delay: i * 110, sfx: i ? "none" : "count" })),
 };

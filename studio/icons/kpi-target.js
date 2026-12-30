@@ -26,7 +26,7 @@ export default {
   parts: { bar1: null, bar2: null, bar3: null, target: null },
   glass: { front: ["target"] },
   motion: [
-    ...BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 32], mode: "fold", fold: 0.3, hold: 0, delay: i * 110, ...(i < 2 && { sfx: "none" }) })),
+    ...BARS.map(([n, x], i) => ({ verb: "open", part: n, hinge: [x + 3, 32], mode: "fold", fold: 0.3, hold: 0, delay: i * 110, sfx: "none" })),
     { verb: "pop", part: "target", scale: 1.2, delay: 560, tone: "none", sfx: "success" },
   ],
 };

@@ -42,7 +42,7 @@ export default {
   parts: { way: null, leaf: null, arrow: null },
   motion: [
     { verb: "slide", part: "arrow", by: [2.5, 0], hold: 380, material: "none" },
-    { verb: "open", part: "leaf", mode: "fold", axis: "x", hinge: [5, 24], fold: 0.6, hold: 120, delay: 120 },
+    { verb: "open", part: "leaf", mode: "fold", axis: "x", hinge: [5, 24], fold: 0.6, hold: 120, delay: 120, sfx: "glide" },
   ],
   glass: { front: ["leaf"], back: ["way", "arrow"] },
 };

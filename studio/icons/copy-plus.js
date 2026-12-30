@@ -34,7 +34,7 @@ export default {
     <g data-part="plus"><path class="s lt" d="${MARK}"/></g></g>`,
   parts: { copy: null, plus: "copy" },
   motion: [
-    { verb: "slide", part: "copy", by: [-6, -6], hold: 60, material: "none", sfx: "rustle" },
-    { verb: "pop", part: "plus", scale: 1.2, tone: "pop", delay: 520 },
+    { verb: "slide", part: "copy", by: [-6, -6], hold: 60, material: "none", sfx: "add" },
+    { verb: "pop", part: "plus", scale: 1.2, tone: "pop", delay: 520, sfx: "none" },
   ],
 };

@@ -48,7 +48,7 @@ export default {
     </g>`,
   parts: { window: null, mark: "window", shackle: "mark" },
   motion: [
-    { verb: "press", part: "window", depth: 1.6, sfx: "click" },
+    { verb: "press", part: "window", depth: 1.6, sfx: "touch" },
     { verb: "slide", part: "shackle", by: [0, -3.354], hold: 320, sfx: "latch", delay: 150 },
   ],
 };

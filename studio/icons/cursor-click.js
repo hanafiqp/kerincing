@@ -50,7 +50,7 @@ export default {
   <g data-part="pointer"><path class="s" d="${POINTER}"/></g>`,
   parts: { rays: null, pointer: null },
   motion: [
-    { verb: "slide", part: "pointer", by: [-2, -2], hold: 40, material: "switch" },
+    { verb: "slide", part: "pointer", by: [-2, -2], hold: 40, material: "switch", sfx: "key" },
     { verb: "pop", part: "rays", scale: 1.2, origin: "100% 100%", tone: "none", sfx: "none", delay: 90 },
   ],
 };

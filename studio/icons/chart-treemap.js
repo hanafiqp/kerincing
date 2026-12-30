@@ -53,7 +53,7 @@ export default {
     </g>`,
   parts: { a: null, b: null, c: null, d: null },
   motion: [
-    { verb: "press", part: "a", depth: 1.6, sfx: "click" },
+    { verb: "press", part: "a", depth: 1.6, sfx: "dots" },
     { verb: "press", part: "b", depth: 1.6, sfx: "none", delay: 70 },
     { verb: "press", part: "c", depth: 1.6, sfx: "none", delay: 140 },
   ],
