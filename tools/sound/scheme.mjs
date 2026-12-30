@@ -47,7 +47,7 @@ export const SOUNDS = {
 export const STEPS = { "check-double": ["step", "success"] };
 
 // Things that have a fuller sound of their own when they are drawn big, without a button around them.
-export const THINGS = new Set("bell camera heart home key terminal".split(" "));
+export const THINGS = new Set("bell camera heart home key terminal user".split(" "));
 
 // Sounds that are an animal's own voice, and the only icons that may use them besides those named here.
 export const CREATURES = {
