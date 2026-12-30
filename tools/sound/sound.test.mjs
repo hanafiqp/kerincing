@@ -89,26 +89,32 @@ test("the lion plays its recording, other roars are made", async () => {
 // Every note an icon really plays, in the given tone.
 const notesOf = async (icon, pack) => {
   const { runIcon } = await import("../../studio/verbs.js"), v = new Voice(0, desk().to, pack), notes = [], tone = v.tone;
-  v.tone = function (sec, f, dur, p = {}) { notes.push({ sec, hz: f * pack.pitch, dur, gain: p.gain ?? 0.4 }); return tone.call(this, sec, f, dur, p); };
+  v.tone = function (sec, f, dur, p = {}) { notes.push({ sec, hz: f * pack.pitch, to: p.to * pack.pitch, dur, gain: p.gain ?? 0.4 }); return tone.call(this, sec, f, dur, p); };
   runIcon({ part: () => null, anim() {}, sound: v }, icon);
   return notes;
 };
-const isThump = (n) => Math.abs(n.hz - 98) < 0.01 && n.dur === 0.09;
+const isThump = (n) => Math.abs(n.hz - 98) < 0.01 && Math.abs(n.to - 82) < 0.01 && n.gain > 0.03 && n.dur === 0.09;
 test("a sign has one low thump, under its first clear note; a thing has none", async () => {
   const { PACKS } = await import("../../studio/audio.js"), { isSign } = await import("../../studio/bodies.js"), { readdirSync } = await import("node:fs");
   const dir = new URL("../../studio/icons/", import.meta.url);
+  const without = new Set(); // sounds of Basic signs that get no thump
   let signs = 0;
   for (const f of readdirSync(dir)) {
     if (!f.endsWith(".js") || f === "index.js" || f === "kit.js") continue;
     const icon = (await import(new URL(f, dir))).default, notes = await notesOf(icon, PACKS.crisp), low = notes.filter(isThump);
     if (!isSign(icon.group)) { assert.equal(low.length, 0, `${icon.name} is a thing`); continue; }
-    const clear = notes.filter((n) => n.hz > 300 && n.gain >= 0.07 && n.dur >= 0.04);
+    const clear = notes.filter((n) => n.hz > 250 && n.gain >= 0.07 && n.dur >= 0.04);
     assert.equal(low.length, clear.length ? 1 : 0, icon.name);
+    if (!low.length && icon.group.startsWith("Basic")) for (const m of icon.motion) if (m.sfx && !["none", "touch"].includes(m.sfx)) without.add(m.sfx);
     if (low.length) { signs++; assert.equal(low[0].sec, Math.min(...clear.map((n) => n.sec)), `${icon.name}: the thump is late`); }
   }
   assert.ok(signs > 500, `${signs} signs with a thump`);
+  // Only air, or low already. A sound that joins this list has lost its weight by accident.
+  assert.deepEqual([...without].sort(), "clink crunch deny erase heartbeat look motor phone-ring rattle rustle shutter sparkle stamp swipe vibrate write".split(" "));
   const plus = (await import("../../studio/icons/plus.js")).default;
   for (const [name, p] of Object.entries(PACKS)) assert.equal((await notesOf(plus, p)).filter(isThump).length, p.body ? 1 : 0, name);
+  const own = { name: "own", group: "Basics", play: ({ sound }) => sound.tone(0.1, 500, 0.2, { gain: 0.2 }) }; // one with a play() of its own
+  assert.deepEqual((await notesOf(own, PACKS.crisp)).filter(isThump).map((n) => n.sec), [0.1]);
 });
 test("the desk adds no late copies: they carve holes in a sound and make it nasal", async () => {
   const { render } = await import("../../studio/audio.js"), made = [];

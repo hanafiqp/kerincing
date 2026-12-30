@@ -111,7 +111,7 @@ Two different things should not share a sound; check with `node tools/sound/audi
 2. An animal is heard only where the animal is. A sign (every "Basic ..." group) uses only the sounds made for signs.
 3. An icon is quick: about 1 s for a sign, 1.6 s for a thing. A longer motion first waits less, then moves at most a quarter faster; a sound is never played faster, it fades out. So keep the story short yourself. `time: <ms>` on the icon asks for more; only a recording needs it.
 
-A sign also gets one short low thump under its first clear note, made by the desk (`thump()` in `audio.js`). Do not add one yourself. A thing gets none: it has a body of its own.
+A sign also gets one short low thump under its first clear note, made by the desk (`thump()` in `audio.js`). Do not add one yourself. A sign with no such note gets none: it is only air (`look`, `swipe`), a rattle, or already low (`deny`, `erase`, `heartbeat`). The full list is in `sound.test.mjs`. A thing gets none: it has a body of its own.
 
 **Glass style.** The biggest shape of the `glyph` becomes the frosted sheet; smaller shapes lying on it are details; the rest is dark, behind it, and blurred through it.
 If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"], top: ["badge"] }`.

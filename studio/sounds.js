@@ -78,12 +78,12 @@ export const presets = {
   corners(s, t, dur, i = plain) { const n = CORNERS[i.object.name] ?? 4, gap = Math.min(0.055, 0.21 / n); for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI; tick(s, t + k * gap, { f: 392 - 60 * Math.cos(a), gain: k === n - 1 ? 0.26 : 0.17, pan: 0.65 * Math.sin(a) }); } }, // a tap on every corner, going round
   round(s, t) { mallet(s, t, 440, { d: 0.3, gain: 0.22 }); }, // no corners: one round note
   stamp(s, t) { s.tone(t, 185, 0.12, { to: 105, gain: 0.42, attack: 0.002 }); s.noise(t, 0.05, { filter: "lowpass", f: 1300, gain: 0.24, attack: 0.001 }); s.noise(t + 0.11, 0.05, { f: 2300, q: 0.8, gain: 0.06, attack: 0.015 }); }, // pressed on paper
-  swipe(s, t) { s.noise(t, 0.16, { f: 1100, f2: 4200, q: 1.6, gain: 0.2, attack: 0.05, pan: -0.6, panTo: 0.6 }); s.tone(t + 0.11, 1319, 0.12, { gain: 0.05, attack: 0.002, pan: 0.5 }); }, // one cut from side to side
+  swipe(s, t) { s.noise(t, 0.16, { f: 1100, f2: 4200, q: 1.6, gain: 0.36, attack: 0.05, pan: -0.6, panTo: 0.6 }); s.tone(t + 0.11, 1319, 0.12, { gain: 0.05, attack: 0.002, pan: 0.5 }); }, // one cut from side to side
   play(s, t) { mallet(s, t, 392, { d: 0.09, gain: 0.2 }); mallet(s, t + 0.075, 523, { d: 0.24, gain: 0.2 }); },
   pause(s, t) { tick(s, t, { f: 392, gain: 0.26, pan: -0.4 }); tick(s, t + 0.09, { f: 392, gain: 0.26, pan: 0.4 }); },
   halt(s, t) { s.tone(t, 220, 0.14, { to: 147, gain: 0.4, attack: 0.002 }); tick(s, t, { f: 330, gain: 0.16 }); },
   ping(s, t) { mallet(s, t, 784, { d: 0.3, gain: 0.2 }); },
-  look(s, t) { s.noise(t, 0.13, { f: 800, f2: 1900, q: 2.6, gain: 0.17, attack: 0.05, pan: -0.6, panTo: 0.3 }); s.noise(t + 0.12, 0.13, { f: 1900, f2: 1000, q: 2.6, gain: 0.15, attack: 0.05, pan: 0.5, panTo: -0.2 }); }, // this way, that way
+  look(s, t) { s.noise(t, 0.13, { f: 800, f2: 1900, q: 2.6, gain: 0.6, attack: 0.05, pan: -0.6, panTo: 0.3 }); s.noise(t + 0.12, 0.13, { f: 1900, f2: 1000, q: 2.6, gain: 0.52, attack: 0.05, pan: 0.5, panTo: -0.2 }); }, // this way, that way
   write(s, t) { [[0, 1700, 2500], [0.085, 2300, 1500], [0.16, 1800, 2700]].forEach(([d, f, f2], k) => { s.noise(t + d, 0.065, { f, f2, q: 1.6, gain: 0.15, attack: 0.018, pan: k * 0.3 - 0.3 }); s.tone(t + d, 260 - k * 14, 0.04, { gain: 0.05, attack: 0.008 }); }); }, // three strokes of a pencil
   signal(s, t) { [587, 784, 1047].forEach((f, k) => s.tone(t + k * 0.065, f, 0.11, { gain: 0.12 + k * 0.02, attack: 0.006, pan: (k % 2 ? 1 : -1) * k * 0.35 })); }, // waves going out
   level(s, t, dur, i = plain) { // one note for every bar that is there, always up the same stair

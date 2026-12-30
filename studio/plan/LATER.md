@@ -4,7 +4,7 @@ Ideas that are agreed but not built yet.
 
 ## Let people choose the sound of the Basic signs
 
-Now every sign sounds clean with one low thump (`thump()` in `audio.js`). That stays the default. The other
+Now the signs sound clean, with one low thump under the first clear note (`thump()` in `audio.js`). That stays the default. The other
 candidates heard in the listening test become a choice:
 
 | Choice | What it is |
