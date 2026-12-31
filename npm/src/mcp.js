@@ -10,7 +10,7 @@ const readOnlyHint = true;
 
 export async function serve() {
   const server = new McpServer({ name: "kerincing", version }, {
-    instructions: `Kerincing: ${icons.length} icons that move and make a sound when pressed. Find one with search_icons, then get_icon for how to add it. For a dashboard or another work app, use the simple icons: add the word simple to the search (names end in -simple; an icon without such a version, for example clock, is simple already and takes the option bold), and use the style "line" or "solid" with sound off.`,
+    instructions: `Kerincing: ${icons.filter((i) => !i.name.endsWith("-simple")).length} icons that move and make a sound when pressed. Find one with search_icons, then get_icon for how to add it. For a dashboard or another work app, use the simple icons: add the word simple to the search (names end in -simple; an icon without such a version, for example clock, is simple already and takes the option bold), and use the style "line" or "solid" with sound off.`,
   });
 
   server.registerTool("search_icons", {

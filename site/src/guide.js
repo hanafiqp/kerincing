@@ -43,7 +43,7 @@ export const guide = `## Key facts
 
 \`\`\`sh
 npx kerincing search coffee                               # find a name
-npx kerincing search invoice simple                       # only the simple ones, for apps
+npx kerincing search invoice simple                       # the simple ones, for apps
 npx kerincing add bell-notification-simple                # plain HTML and JavaScript
 npx kerincing add search-simple printer-simple --for react  # or vue, or svelte: also writes a component
 claude mcp add kerincing -- npx -y kerincing mcp

@@ -7,7 +7,7 @@ import { count, groups } from "../../catalog.js";
   <h1>All {count} icons, by group</h1>
   <p class="lead">Each one is an SVG that moves and makes a sound. Pick a group, or search in the <a href="/studio/">studio</a>.</p>
   <ul class="shelf">
-    {groups.map((g) => <li><a href={g.path}><span class="trio" aria-hidden="true">{g.icons.slice(0, 4).map((i) => <Fragment set:html={i.svg} />)}</span><b>{g.name}</b><small>{g.icons.length} icons</small></a></li>)}
+    {groups.map((g) => <li><a href={g.path}><span class="trio" aria-hidden="true">{g.icons.slice(0, 4).map((i) => <Fragment set:html={i.svg} />)}</span><b>{g.name}</b><small>{g.count} icons</small></a></li>)}
   </ul>
   <p class="lead">Made for one app: the <a href="/studio/kolibri/">Kolibri pack</a>.</p>
 </main>

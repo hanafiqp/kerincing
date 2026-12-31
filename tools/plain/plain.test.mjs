@@ -42,6 +42,17 @@ test("bold gives an icon that is simple already the line and the color of the si
   assert.ok((await ink(bold, "line")).dark > 1.4 * (await ink(clock, "line")).dark, "a bolder line, without the gap");
   assert.equal((await ink(bold, "line")).white, 0, "no paper inside"); assert.ok((await ink(clock, "solid")).white > 50); assert.equal((await ink(bold, "solid")).white, 0, "the hands are holes, not white");
 });
+test("in bold a shape still covers what is behind it, and the file says the same as the screen", async () => {
+  const dark = async (png) => { const { data } = await sharp(png).flatten({ background: "#fff" }).greyscale().raw().toBuffer({ resolveWithObject: true }); return data; };
+  const box = byName.get("pizza-box"), black = (await dark((await cell({ ...box, bold: true }, "line", 48, null, 2, "#000000")).png)).filter((v) => v < 128).length;
+  const plain = (await dark((await cell(box, "line", 48, null, 2, "#000000")).png)).filter((v) => v < 128).length; assert.ok(black < plain * 1.7, `${black} / ${plain}: the plate under the slice shows`);
+  const off = [];
+  for (const n of ["pizza-box", "clock", "star", "molecule", "curtains", "smartwatch", "globe", "peacock", "coconut"]) { const i = byName.get(n); if (byName.has(`${n}-simple`)) continue; for (const s of ["line", "outline", "duotone", "solid"]) {
+    const { png, side, pad } = await cell({ ...i, bold: true }, s, 48, null, 2, "#000000"), a = await dark(await sharp(png).extract({ left: pad * 2, top: pad * 2, width: 96, height: 96 }).toBuffer());
+    const b = await dark(await sharp(Buffer.from(stillOf(i, s, "#000000", true)), { density: 288 }).resize(96, 96).png().toBuffer()); let far = 0; a.forEach((v, k) => { if (Math.abs(v - b[k]) > 90) far++; }); if (far > 60) off.push(`${n} ${s} ${far}`); } }
+  assert.deepEqual(off, []);
+  const id = (style) => /mask id="([^"]+)"/.exec(stillOf(byName.get("clock"), style, undefined, true))[1]; assert.notEqual(id("line"), id("solid")); // both can stand on one page
+});
 test("every icon on the list of wanted ones is drawn", () => {
   for (const [set, names] of Object.entries(wanted)) for (const n of names) assert.ok(plain[n.name ?? n] || PARTS.has(n.name ?? n), `${set}: ${n.name ?? n}`);
 });

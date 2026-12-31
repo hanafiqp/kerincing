@@ -1,7 +1,7 @@
 // Draws one icon in one style at one moment, without a browser. Used by draw.mjs and tools/plain/sheet.mjs.
 import { createRequire } from "node:module";
 import { parse, matrix, mul } from "./tree.mjs";
-import { STYLE_CSS, funMarkup, inkOf, penned, seeMarkup, softMarkup, stickerMarkup, weight } from "../../studio/variants.js";
+import { STYLE_CSS, funMarkup, inkOf, penned, seeMarkup, seesThrough, softMarkup, stickerMarkup, weight } from "../../studio/variants.js";
 import { edgeSlope, glassMarkup, sortGlass } from "../../studio/glass.js";
 import { runIcon } from "../../studio/verbs.js";
 import { spring } from "../../studio/easing.js";
@@ -87,7 +87,7 @@ const layerOf = (st) => (st === "color" ? "svg" : /outline|^line$|duotone|fun/.t
 export async function cell(icon, style, px, ms, scale = 1.5, color) {
   const own = inkOf(style, icon, icon.bold), app = own === "currentColor";
   const layer = layerOf(style), tree = parse(layer === "line" && (style === "line" || app) && !icon.simple ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale), tail = icon.simple ? "-simple" : "";
-  const c = color ?? (own === "currentColor" ? "#17181c" : own), see = style === "solid" && app && /class="(ko|gap)/.test(icon.glyph);
+  const c = color ?? (own === "currentColor" ? "#17181c" : own), see = seesThrough(style, icon, icon.bold);
   const vars = { "--c": c, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px, icon.simple || app) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
   if (style === "fun") { defs = funMarkup(icon.simple); wrap = `url(#k-fun${tail})`; }

@@ -124,6 +124,7 @@ test("an icon that is simple already answers to its simple name, and the code sa
   assert.match(usage("clock", "vue", { bold: true }), /look="line" :size="24" bold \/>/);
   assert.match(usage("clock", undefined, { bold: true }), /bold: true/);
   assert.doesNotMatch(usage("clock", "react"), /bold/);
+  assert.match(run("add", "bell-simple", "clock-simple", "--dir", "two"), /Simple already: clock\. Add bold/);
 });
 
 test("the MCP server answers", async () => {

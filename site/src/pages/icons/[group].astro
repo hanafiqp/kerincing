@@ -2,15 +2,15 @@
 import Base from "../../layouts/Base.astro";
 import { groups } from "../../catalog.js";
 export const getStaticPaths = () => groups.map((g, i) => ({ params: { group: g.path.split("/")[2] }, props: { group: g, before: groups.at(i - 1), after: groups[(i + 1) % groups.length] } }));
-const { group, before, after } = Astro.props, { name, icons } = group;
+const { group, before, after } = Astro.props, { name, icons, count } = group;
 const some = icons.slice(0, 3).map((i) => i.label.toLowerCase()).join(", ");
 const crumbs = { "@type": "BreadcrumbList", itemListElement: [["Icons", "/icons/"], [name, group.path]].map(([label, path], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: new URL(path, Astro.site).href })) };
 ---
-<Base page="icons" title={`${name}: ${icons.length} animated icons with sound | Kerincing Icons`} description={`${icons.length} free animated SVG icons for ${name.toLowerCase()}: ${some} and more. Add one with a single command to HTML, React, Vue or Svelte.`} data={[crumbs]}>
+<Base page="icons" title={`${name}: ${count} animated icons with sound | Kerincing Icons`} description={`${count} free animated SVG icons for ${name.toLowerCase()}: ${some} and more. Add one with a single command to HTML, React, Vue or Svelte.`} data={[crumbs]}>
 <main class="block">
   <p class="trail"><a href="/icons/">All icons</a></p>
   <h1>Animated icons: {name}</h1>
-  <p class="lead">{icons.length} animated SVG icons. Point at one to see it move, or open it in the studio to change its style, color and tone.</p>
+  <p class="lead">{count} animated SVG icons, and a simple version of those with much detail. Point at one to see it move, or open it in the studio to change its style, color and tone.</p>
   <ul class="shelf wide" id="shelf" data-group={name}>
     {icons.map((i) => <li><a href={`/studio/?icon=${i.name}`} data-icon={i.name}><span aria-hidden="true" set:html={i.svg} /><b>{i.label}</b><small>{i.story}</small><small class="plays" hidden></small></a></li>)}
   </ul>

@@ -53,7 +53,7 @@ import search from "./kerincing/icons/search-simple.js";
 <Kerincing icon={search} look="line" size={24} sound={false} />
 ```
 
-`npx kerincing search invoice simple` finds only the simple ones. Icons without a `-simple` version, such as a clock or a star, are simple already: `add clock-simple` gives you `clock`, and `bold` gives it the same line and color. Use those at 20 px or more; most stay clear at 16.
+`npx kerincing search invoice simple` finds the simple ones. Icons without a `-simple` version, such as a clock or a star, are simple already: `add clock-simple` gives you `clock`, and `bold` gives it the same line and color. Use those at 20 px or more; most stay clear at 16.
 
 Nothing plays until someone presses an icon or your code asks for it. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
 

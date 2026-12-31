@@ -10,7 +10,7 @@ export const tones = Object.values(PACKS).map((p) => p.label.toLowerCase());
 const slug = (group) => group.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-");
 const byGroup = new Map();
 for (const i of all) byGroup.set(i.group, [...(byGroup.get(i.group) ?? []), i]);
-export const groups = [...byGroup].sort((a, b) => a[0].localeCompare(b[0])).map(([name, icons]) => ({ name, icons, path: `/icons/${slug(name)}/` }));
+export const groups = [...byGroup].sort((a, b) => a[0].localeCompare(b[0])).map(([name, icons]) => ({ name, icons, count: icons.filter((i) => !i.simple).length, path: `/icons/${slug(name)}/` }));
 
 export const summary = `Kerincing Icons is a free, MIT licensed set of ${count} animated SVG icons that also make a sound. It comes in ${styles.length} styles and ${tones.length} tones, makes its sounds in the browser, and works with plain HTML, React, Vue and Svelte. Made by hanafiqp.`;
 

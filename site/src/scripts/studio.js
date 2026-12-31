@@ -30,10 +30,10 @@ const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - b
 const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, ""), simple: url.searchParams.has("simple") };
 const twins = new Set(all.map((i) => i.simple)), alone = (i) => !i.simple && !twins.has(i.name); // a clock is simple already, so it has no simple version
 const forApps = (i) => i.simple || alone(i);
-const bold = (i) => state.simple && !i.simple; // among the simple ones it gets their line and color
-const inGroup = (g) => all.filter((i) => (!g || i.group === g) && (!state.simple || forApps(i))).length;
-if (!inGroup(state.group)) state.group = ""; // a link to a group that has no simple icon
+const bold = (i) => state.simple && alone(i); // among the simple ones it gets their line and color
 state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (!state.simple || forApps(i)) && (state.group ? i.group === state.group : i.name === (state.simple ? "bell-simple" : "bell"))) ?? all[0];
+const simpleOf = (i) => all.find((x) => x.simple === i.name) ?? i; // its simple version, or itself
+if (state.simple) state.icon = simpleOf(state.icon);
 
 // The icon, style and group live in the address, so a link opens on the same view.
 function remember() {
@@ -157,7 +157,6 @@ function filter() {
     any ||= shown > 0;
   }
   $("empty").hidden = any;
-  $("unsimple").hidden = !state.simple;
   $("wanted").href = `/request/?icon=${encodeURIComponent($("q").value.trim())}`;
   $("clear").hidden = !$("q").value;
 }
@@ -466,24 +465,16 @@ for (const b of groupButtons) b.addEventListener("click", () => {
   remember();
   scrollTo({ top: 0, behavior: "instant" });
 });
-// With simple icons only, a group without one has nothing to show: its button goes, the others count again.
-function countGroups() {
-  $("simple").setAttribute("aria-pressed", String(state.simple));
-  for (const b of groupButtons) {
-    const n = inGroup(b.dataset.group);
-    b.hidden = !n;
-    b.querySelector("span").textContent = n;
-  }
-}
-countGroups();
+const pressSimple = () => $("simple").setAttribute("aria-pressed", String(state.simple));
+pressSimple();
 $("simple").addEventListener("click", () => {
   state.simple = !state.simple;
-  if (!state.icon.simple) { drawChosen(); drawLooks(); fillCode(); }
+  pressSimple();
+  const next = state.simple ? simpleOf(state.icon) : state.icon; // the detailed bell makes room for the simple one
+  if (next.name !== state.icon.name) choose(tiles.find((t) => t.icon.name === next.name), { quiet: true });
+  else if (alone(next)) { drawChosen(); drawLooks(); fillCode(); }
   version++;
   for (const t of near) if (t.svg) dress(t);
-  if (!inGroup(state.group)) state.group = "";
-  countGroups();
-  markGroup();
   filter();
   remember();
 });
@@ -517,7 +508,7 @@ function wav(buffer, seconds) {
 }
 // The color drawing, without the parts that only show while it moves.
 const picture = (icon) => {
-  const still = stillOf(icon, state.style, state.color); // a simple icon has its own picture for the styles of an app
+  const still = stillOf(icon, state.style, state.color, bold(icon)); // a simple icon has its own picture for the styles of an app
   if (still) return new Blob([still], { type: "image/svg+xml" });
   const svg = new DOMParser().parseFromString(icon.svg, "image/svg+xml").documentElement;
   for (const el of svg.querySelectorAll('[opacity="0"]')) el.remove();

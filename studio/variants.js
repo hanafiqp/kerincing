@@ -96,15 +96,24 @@ export const SIMPLE_CSS = `
   svg[data-bold][data-layer=line] .k-v [stroke-dasharray$=" 999"] { stroke-dasharray: none; }
   svg[data-bold][data-layer=line] .k-v .s { fill: none; }
   svg[data-bold][data-layer=line][data-variant=duotone] .k-v .s:not(.lt) { fill: var(--c); fill-opacity: .22; }
-  svg[data-bold][data-see] .k-v * { fill: #000; }
-  svg[data-bold][data-see] .k-v .ko, svg[data-bold][data-see] .k-v .gap, svg[data-bold][data-see] .k-v .lit { fill: #fff; }
+  svg[data-bold][data-see][data-layer=glyph] .k-v * { fill: #000; }
+  svg[data-bold][data-see] .k-v .ko, svg[data-bold][data-see] .k-v .gap, svg[data-bold][data-see][data-layer=glyph] .k-v .lit { fill: #fff; }
   svg[data-bold][data-see] .k-v .gap { stroke: #fff; }
+  /* The same for lines: a shape in front is white inside, so it covers what is behind it. The tint of duotone is 22% black. */
+  svg[data-bold][data-see][data-layer=line] .k-v * { stroke: #000; }
+  svg[data-bold][data-see][data-layer=line] .k-v .s { fill: #fff; }
+  svg[data-bold][data-see][data-layer=line][data-variant=duotone] .k-v .s:not(.lt) { fill: #c7c7c7; fill-opacity: 1; }
+  svg[data-bold][data-see][data-layer=line] .k-v .dot, svg[data-bold][data-see][data-layer=line] .k-v .lit { fill: #000; stroke: none; }
   ${FULL}[data-glass] .k-v .g-back { stroke: #f00; }
   ${FULL}[data-glass] .k-v .g-front { stroke: #0f0; }
   ${FULL}[data-glass] .k-v .g-top { stroke: #00f; }
   ${FULL}[data-glass] .k-v .i { fill: none; }
   ${FULL}[data-glass] .k-v .n, ${FULL}[data-glass] .k-v .pt { stroke: none; }
 `;
+
+// Does the picture need seeThrough()? In solid if it has holes; in the other styles of an app if a shape lies in front of something.
+// The lines of a simple icon never lie behind another shape, so that is only for bold.
+export const seesThrough = (style, icon, bold) => INK.has(style) && (icon.simple || bold) && (style === "solid" ? /class="(ko|gap)/.test(icon.glyph) : !icon.simple && /<(?!g\b)\w+\b[^>]*>[\s\S]*class="(?:[^"]* )?s[ "]/.test(icon.line));
 
 // Filters for simple icons cover a fixed square. A share of the shape's own box is not enough: the box leaves out
 // the width of a line, so the box of a bare line (minus) has no height, and a filter on it shows nothing.
@@ -318,11 +327,11 @@ export function applyVariant(svg, style, icon, { size, color, bold = false } = {
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
   // Simple icons have round corners already; their solid style makes the holes open instead.
   const edge = edgeSlope(px, globalThis.devicePixelRatio);
-  const see = style === "solid" && app && /class="(ko|gap)/.test(icon.glyph);
+  const see = seesThrough(style, icon, bold);
   svg.toggleAttribute("data-see", see);
   if (!see) svg.querySelector(":scope > filter")?.remove();
   const plain = !!icon.simple && style !== "glass" && !see;
-  const soft = svg.dataset.layer === "glyph" && !plain ? `url(#${see ? seeThrough(svg) : softFilter(edge)}) ` : "";
+  const soft = see ? `url(#${seeThrough(svg)}) ` : svg.dataset.layer === "glyph" && !plain ? `url(#${softFilter(edge)}) ` : "";
   if (soft) w.style.filter = soft;
   svg.toggleAttribute("data-glass", style === "glass" && !!soft);
   // The old gloss is only for icons that have no glyph yet.

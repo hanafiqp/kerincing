@@ -23,5 +23,5 @@ ${questions.slice(1).map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Icons by group
 
-${groups.map((g) => `- [${g.name}](${new URL(g.path, site)}): ${g.icons.length} icons`).join("\n")}
+${groups.map((g) => `- [${g.name}](${new URL(g.path, site)}): ${g.count} icons`).join("\n")}
 `);
