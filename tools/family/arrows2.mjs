@@ -43,7 +43,7 @@ export default ({ draw }) => {
   }
 
   // ---- ways of going ----
-  const spin = (sfx, dir = 1, turns = 1) => ({ verb: "spin", part: "arrow", pivot: [24, 24], turns, dir, duration: 520, sfx });
+  const spin = (sfx, dir = 1, turns = 1) => ({ verb: "spin", part: "arrow", pivot: [24, 24], turns, dir, duration: 440, sfx });
   const flip = (l) => l.map(([x, y, r]) => [48 - x, y, r]), CURVE = [[8, 42], [9, 30, 8], [16, 20, 8], [28, 17, 5], [44, 17]];
   put("arrow-share", "Bends off to someone else", S, [["arrow", bent(CURVE, { w: 9, hl: 13, hw: 13 })]], [fly([3.6, -1], "sent")]); put("arrow-reply", "Bends back to the sender", V, [["arrow", bent(flip(CURVE), { w: 9, hl: 13, hw: 13 })]], [fly([-3.6, -1], "loop")]);
   const twin = (l, k) => [bent(l, { w: 7, hl: 10, hw: 10.6 }), thick(k, 6.4, 2.4, 1.6)];

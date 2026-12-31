@@ -78,6 +78,6 @@ export default {
   parts: { base: null, page: "base", led: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "press", depth: 1.6, sfx: "motor", part: "base" },
-    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

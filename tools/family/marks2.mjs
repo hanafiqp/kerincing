@@ -7,7 +7,7 @@ const hole = (x, y, w, h, r = 0.4) => poly([[x, y], [x, y + h], [x + w, y + h], 
 const slide = (x, y, sfx, more) => (badge) => ({ verb: "slide", by: badge ? [x * 0.7, y * 0.7] : [x, y], hold: 70, sfx, ...more });
 const pop = (sfx, more) => (badge) => ({ verb: "pop", scale: badge ? 1.3 : 1.2, sfx, ...more });
 const sway = (sfx, more) => () => ({ verb: "ring", pivot: "mid", amp: 14, cycles: 2, tone: "none", sfx, ...more });
-const turnOnce = (sfx, more) => () => ({ verb: "spin", pivot: "mid", turns: 1, duration: 480, sfx, ...more });
+const turnOnce = (sfx, more) => () => ({ verb: "spin", pivot: "mid", turns: 1, duration: 400, sfx, ...more });
 const press = (sfx, more) => () => ({ verb: "press", depth: 1.8, sfx, ...more });
 const B = "#5B7CFF", G = "#2FC274", R = "#FF5263", Y = "#FFC83D", O = "#FF8F4A", T = "#16B8C4", P = "#FF6FA5", V = "#9B6BFF", S = "#3F9BFF";
 export const NEW = []; // the names of these marks

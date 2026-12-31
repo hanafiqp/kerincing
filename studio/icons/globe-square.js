@@ -33,6 +33,6 @@ export default {
   parts: { face1: null, mark: "face1" },
   motion: [
     { verb: "press", part: "face1", depth: 2, sfx: "none" },
-    { part: "mark", verb: "spin", pivot: [24, 24], turns: 1, duration: 480, sfx: "turn", delay: 150 },
+    { part: "mark", verb: "spin", pivot: [24, 24], turns: 1, duration: 400, sfx: "turn", delay: 150 },
   ],
 };

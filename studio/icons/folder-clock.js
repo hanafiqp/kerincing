@@ -55,6 +55,6 @@ export default {
   parts: { back: null, front: null, mark: null, hands: "mark" },
   motion: [
     { verb: "open", part: "front", hinge: [23, 41], mode: "fold", fold: 0.72, hold: 260, material: "paper" },
-    { verb: "spin", part: "hands", pivot: [36, 34.4], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [36, 34.4], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

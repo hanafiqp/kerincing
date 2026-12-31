@@ -91,6 +91,6 @@ export default {
   parts: { base: null, door: "base", wheelB: "base", wheelF: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "slide", by: [0, -1.6], hold: 50, sfx: "horn", part: "base" },
-    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

@@ -1,6 +1,6 @@
 # Kerincing
 
-3,000+ icons that move and make a sound when pressed. Every sound is made as it plays,
+5,000+ icons that move and make a sound when pressed. Every sound is made as it plays,
 except the roar of the lion: that is a real one, and it only comes along when you add the lion.
 [Try them in the studio](https://kerincing.vercel.app/studio/).
 

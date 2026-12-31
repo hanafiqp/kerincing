@@ -45,6 +45,14 @@ export const GROUPS = {
   "Signs on a circle": ["ui", 1], "Signs on a square": ["ui", 1], "Things on a circle": ["ui", 1], "Things on a square": ["ui", 1], Currencies: ["metal", 0.5], "Numbers & rings": ["ui", 0.6],
   "Hexagon & road signs": ["metal", 1], "Round messages": ["ui", 0.9], "Dashed signs": ["ui", 0.8], "Arrow ways": ["ui", 0.8], "Arrows & boxes": ["ui", 0.8], "Page layouts": ["ui", 1], "Borders & spacing": ["ui", 0.7],
   "Align & justify": ["ui", 0.7], "Small letters": ["ui", 0.6], Punctuation: ["ui", 0.4], "Greek & logic": ["ui", 0.6], "Keyboard keys": ["plastic", 0.2], "Calendar days": ["paper", 0.3], "Days & months": ["paper", 0.3], "Half hours": ["metal", 0.6],
+  Trips: ["leather", 0.8], Sights: ["stone", 5], Street: ["metal", 2], "Kitchen things": ["metal", 0.8], "Home things": ["wood", 1.6], "More food": ["food", 0.4], "Fruit basket": ["plant", 0.2], "More animals": ["creature", 0.6],
+  "Gear & gadgets": ["plastic", 0.4], "Lab & physics": ["glass", 0.4], "Desk & paper": ["paper", 0.3], "Wear & sew": ["cloth", 0.2],
+  "User roles": ["creature", 0.9], "Folder types": ["paper", 1], "File types & states": ["paper", 0.6], "Mail actions": ["paper", 0.6], "Message actions": ["ui", 0.9], Reminders: ["metal", 0.6], "Plans on the calendar": ["paper", 0.8],
+  "Places on the map": ["ui", 1], "World & web": ["ui", 1.2], "Home actions": ["wood", 2.4], "Cloud actions": ["ui", 1.4], "Cart & bag": ["metal", 1], "Locks & keys": ["metal", 0.7], "Card & cash": ["plastic", 0.4],
+  "Tickets & parcels": ["paper", 0.8], "Flights & bags": ["leather", 1.4], Rides: ["metal", 3], Stays: ["wood", 2.6], "Photo & film actions": ["plastic", 0.7], "Sound actions": ["plastic", 0.6], Screens: ["plastic", 1.2],
+  Hardware: ["plastic", 1], "Clocks & alarms": ["metal", 0.5], "Goals & flags": ["cloth", 0.6], "Reading & notes": ["paper", 0.7], "Lists & layers": ["ui", 0.8], "Find & link": ["ui", 0.7], "Calls & robots": ["plastic", 0.7],
+  "Work & school": ["leather", 1], "Everyday actions": ["plastic", 0.8],
+  "Everyday things": ["plastic", 0.7], "Plans & scans": ["ui", 0.7], "Snacks & sweets": ["food", 0.3], "Jewelry & extras": ["cloth", 0.2], "Outdoors & workshop": ["wood", 1], "Play & wonders": ["wood", 0.5],
   "Weather 2": ["water", 1.4], Wellness: ["stone", 0.8], "Beach & sea": ["water", 1.2],
 };
 

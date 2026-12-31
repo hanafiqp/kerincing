@@ -2,7 +2,7 @@
 
 # Kerincing Icons
 
-**3,000+ icons that move and make a sound when you press them.**
+**5,000+ icons that move and make a sound when you press them.**
 
 [Website](https://kerincing.vercel.app) · [Studio](https://kerincing.vercel.app/studio/) · [All icons](https://kerincing.vercel.app/icons/) · [npm](https://www.npmjs.com/package/kerincing) · [Request an icon](https://kerincing.vercel.app/request/)
 

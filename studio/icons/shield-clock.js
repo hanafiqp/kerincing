@@ -40,6 +40,6 @@ export default {
   parts: { shield: null, mark: "shield", hands: "mark" },
   motion: [
     { verb: "press", part: "shield", depth: 2, sfx: "clink" },
-    { verb: "spin", part: "hands", pivot: [24, 22.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [24, 22.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

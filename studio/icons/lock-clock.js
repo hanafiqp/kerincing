@@ -51,6 +51,6 @@ export default {
   parts: { bow: null, lock: null, mark: "lock", hands: "mark" },
   motion: [
     { verb: "slide", part: "bow", by: [0, -3.6], hold: 260, material: "switch" },
-    { verb: "spin", part: "hands", pivot: [24, 32], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [24, 32], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };
