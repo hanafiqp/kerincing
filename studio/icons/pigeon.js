@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pigeon", label: "Pigeon", group: "Play & wonders", story: "Coo", color: "#7C8DB5", accent: "#FF8A3D",
+  name: "pigeon", label: "Pigeon", group: "Play & wonders", story: "Flutters up from the square", color: "#7C8DB5", accent: "#FF8A3D",
   body: "creature", size: 0.4,
   glass: { front: ["bird"], back: ["feet"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -49,6 +49,6 @@ export default {
   pen: { 0: "M21.02 35.8 L19.98 44.2", 1: "M27.98 35.8 L29.02 44.2", 2: [32.6, 7.4] },
   parts: { all: null, feet: "all", bird: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 1.8, sfx: "hoot" },
+    { verb: "press", part: "all", depth: 1.8, sfx: "flap" },
   ],
 };

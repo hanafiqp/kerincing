@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "walrus", label: "Walrus", group: "More animals", story: "Claps on the ice", color: "#7C8DB5", accent: "#FFBE2E",
+  name: "walrus", label: "Walrus", group: "More animals", story: "Slides off the ice", color: "#7C8DB5", accent: "#FFBE2E",
   body: "creature", size: 0.9,
   glass: { front: ["face"], back: ["tusks"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -56,6 +56,6 @@ export default {
   pen: { 2: [12.2, 7.2] },
   parts: { all: null, tusks: "all", face: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "arr" },
+    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "water" },
   ],
 };

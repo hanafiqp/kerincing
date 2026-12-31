@@ -40,6 +40,7 @@ const also = {
   "table-merge": "table-cells-merge", "table-split": "table-cells-split", "treble-clef": "clef-treble", "wood-pallet": "pallet", "wool-ball": "yarn-ball",
   "arrow-right-to-line": "arrow-blocked", "chart-gantt": "gantt-chart gantt", "chart-org": "org-chart org hierarchy", "diploma": "certificate certificate-seal", "download-circle": "save-circle", "face-sad": "sad-circle", "face-smile": "smile-circle", "list-check": "list-checks", "noodles": "noodle-bowl",
   "radioactive": "radiation", "reply": "arrow-reply", "sandals": "flip-flops", "shop-basket": "shopping-basket", "signpost": "street-sign", "toast-slice": "toast", "windup-key": "wind-up-key", "wine-barrel": "barrel",
+  "edit-square": "square-pen compose", "road-sign-arrow-right": "directions turn-right",
 };
 export const ALIASES = Object.fromEntries(Object.entries(also).map(([name, words]) => [name, words.split(" ")]));
 // Other icon sets put the words in another order or shorten them: circle-plus, house-plus, image-up.

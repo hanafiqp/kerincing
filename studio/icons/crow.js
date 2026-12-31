@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "crow", label: "Crow", group: "Play & wonders", story: "Caws from the wire", color: "#5B6BB5", accent: "#FFBE2E",
+  name: "crow", label: "Crow", group: "Play & wonders", story: "Flies off with something shiny", color: "#5B6BB5", accent: "#FFBE2E",
   body: "creature", size: 0.5,
   glass: { front: ["bird"], back: ["beak", "legs"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -60,6 +60,6 @@ export default {
   pen: { 1: [27.2, 7.2], 4: "M22.02 35.8 L20.98 44.2", 5: "M28 35.8 L28 44.2" },
   parts: { all: null, beak: "all", bird: "all", legs: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 1.8, sfx: "croak" },
+    { verb: "press", part: "all", depth: 1.8, sfx: "flap" },
   ],
 };
