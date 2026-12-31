@@ -39,7 +39,7 @@ Visitors who asked their system for less motion never see any.
 
 ## In a dashboard or another work app
 
-Use the clean `line` style, keep navigation silent, and save the sound for what matters: copied, saved, a new notification.
+Use the clean `line` style, keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
 
 ```jsx
 <Kerincing icon={search} look="line" size={24} sound={false} />

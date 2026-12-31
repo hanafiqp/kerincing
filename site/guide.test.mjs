@@ -2,6 +2,7 @@
 // The guide tells AI assistants what to write, so what it names has to exist.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { find } from "../npm/src/catalog.js";
 import { WRAPPERS } from "../npm/src/wrappers.js";
 import * as audio from "../studio/audio.js";
@@ -20,6 +21,10 @@ test("every prop in an example is a real one", () => {
   const loose = [...text.matchAll(/(?<![\w-])(\w+)=\{(?:false|!muted)\}/g)].map((m) => m[1]);
   assert.ok(used.length > 3 && loose.length > 3);
   for (const p of [...used, ...loose]) assert.ok([...table, "aria-label", "onClick"].includes(p), p);
+});
+test("play() is there for whoever follows the guide", () => {
+  assert.match(guide, /const \{ play \} = mount\(/);
+  assert.match(readFileSync(new URL("../studio/mount.js", import.meta.url), "utf8"), /return \{ svg, play, destroy \}/);
 });
 test("the styles, tones and icons it names exist", () => {
   for (const s of styles) assert.ok(guide.includes(`\`${s}\``), s);

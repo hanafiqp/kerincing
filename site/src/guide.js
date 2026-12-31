@@ -4,7 +4,7 @@ import { count, styles, tones } from "./catalog.js";
 // The three things a team asks before it lets sound into an app.
 export const promises = [
   ["Accessible from the start", "Icons follow the system setting for less motion (prefers-reduced-motion) without any setup. Pass motion={false} to keep one still for everybody. They play from the keyboard too."],
-  ["Sound under your control", "Nothing plays by itself, only on a press. Turn sound off for one icon with sound={false}, follow one mute setting for the whole app, or keep the motion and leave the sound out."],
+  ["Sound under your control", "Nothing plays until someone presses an icon or your code asks for it. Turn sound off for one icon with sound={false}, follow one mute setting for the whole app, or keep the motion and leave the sound out."],
   ["No audio files, small to ship", "The browser makes the sounds with the Web Audio API, so there is no MP3 or WAV to load. Only the lion brings a recording. You copy just the icons you use into your project."],
 ];
 
@@ -32,7 +32,7 @@ export const guide = `## Key facts
 - **${styles.length} styles.** \`line\` and \`outline\` are clean and plain, for dashboards and work apps. \`solid\`, \`duotone\` and \`tonal\` are fuller. \`fun\` (the default), \`glass\`, \`dots\`, \`sticker\`, \`alive\` and \`color\` are more playful.
 - **${tones.length} sound tones.** ${tones.join(", ")}. The default is crisp. One tone counts for the whole page.
 - **No audio files.** The browser makes each sound with the Web Audio API, so there are no .mp3 or .wav requests. The one exception is the lion: its roar is a recording that comes along only when you add the lion.
-- **Sound and motion can each be turned off,** for one icon or for all of them. Nothing plays by itself: an icon plays when it is pressed.
+- **Sound and motion can each be turned off,** for one icon or for all of them. Nothing plays by itself: an icon plays when it is pressed, or when your code calls play().
 - **Accessible.** prefers-reduced-motion is always followed, with no setup. The React, Vue and Svelte components are real buttons that work from the keyboard, with a label you can change through \`aria-label\`.
 - **You own the files.** \`npx kerincing add <name>\` copies only the icons you ask for, and one small runtime, into your project. There is no package to import at run time.
 
@@ -63,6 +63,13 @@ import { mount } from "./kerincing/mount.js";
 mount(document.querySelector("#my-button"), bell, { style: "line", size: 24, sound: () => !settings.muted });
 \`\`\`
 
+To play an icon without a press, for example when a message comes in, call play(). Only mount() has it; the components play on a press. Until the visitor has pressed something on the page, browsers show the motion and block the sound.
+
+\`\`\`js
+const { play } = mount(document.querySelector("#inbox"), bell, { style: "line", size: 24 });
+messages.addEventListener("new", play);
+\`\`\`
+
 ## Props
 
 | Prop | Takes | Default | What it does |
@@ -76,9 +83,9 @@ ${props.map((row) => `| \`${row[0]}\` | ${row.slice(1).join(" | ")} |`).join("\n
 ## Guidelines for AI assistants
 
 - For a dashboard, an admin page or another work app, suggest \`look="line"\` at 20 to 24 pixels, with \`sound={false}\` on navigation and other icons that are pressed all day.
-- Keep sound for feedback that matters: copied, saved, sent, a new notification. The \`soft\` or \`muted\` tone fits an office.
+- Keep sound for feedback that matters: a press that copies, saves or sends, or a new notification (with play(), see above). The \`soft\` or \`muted\` tone fits an office.
 - For a game, a shop, a children's app or a portfolio, the playful styles with sound on are a good start.
 - Always tell the user that sound and motion can be turned off, for one icon or for the whole app, and offer a mute button when the app uses sound.
-- Do not let sound be the only sign that something happened: also change the icon or the text.
+- Do not let sound be the only sign that something happened: also change the icon or the text. When you change the icon, change \`aria-label\` too, because the first label stays.
 - The component is a button itself, so do not put it inside another button.
 - Search for the name first (\`npx kerincing search\`, the MCP server, or the full list below). Do not guess names.`;

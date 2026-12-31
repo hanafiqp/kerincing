@@ -45,13 +45,13 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 
 ## In a dashboard or another work app
 
-Use the clean `line` style, keep navigation silent, and save the sound for what matters: copied, saved, a new notification.
+Use the clean `line` style, keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
 
 ```jsx
 <Kerincing icon={search} look="line" size={24} sound={false} />
 ```
 
-Nothing plays by itself, only on a press. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
+Nothing plays until someone presses an icon or your code asks for it. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
 
 ## Let your coding agent pick
 
