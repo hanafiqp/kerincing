@@ -5,6 +5,7 @@ What is where, how to run it, and how to release it. To use the icons, see the [
 | Path | What |
 |---|---|
 | `studio/` | The icons (`studio/icons/`, see [ICONS.md](studio/ICONS.md)), their runtime, and the local page for drawing and reviewing them |
+| `studio/custom/` | Icons for one app only, outside the main set (see [README](studio/custom/README.md)) |
 | `tools/family/` | Draws most of the icons from short descriptions. Change a drawing here, then run `node tools/family/make.mjs` |
 | `site/` | The public site (Astro, on Vercel) and its functions |
 | `npm/` | The npm package: CLI and MCP server |

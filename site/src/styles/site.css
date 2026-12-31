@@ -182,6 +182,8 @@ main.block h1 { font-size: clamp(38px, 5.4vw, 68px); } main.block h2 { margin-to
 .groups button:hover { background: var(--panel); }
 .groups .slide { position: absolute; left: 0; top: 0; border-radius: 10px; background: var(--ink); transition: transform .45s cubic-bezier(.3, 1.2, .4, 1), width .3s; }
 .groups button[aria-pressed="true"] { color: #fff; background: none; } .groups button[aria-pressed="true"] span { color: #c4c6ce; }
+.groups .packed { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 12px; margin: 2px 0 8px; font-size: 14.5px; white-space: nowrap; text-decoration: none; color: inherit; outline-offset: -2px; } .groups .packed:hover { background: var(--panel); } .groups .packed svg { width: 20px; height: 20px; } .groups .packed span { margin-left: auto; color: var(--muted); }
+.twin { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; margin-top: 12px; padding: 0 15px 0 11px; border-radius: 20px; background: #ffe14d; color: #1a1400; font-size: 14.5px; font-weight: 550; text-decoration: none; } .twin:hover { background: #ffd21f; } .twin i { display: grid; } .twin svg { width: 22px; height: 22px; }
 .center { min-height: calc(100vh - var(--bar)); padding: 0 28px; }
 .search { position: relative; display: flex; align-items: center; height: 74px; }
 .search input { flex: 1; min-width: 0; height: 100%; outline: 0; font-size: 28px; font-weight: 500; letter-spacing: -.03em; } .search input::placeholder { color: #767984; opacity: 1; }
@@ -229,12 +231,21 @@ button.tool:hover { background: rgb(255 255 255 / .7); } .tool svg { width: 26px
 
 /* ---- smaller screens ---- */
 @media (max-width: 1240px) { .app { --rail: 214px; --side: 326px; } .sizer { display: none; } .center { padding: 0 20px; } }
+.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 40px; border-radius: 32px; background: #ffe14d; color: #17181c; text-decoration: none; overflow: hidden; }
+.project .about { display: grid; justify-items: start; gap: 10px; font-size: 17px; line-height: 1.45; } .project b { font-size: clamp(40px, 5vw, 60px); line-height: 1; letter-spacing: -.04em; }
+.project .openit { margin-top: 10px; padding: 12px 20px; border-radius: 99px; background: #17181c; color: #fff; font-weight: 600; font-size: 16px; }
+.project .wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; } .project .wall i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; background: #fff; transition: translate .45s cubic-bezier(.3, 1.6, .5, 1); } .project .wall svg { width: 46%; height: 46%; }
+.project:hover .wall i:nth-child(odd) { translate: 0 -7px; } .project:hover .wall i:nth-child(even) { translate: 0 5px; } .project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.yours { margin: 16px 0 0; color: var(--muted); } .yours a { color: var(--ink); }
+@media (max-width: 860px) { .project { grid-template-columns: 1fr; padding: 26px; gap: 24px; } }
+@media (max-width: 480px) { .project .wall { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .project .wall i { transition: none; translate: none !important; } }
 @media (max-width: 1180px) { .folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 76px 24px; padding: 60px 0 0; margin: 0; --w: 100%; } .folders .folder { translate: none; } }
 @media (max-width: 960px) {
   .lab { grid-template-columns: minmax(0, 1fr); } .voices { border-left: 0; border-top: 1px solid var(--line); }
   .app { display: block; }
   .groups { position: relative; top: 0; height: auto; display: flex; gap: 4px; overflow-x: auto; padding: 6px calc(var(--edge) - 8px); scrollbar-width: none; }
-  .groups button { width: auto; flex: none; }
+  .groups button { width: auto; flex: none; } .groups .packed { flex: none; margin: 0; }
   .center { padding: 0 var(--edge); } .search { height: 62px; } .search input { font-size: 22px; } .search kbd { display: none; } #stage { padding-bottom: 200px; }
   /* The chosen icon sits in a strip above the dock, in thumb reach; Code opens it upward. */
   .dock { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); translate: none; max-width: none; padding: 5px 7px; gap: 2px; } .dock .looks { flex: 1; }
@@ -263,3 +274,4 @@ button.tool:hover { background: rgb(255 255 255 / .7); } .tool svg { width: 26px
   .tabs { flex-wrap: wrap; } .listing pre { font-size: 12.5px; padding: 56px 16px 28px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } .tray, .hang { animation: none !important; } }
+@media (max-width: 1000px) { .twin { min-height: 32px; margin-top: 6px; padding: 0 12px 0 8px; font-size: 13px; max-width: 100%; } .twin span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .twin i { flex: none; } .twin svg { width: 18px; height: 18px; } }

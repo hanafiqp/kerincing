@@ -4,12 +4,14 @@ import CodeTabs from "../components/CodeTabs.astro";
 import Tones from "../components/Tones.astro";
 import { icons, wheel, folders, styled } from "../landing-icons.js";
 import { all } from "../../../studio/icons/index.js";
+import { pack } from "../pack.js";
 import { STYLES } from "../../../studio/variants.js";
 
 import { questions, styles, summary } from "../catalog.js";
 const app = { "@type": "SoftwareApplication", name: "Kerincing Icons", alternateName: "kerincing", url: Astro.site.href, description: summary, applicationCategory: "DeveloperApplication", operatingSystem: "Any", license: "https://opensource.org/license/mit", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://www.npmjs.com/package/kerincing"] };
 const inGroup = (g) => all.filter((i) => i.group === g).length;
 const groups = new Set(all.map((i) => i.group)).size;
+const kolibri = pack.filter((i) => !i.solid), shown = ["suitcase", "map-pin", "ticket", "camera", "train", "coffee-cup", "receipt", "tent", "wallet", "moon", "ship", "palm-tree"].map((n) => kolibri.find((i) => i.name === n)).filter(Boolean);
 const tints = ["#d9464d", "#f2a922", "#3aa76d", "#8e5bd0", "#3f7fe0", "#e0703a"];
 const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One small bell"], ["crowd", "Crowd", "Many more, not quite in tune"], ["room", "Room", "A short echo"]];
 ---
@@ -42,6 +44,15 @@ const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One s
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>Packs by project</h2><p>The icons one real app uses, together in one place. Take the whole look, or find each icon in the studio.</p></div>
+    <a class="project" href="/studio/kolibri/">
+      <span class="about"><b>Kolibri</b><span>A trip planner. {pack.length} icons, redrawn plain and bold so they stay clear at 20 px.</span><span class="openit">Open the pack</span></span>
+      <span class="wall" aria-hidden="true">{shown.map((i) => <i set:html={i.svg} />)}</span>
+    </a>
+    <p class="yours">Made something with Kerincing? <a href="/request/">Tell me about it</a>, and your pack can be here too.</p>
   </section>
 
   <section class="block">
