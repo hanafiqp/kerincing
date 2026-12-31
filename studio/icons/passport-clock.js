@@ -91,6 +91,6 @@ export default {
   parts: { base: null, cover: "base", coverIn: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "rustle", part: "base" },
-    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

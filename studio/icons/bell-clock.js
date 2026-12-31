@@ -56,6 +56,6 @@ export default {
   parts: { bell: null, clapper: "bell", mark: null, hands: "mark" },
   motion: [
     { verb: "ring", part: "bell", pivot: [20.6, 7], amp: 12, cycles: 2, tone: "bell", pitch: 1180, lag: { part: "clapper", pivot: [20.6, 33], amp: 16 } },
-    { verb: "spin", part: "hands", pivot: [36.6, 12.4], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [36.6, 12.4], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

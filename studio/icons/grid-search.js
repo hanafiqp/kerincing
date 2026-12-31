@@ -1,0 +1,80 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "grid-search", label: "Grid search", group: "Lists & layers", story: "Tiles pop, lens looks round", color: "#4C7DFF", accent: "#FFC83D", accent2: "#FFC933",
+  body: "ui", size: 0.8,
+  glass: { front: ["mark"], back: ["base"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="base">
+    <g data-part="tl">
+    <path class="sh" d="M8.5 7 H18 A3.5 3.5 0 0 1 21.5 10.5 V18 A3.5 3.5 0 0 1 18 21.5 H8.5 A3.5 3.5 0 0 1 5 18 V10.5 A3.5 3.5 0 0 1 8.5 7 Z" fill="#3a5fc2" transform="translate(0 1.4)"/>
+    <path d="M8.5 7 H18 A3.5 3.5 0 0 1 21.5 10.5 V18 A3.5 3.5 0 0 1 18 21.5 H8.5 A3.5 3.5 0 0 1 5 18 V10.5 A3.5 3.5 0 0 1 8.5 7 Z" fill="#4C7DFF"/>
+    </g>
+    <g data-part="tr">
+    <path class="sh" d="M30 7 H39.5 A3.5 3.5 0 0 1 43 10.5 V18 A3.5 3.5 0 0 1 39.5 21.5 H30 A3.5 3.5 0 0 1 26.5 18 V10.5 A3.5 3.5 0 0 1 30 7 Z" fill="#cca129" transform="translate(0 1.4)"/>
+    <path d="M30 7 H39.5 A3.5 3.5 0 0 1 43 10.5 V18 A3.5 3.5 0 0 1 39.5 21.5 H30 A3.5 3.5 0 0 1 26.5 18 V10.5 A3.5 3.5 0 0 1 30 7 Z" fill="#FFC933"/>
+    </g>
+    <g data-part="br">
+    <path class="sh" d="M30 26.5 H39.5 A3.5 3.5 0 0 1 43 30 V37.5 A3.5 3.5 0 0 1 39.5 41 H30 A3.5 3.5 0 0 1 26.5 37.5 V30 A3.5 3.5 0 0 1 30 26.5 Z" fill="#3a5fc2" transform="translate(0 1.4)"/>
+    <path d="M30 26.5 H39.5 A3.5 3.5 0 0 1 43 30 V37.5 A3.5 3.5 0 0 1 39.5 41 H30 A3.5 3.5 0 0 1 26.5 37.5 V30 A3.5 3.5 0 0 1 30 26.5 Z" fill="#4C7DFF"/>
+    </g>
+    <g data-part="bl">
+    <path class="sh" d="M8.5 26.5 H18 A3.5 3.5 0 0 1 21.5 30 V37.5 A3.5 3.5 0 0 1 18 41 H8.5 A3.5 3.5 0 0 1 5 37.5 V30 A3.5 3.5 0 0 1 8.5 26.5 Z" fill="#E3D3AA" transform="translate(0 1.4)"/>
+    <path d="M8.5 26.5 H18 A3.5 3.5 0 0 1 21.5 30 V37.5 A3.5 3.5 0 0 1 18 41 H8.5 A3.5 3.5 0 0 1 5 37.5 V30 A3.5 3.5 0 0 1 8.5 26.5 Z" fill="#FFF6DF"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="sh" d="M37.54 40.37 A2 2 0 0 1 40.37 37.54 L43.61 40.79 A2 2 0 0 1 40.79 43.61 Z" fill="#c1993a" transform="translate(0 1.1)"/>
+    <path d="M37.54 40.37 A2 2 0 0 1 40.37 37.54 L43.61 40.79 A2 2 0 0 1 40.79 43.61 Z" fill="#FFC83D"/>
+    <path class="sh" d="M26.8 33.4 A6.6 6.6 0 1 0 40 33.4 A6.6 6.6 0 1 0 26.8 33.4 Z" fill="#c1993a" transform="translate(0 1.1)"/>
+    <path d="M26.8 33.4 A6.6 6.6 0 1 0 40 33.4 A6.6 6.6 0 1 0 26.8 33.4 Z" fill="#FFC83D"/>
+    <path d="M29.57 33.4 A3.83 3.83 0 1 0 37.23 33.4 A3.83 3.83 0 1 0 29.57 33.4 Z" fill="#fff"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="base">
+    <g data-part="tl">
+    <path d="M8.5 7 H18 A3.5 3.5 0 0 1 21.5 10.5 V18 A3.5 3.5 0 0 1 18 21.5 H8.5 A3.5 3.5 0 0 1 5 18 V10.5 A3.5 3.5 0 0 1 8.5 7 Z"/>
+    </g>
+    <g data-part="tr">
+    <path class="t2" d="M30 7 H39.5 A3.5 3.5 0 0 1 43 10.5 V18 A3.5 3.5 0 0 1 39.5 21.5 H30 A3.5 3.5 0 0 1 26.5 18 V10.5 A3.5 3.5 0 0 1 30 7 Z"/>
+    </g>
+    <g data-part="br">
+    <path d="M30 26.5 H39.5 A3.5 3.5 0 0 1 43 30 V37.5 A3.5 3.5 0 0 1 39.5 41 H30 A3.5 3.5 0 0 1 26.5 37.5 V30 A3.5 3.5 0 0 1 30 26.5 Z"/>
+    </g>
+    <g data-part="bl">
+    <path class="t2" d="M8.5 26.5 H18 A3.5 3.5 0 0 1 21.5 30 V37.5 A3.5 3.5 0 0 1 18 41 H8.5 A3.5 3.5 0 0 1 5 37.5 V30 A3.5 3.5 0 0 1 8.5 26.5 Z"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="gap" d="M37.54 40.37 A2 2 0 0 1 40.37 37.54 L43.61 40.79 A2 2 0 0 1 40.79 43.61 Z"/>
+    <path class="gap" d="M26.8 33.4 A6.6 6.6 0 1 0 40 33.4 A6.6 6.6 0 1 0 26.8 33.4 Z"/>
+    <path d="M37.54 40.37 A2 2 0 0 1 40.37 37.54 L43.61 40.79 A2 2 0 0 1 40.79 43.61 Z"/>
+    <path d="M26.8 33.4 A6.6 6.6 0 1 0 40 33.4 A6.6 6.6 0 1 0 26.8 33.4 Z"/>
+    <path class="ko" d="M29.77 33.4 A3.63 3.63 0 1 0 37.03 33.4 A3.63 3.63 0 1 0 29.77 33.4 Z"/>
+    </g>`,
+  line: `
+    <g data-part="base">
+    <g data-part="tl">
+    <path class="s" d="M8.5 7 H18 A3.5 3.5 0 0 1 21.5 10.5 V18 A3.5 3.5 0 0 1 18 21.5 H8.5 A3.5 3.5 0 0 1 5 18 V10.5 A3.5 3.5 0 0 1 8.5 7 Z"/>
+    </g>
+    <g data-part="tr">
+    <path class="s a2" d="M30 7 H39.5 A3.5 3.5 0 0 1 43 10.5 V18 A3.5 3.5 0 0 1 39.5 21.5 H30 A3.5 3.5 0 0 1 26.5 18 V10.5 A3.5 3.5 0 0 1 30 7 Z"/>
+    </g>
+    <g data-part="br">
+    <path class="s" d="M30 26.5 H39.5 A3.5 3.5 0 0 1 43 30 V37.5 A3.5 3.5 0 0 1 39.5 41 H30 A3.5 3.5 0 0 1 26.5 37.5 V30 A3.5 3.5 0 0 1 30 26.5 Z"/>
+    </g>
+    <g data-part="bl">
+    <path class="s lt" d="M8.5 26.5 H18 A3.5 3.5 0 0 1 21.5 30 V37.5 A3.5 3.5 0 0 1 18 41 H8.5 A3.5 3.5 0 0 1 5 37.5 V30 A3.5 3.5 0 0 1 8.5 26.5 Z"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="s ac" d="M37.54 40.37 A2 2 0 0 1 40.37 37.54 L43.61 40.79 A2 2 0 0 1 40.79 43.61 Z"/>
+    <circle class="s lt" cx="33.4" cy="33.4" r="6.6"/>
+    </g>`,
+  pen: { 0: [14, 6.2], 1: [14, 6.2], 4: "M38.6 38.6 L42.55 42.55" },
+  parts: { base: null, tl: "base", tr: "base", br: "base", bl: "base", mark: null },
+  motion: [
+    { verb: "pop", part: "tl", scale: 1.16, tone: "pop" },
+    { verb: "slide", part: "mark", by: [-7, -5], hold: 160, sfx: "look", delay: 150 },
+  ],
+};

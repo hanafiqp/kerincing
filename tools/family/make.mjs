@@ -188,7 +188,9 @@ const said = (kind) => { const w = WORD[kind] ?? STROKES[kind]?.says; if (!w) th
 const say = (name) => { const w = name.replaceAll("-", " "); return w[0].toUpperCase() + w.slice(1); };
 
 // Every icon goes in here once.
-export const icons = new Proxy({}, { set: (all, name, icon) => { if (name in all) throw new Error(`${name} is written twice`); all[name] = icon; return true; } });
+// The lists below would also make these, but they are an icon we already have under another name. That name is in studio/aliases.js.
+const TWINS = new Set("gemstone org-chart arrow-reply cancel-circle save-circle smile-circle sad-circle square-arrow-up-right-exit flip-flops noodle-bowl street-sign certificate-seal barrel arrow-blocked gantt-chart radiation arrows-up-down arrows-right-left".split(" "));
+export const icons = new Proxy({}, { set: (all, name, icon) => { if (TWINS.has(name)) return true; if (name in all) throw new Error(`${name} is written twice`); all[name] = icon; return true; } });
 // Never write over an icon that was drawn by hand.
 const mine = (name) => { const f = new URL(`../../studio/icons/${name}.js`, import.meta.url); return !existsSync(f) || readFileSync(f, "utf8").startsWith("// Written by tools/family"); };
 function add(name, group, base, kind, over = {}) {
@@ -198,7 +200,7 @@ function add(name, group, base, kind, over = {}) {
   const m = off ? slash(shades(accent), B.leaning) : kind ? mark(kind, ...B.at, (B.k ?? 1) * (face && LINES[kind] && base !== "file" ? 1.2 : 1), B.on, shades(accent), d.onLight ? { base: C.base, light: "#ffffff", shade: C.shade } : C) : null;
   const inside = d.inside && !off, put = (l) => d[l] + (inside ? (m?.[l] ?? "") + d.close : (d.close ?? "") + (m?.[l] ?? ""));
   const parts = { ...d.parts, ...(m && { mark: inside ? d.inside : null, ...m.parts }) };
-  const hit = d.steps.map((s) => ({ ...s })), then = (m?.steps ?? []).map((s) => ({ ...s, delay: (s.delay ?? 0) + 150 }));
+  const hit = d.steps.map((s) => ({ ...s })), then = (m?.steps ?? []).map((s) => ({ ...s, delay: (s.delay ?? 0) + (m.word === "clock" ? 50 : 150) }));
   // The mark tells the news. Under it each family has one small sound of its own, or none.
   const under = B.under;
   if (m && under) for (const s of hit) s.sfx = under;
@@ -257,7 +259,7 @@ const known = async (name) => {
 };
 // A base from an icon that exists. step: the one short move it makes under its mark.
 const from = async (icon, base) => {
-  const i = await known(icon), inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
+  const i = await known(icon), inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["base", "mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
   const wrap = (s) => `<g data-part="base">${taken.reduce((t, p) => t.replaceAll(`data-part="${p}"`, `data-part="${p}0"`), s.replace(/<svg[^>]*>|<\/svg>|<!--.*?-->/g, "").replace(/\s*\n\s*/g, ""))}</g>`;
   const parts = { base: null, ...Object.fromEntries(own.map((p) => [name(p), i.parts?.[p] ?? inside[p] ? name(i.parts?.[p] ?? inside[p]) : "base"])) };
   return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"] }) };
@@ -268,7 +270,7 @@ const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C)
 const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
 const things = maker({ icons, layer, stack, shades, say });
 const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs"]) await (await import(f)).default(kit);
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs", "./signs2.mjs", "./arrows2.mjs", "./layout2.mjs", "./sets2.mjs", "./trips.mjs", "./things2.mjs", "./things3.mjs", "./pairs2.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");

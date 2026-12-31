@@ -2,6 +2,8 @@
 import { disc, box, poly, bow, cap, thick, fat, polar, turn, heart, union, oval } from "./shape.mjs";
 import { swing, hop, pop, spin, hoop } from "./thing.mjs";
 
+export const CASH = {}; // the strokes of each currency, for the ones on a button (signs2.mjs)
+
 const M = [24, 24], lines = (strokes, w, extra) => (extra.length ? union(strokes.length ? fat(strokes, w) : [], extra) : fat(strokes, w));
 export default ({ things, draw }) => {
   // ---------- one o'clock to twelve ----------
@@ -26,7 +28,7 @@ export default ({ things, draw }) => {
   play("chess-board", "Board tilts, pieces slide", "#A8703C", "wood", 1.4, { board: { m: box(4, 4, 40, 40, 5), lt: [0, 1, 2, 3].flatMap((r) => [0, 1].map((c) => box(8 + ((r % 2) + c * 2) * 8, 8 + r * 8, 8, 8, 0.6))) } }, [swing("chop", 7)]);
 
   // ---------- money of the world ----------
-  const cash = (name, story, color, strokes, move, w = 6.6, extra = []) => draw(`${name}-sign`, "Currencies", story, color, 0.35, [["sign", lines(strokes, w, extra)]], [{ part: "sign", ...move }]);
+  const cash = (name, story, color, strokes, move, w = 6.6, extra = []) => (CASH[name] = [strokes, w, color, move.sfx]) && draw(`${name}-sign`, "Currencies", story, color, 0.35, [["sign", lines(strokes, w, extra)]], [{ part: "sign", ...move }]);
   const ring = (s, amp = 10, o = {}) => ({ verb: "ring", pivot: M, amp, cycles: 2, tone: "none", sfx: s, ...o }), jump = (s, by = [0, -4]) => ({ verb: "slide", by, hold: 40, sfx: s }), turnIt = (s, d = 700) => ({ verb: "spin", pivot: M, turns: 1, duration: d, sfx: s });
   cash("rupee", "Rings up", "#FF8A2B", [[[9.4, 7.4], [38.6, 7.4]], [[9.4, 17.4], [38.6, 17.4]], [[10, 7.4], [20, 7.4], ...bow(20, 16.6, 9.2, -80, 80, 9), [11, 25.8], [30.6, 42.4]]], ring("coin"));
   cash("won", "Shakes like loose change", "#3F7BFF", [[[6.6, 6.6], [15, 41], [24, 13], [33, 41], [41.4, 6.6]], [[3.6, 20.4], [44.4, 20.4]], [[3.6, 29.4], [44.4, 29.4]]], ring("rattle", 7, { style: "rattle" }), 5.6);

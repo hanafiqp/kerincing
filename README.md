@@ -2,7 +2,7 @@
 
 # Kerincing Icons
 
-**3,000+ icons that move and make a sound when you press them.**
+**5,000+ icons that move and make a sound when you press them.**
 
 [Website](https://kerincing.vercel.app) · [Studio](https://kerincing.vercel.app/studio/) · [All icons](https://kerincing.vercel.app/icons/) · [npm](https://www.npmjs.com/package/kerincing) · [Request an icon](https://kerincing.vercel.app/request/)
 
@@ -43,6 +43,20 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 
 **Flutter, SwiftUI and Compose:** the [studio](https://kerincing.vercel.app/studio/) gives you the picture, the sound and the code. Motion is for the web only, for now.
 
+## In a dashboard or another work app
+
+Use the simple icons: their names end in `-simple`. They are bold, stay clear at 16 px, and take the color of your text. `line` and `solid` are a pair, so the chosen item can be solid. Keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
+
+```jsx
+import search from "./kerincing/icons/search-simple.js";
+
+<Kerincing icon={search} look="line" size={24} sound={false} />
+```
+
+`npx kerincing search invoice simple` finds only the simple ones.
+
+Nothing plays until someone presses an icon or your code asks for it. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
+
 ## Let your coding agent pick
 
 Kerincing is also an MCP server, so an agent can search the icons and add them itself.
@@ -50,6 +64,8 @@ Kerincing is also an MCP server, so an agent can search the icons and add them i
 ```sh
 claude mcp add kerincing -- npx -y kerincing mcp
 ```
+
+For any other assistant, give it [llms.txt](https://kerincing.vercel.app/llms.txt): the commands, the props and when to stay quiet.
 
 ## Eleven styles
 

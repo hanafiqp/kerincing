@@ -46,6 +46,6 @@ export default {
   parts: { page: null, mark: "page", hands: "mark" },
   motion: [
     { verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle" },
-    { verb: "spin", part: "hands", pivot: [34.8, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [34.8, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

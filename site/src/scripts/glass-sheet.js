@@ -5,7 +5,7 @@
 // and blue masks on one sheet, and one WebGL shader makes the glass for the whole sheet together.
 // It is the same recipe as glassMarkup() in studio/glass.js: change the two together.
 // The live filter is only needed while an icon moves.
-import { STYLE_CSS, hexOf } from "../../../studio/variants.js";
+import { STYLE_CSS, hexOf, weight } from "../../../studio/variants.js";
 import { cutAt, edgeSlope, sortGlass } from "../../../studio/glass.js";
 
 const NS = "http://www.w3.org/2000/svg", BATCH = 24, COLS = 6;
@@ -109,7 +109,7 @@ function sort(icons) {
 async function make(batch, size, k, cell) {
   sort(batch.map((x) => x.icon));
   const w = COLS * cell, h = Math.ceil(batch.length / COLS) * cell, small = size <= 24 ? " data-small=\"\"" : "";
-  const cells = batch.map(({ icon }, i) => `<svg x="${(i % COLS) * cell}" y="${Math.floor(i / COLS) * cell}" width="${cell}" height="${cell}" viewBox="${-PAD} ${-PAD} ${SIDE} ${SIDE}" data-glass="" data-layer="glyph" data-variant="glass"${small}><g class="k-v">${sorted.get(icon).markup}</g></svg>`).join("");
+  const cells = batch.map(({ icon }, i) => `<svg x="${(i % COLS) * cell}" y="${Math.floor(i / COLS) * cell}" width="${cell}" height="${cell}" viewBox="${-PAD} ${-PAD} ${SIDE} ${SIDE}" data-glass="" data-layer="glyph" data-variant="glass"${small}${icon.simple ? ` data-simple="" style="--k-sw:${weight("glass", size, true)}px"` : ""}><g class="k-v">${sorted.get(icon).markup}</g></svg>`).join("");
   const img = new Image();
   img.src = URL.createObjectURL(new Blob([`<svg xmlns="${NS}" width="${w}" height="${h}"><style><![CDATA[${STYLE_CSS}]]></style><rect width="100%" height="100%"/>${cells}</svg>`], { type: "image/svg+xml" }));
   await img.decode();

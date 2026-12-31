@@ -2,7 +2,7 @@
 import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { RUNTIME } from "../src/files.js";
-import { ALIASES, swapsOf } from "../../studio/aliases.js";
+import { ALIASES, aliasesOf, swapsOf } from "../../studio/aliases.js";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const from = at("../../studio/"), to = at("../studio/");
@@ -28,7 +28,7 @@ for (const [name, also] of Object.entries(ALIASES)) {
 }
 // The word orders of other sets (circle-plus) are added after the hand-written names, and give way to them.
 for (const i of catalog) {
-  const more = swapsOf(i.name).filter((a) => !taken.has(a) && taken.add(a));
+  const more = (i.name.endsWith("-simple") ? aliasesOf(i.name) : swapsOf(i.name)).filter((a) => !taken.has(a) && taken.add(a));
   if (more.length) i.also = [...(i.also ?? []), ...more];
 }
 writeFileSync(at("../icons.json"), JSON.stringify(catalog, null, 1) + "\n");

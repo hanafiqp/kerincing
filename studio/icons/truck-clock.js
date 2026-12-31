@@ -85,6 +85,6 @@ export default {
   parts: { base: null, lamp: "base", wheelB: "base", wheelF: "base", mark: null, hands: "mark" },
   motion: [
     { verb: "slide", by: [-3, 0], hold: 50, sfx: "engine", part: "base" },
-    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.6, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

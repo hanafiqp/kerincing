@@ -102,6 +102,16 @@ test("search and list", () => {
   assert.match(run("list"), /Food & drink/);
 });
 
+test("simple icons are found by name, by word, and by the other names of their icon", async () => {
+  const { icons, find, search } = await import("../src/catalog.js"), simple = icons.filter((i) => i.name.endsWith("-simple"));
+  assert.ok(simple.length > 700);
+  for (const i of simple) assert.ok(find(i.name.slice(0, -7)), i.name);
+  assert.equal(search("", {}).length, icons.length);
+  assert.match(run("search", "airplane").split("\n")[0], /^airplane /);
+  assert.match(run("search", "airplane", "simple").split("\n")[0], /^airplane-simple /);
+  assert.equal(find("trash-simple")?.name, "trash-can-simple");
+});
+
 test("the MCP server answers", async () => {
   const client = new Client({ name: "test", version: "0" });
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [bin, "mcp"], cwd: dir }));
@@ -111,6 +121,7 @@ test("the MCP server answers", async () => {
   const found = JSON.parse((await call("search_icons", { query: "bell", limit: 3 })).content[0].text);
   assert.equal(found.icons.length, 3);
   assert.equal(found.icons[0].name, "bell");
+  assert.match((await call("get_icon", { name: "airplane-simple" })).content[0].text, /look="line" size=\{24\}/);
   assert.ok(JSON.parse((await call("list_groups")).content[0].text).length > 10);
   assert.match((await call("get_icon", { name: "bell", source: true })).content[0].text, /export default/);
   assert.equal((await call("get_icon", { name: "nope" })).isError, true);

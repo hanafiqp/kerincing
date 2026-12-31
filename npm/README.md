@@ -1,6 +1,6 @@
 # Kerincing
 
-3,000+ icons that move and make a sound when pressed. Every sound is made as it plays,
+5,000+ icons that move and make a sound when pressed. Every sound is made as it plays,
 except the roar of the lion: that is a real one, and it only comes along when you add the lion.
 [Try them in the studio](https://kerincing.vercel.app/studio/).
 
@@ -37,6 +37,18 @@ mount(el, coffeeCup, { sound: () => !settings.muted }); // asked on every play, 
 The components take the same: `<Kerincing icon={bell} sound={false} motion={false} />`.
 Visitors who asked their system for less motion never see any.
 
+## In a dashboard or another work app
+
+Use the simple icons: their names end in `-simple`. They are bold, stay clear at 16 px, and take the color of your text. `line` and `solid` are a pair, so the chosen item can be solid. Keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
+
+```jsx
+import search from "./kerincing/icons/search-simple.js";
+
+<Kerincing icon={search} look="line" size={24} sound={false} />
+```
+
+`npx kerincing search invoice simple` finds only the simple ones.
+
 ## React, Vue, Svelte
 
 ```sh
@@ -69,6 +81,8 @@ npx kerincing@latest add bell coffee-cup --force
 ```
 
 ## For coding agents (MCP)
+
+A guide for AI assistants, with the props and when to stay quiet: [llms.txt](https://kerincing.vercel.app/llms.txt).
 
 ```sh
 claude mcp add kerincing -- npx -y kerincing mcp

@@ -72,6 +72,6 @@ export default {
   parts: { board: null, page: null, pins: null, mark: null, hands: "mark" },
   motion: [
     { verb: "open", part: "page", hinge: [22.6, 18.6], mode: "fold", fold: 0.3, hold: 90, material: "paper" },
-    { verb: "spin", part: "hands", pivot: [35.8, 34.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.8, 34.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

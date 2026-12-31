@@ -44,6 +44,6 @@ export default {
   parts: { handset: null, mark: null, hands: "mark" },
   motion: [
     { verb: "ring", part: "handset", pivot: [20, 28], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring" },
-    { verb: "spin", part: "hands", pivot: [35.6, 13], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [35.6, 13], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

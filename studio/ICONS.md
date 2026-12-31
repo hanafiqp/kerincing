@@ -71,6 +71,11 @@ so the same motion animates them. Reference: `icons/wallet.js`, `icons/laptop.js
   the right one in `tools/pen/signs.mjs` (`SIGNS` for a stroke of your own, `KEEP` for a thin body that must stay an outline).
   What the values mean: `penned()` in `variants.js`. `node --test tools/pen/pen.test.mjs` checks that it is up to date.
 
+## Simple icons
+
+`bell-simple` stands beside `bell`: the sign for the thing, for menus and tables of real apps. Those files (`studio/icons/*-simple.js`) are written by
+`node tools/plain/run.mjs` from one line drawing in `tools/plain/sets`; every style is made from that drawing. Do not change them by hand. How to draw one: `tools/plain/README.md`.
+
 ## Parts and attachment (the checker enforces this)
 
 - Anything that moves is a `<g data-part="name">` (or a single element with data-part).

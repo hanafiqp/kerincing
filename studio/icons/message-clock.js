@@ -40,6 +40,6 @@ export default {
   parts: { bubble: null, mark: "bubble", hands: "mark" },
   motion: [
     { verb: "pop", part: "bubble", scale: 1.1, origin: "20% 100%", sfx: "pop" },
-    { verb: "spin", part: "hands", pivot: [24, 19.6], style: "tick", step: 90, steps: 4, delay: 150 },
+    { verb: "spin", part: "hands", pivot: [24, 19.6], style: "tick", step: 90, steps: 4, delay: 50 },
   ],
 };

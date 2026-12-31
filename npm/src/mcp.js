@@ -10,7 +10,7 @@ const readOnlyHint = true;
 
 export async function serve() {
   const server = new McpServer({ name: "kerincing", version }, {
-    instructions: `Kerincing: ${icons.length} icons that move and make a sound when pressed. Find one with search_icons, then get_icon for how to add it.`,
+    instructions: `Kerincing: ${icons.length} icons that move and make a sound when pressed. Find one with search_icons, then get_icon for how to add it. For a dashboard or another work app, use the simple icons (names that end in -simple): add the word simple to the search, and use the style "line" or "solid" with sound off.`,
   });
 
   server.registerTool("search_icons", {
@@ -51,6 +51,7 @@ export async function serve() {
       `React, Vue or Svelte: add --for react, --for vue or --for svelte to that command, and use the component it writes. For example:\n${usage(icon.name, "react")}`,
       `Styles: ${STYLES.join(", ")}. Other options: size (px), color (CSS color), sound and motion (true or false; with both off it is a still picture).`,
     ];
+    if (icon.name.endsWith("-simple")) parts.push(`A simple icon, for the interface of an app: mount(element, icon, { style: "line", size: 24, sound: false }), or look="line" size={24} sound={false} on the component. It takes the color of the text around it. "solid" is the filled version of the same drawing.`);
     if (source) parts.push(`Source of icons/${icon.name}.js:\n${readStudio(`icons/${icon.name}.js`)}`);
     return text(parts.join("\n\n"));
   });

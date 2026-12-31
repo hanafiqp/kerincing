@@ -82,7 +82,7 @@ export const SOUNDS = {
   ...say("rise", "chart-up trending-up"), ...say("fall", "chart-down trending-down chart-burndown funnel-chart"), ...say("stepdown", "chart-waterfall"),
   ...say("loop", "donut-chart chart-polar"), ...say("corners", "chart-radar chart-quadrant"), ...say("dots", "chart-treemap heatmap scatter-chart"), ...say("rows", "chart-gantt"),
   ...say("split", "chart-org sitemap list-tree"), ...say("glide", "chart-sankey"), ...say("look", "chart-search"), ...say("cog", "chart-settings settings-gear"), ...say("level", "gauge"),
-  ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse"),
+  ...say("grow", "progress-25 progress-50 progress-bar chart-bullet"), ...say("success", "kpi-target"), ...say("heartbeat", "activity-pulse message-circle-heart"),
   // Text: a key for a letter, a pen for a line, a sweep for what is struck out
   ...say("typing", "align-left align-center align-right align-justify"), ...say("glide", "indent-decrease indent-increase list-indent list-outdent list-arrow"), ...say("key", "heading-one heading-3 heading-4 heading-5 heading-6"),
   ...say("dots", "list-bullet"), ...say("count", "list-number sort-1-9 sort-a-z"), ...say("rows", "list-dash table-of-contents"),
@@ -121,6 +121,7 @@ export const SOUNDS = {
 export const STEPS = {
   "heading-two": ["key", "key"], // it hops twice
   "list-check": ["step", "step", "success"],
+  "message-circle": ["pop"],
   // A window with a mark on it: the window is touched, the mark tells the news.
   ...Object.fromEntries(Object.entries({ x: "deny", check: "success", plus: "add", minus: "remove", off: "off", lock: "latch", search: "look", settings: "cog", code: "typing" }).map(([mark, sound]) => [`browser-${mark}`, ["touch", sound]])),
 };
@@ -128,19 +129,19 @@ export const STEPS = {
 export const OWN = new Set("arrow-bounce link-broken".split(" "));
 
 // Things that have a fuller sound of their own when they are drawn big, without a button around them.
-export const THINGS = new Set("bell camera heart home key terminal user".split(" "));
+export const THINGS = new Set("bell camera heart home key terminal user anchor archive at-sign battery bed book bus calendar cloud crown flame folder globe headphones image layers leaf log-in log-out map-pin moon package rewind shield sun ticket train trophy umbrella volume pi sigma baht-sign cedi-sign dong-sign franc-sign lira-sign naira-sign peso-sign ruble-sign rupee-sign shekel-sign taka-sign won-sign".split(" "));
 
 // Sounds that are an animal's own voice, and the only icons that may use them besides those named here.
 export const CREATURES = {
   meow: "cat pet-carrier", woof: "dog fox paw-print", howl: "wolf", roar: "lion tiger dragon zodiac-leo", growl: "bear", moo: "cow barn zodiac-taurus", baa: "sheep zodiac-capricorn", bleat: "goat zodiac-aries",
-  oink: "pig", neigh: "horse rocking-horse chess-knight", quack: "duck", cluck: "chicken turkey", croak: "frog", trumpet: "elephant", hoot: "owl cuckoo-clock",
+  oink: "pig", neigh: "horse rocking-horse chess-knight", quack: "duck", cluck: "chicken turkey rooster", croak: "frog", trumpet: "elephant", hoot: "owl cuckoo-clock",
   chirp: "bird bird-cage bird-house cricket-insect statue", buzz: "bee beehive bug bug-off ladybug",
 };
 
 // What the signs of an interface may use: the sounds made for signs, and a few things that everybody knows by ear.
 export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor checks leapup leapdown leap sup sub root percent hash greater lesser countdown swap endless merge nudge depart arrive bend uturn on rec glow greet turn knock flap tuck card tune connect greek twirl tie dashes drip view spread".split(" "));
 
-const basic = (icon) => icon.group.startsWith("Basic");
+const basic = (icon) => /^(Basic|(Signs|Things) on a )/.test(icon.group);
 // Gives a made icon its sounds. Returns the motion.
 export const scored = (icon) => {
   const motion = heard(icon);

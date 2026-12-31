@@ -6,7 +6,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { penOf, penText } from "./pen.mjs";
 
 const dir = new URL("../../studio/icons/", import.meta.url);
-export const byHand = (source) => !source.startsWith("// Written by tools/family/make.mjs");
+export const byHand = (source) => !source.startsWith("// Written by tools/");
 // The file with its pen line: replaced if it has one, or else put at the end.
 export function withPen(source, pen) {
   const line = `  pen: ${penText(pen)},\n`, had = /^  pen: \{.*\},\n/m;
