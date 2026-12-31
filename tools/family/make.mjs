@@ -268,7 +268,7 @@ const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C)
 const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
 const things = maker({ icons, layer, stack, shades, say });
 const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs"]) await (await import(f)).default(kit);
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs", "./signs2.mjs", "./arrows2.mjs", "./layout2.mjs", "./sets2.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");

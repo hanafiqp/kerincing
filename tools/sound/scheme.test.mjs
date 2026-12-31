@@ -56,7 +56,7 @@ test("basic signs use the sounds made for signs", () => {
 test("the other signs too, unless they show a real thing", () => {
   // Quiet by its own setting, or a sound made for signs. A letter rings its own note; Interface has bins, locks and hearts.
   const made = (m) => (m.sfx ? FOR_SIGNS.has(m.sfx) : m.verb === "slide" ? m.material === "none" : ["ring", "light", "pop"].includes(m.verb) && m.tone === "none");
-  const other = Object.values(icons).filter((i) => isSign(i.group) && !i.group.startsWith("Basic") && !["Letters", "Interface"].includes(i.group) && !OWN.has(i.name));
+  const other = Object.values(icons).filter((i) => isSign(i.group) && !i.group.startsWith("Basic") && !["Letters", "Small letters", "Interface"].includes(i.group) && !OWN.has(i.name));
   assert.deepEqual(other.filter((i) => !i.motion.every(made)).map((i) => `${i.name}: ${i.motion.map((m) => m.sfx ?? m.verb)}`), []);
   for (const n of OWN) assert.ok(icons[n], n);
 });

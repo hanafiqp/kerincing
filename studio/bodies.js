@@ -42,6 +42,9 @@ export const GROUPS = {
   "Science & space": ["glass", 1], Security: ["metal", 1], Shopping: ["paper", 1.2], "Signs & safety": ["metal", 1.2], "Smart home": ["ui", 1.2],
   "Spa & wellness": ["stone", 0.7], Sports: ["rubber", 1.1], "Status & controls": ["ui", 1], Time: ["metal", 0.5], Tools: ["metal", 1.1],
   Transport: ["metal", 2.6], Travel: ["leather", 1.2], "Travel 2": ["leather", 1.2], Vehicles: ["metal", 3], "Weather & nature": ["plant", 1.6],
+  "Signs on a circle": ["ui", 1], "Signs on a square": ["ui", 1], "Things on a circle": ["ui", 1], "Things on a square": ["ui", 1], Currencies: ["metal", 0.5], "Numbers & rings": ["ui", 0.6],
+  "Hexagon & road signs": ["metal", 1], "Round messages": ["ui", 0.9], "Dashed signs": ["ui", 0.8], "Arrow ways": ["ui", 0.8], "Arrows & boxes": ["ui", 0.8], "Page layouts": ["ui", 1], "Borders & spacing": ["ui", 0.7],
+  "Align & justify": ["ui", 0.7], "Small letters": ["ui", 0.6], Punctuation: ["ui", 0.4], "Greek & logic": ["ui", 0.6], "Keyboard keys": ["plastic", 0.2], "Calendar days": ["paper", 0.3], "Days & months": ["paper", 0.3], "Half hours": ["metal", 0.6],
   "Weather 2": ["water", 1.4], Wellness: ["stone", 0.8], "Beach & sea": ["water", 1.2],
 };
 
@@ -219,6 +222,6 @@ export function wayOf(motion = []) {
 
 // An icon answers a press, so it is quick: signs on a screen in 1 s, things in 1.6 s.
 // A longer motion waits less and moves a little faster (runMotion in verbs.js). An icon can ask for its own time with `time` (ms).
-const SIGNS = new Set(["Align & arrange", "Arrows & navigation", "Browser & web", "Charts", "Chevrons & corners", "Code & git", "Cursors & actions", "Form controls", "Interface", "Layout", "Letters", "Math", "Tables", "Text & lists", "Text format"]);
+const SIGNS = new Set(["Align & arrange", "Align & justify", "Arrow ways", "Arrows & boxes", "Arrows & navigation", "Borders & spacing", "Dashed signs", "Greek & logic", "Page layouts", "Punctuation", "Round messages", "Signs on a circle", "Signs on a square", "Small letters", "Browser & web", "Charts", "Chevrons & corners", "Code & git", "Cursors & actions", "Form controls", "Interface", "Layout", "Letters", "Math", "Tables", "Text & lists", "Text format"]);
 export const isSign = (group = "") => group.startsWith("Basic") || SIGNS.has(group);
 export const timeFor = (icon) => icon?.time ?? (isSign(icon?.group) ? 1000 : 1600);
