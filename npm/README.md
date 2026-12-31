@@ -37,6 +37,14 @@ mount(el, coffeeCup, { sound: () => !settings.muted }); // asked on every play, 
 The components take the same: `<Kerincing icon={bell} sound={false} motion={false} />`.
 Visitors who asked their system for less motion never see any.
 
+## In a dashboard or another work app
+
+Use the clean `line` style, keep navigation silent, and save the sound for what matters: copied, saved, a new notification.
+
+```jsx
+<Kerincing icon={search} look="line" size={24} sound={false} />
+```
+
 ## React, Vue, Svelte
 
 ```sh
@@ -69,6 +77,8 @@ npx kerincing@latest add bell coffee-cup --force
 ```
 
 ## For coding agents (MCP)
+
+A guide for AI assistants, with the props and when to stay quiet: [llms.txt](https://kerincing.vercel.app/llms.txt).
 
 ```sh
 claude mcp add kerincing -- npx -y kerincing mcp

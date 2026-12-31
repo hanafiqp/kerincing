@@ -43,6 +43,16 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 
 **Flutter, SwiftUI and Compose:** the [studio](https://kerincing.vercel.app/studio/) gives you the picture, the sound and the code. Motion is for the web only, for now.
 
+## In a dashboard or another work app
+
+Use the clean `line` style, keep navigation silent, and save the sound for what matters: copied, saved, a new notification.
+
+```jsx
+<Kerincing icon={search} look="line" size={24} sound={false} />
+```
+
+Nothing plays by itself, only on a press. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
+
 ## Let your coding agent pick
 
 Kerincing is also an MCP server, so an agent can search the icons and add them itself.
@@ -50,6 +60,8 @@ Kerincing is also an MCP server, so an agent can search the icons and add them i
 ```sh
 claude mcp add kerincing -- npx -y kerincing mcp
 ```
+
+For any other assistant, give it [llms.txt](https://kerincing.vercel.app/llms.txt): the commands, the props and when to stay quiet.
 
 ## Eleven styles
 

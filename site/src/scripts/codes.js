@@ -8,19 +8,26 @@ said.className = "sr";
 said.setAttribute("aria-live", "polite");
 document.body.append(said);
 
+// The text of a file on this site. Safari only lets a page copy during the press itself, so the
+// clipboard gets the promise at once and waits for the file, instead of the other way round.
+const copyFile = (path) => navigator.clipboard.write([new ClipboardItem({ "text/plain": fetch(path).then(async (r) => {
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return new Blob([await r.text()], { type: "text/plain" });
+}) })]);
+
 for (const b of document.querySelectorAll("[data-copy]")) {
-  const box = b.parentElement, code = box.querySelector("code"), canvas = box.querySelector("canvas"), wave = canvas && underline(canvas), label = b.querySelector("span");
+  const box = b.parentElement, code = box.querySelector("code"), canvas = box.querySelector("canvas"), wave = canvas && underline(canvas), label = b.querySelector("span"), name = label.textContent, from = b.dataset.copy;
   let back;
   b.addEventListener("click", async () => {
     let ok = true;
-    try { await navigator.clipboard.writeText(code.textContent); } catch { ok = false; getSelection().selectAllChildren(code); }
-    label.textContent = ok ? "Copied" : "Selected";
-    said.textContent = ok ? "Copied to the clipboard" : "Text selected. Press Command or Control and C to copy it.";
+    try { await (from ? copyFile(from) : navigator.clipboard.writeText(code.textContent)); } catch { ok = false; if (code) getSelection().selectAllChildren(code); }
+    label.textContent = ok ? "Copied" : code ? "Selected" : "Not copied";
+    said.textContent = ok ? "Copied to the clipboard" : code ? "Text selected. Press Command or Control and C to copy it." : "Not copied. Use the link next to the button to read it.";
     b.classList.remove("done");
     void b.offsetWidth; // so the drawing starts again on a second press
     b.classList.toggle("done", ok);
     clearTimeout(back);
-    back = setTimeout(() => { b.classList.remove("done"); label.textContent = "Copy"; }, 1700);
+    back = setTimeout(() => { b.classList.remove("done"); label.textContent = name; }, 1700);
     if (!ok) return;
     wave?.((b.getBoundingClientRect().left + 20 - box.getBoundingClientRect().left) / box.clientWidth, 10);
     onSound(() => {

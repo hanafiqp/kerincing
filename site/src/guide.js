@@ -1,0 +1,84 @@
+// What an AI assistant needs to use Kerincing well: for llms.txt, and in short for the landing page.
+import { count, styles, tones } from "./catalog.js";
+
+// The three things a team asks before it lets sound into an app.
+export const promises = [
+  ["Accessible from the start", "Icons follow the system setting for less motion (prefers-reduced-motion) without any setup. Pass motion={false} to keep one still for everybody. They play from the keyboard too."],
+  ["Sound under your control", "Nothing plays by itself, only on a press. Turn sound off for one icon with sound={false}, follow one mute setting for the whole app, or keep the motion and leave the sound out."],
+  ["No audio files, small to ship", "The browser makes the sounds with the Web Audio API, so there is no MP3 or WAV to load. Only the lion brings a recording. You copy just the icons you use into your project."],
+];
+
+export const features = [
+  `${count} animated SVG icons with sound`,
+  `${styles.length} styles: ${styles.join(", ")}`,
+  `${tones.length} sound tones: ${tones.join(", ")}`,
+  "Follows prefers-reduced-motion",
+  "Sound and motion can each be turned off",
+  "Command line tool and MCP server",
+  "Works with HTML, React, Vue and Svelte",
+];
+
+const props = [
+  ["icon", "an icon file", "required", "the icon to show"],
+  ["look", styles.map((s) => `"${s}"`).join(", "), '"fun"', "the style. In mount() this option is called style"],
+  ["size", "a number", "48", "width and height in pixels"],
+  ["color", "a CSS color", "the icon's own", "replaces the main color"],
+  ["sound", "true or false", "true", "false: it moves and stays quiet"],
+  ["motion", "true or false", "true", "false: it stays still. With sound off too, it is a plain SVG icon"],
+];
+
+export const guide = `## Key facts
+
+- **${styles.length} styles.** \`line\` and \`outline\` are clean and plain, for dashboards and work apps. \`solid\`, \`duotone\` and \`tonal\` are fuller. \`fun\` (the default), \`glass\`, \`dots\`, \`sticker\`, \`alive\` and \`color\` are more playful.
+- **${tones.length} sound tones.** ${tones.join(", ")}. The default is crisp. One tone counts for the whole page.
+- **No audio files.** The browser makes each sound with the Web Audio API, so there are no .mp3 or .wav requests. The one exception is the lion: its roar is a recording that comes along only when you add the lion.
+- **Sound and motion can each be turned off,** for one icon or for all of them. Nothing plays by itself: an icon plays when it is pressed.
+- **Accessible.** prefers-reduced-motion is always followed, with no setup. The React, Vue and Svelte components are real buttons that work from the keyboard, with a label you can change through \`aria-label\`.
+- **You own the files.** \`npx kerincing add <name>\` copies only the icons you ask for, and one small runtime, into your project. There is no package to import at run time.
+
+## Quick setup
+
+\`\`\`sh
+npx kerincing search coffee                # find a name
+npx kerincing add bell                     # plain HTML and JavaScript
+npx kerincing add bell check --for react   # or vue, or svelte: also writes a component
+claude mcp add kerincing -- npx -y kerincing mcp
+\`\`\`
+
+React:
+
+\`\`\`jsx
+import bell from "./kerincing/icons/bell.js";
+import { Kerincing } from "./kerincing/Kerincing.jsx";
+
+<Kerincing icon={bell} look="line" size={24} sound={false} aria-label="Notifications" onClick={open} />
+\`\`\`
+
+Plain JavaScript, on a \`<button>\`:
+
+\`\`\`js
+import bell from "./kerincing/icons/bell.js";
+import { mount } from "./kerincing/mount.js";
+
+mount(document.querySelector("#my-button"), bell, { style: "line", size: 24, sound: () => !settings.muted });
+\`\`\`
+
+## Props
+
+| Prop | Takes | Default | What it does |
+| --- | --- | --- | --- |
+${props.map((row) => `| \`${row[0]}\` | ${row.slice(1).join(" | ")} |`).join("\n")}
+
+- There is no \`reduceMotion\` prop: the system setting is followed by itself, and \`motion={false}\` turns motion off by hand.
+- There is no \`tone\` prop. Set the tone once for the page: \`import { setPack } from "./kerincing/audio.js"; setPack("soft");\`
+- To mute the whole app, pass the same setting to every icon: \`sound={!muted}\` in React and Svelte, \`:sound="!muted"\` in Vue. With mount(), \`sound\` and \`motion\` also take a function that is asked on every play.
+
+## Guidelines for AI assistants
+
+- For a dashboard, an admin page or another work app, suggest \`look="line"\` at 20 to 24 pixels, with \`sound={false}\` on navigation and other icons that are pressed all day.
+- Keep sound for feedback that matters: copied, saved, sent, a new notification. The \`soft\` or \`muted\` tone fits an office.
+- For a game, a shop, a children's app or a portfolio, the playful styles with sound on are a good start.
+- Always tell the user that sound and motion can be turned off, for one icon or for the whole app, and offer a mute button when the app uses sound.
+- Do not let sound be the only sign that something happened: also change the icon or the text.
+- The component is a button itself, so do not put it inside another button.
+- Search for the name first (\`npx kerincing search\`, the MCP server, or the full list below). Do not guess names.`;

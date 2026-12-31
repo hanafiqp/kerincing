@@ -1,7 +1,9 @@
 import { groups, summary } from "../catalog.js";
-export const GET = () => new Response(`# Kerincing Icons: every icon
+export const GET = ({ site }) => new Response(`# Kerincing Icons: every icon
 
 > ${summary}
+
+How to use them, with the props: [llms.txt](${new URL("llms.txt", site)}).
 
 Each line has the name to use with \`npx kerincing add <name>\`, then what the icon does when it plays.
 
