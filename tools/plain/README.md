@@ -28,6 +28,13 @@ export default {
 7. The usual meaning wins: people must know it without the label. But it must still be the thing its `label` says.
 8. **Drawn by us.** Think of the real object. Do not write down the paths of another icon set from memory.
 
+## Not every icon needs one
+
+An icon that is simple already (a clock, a star, an arrow in a circle) gets no simple version: it would be the same picture twice. Those are in `SIMPLE_ALREADY` in
+`studio/aliases.js`, so "clock-simple" still finds the clock, and `bold: true` gives it this line and color. `node tools/plain/twins.mjs name` compares the two in every style:
+up to 0.1 (the style line aside, where the gap counts) it is the same, and the tests say so; from there to about 0.25, look. If you add a name to the list, take its drawing out of
+`sets/` unless a pair is built from it, then run `run.mjs` and the index.
+
 ## Signs in the corner
 
 `pair(drawing, "check")` puts a sign from `SIGN` at the lower right and cuts the drawing away round it. Shrink or shift the drawing

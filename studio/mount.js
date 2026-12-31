@@ -11,14 +11,15 @@ import { prepare, applyVariant } from "./variants.js";
 export const nameOf = (icon) => (icon.simple ? icon.label.replace(/ simple$/, "") : icon.label);
 
 // style: a name from STYLES in variants.js. color: overrides the icon's own color.
+// bold: for an icon that is simple already (a clock, a star): true gives it the line and the color of the simple icons.
 // sound, motion: true, false, or a function asked on every play (for a mute button). With both off
 // the icon is a still picture. A visitor who asked their system for less motion never sees any.
 // Returns { svg, play, destroy }. destroy() empties the element and stops listening to it.
-export function mount(el, icon, { style = "fun", size = 48, color, sound = true, motion = true } = {}) {
+export function mount(el, icon, { style = "fun", size = 48, color, bold = false, sound = true, motion = true } = {}) {
   el.innerHTML = icon.svg;
   const svg = el.querySelector("svg");
   prepare(svg);
-  applyVariant(svg, style, icon, { size, color });
+  applyVariant(svg, style, icon, { size, color, bold });
   svg.style.width = svg.style.height = `${size}px`;
   svg.style.display = "inline-block";
   svg.style.overflow = "visible";

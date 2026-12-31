@@ -38,23 +38,25 @@ export function search(query = "", { group, limit = Infinity } = {}) {
 const KEPT = new Set("arguments document await break case catch class const continue debugger default delete do else enum eval export extends false finally for function if implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void while with yield".split(" "));
 const ident = (name) => (KEPT.has(name) ? `${name}Icon` : name.replace(/-(.)/g, (_, c) => c.toUpperCase()));
 
-export function usage(name, framework, dir = "./kerincing") {
-  const id = ident(name), icon = `import ${id} from "${dir}/icons/${name}.js";`;
+// bold: this icon stands in for a simple one ("clock-simple" is the clock), so it takes their line and color.
+export const isBold = (asked, icon) => asked.endsWith("-simple") && !icon.name.endsWith("-simple");
+export function usage(name, framework, { dir = "./kerincing", bold = false } = {}) {
+  const id = ident(name), icon = `import ${id} from "${dir}/icons/${name}.js";`, look = bold ? 'look="line" size={24} bold' : 'look="fun" size={48}';
   if (framework === "react") return `${icon}
 import { Kerincing } from "${dir}/Kerincing.jsx";
 
-<Kerincing icon={${id}} look="fun" size={48} />`;
+<Kerincing icon={${id}} ${look} />`;
   if (framework === "vue") return `${icon}
 import Kerincing from "${dir}/Kerincing.vue";
 
-<Kerincing :icon="${id}" look="fun" :size="48" />`;
+<Kerincing :icon="${id}" ${look.replace(/size=\{(\d+)\}/, ':size="$1"')} />`;
   if (framework === "svelte") return `${icon}
 import Kerincing from "${dir}/Kerincing.svelte";
 
-<Kerincing icon={${id}} look="fun" size={48} />`;
+<Kerincing icon={${id}} ${look} />`;
   return `${icon}
 import { mount } from "${dir}/mount.js";
 
 // The element should be a <button>, so the icon also plays from the keyboard.
-mount(document.querySelector("#my-button"), ${id}, { style: "fun", size: 48 });`;
+mount(document.querySelector("#my-button"), ${id}, { ${bold ? 'style: "line", size: 24, bold: true' : 'style: "fun", size: 48'} });`;
 }

@@ -47,7 +47,7 @@ import search from "./kerincing/icons/search-simple.js";
 <Kerincing icon={search} look="line" size={24} sound={false} />
 ```
 
-`npx kerincing search invoice simple` finds only the simple ones.
+`npx kerincing search invoice simple` finds only the simple ones. A clock or a star is simple already, so there is one version: `add clock-simple` gives you `clock`, and `bold` gives it the same line and color.
 
 ## React, Vue, Svelte
 

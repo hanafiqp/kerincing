@@ -63,7 +63,7 @@ export const weight = (style, px, simple) => Math.max(simple ? BOLD[style] ?? 3.
 
 // In these styles a simple icon takes the color of the text around it, as the interface of an app needs.
 const INK = new Set(["line", "solid", "outline", "duotone"]);
-export const inkOf = (style, icon) => (icon.simple && INK.has(style) ? "currentColor" : icon.color);
+export const inkOf = (style, icon, bold) => ((icon.simple || bold) && INK.has(style) ? "currentColor" : icon.color);
 
 // Simple icons. b: a full shape · i: a line · pt: a dot · ko: a hole · gap: room round what lies on another shape
 // o: a bolder line, where there is nothing to fill · n: without its edge. In the line drawing: s, ac, lt, liq as everywhere.
@@ -91,6 +91,13 @@ export const SIMPLE_CSS = `
   ${FULL}[data-see] .k-v .ko, ${FULL}[data-see] .k-v .gap { stroke: #fff; }
   ${FULL}[data-see] .k-v .ko:not(.i), ${FULL}[data-see] .k-v .gap:not(.i) { fill: #fff; }
   ${FULL}[data-see] .k-v .n, ${FULL}[data-see] .k-v .pt { stroke: none; }
+  /* bold: the same line and color for an icon that is simple already, so a clock fits next to bell-simple. */
+  svg[data-bold][data-layer=line] .k-v [stroke-dasharray$=" 999"] { stroke-dasharray: none; }
+  svg[data-bold][data-layer=line] .k-v .s { fill: none; }
+  svg[data-bold][data-layer=line][data-variant=duotone] .k-v .s:not(.lt) { fill: var(--c); fill-opacity: .22; }
+  svg[data-bold][data-see] .k-v * { fill: #000; }
+  svg[data-bold][data-see] .k-v .ko, svg[data-bold][data-see] .k-v .gap, svg[data-bold][data-see] .k-v .lit { fill: #fff; }
+  svg[data-bold][data-see] .k-v .gap { stroke: #fff; }
   ${FULL}[data-glass] .k-v .g-back { stroke: #f00; }
   ${FULL}[data-glass] .k-v .g-front { stroke: #0f0; }
   ${FULL}[data-glass] .k-v .g-top { stroke: #00f; }
@@ -278,19 +285,22 @@ export function prepare(svg) {
 
 // size: the px size the icon is shown at (read from the page if left out).
 // color: one color for every icon (a "look"); left out, each icon uses its own.
-export function applyVariant(svg, style, icon, { size, color } = {}) {
+// bold: draw this icon with the line and the color of a simple icon.
+export function applyVariant(svg, style, icon, { size, color, bold = false } = {}) {
   ensureDefs();
   const w = wrap(svg), hex = () => hexOf(color ?? icon.color, svg, icon.color);
-  whenShown(svg, (style === "glass" || size == null) && (() => applyVariant(svg, style, icon, { size, color })));
-  setLayer(svg, w, icon, style);
+  whenShown(svg, (style === "glass" || size == null) && (() => applyVariant(svg, style, icon, { size, color, bold })));
+  const app = !!icon.simple || (bold && INK.has(style)); // as the interface of an app needs it
+  setLayer(svg, w, icon, style, app && !icon.simple);
   const px = size ?? Math.round(svg.getBoundingClientRect().width) ?? 48;
   svg.dataset.variant = style;
   if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from.replace("pen", "line");
   else delete svg.dataset.layer;
   svg.toggleAttribute("data-small", px > 0 && px <= 24);
   svg.toggleAttribute("data-simple", !!icon.simple);
-  svg.style.setProperty("--k-sw", `${weight(style, px, icon.simple)}px`);
-  svg.style.setProperty("--c", color ?? inkOf(style, icon));
+  svg.toggleAttribute("data-bold", app && !icon.simple);
+  svg.style.setProperty("--k-sw", `${weight(style, px, app)}px`);
+  svg.style.setProperty("--c", color ?? inkOf(style, icon, bold));
   // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
   svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
   // An icon with a badge has two accents: the badge has the first, the thing under it keeps its own.
@@ -307,7 +317,7 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
   // Simple icons have round corners already; their solid style makes the holes open instead.
   const edge = edgeSlope(px, globalThis.devicePixelRatio);
-  const see = style === "solid" && !!icon.simple && /class="(ko|gap)/.test(icon.glyph);
+  const see = style === "solid" && app && /class="(ko|gap)/.test(icon.glyph);
   svg.toggleAttribute("data-see", see);
   if (!see) svg.querySelector(":scope > filter")?.remove();
   const plain = !!icon.simple && style !== "glass" && !see;
@@ -327,13 +337,13 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
 // has no such layer). Swapping drops running animations; parts are looked up
 // fresh on every play, so the next click animates the new layer.
 const inner = (markup) => markup.slice(markup.indexOf(">") + 1, markup.lastIndexOf("</svg>"));
-function setLayer(svg, w, icon, style) {
+function setLayer(svg, w, icon, style, bold) {
   const want = layerFor(style);
   const have = want !== "svg" && icon[want] ? want : "svg";
   // Auto-derived outline/glyph is never good enough to ship: show it faded and marked until the layer is drawn.
   if (have !== want) svg.dataset.missing = want;
   else delete svg.dataset.missing;
-  const from = have === "line" && style === "line" ? "pen" : have;
+  const from = have === "line" && (style === "line" || bold) ? "pen" : have;
   if ((w.dataset.from ?? "svg") === from) return;
   for (const a of svg.getAnimations({ subtree: true })) a.cancel();
   w.innerHTML = from === "svg" ? inner(icon.svg) : from === "pen" ? penned(icon.line, icon.pen) : icon[from];

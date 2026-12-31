@@ -6,9 +6,9 @@ import { useEffect, useRef } from "react";
 import { mount } from "./mount.js";
 
 // <Kerincing icon={bell} look="fun" size={48} color="#e5484d" sound={false} motion={false} onClick={...} />
-export function Kerincing({ icon, look = "fun", size = 48, color, sound = true, motion = true, ...rest }) {
+export function Kerincing({ icon, look = "fun", size = 48, color, bold = false, sound = true, motion = true, ...rest }) {
   const ref = useRef(null);
-  useEffect(() => mount(ref.current, icon, { style: look, size, color, sound, motion }).destroy, [icon, look, size, color, sound, motion]);
+  useEffect(() => mount(ref.current, icon, { style: look, size, color, bold, sound, motion }).destroy, [icon, look, size, color, bold, sound, motion]);
   return <button type="button" ref={ref} {...rest} />;
 }
 ` },
@@ -22,6 +22,7 @@ const props = defineProps({
   look: { type: String, default: "fun" },
   size: { type: Number, default: 48 },
   color: String,
+  bold: Boolean,
   sound: { type: Boolean, default: true },
   motion: { type: Boolean, default: true },
 });
@@ -29,7 +30,7 @@ const el = ref(null);
 let mounted;
 watchPostEffect(() => {
   mounted?.destroy();
-  mounted = el.value && mount(el.value, props.icon, { style: props.look, size: props.size, color: props.color, sound: props.sound, motion: props.motion });
+  mounted = el.value && mount(el.value, props.icon, { style: props.look, size: props.size, color: props.color, bold: props.bold, sound: props.sound, motion: props.motion });
 });
 onBeforeUnmount(() => mounted?.destroy());
 </script>
@@ -40,9 +41,9 @@ onBeforeUnmount(() => mounted?.destroy());
   import { mount } from "./mount.js";
 
   // <Kerincing icon={bell} look="fun" size={48} color="#e5484d" sound={false} motion={false} onclick={...} />
-  let { icon, look = "fun", size = 48, color = undefined, sound = true, motion = true, ...rest } = $props();
+  let { icon, look = "fun", size = 48, color = undefined, bold = false, sound = true, motion = true, ...rest } = $props();
   let el;
-  $effect(() => mount(el, icon, { style: look, size, color, sound, motion }).destroy);
+  $effect(() => mount(el, icon, { style: look, size, color, bold, sound, motion }).destroy);
 </script>
 
 <button bind:this={el} type="button" {...rest}></button>

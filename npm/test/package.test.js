@@ -104,12 +104,25 @@ test("search and list", () => {
 
 test("simple icons are found by name, by word, and by the other names of their icon", async () => {
   const { icons, find, search } = await import("../src/catalog.js"), simple = icons.filter((i) => i.name.endsWith("-simple"));
-  assert.ok(simple.length > 700);
+  assert.ok(simple.length > 500);
   for (const i of simple) assert.ok(find(i.name.slice(0, -7)), i.name);
   assert.equal(search("", {}).length, icons.length);
   assert.match(run("search", "airplane").split("\n")[0], /^airplane /);
   assert.match(run("search", "airplane", "simple").split("\n")[0], /^airplane-simple /);
   assert.equal(find("trash-simple")?.name, "trash-can-simple");
+});
+
+test("an icon that is simple already answers to its simple name, and the code says bold", async () => {
+  const { find, icons, isBold, search, usage } = await import("../src/catalog.js");
+  assert.ok(!icons.some((i) => i.name === "clock-simple"));
+  assert.equal(find("clock-simple")?.name, "clock");
+  assert.equal(search("clock simple")[0].name, "clock");
+  assert.equal(isBold("clock-simple", find("clock-simple")), true);
+  for (const n of ["clock", "bell-simple"]) assert.equal(isBold(n, find(n)), false, n);
+  assert.match(usage("clock", "react", { bold: true }), /look="line" size=\{24\} bold \/>/);
+  assert.match(usage("clock", "vue", { bold: true }), /look="line" :size="24" bold \/>/);
+  assert.match(usage("clock", undefined, { bold: true }), /bold: true/);
+  assert.doesNotMatch(usage("clock", "react"), /bold/);
 });
 
 test("the MCP server answers", async () => {

@@ -82,12 +82,13 @@ function moment(tree, icon, ms) {
   }
 }
 
-// ---- one icon in one style ----
+// ---- one icon in one style ---- ({ ...icon, bold: true }: as with the option bold)
 const layerOf = (st) => (st === "color" ? "svg" : /outline|^line$|duotone|fun/.test(st) ? "line" : "glyph");
 export async function cell(icon, style, px, ms, scale = 1.5, color) {
-  const layer = layerOf(style), tree = parse(style === "line" && !icon.simple ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale), tail = icon.simple ? "-simple" : "";
-  const own = inkOf(style, icon), c = color ?? (own === "currentColor" ? "#17181c" : own), see = style === "solid" && !!icon.simple && /class="(ko|gap)/.test(icon.glyph);
-  const vars = { "--c": c, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px, icon.simple) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
+  const own = inkOf(style, icon, icon.bold), app = own === "currentColor";
+  const layer = layerOf(style), tree = parse(layer === "line" && (style === "line" || app) && !icon.simple ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale), tail = icon.simple ? "-simple" : "";
+  const c = color ?? (own === "currentColor" ? "#17181c" : own), see = style === "solid" && app && /class="(ko|gap)/.test(icon.glyph);
+  const vars = { "--c": c, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px, icon.simple || app) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
   if (style === "fun") { defs = funMarkup(icon.simple); wrap = `url(#k-fun${tail})`; }
   else if (style === "glass") { defs = glassMarkup("g", hex(rgb(icon.color)), sortGlass(body, icon), slope); wrap = "url(#g)"; }
@@ -95,7 +96,7 @@ export async function cell(icon, style, px, ms, scale = 1.5, color) {
   else if (layer === "glyph") { const soft = !icon.simple; defs = (soft ? softMarkup("k-soft", slope) : "") + (style === "sticker" ? stickerMarkup(icon.simple) : ""); wrap = [soft && "url(#k-soft)", style === "sticker" && `url(#k-sticker${tail})`].filter(Boolean).join(" "); }
   if (ms != null) moment(tree, icon, ms);
   if (wrap) body.attrs.filter = wrap;
-  Object.assign(tree.attrs, { width: px * scale, height: px * scale, overflow: "visible", "data-variant": style, ...(layer !== "svg" && { "data-layer": layer }), ...(px <= 24 && { "data-small": "" }), ...(style === "glass" && { "data-glass": "" }), ...(icon.simple && { "data-simple": "" }), ...(see && { "data-see": "" }) });
+  Object.assign(tree.attrs, { width: px * scale, height: px * scale, overflow: "visible", "data-variant": style, ...(layer !== "svg" && { "data-layer": layer }), ...(px <= 24 && { "data-small": "" }), ...(style === "glass" && { "data-glass": "" }), ...(icon.simple ? { "data-simple": "" } : app && { "data-bold": "" }), ...(see && { "data-see": "" }) });
   const pad = Math.ceil(px * 0.16), side = Math.round((px + pad * 2) * scale);
   tree.attrs.viewBox = [-pad, -pad, px + pad * 2, px + pad * 2].map((v) => (v * 48) / px).join(" ");
   tree.attrs.width = tree.attrs.height = side;
