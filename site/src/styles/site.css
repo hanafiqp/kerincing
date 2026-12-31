@@ -231,6 +231,15 @@ button.tool:hover { background: rgb(255 255 255 / .7); } .tool svg { width: 26px
 
 /* ---- smaller screens ---- */
 @media (max-width: 1240px) { .app { --rail: 214px; --side: 326px; } .sizer { display: none; } .center { padding: 0 20px; } }
+.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 40px; border-radius: 32px; background: #ffe14d; color: #17181c; text-decoration: none; overflow: hidden; }
+.project .about { display: grid; justify-items: start; gap: 10px; font-size: 17px; line-height: 1.45; } .project b { font-size: clamp(40px, 5vw, 60px); line-height: 1; letter-spacing: -.04em; }
+.project .openit { margin-top: 10px; padding: 12px 20px; border-radius: 99px; background: #17181c; color: #fff; font-weight: 600; font-size: 16px; }
+.project .wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; } .project .wall i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; background: #fff; transition: translate .45s cubic-bezier(.3, 1.6, .5, 1); } .project .wall svg { width: 46%; height: 46%; }
+.project:hover .wall i:nth-child(odd) { translate: 0 -7px; } .project:hover .wall i:nth-child(even) { translate: 0 5px; } .project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.yours { margin: 16px 0 0; color: var(--muted); } .yours a { color: var(--ink); }
+@media (max-width: 860px) { .project { grid-template-columns: 1fr; padding: 26px; gap: 24px; } }
+@media (max-width: 480px) { .project .wall { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .project .wall i { transition: none; translate: none !important; } }
 @media (max-width: 1180px) { .folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 76px 24px; padding: 60px 0 0; margin: 0; --w: 100%; } .folders .folder { translate: none; } }
 @media (max-width: 960px) {
   .lab { grid-template-columns: minmax(0, 1fr); } .voices { border-left: 0; border-top: 1px solid var(--line); }

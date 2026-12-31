@@ -1,6 +1,6 @@
 # Custom packs
 
-Icons drawn for one app only. They are plain SVG files: no motion, no sound, no other styles. They are not in `studio/icons/`, so the
+The icons one app uses, drawn for that app. What they show is also in the main set, so anyone can use it with motion and sound. They are plain SVG files: no motion, no sound, no other styles. They are not in `studio/icons/`, so the
 studio, the counts and the npm package do not list them.
 
 | Pack | For | Page |
