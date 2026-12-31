@@ -53,6 +53,6 @@ export default {
   pen: { 1: [59, 7.4] },
   parts: { all: null, mane: "all", face: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 40], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "chop" },
+    { verb: "ring", part: "all", pivot: [24, 40], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "neigh" },
   ],
 };

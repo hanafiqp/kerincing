@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mug", label: "Mug", group: "Kitchen things", story: "Steam rises", color: "#FF5263", accent: "#FFBE2E",
+  name: "mug", label: "Mug", group: "Kitchen things", story: "Clinks on the table", color: "#FF5263", accent: "#FFBE2E",
   body: "ceramic", size: 0.5,
   glass: { front: ["cup"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

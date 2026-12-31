@@ -47,3 +47,13 @@ test("no two icons have the same label", async () => {
   for (const i of all) by.set(i.label.toLowerCase(), [...(by.get(i.label.toLowerCase()) ?? []), i.name]);
   assert.deepEqual([...by.values()].filter((v) => v.length > 1), []);
 });
+test("groups without a place in the studio's list come last", async () => {
+  const { ORDER, inOrder } = await import("../../studio/order.js");
+  assert.ok(ORDER.length > 99);
+  assert.deepEqual(inOrder(["Not listed", ORDER.at(-1), ORDER[0]]), [ORDER[0], ORDER.at(-1), "Not listed"]);
+});
+test("names people already use keep their drawing", async () => {
+  const { ALIASES } = await import("../../studio/aliases.js");
+  assert.ok(ALIASES["x-circle"].includes("cancel-circle"));
+  assert.ok(ALIASES["download-circle"].includes("save-circle"));
+});

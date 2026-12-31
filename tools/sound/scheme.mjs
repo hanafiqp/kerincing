@@ -134,8 +134,8 @@ export const THINGS = new Set("bell camera heart home key terminal user anchor a
 // Sounds that are an animal's own voice, and the only icons that may use them besides those named here.
 export const CREATURES = {
   meow: "cat pet-carrier", woof: "dog fox paw-print", howl: "wolf", roar: "lion tiger dragon zodiac-leo", growl: "bear", moo: "cow barn zodiac-taurus", baa: "sheep zodiac-capricorn", bleat: "goat zodiac-aries",
-  oink: "pig", neigh: "horse rocking-horse chess-knight", quack: "duck", cluck: "chicken turkey", croak: "frog", trumpet: "elephant", hoot: "owl cuckoo-clock",
-  chirp: "bird bird-cage bird-house cricket-insect statue pigeon crow", buzz: "bee beehive bug bug-off ladybug",
+  oink: "pig", neigh: "horse rocking-horse chess-knight donkey", quack: "duck", cluck: "chicken turkey rooster", croak: "frog crow", trumpet: "elephant", hoot: "owl cuckoo-clock pigeon",
+  chirp: "bird bird-cage bird-house cricket-insect statue", buzz: "bee beehive bug bug-off ladybug",
 };
 
 // What the signs of an interface may use: the sounds made for signs, and a few things that everybody knows by ear.

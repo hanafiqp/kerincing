@@ -60,6 +60,6 @@ export default {
   pen: { 1: [27.2, 7.2], 4: "M22.02 35.8 L20.98 44.2", 5: "M28 35.8 L28 44.2" },
   parts: { all: null, beak: "all", bird: "all", legs: "all" },
   motion: [
-    { verb: "press", part: "all", depth: 1.8, sfx: "chirp" },
+    { verb: "press", part: "all", depth: 1.8, sfx: "croak" },
   ],
 };

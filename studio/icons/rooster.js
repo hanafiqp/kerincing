@@ -51,6 +51,6 @@ export default {
   pen: { 1: "M30.43 26.23 L31.15 28.39 Q31.58 29.69 31.22 31.01 L30.86 32.34", 2: [29, 7.4] },
   parts: { all: null, comb: "all", head: "all" },
   motion: [
-    { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "horn" },
+    { verb: "slide", part: "all", by: [0, -3], hold: 50, sfx: "cluck" },
   ],
 };

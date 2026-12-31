@@ -56,6 +56,6 @@ export default {
   pen: { 2: [12.2, 7.2] },
   parts: { all: null, tusks: "all", face: "all" },
   motion: [
-    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "chop" },
+    { verb: "ring", part: "all", pivot: [24, 24], style: "rattle", amp: 5, cycles: 3, tone: "none", sfx: "arr" },
   ],
 };

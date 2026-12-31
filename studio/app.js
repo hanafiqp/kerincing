@@ -2,6 +2,7 @@ import { trigger, reducedMotion, stopAllSounds } from "./player.js";
 import { STYLES, prepare, applyVariant } from "./variants.js";
 import { PACKS, setPack } from "./audio.js";
 import { wordsOf, matches } from "./aliases.js";
+import { inOrder } from "./order.js";
 const $ = (id) => document.getElementById(id);
 // One request for every icon when `kerincing serve` bundles them; one module per icon otherwise.
 let iconSource = "bundle";
@@ -100,9 +101,7 @@ $("magnify").checked = state.magnify;
 $("magnify").onchange = (e) => { state.magnify = e.target.checked; if (!state.magnify) clearMag(); save(); };
 
 // ---- groups and tiles ----
-const ORDER = ["Basics", "Basic arrows", "Basic shapes", "Basic circles", "Basic squares", "Basic numbers", "Basic badges", "Basic documents", "Basic places & time", "Basic shopping", "Basic devices", "Basic tools", "Basic messages", "Signs on a circle", "Signs on a square", "Things on a circle", "Things on a square", "Dashed signs", "Hexagon & road signs", "Arrow ways", "Arrows & boxes", "Page layouts", "Align & justify", "Borders & spacing", "Punctuation", "Small letters", "Greek & logic", "Numbers & rings", "Keyboard keys", "Round messages", "Interface", "Users", "User roles", "Folders", "Folder types", "File actions", "File types & states", "Mail", "Mail actions", "Messages", "Message actions", "Alerts & status", "Reminders", "Cloud & servers", "Cloud actions", "Databases", "Code & git", "Build & deploy", "Browser & web", "World & web", "Layout", "Form controls", "Cursors & actions", "Chevrons & corners", "Text format", "Access", "Charts", "Plans & scans", "AI & hardware", "Room", "Front desk", "Housekeeping", "Payments", "Card & cash", "Food & drink", "Spa & wellness", "Travel", "Flights & bags", "Stays", "Trips", "Sights", "Street", "Transport", "Rides", "Weather & nature", "Office & tech", "Leisure", "Celebration", "Arrows & navigation", "Editing & text", "Find & link", "Media controls", "Photo & film actions", "Sound actions", "Files & documents", "Reading & notes", "Lists & layers", "Communication", "Calls & robots", "Devices", "Screens", "Hardware", "Gear & gadgets", "Lab & physics", "Desk & paper", "Security", "Locks & keys", "Time", "Clocks & alarms", "Plans on the calendar", "Half hours", "Calendar days", "Days & months", "Maps & places", "Places on the map", "Buildings", "Home actions", "Vehicles", "Airport", "Hotel room", "Concierge", "Restaurant & bar", "Food", "Fruits & vegetables", "Kitchen", "Kitchen things", "More food", "Fruit basket", "Snacks & sweets", "Drinks", "Shopping", "Cart & bag", "Tickets & parcels", "Health", "Sports", "Games & toys", "Play & wonders", "Music", "Animals", "More animals", "Pets & farm", "Garden", "Home & furniture", "Home things", "Everyday things", "Tools", "Clothing", "Wear & sew", "Jewelry & extras", "Beauty", "Education", "Science & space", "Energy & eco", "Business", "Work & school", "Goals & flags", "Reactions", "Holidays", "Indonesia", "Weather 2", "Outdoors", "Outdoors & workshop", "Entertainment", "Family & baby", "Status & controls", "Everyday actions", "Smart home", "Finance", "Wellness", "Travel 2", "Cleaning"];
-const groups = [...new Set(icons.map((i) => i.group ?? "Other"))]
-  .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+const groups = inOrder(new Set(icons.map((i) => i.group ?? "Other")));
 const gridFor = {};
 for (const g of groups) {
   const sec = document.createElement("section");

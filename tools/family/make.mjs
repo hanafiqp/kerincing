@@ -188,7 +188,9 @@ const said = (kind) => { const w = WORD[kind] ?? STROKES[kind]?.says; if (!w) th
 const say = (name) => { const w = name.replaceAll("-", " "); return w[0].toUpperCase() + w.slice(1); };
 
 // Every icon goes in here once.
-export const icons = new Proxy({}, { set: (all, name, icon) => { if (name in all) throw new Error(`${name} is written twice`); all[name] = icon; return true; } });
+// The lists below would also make these, but they are an icon we already have under another name. That name is in studio/aliases.js.
+const TWINS = new Set("gemstone org-chart arrow-reply cancel-circle save-circle smile-circle sad-circle square-arrow-up-right-exit flip-flops noodle-bowl street-sign certificate-seal barrel arrow-blocked gantt-chart radiation arrows-up-down arrows-right-left".split(" "));
+export const icons = new Proxy({}, { set: (all, name, icon) => { if (TWINS.has(name)) return true; if (name in all) throw new Error(`${name} is written twice`); all[name] = icon; return true; } });
 // Never write over an icon that was drawn by hand.
 const mine = (name) => { const f = new URL(`../../studio/icons/${name}.js`, import.meta.url); return !existsSync(f) || readFileSync(f, "utf8").startsWith("// Written by tools/family"); };
 function add(name, group, base, kind, over = {}) {
