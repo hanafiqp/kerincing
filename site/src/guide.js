@@ -63,11 +63,14 @@ import { mount } from "./kerincing/mount.js";
 mount(document.querySelector("#my-button"), bell, { style: "line", size: 24, sound: () => !settings.muted });
 \`\`\`
 
-To play an icon without a press, for example when a message comes in, call play(). Only mount() has it; the components play on a press. Until the visitor has pressed something on the page, browsers show the motion and block the sound.
+To play an icon without a press, for example when a message comes in, call play(). Only mount() has it; the components play on a press. Browsers hold back sound until the visitor has pressed something on the page, and a sound started before that is heard late. So let \`sound\` check for it:
 
 \`\`\`js
-const { play } = mount(document.querySelector("#inbox"), bell, { style: "line", size: 24 });
-messages.addEventListener("new", play);
+const { play } = mount(document.querySelector("#inbox"), bell, {
+  style: "line", size: 24,
+  sound: () => !settings.muted && (navigator.userActivation?.hasBeenActive ?? true),
+});
+play(); // when the message comes in
 \`\`\`
 
 ## Props
