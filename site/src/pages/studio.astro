@@ -30,7 +30,7 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
     <p class="fit"><button type="button" id="simple" aria-pressed="false">Simple only <span>{simple}</span></button> Bold icons for apps, clear at 16 px. Their names end in -simple.</p>
     <p class="empty" id="lost" role="status" hidden>Some icons could not load. Check your connection and reload the page.</p>
     <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
-    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All. Still missing? <a id="wanted" href="/request/">Request it</a>.</p>
+    <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All.<span id="unsimple" hidden> Turn off “Simple only” to search every icon.</span> Still missing? <a id="wanted" href="/request/">Request it</a>.</p>
   </div>
 
   <aside class="detail" id="detail" aria-label="Chosen icon">

@@ -98,12 +98,20 @@ export const SIMPLE_CSS = `
   ${FULL}[data-glass] .k-v .n, ${FULL}[data-glass] .k-v .pt { stroke: none; }
 `;
 
+// Filters for simple icons cover a fixed square. A share of the shape's own box is not enough: the box leaves out
+// the width of a line, so the box of a bare line (minus) has no height, and a filter on it shows nothing.
+const AROUND = 'x="-24" y="-24" width="96" height="96" filterUnits="userSpaceOnUse"';
+export const funMarkup = (simple) => `<filter id="k-fun${simple ? "-simple" : ""}" ${simple ? AROUND : 'x="-10%" y="-10%" width="125%" height="130%"'}><feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/><feFlood flood-color="#1b2340"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+export const stickerMarkup = (simple) => `<filter id="k-sticker${simple ? "-simple" : ""}" ${simple ? AROUND : 'x="-25%" y="-25%" width="150%" height="150%"'}><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+
 // White becomes nothing, the rest gets the color of the icon. In the icon's own svg, so currentColor is the color of its text.
-export const seeMarkup = (id, color = "var(--c)") => `<filter id="${id}" x="-12" y="-12" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="a"/><feFlood flood-color="${color}"/><feComposite in2="a" operator="in"/></filter>`;
+export const seeMarkup = (id, color = "var(--c)") => `<filter id="${id}" ${AROUND} color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="a"/><feFlood flood-color="${color}"/><feComposite in2="a" operator="in"/></filter>`;
+// The name has a random part: two copies of this file on one page must not use each other's filter.
+const mine = Math.random().toString(36).slice(2, 8);
 let sees = 0;
 function seeThrough(svg) {
   let f = svg.querySelector(":scope > filter");
-  if (!f) { svg.insertAdjacentHTML("beforeend", seeMarkup(`k-see-${++sees}`)); f = svg.lastElementChild; }
+  if (!f) { svg.insertAdjacentHTML("beforeend", seeMarkup(`k-see-${mine}-${++sees}`)); f = svg.lastElementChild; }
   return f.id;
 }
 
@@ -173,17 +181,7 @@ function ensureDefs() {
       <feComponentTransfer in="src" result="srcA"><feFuncA type="linear" slope=".8"/></feComponentTransfer>
       <feComposite in="si" in2="srcA" operator="arithmetic" k2=".85" k3="1"/>
     </filter>
-    <filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%">
-      <feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/>
-      <feFlood flood-color="#1b2340"/><feComposite in2="o" operator="in" result="sh"/>
-      <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="k-sticker" x="-25%" y="-25%" width="150%" height="150%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
-      <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
-      <feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/>
-      <feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    ${funMarkup()}${funMarkup(true)}${stickerMarkup()}${stickerMarkup(true)}
     <pattern id="k-dotpat" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".95" fill="#fff"/></pattern>
     <mask id="k-dots" maskUnits="userSpaceOnUse" x="-12" y="-12" width="72" height="72">
       <rect x="-12" y="-12" width="72" height="72" fill="url(#k-dotpat)"/></mask>`;
@@ -311,13 +309,16 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   const edge = edgeSlope(px, globalThis.devicePixelRatio);
   const see = style === "solid" && !!icon.simple && /class="(ko|gap)/.test(icon.glyph);
   svg.toggleAttribute("data-see", see);
-  const soft = svg.dataset.layer === "glyph" ? `url(#${see ? seeThrough(svg) : softFilter(icon.simple && style !== "glass" ? 0 : edge)}) ` : "";
+  if (!see) svg.querySelector(":scope > filter")?.remove();
+  const plain = !!icon.simple && style !== "glass" && !see;
+  const soft = svg.dataset.layer === "glyph" && !plain ? `url(#${see ? seeThrough(svg) : softFilter(edge)}) ` : "";
   if (soft) w.style.filter = soft;
   svg.toggleAttribute("data-glass", style === "glass" && !!soft);
   // The old gloss is only for icons that have no glyph yet.
   if (style === "glass") w.style.filter = soft ? `url(#${glassFilter(document.getElementById("k-defs"), hex(), sortGlass(w, icon), edge)})` : "url(#k-glass)";
-  if (style === "fun") w.style.filter = "url(#k-fun)";
-  if (style === "sticker") w.style.filter = soft + "url(#k-sticker)";
+  const tail = icon.simple ? "-simple" : "";
+  if (style === "fun") w.style.filter = `url(#k-fun${tail})`;
+  if (style === "sticker") w.style.filter = `${soft}url(#k-sticker${tail})`;
   if (style === "dots") w.setAttribute("mask", "url(#k-dots)");
   if (style === "alive") addFace(svg, w, icon);
 }

@@ -7,6 +7,9 @@
 import { trigger, reducedMotion } from "./player.js";
 import { prepare, applyVariant } from "./variants.js";
 
+// What a visitor reads and hears: a simple search icon is just "Search". "Search simple" is its name in lists.
+export const nameOf = (icon) => (icon.simple ? icon.label.replace(/ simple$/, "") : icon.label);
+
 // style: a name from STYLES in variants.js. color: overrides the icon's own color.
 // sound, motion: true, false, or a function asked on every play (for a mute button). With both off
 // the icon is a still picture. A visitor who asked their system for less motion never sees any.
@@ -20,8 +23,9 @@ export function mount(el, icon, { style = "fun", size = 48, color, sound = true,
   svg.style.display = "inline-block";
   svg.style.overflow = "visible";
   svg.setAttribute("aria-hidden", "true");
-  el.title ||= icon.label;
-  if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-hidden")) el.setAttribute("aria-label", icon.label);
+  const name = nameOf(icon);
+  el.title ||= name;
+  if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-hidden")) el.setAttribute("aria-label", name);
 
   const wanted = (v) => (typeof v === "function" ? v() : v);
   const play = () => {

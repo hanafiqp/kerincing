@@ -1,7 +1,7 @@
 // Draws one icon in one style at one moment, without a browser. Used by draw.mjs and tools/plain/sheet.mjs.
 import { createRequire } from "node:module";
 import { parse, matrix, mul } from "./tree.mjs";
-import { STYLE_CSS, inkOf, penned, seeMarkup, softMarkup, weight } from "../../studio/variants.js";
+import { STYLE_CSS, funMarkup, inkOf, penned, seeMarkup, softMarkup, stickerMarkup, weight } from "../../studio/variants.js";
 import { edgeSlope, glassMarkup, sortGlass } from "../../studio/glass.js";
 import { runIcon } from "../../studio/verbs.js";
 import { spring } from "../../studio/easing.js";
@@ -83,18 +83,16 @@ function moment(tree, icon, ms) {
 }
 
 // ---- one icon in one style ----
-const FUN = `<filter id="k-fun" x="-10%" y="-10%" width="125%" height="130%"><feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/><feFlood flood-color="#1b2340"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-const STICKER = `<filter id="k-sticker" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy=".8" stdDeviation=".8" flood-color="#000" flood-opacity=".28" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 const layerOf = (st) => (st === "color" ? "svg" : /outline|^line$|duotone|fun/.test(st) ? "line" : "glyph");
 export async function cell(icon, style, px, ms, scale = 1.5, color) {
-  const layer = layerOf(style), tree = parse(style === "line" && !icon.simple ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = icon.simple && style !== "glass" ? 0 : edgeSlope(px, scale);
+  const layer = layerOf(style), tree = parse(style === "line" && !icon.simple ? penned(icon.line, icon.pen) : icon[layer]), body = tree.children[0], slope = edgeSlope(px, scale), tail = icon.simple ? "-simple" : "";
   const own = inkOf(style, icon), c = color ?? (own === "currentColor" ? "#17181c" : own), see = style === "solid" && !!icon.simple && /class="(ko|gap)/.test(icon.glyph);
   const vars = { "--c": c, "--c2": icon.accent ?? icon.color, "--c3": icon.accent2 ?? icon.color, "--k-sw": weight(style, px, icon.simple) + "px", ...(icon.glowColor && { "--k-glow": icon.glowColor }) };
   let defs = "", wrap = "";
-  if (style === "fun") { defs = FUN; wrap = "url(#k-fun)"; }
+  if (style === "fun") { defs = funMarkup(icon.simple); wrap = `url(#k-fun${tail})`; }
   else if (style === "glass") { defs = glassMarkup("g", hex(rgb(icon.color)), sortGlass(body, icon), slope); wrap = "url(#g)"; }
   else if (see) { defs = seeMarkup("k-see", c); wrap = "url(#k-see)"; }
-  else if (layer === "glyph") { defs = softMarkup("k-soft", slope) + (style === "sticker" ? STICKER : ""); wrap = "url(#k-soft)" + (style === "sticker" ? " url(#k-sticker)" : ""); }
+  else if (layer === "glyph") { const soft = !icon.simple; defs = (soft ? softMarkup("k-soft", slope) : "") + (style === "sticker" ? stickerMarkup(icon.simple) : ""); wrap = [soft && "url(#k-soft)", style === "sticker" && `url(#k-sticker${tail})`].filter(Boolean).join(" "); }
   if (ms != null) moment(tree, icon, ms);
   if (wrap) body.attrs.filter = wrap;
   Object.assign(tree.attrs, { width: px * scale, height: px * scale, overflow: "visible", "data-variant": style, ...(layer !== "svg" && { "data-layer": layer }), ...(px <= 24 && { "data-small": "" }), ...(style === "glass" && { "data-glass": "" }), ...(icon.simple && { "data-simple": "" }), ...(see && { "data-see": "" }) });

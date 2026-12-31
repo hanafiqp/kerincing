@@ -28,6 +28,8 @@ const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.
 const basic = (g) => (g === "Basics" ? 2 : g.startsWith("Basic ") ? 1 : 0); // the everyday sets come first
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - basic(a) || a.localeCompare(b));
 const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, ""), simple: url.searchParams.has("simple") };
+const inGroup = (g) => all.filter((i) => (!g || i.group === g) && (!state.simple || i.simple)).length;
+if (!inGroup(state.group)) state.group = ""; // a link to a group that has no simple icon
 state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (!state.simple || i.simple) && (state.group ? i.group === state.group : i.name === (state.simple ? "bell-simple" : "bell"))) ?? all[0];
 
 // The icon, style and group live in the address, so a link opens on the same view.
@@ -152,6 +154,7 @@ function filter() {
     any ||= shown > 0;
   }
   $("empty").hidden = any;
+  $("unsimple").hidden = !state.simple;
   $("wanted").href = `/request/?icon=${encodeURIComponent($("q").value.trim())}`;
   $("clear").hidden = !$("q").value;
 }
@@ -460,10 +463,21 @@ for (const b of groupButtons) b.addEventListener("click", () => {
   remember();
   scrollTo({ top: 0, behavior: "instant" });
 });
-$("simple").setAttribute("aria-pressed", String(state.simple));
+// With simple icons only, a group without one has nothing to show: its button goes, the others count again.
+function countGroups() {
+  $("simple").setAttribute("aria-pressed", String(state.simple));
+  for (const b of groupButtons) {
+    const n = inGroup(b.dataset.group);
+    b.hidden = !n;
+    b.querySelector("span").textContent = n;
+  }
+}
+countGroups();
 $("simple").addEventListener("click", () => {
   state.simple = !state.simple;
-  $("simple").setAttribute("aria-pressed", String(state.simple));
+  if (!inGroup(state.group)) state.group = "";
+  countGroups();
+  markGroup();
   filter();
   remember();
 });

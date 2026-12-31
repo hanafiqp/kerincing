@@ -3,7 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { all } from "../../studio/icons/index.js";
-import { inkOf, weight } from "../../studio/variants.js";
+import { STYLES, funMarkup, inkOf, seeMarkup, stickerMarkup, weight } from "../../studio/variants.js";
+globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
+const { nameOf } = await import("../../studio/mount.js");
 import { stillOf } from "../../site/src/scripts/still.js";
 import { cell } from "../draw/cell.mjs";
 import { from, plain } from "./all.mjs";
@@ -39,6 +41,15 @@ test("simple icons take the color of the text in the styles of an app; the other
   for (const s of ["line", "solid", "outline", "duotone"]) { assert.equal(inkOf(s, signed), "currentColor"); assert.equal(inkOf(s, plus), plus.color); }
   assert.equal(inkOf("fun", signed), signed.color);
 });
+test("every simple icon shows in every style, also a bare line, and nothing cuts its edge", async () => {
+  const ink = async (i, s) => { const { png } = await cell(i, s, 24, null, 1); const { data } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); let n = 0; for (let k = 3; k < data.length; k += 4) n += data[k]; return n / 255; };
+  const bad = [];
+  for (const i of drawn) for (const s of STYLES) { const n = await ink(i, s); if (n < 12) bad.push(`${i.name} ${s} ${n.toFixed(1)}`); }
+  assert.deepEqual(bad, []);
+  for (const f of [funMarkup(true), stickerMarkup(true), seeMarkup("x")]) assert.match(f, /filterUnits="userSpaceOnUse"/);
+  for (const n of ["minus", "equal", "chevron-down", "more-vertical"]) { const i = byName.get(n + "-simple"); assert.ok((await ink(i, "sticker")) > (await ink(i, "solid")), n); assert.ok((await ink(i, "fun")) > (await ink(i, "outline")), n); }
+});
+test("a visitor reads the plain name of a simple icon", () => { assert.equal(nameOf(byName.get("search-simple")), byName.get("search").label); assert.equal(nameOf(byName.get("search")), "Search"); });
 test("holes in solid are open: what is behind the icon shows through", async () => {
   const look = async (png) => { const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); return (x, y) => data[(Math.round(y) * info.width + Math.round(x)) * 4 + 3]; };
   const { png, side, pad } = await cell(byName.get("check-circle-simple"), "solid", 48, null, 4), at = await look(png), k = side / (48 + pad * 2);
