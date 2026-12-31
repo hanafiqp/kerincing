@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bag-heart-simple",
+  label: "Bag heart simple",
+  group: "Basic shopping",
+  story: "Bag swings, heart beats",
+  color: "#FF8A3D",
+  accent: "#FF5C93",
+  body: "paper",
+  size: 1.3,
+  simple: "bag-heart",
+  line: `<g data-part="base"><path class="s n" d="M24.5 41 L8.51 40.97 L7.57 40.75 L6.71 40.3 L6.32 40 L5.68 39.27 L5.43 38.86 L5.08 37.95 L4.97 36.99 L7.09 16.72 L7.5 15.83 L8.17 15.11 L9.03 14.66 L10 14.5 L30.49 14.54 L30.97 14.66 L31.83 15.11 L32.2 15.44 L32.74 16.25 L33 17.2 L33.77 24.62 L32.95 24.91 L32.06 24.98 L30.31 25.4 L28.65 26.15 L27.08 27.13 L25.72 28.38 L24.6 29.87 L23.78 31.53 L23.5 32.42 L23.29 33.31 L23.03 35.11 L23.12 36.91 L23.3 37.78 L23.54 38.63 L24.17 40.23 Z"/><path d="M24.5 41 L8.51 40.97 L7.8 40.83 L6.91 40.43 L6.32 40 L5.68 39.27 L5.32 38.64 L5.15 38.18 L5 37.47 L4.98 36.74 L7 17.2 L7.09 16.72 L7.37 16.04 L7.8 15.44 L8.37 14.97 L9.03 14.66 L9.75 14.51 L30 14.5 L30.49 14.54 L30.97 14.66 L31.63 14.97 L32.2 15.44 L32.63 16.04 L32.91 16.72 L33 17.2 L33.77 24.62"/><path d="M13.5 21.5 V12 A6.5 6.5 0 0 1 26.5 12 V21.5"/></g><g data-part="mark"><path class="s ac" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10 14.5 H30 A3 3 0 0 1 33 17.2 L35 36.5 A4 4 0 0 1 31 41 H9 A4 4 0 0 1 5 36.5 L7 17.2 A3 3 0 0 1 10 14.5 Z"/><path class="i" d="M13.5 14 L13.52 11.5 L13.67 10.52 L13.8 10.04 L14.17 9.12 L14.41 8.68 L14.99 7.86 L15.32 7.49 L16.06 6.83 L16.89 6.29 L17.34 6.07 L17.8 5.88 L18.76 5.62 L19.25 5.54 L20.25 5.5 L20.75 5.54 L21.72 5.73 L22.66 6.07 L23.11 6.29 L23.53 6.54 L24.32 7.15 L25.01 7.86 L25.32 8.26 L25.59 8.68 L26.03 9.57 L26.33 10.52 L26.42 11.01 L26.5 12 L26.5 14.5"/><path class="ko i" d="M13.5 21.5 L13.5 14"/><path class="ko i" d="M26.5 14.5 L26.5 21.5"/></g><path class="gap b" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/><g data-part="mark"><path class="i" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10 14.5 H30 A3 3 0 0 1 33 17.2 L35 36.5 A4 4 0 0 1 31 41 H9 A4 4 0 0 1 5 36.5 L7 17.2 A3 3 0 0 1 10 14.5 Z" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M13.5 14 L13.52 11.5 L13.67 10.52 L13.8 10.04 L14.17 9.12 L14.41 8.68 L14.99 7.86 L15.32 7.49 L16.06 6.83 L16.89 6.29 L17.34 6.07 L17.8 5.88 L18.76 5.62 L19.25 5.54 L20.25 5.5 L20.75 5.54 L21.72 5.73 L22.66 6.07 L23.11 6.29 L23.53 6.54 L24.32 7.15 L25.01 7.86 L25.32 8.26 L25.59 8.68 L26.03 9.57 L26.33 10.52 L26.42 11.01 L26.5 12 L26.5 14.5" fill="none" stroke="#FF8A3D"/><path d="M13.5 21.5 L13.5 14" fill="none" stroke="#fff"/><path d="M26.5 14.5 L26.5 21.5" fill="none" stroke="#fff"/></g><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="none" stroke="#FF5C93"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "touch", part: "base"}, {verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150}],
+};

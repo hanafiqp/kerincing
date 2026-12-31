@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "image-cloud-simple",
+  label: "Image cloud simple",
+  group: "Photo & film actions",
+  story: "Sun hops, cloud drifts",
+  color: "#3F9BFF",
+  accent: "#FFC83D",
+  body: "paper",
+  size: 0.9,
+  simple: "image-cloud",
+  line: `<path class="s n" d="M21.25 35.48 L11.32 35.48 L10.36 35.4 L9.42 35.18 L8.1 34.57 L6.96 33.68 L6.07 32.54 L5.46 31.22 L5.18 29.8 L5.16 13.48 L5.24 12.52 L5.46 11.58 L6.07 10.26 L6.64 9.48 L7.32 8.8 L8.52 7.99 L9.42 7.62 L10.84 7.34 L30.68 7.32 L32.12 7.49 L33.48 7.99 L34.68 8.8 L35.36 9.48 L35.93 10.26 L36.54 11.58 L36.82 13 L36.84 23.38 L36.07 23.93 L34.54 24.1 L33.05 24.45 L30.3 25.76 L28.51 27.16 L27.96 27.67 L27.51 28.28 L26.16 29.16 L24.27 30.84 L23.66 31.49 L23.19 32.22 L22.36 33.8 L22.02 34.64 Z"/><g data-part="sun"><path class="s lt" d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z"/></g><g data-part="mark"><path class="s ac" d="M32.1 43 A4.7 4.7 0 0 1 31.5 33.7 A5.9 5.9 0 0 1 42.1 33.4 A4.9 4.9 0 0 1 41.1 43 Z"/></g><path d="M21.5 35.48 L11.32 35.48 L10.09 35.36 L8.91 34.99 L8.24 34.65 L7.62 34.24 L6.71 33.4 L6.25 32.82 L5.87 32.18 L5.4 31.03 L5.24 30.31 L5.16 29.57 L5.18 12.98 L5.4 11.77 L5.87 10.62 L6.25 9.98 L6.71 9.4 L7.62 8.56 L8.46 8.03 L9.37 7.64 L10.33 7.4 L11.07 7.32 L30.93 7.32 L31.67 7.4 L32.39 7.56 L33.54 8.03 L34.58 8.71 L35.12 9.21 L35.6 9.78 L36.01 10.4 L36.35 11.07 L36.72 12.25 L36.84 13.48 L36.84 23.63"/><path d="M6.48 31.52 L14.84 23.6 L21 28.88 L28.48 20.96 L32.39 24.67"/>`,
+  glyph: `<path class="b" d="M11.32 7.32 H30.68 A6.16 6.16 0 0 1 36.84 13.48 V29.32 A6.16 6.16 0 0 1 30.68 35.48 H11.32 A6.16 6.16 0 0 1 5.16 29.32 V13.48 A6.16 6.16 0 0 1 11.32 7.32 Z"/><path class="gap b" d="M32.1 43 A4.7 4.7 0 0 1 31.5 33.7 A5.9 5.9 0 0 1 42.1 33.4 A4.9 4.9 0 0 1 41.1 43 Z"/><g data-part="sun"><path class="ko i" d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z"/></g><g data-part="mark"><path class="i" d="M32.1 43 A4.7 4.7 0 0 1 31.5 33.7 A5.9 5.9 0 0 1 42.1 33.4 A4.9 4.9 0 0 1 41.1 43 Z"/></g><path class="ko i" d="M6.48 31.52 L14.84 23.6 l6.16 5.28 l7.48 -7.92 l8.36 7.92"/>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.32 7.32 H30.68 A6.16 6.16 0 0 1 36.84 13.48 V29.32 A6.16 6.16 0 0 1 30.68 35.48 H11.32 A6.16 6.16 0 0 1 5.16 29.32 V13.48 A6.16 6.16 0 0 1 11.32 7.32 Z" fill="#3F9BFF" stroke="#3F9BFF"/><path d="M32.1 43 A4.7 4.7 0 0 1 31.5 33.7 A5.9 5.9 0 0 1 42.1 33.4 A4.9 4.9 0 0 1 41.1 43 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="sun"><path d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z" fill="none" stroke="#fff"/></g><g data-part="mark"><path d="M32.1 43 A4.7 4.7 0 0 1 31.5 33.7 A5.9 5.9 0 0 1 42.1 33.4 A4.9 4.9 0 0 1 41.1 43 Z" fill="none" stroke="#FFC83D"/></g><path d="M6.48 31.52 L14.84 23.6 l6.16 5.28 l7.48 -7.92 l8.36 7.92" fill="none" stroke="#fff"/></g></svg>`,
+  parts: {sun: null, mark: null},
+  motion: [{verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter"}, {part: "mark", verb: "slide", by: [2.8, 0], hold: 70, sfx: "wind", delay: 150}],
+};

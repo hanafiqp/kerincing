@@ -47,47 +47,16 @@ export const ALIASES = Object.fromEntries(Object.entries(also).map(([name, words
 // Other icon sets put the words in another order or shorten them: circle-plus, house-plus, image-up.
 const SWAPS = [[/^(.+)-(circle|square|octagon)$/, "$2-$1"], [/^home-/, "house-"], [/^alarm-/, "alarm-clock-"], [/^bag-/, "shopping-bag-"], [/^filter-/, "funnel-"], [/^bulb-/, "lightbulb-"], [/^(\w+(?:-\w+)?)-arrow-(up|down)$/, "$1-$2"], [/-settings$/, "-cog"], [/-edit$/, "-pen"], [/-question$/, "-question-mark"]];
 export const swapsOf = (name) => (name === "alarm-clock" ? [] : SWAPS.filter(([from]) => from.test(name) && name !== "filter-funnel").map(([from, to]) => name.replace(from, to)));
-// Icons that are simple already: their simple version would be the same picture, so there is none, and "clock-simple" means the clock.
-// To add or take away names: tools/plain/README.md.
-export const SIMPLE_ALREADY = new Set(`
-  activity-circle alert-circle alert-octagon align-center align-justify align-left align-right arrow-big-down arrow-big-left arrow-big-right
-  arrow-big-up arrow-down-circle arrow-down-left-circle arrow-down-right-circle arrow-left-circle arrow-right-circle arrow-up-circle
-  arrow-up-left-circle arrow-up-right-circle asterisk-circle backspace badge-anchor badge-arrow-down badge-arrow-up badge-bolt badge-book
-  badge-briefcase badge-camera badge-cancel badge-check badge-crown badge-dollar badge-eye badge-flame badge-gift badge-globe badge-heart badge-info
-  badge-leaf badge-like badge-lock badge-minus badge-moon badge-percent badge-plus badge-question badge-settings badge-star badge-sun badge-tag
-  badge-target badge-trophy badge-user badge-warning badge-x bell-circle bluetooth-circle bolt-circle bolt-hexagon book-circle bookmark-circle
-  caret-down caret-left caret-right caret-up chat-bubble chat-circle chat-square check-circle check-hexagon check-octagon checkbox chevron-down-circle
-  chevron-left-circle chevron-right-circle chevron-up-circle chevrons-down-circle chevrons-left-circle chevrons-right-circle chevrons-up-circle circle
-  clock cloud-check cloud-circle cloud-x code-circle code-hexagon columns-2 columns-3 copy-circle copy-square crosshair-circle crosshair-square
-  cursor-circle cursor-square discount-percent divide-circle document dollar-circle download-circle drop-circle droplet edit-circle equal-circle
-  euro-circle external-circle external-square eye-open face-sad face-smile fast-forward-circle fast-forward-square file-chart file-code file-text
-  film-reel filter-circle filter-funnel filter-square flag-circle flame-circle folder-circle gamepad hash-circle headphones-circle headphones-square
-  heart heart-circle heart-hexagon heart-rate help-circle hexagon home-circle home-hexagon info-circle info-hexagon info-octagon key-circle
-  layers-circle layers-square layout-center leaf-circle life-buoy like-circle like-square link-circle list-bullet list-circle list-square lock-circle
-  lock-hexagon log-in-circle log-in-square log-out-circle log-out-square mail-circle maximize-circle menu-circle message-check message-heart
-  message-plus message-question message-text message-x mic-circle mic-square minimize-circle minus-circle minus-hexagon minus-octagon minus-square
-  moon-circle more-circle music-circle not-equal-circle not-equal-square parking-sign pause pause-hexagon pause-octagon percent-circle phone-circle
-  pi-circle pi-square pie-square play-circle play-hexagon plug-circle plus-circle plus-hexagon plus-minus-circle plus-minus-square plus-octagon
-  pound-circle power-circle question-hexagon question-octagon quote record-circle redo-circle redo-square refresh-circle rewind rewind-circle
-  rewind-square rhombus road-sign-arrow-down road-sign-arrow-left road-sign-arrow-right road-sign-arrow-up road-sign-bed road-sign-bus road-sign-cancel
-  road-sign-car road-sign-check road-sign-coffee road-sign-food road-sign-info road-sign-minus road-sign-percent road-sign-plus road-sign-question
-  road-sign-train road-sign-warning road-sign-x rows-2 rows-3 rupiah-circle rupiah-square search-circle search-hexagon send-circle send-square server
-  settings-gear settings-hexagon shield-check shield-circle shield-lock shield-warning shield-x sigma-circle sigma-square slash-circle sliders-square
-  sort-circle speaker square stairs star star-circle star-hexagon stop-circle subtitles tag-circle terminal terminal-circle text-box-bottom-center
-  text-box-bottom-left text-box-bottom-right text-box-middle-center text-box-middle-left text-box-middle-right text-box-top-center text-box-top-left
-  text-box-top-right text-circle toggle-on trash-circle trend-down-circle trend-down-square trend-up-circle trend-up-square triangle undo-circle
-  undo-square upload-circle user-circle user-hexagon video-camera volume warning-hexagon wifi-circle x-circle x-hexagon x-octagon x-square yen-circle
-  yen-square zap
-`.trim().split(/\s+/));
 const tailed = (names) => names.map((a) => `${a}-simple`);
 // A simple icon goes by the other names of its icon too: "delete-simple" is the trash-can-simple.
-export const aliasesOf = (name) => {
+// alone: there is no simple version, because the icon is simple already. Then "clock-simple" means the clock.
+export const aliasesOf = (name, alone = false) => {
   if (name.endsWith("-simple")) return tailed(aliasesOf(name.slice(0, -7)));
   const own = [...(ALIASES[name] ?? []), ...swapsOf(name)];
-  return SIMPLE_ALREADY.has(name) ? [...own, ...tailed([name, ...own])] : own;
+  return alone ? [...own, ...tailed([name, ...own])] : own;
 };
 
 // All the words an icon can be found by, and whether what someone typed matches them.
 // One or two letters must start a word, or "x" would find every box and text.
-export const wordsOf = (i) => ` ${i.name} ${i.name.replaceAll("-", " ")} ${i.label} ${i.group} ${i.story} ${aliasesOf(i.name).join(" ")}`.toLowerCase();
+export const wordsOf = (i, alone) => ` ${i.name} ${i.name.replaceAll("-", " ")} ${i.label} ${i.group} ${i.story} ${aliasesOf(i.name, alone).join(" ")}`.toLowerCase();
 export const matches = (words, typed) => typed.toLowerCase().split(/\s+/).filter(Boolean).every((w) => words.includes(w.length < 3 ? ` ${w}` : w));

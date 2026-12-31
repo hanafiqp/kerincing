@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "eye-plus-simple",
+  label: "Eye plus simple",
+  group: "Basic tools",
+  story: "Eye blinks, plus spins in",
+  color: "#0EA5E9",
+  accent: "#5B7CFF",
+  body: "creature",
+  size: 0.5,
+  simple: "eye-plus",
+  line: `<g data-part="eye"><path class="s n" d="M24.76 32.06 L21.97 32.38 L19.08 32.32 L16.35 31.88 L15.04 31.52 L13.77 31.06 L12.55 30.51 L11.36 29.87 L10.22 29.14 L9.12 28.31 L7.04 26.38 L5.14 24.07 L3.4 21.4 L4.84 19.15 L6.71 16.78 L8.76 14.79 L10.98 13.16 L12.55 12.29 L14.19 11.58 L15.91 11.03 L17.24 10.74 L19.08 10.48 L21 10.4 L22.92 10.48 L24.76 10.74 L26.09 11.03 L27.81 11.58 L29.45 12.29 L31.02 13.16 L32.15 13.93 L33.59 15.09 L34.96 16.42 L36.25 17.92 L37.46 19.58 L38.6 21.4 L37.61 23 L36.9 23.21 L35.53 23.24 L34.86 23.4 L33.56 23.84 L32.97 24.2 L31.9 25.09 L31.45 25.62 L30.71 26.8 L30.28 28.17 L30.13 29.59 L30 30.14 L28.59 30.22 L27.87 30.35 L26.59 30.87 L25.95 31.21 L25.42 31.65 Z"/><path class="s lt" d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z"/><path d="M24.76 32.06 L23.38 32.27 L22.21 32.37 L20.76 32.4 L19.32 32.34 L18.15 32.21 L16.79 31.98 L15.47 31.65 L14.19 31.22 L13.15 30.8 L11.95 30.2 L10.79 29.52 L9.66 28.74 L8.76 28.01 L7.72 27.06 L6.71 26.02 L5.75 24.88 L4.54 23.22 L3.4 21.4 L4.84 19.15 L5.6 18.12 L6.55 16.96 L7.38 16.08 L8.41 15.09 L9.3 14.35 L10.22 13.66 L11.17 13.04 L12.15 12.49 L13.15 12 L14.19 11.58 L15.25 11.22 L16.35 10.92 L18.38 10.56 L19.56 10.45 L20.76 10.4 L21.97 10.42 L23.15 10.51 L25.21 10.82 L26.31 11.09 L27.39 11.43 L28.43 11.82 L29.45 12.29 L30.44 12.81 L31.59 13.53 L32.52 14.2 L33.59 15.09 L34.62 16.08 L35.45 16.96 L36.4 18.12 L37.16 19.15 L38.6 21.4 L37.61 23"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="eye"><path class="b" d="M3.4 21.4 c4.22 -7.3 10.12 -11 17.6 -11 S34.38 14.1 38.6 21.4 c-4.22 7.3 -10.12 11 -17.6 11 S7.62 28.7 3.4 21.4 Z"/><path class="ko i" d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="eye"><path d="M3.4 21.4 c4.22 -7.3 10.12 -11 17.6 -11 S34.38 14.1 38.6 21.4 c-4.22 7.3 -10.12 11 -17.6 11 S7.62 28.7 3.4 21.4 Z" fill="#0EA5E9" stroke="#0EA5E9"/><path d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z" fill="none" stroke="#fff"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {eye: null, mark: null},
+  motion: [{verb: "open", part: "eye", hinge: [21, 21.4], mode: "fold", fold: 0.2, hold: 30, material: "soft", sfx: "touch"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

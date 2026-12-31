@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "cart-percent-simple",
+  label: "Cart percent simple",
+  group: "Cart & bag",
+  story: "Cart rolls, percent tilts",
+  color: "#2F80ED",
+  accent: "#9B6BFF",
+  body: "metal",
+  size: 1.6,
+  simple: "cart-percent",
+  line: `<path class="s n" d="M10.26 10.84 H36.84 L33.67 25.8 A3.08 3.08 0 0 1 30.68 28.79 H16.07 A3.08 3.08 0 0 1 13.08 26.24 Z"/><g data-part="cart"><path d="M3.4 6.44 L7.36 6.44 L7.83 6.49 L8.29 6.62 L8.91 6.97 L9.27 7.29 L9.67 7.88 L9.91 8.55 L13.08 26.24 L13.2 26.7 L13.38 27.13 L13.78 27.72 L14.12 28.05 L14.7 28.45 L15.14 28.63 L15.83 28.78 L22.26 28.79 M34.56 22.54 L36.84 12.6 L10.7 12.6"/><circle class="pt" cx="16.16" cy="36.36" r="2.8"/></g><g data-part="mark"><path class="liq" d="M42.8 30.2 L30.2 42.8"/><circle class="pt ac" cx="31.4" cy="31.4" r="2.9"/><circle class="pt ac" cx="41.6" cy="41.6" r="2.9"/></g>`,
+  glyph: `<g data-part="cart"><path class="b" d="M10.26 10.84 H36.84 L33.67 25.8 A3.08 3.08 0 0 1 30.68 28.79 H16.07 A3.08 3.08 0 0 1 13.08 26.24 Z"/><path class="i" d="M3.4 6.44 H7.36 A2.64 2.64 0 0 1 9.91 8.55 L13.08 26.24 A3.08 3.08 0 0 0 16.07 28.79 H30.68 A3.08 3.08 0 0 0 33.67 26.42 L36.84 12.6 H10.7"/><circle class="pt" cx="16.16" cy="36.36" r="2.8"/><circle class="pt" cx="30.24" cy="36.36" r="2.8"/></g><path class="gap b" d="M29.5 36.5 A7 7 0 1 1 43.5 36.5 A7 7 0 1 1 29.5 36.5 Z"/><path class="gap i" d="M42.8 30.2 L30.2 42.8"/><path class="gap b" d="M34.3 31.4 A2.9 2.9 0 0 1 31.4 34.3 A2.9 2.9 0 0 1 28.5 31.4 A2.9 2.9 0 0 1 31.4 28.5 A2.9 2.9 0 0 1 34.3 31.4 Z"/><path class="gap b" d="M44.5 41.6 A2.9 2.9 0 0 1 41.6 44.5 A2.9 2.9 0 0 1 38.7 41.6 A2.9 2.9 0 0 1 41.6 38.7 A2.9 2.9 0 0 1 44.5 41.6 Z"/><g data-part="mark"><path class="i" d="M42.8 30.2 L30.2 42.8"/><circle class="pt" cx="31.4" cy="31.4" r="2.9"/><circle class="pt" cx="41.6" cy="41.6" r="2.9"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="cart"><path d="M10.26 10.84 H36.84 L33.67 25.8 A3.08 3.08 0 0 1 30.68 28.79 H16.07 A3.08 3.08 0 0 1 13.08 26.24 Z" fill="#2F80ED" stroke="#2F80ED"/><path d="M3.4 6.44 H7.36 A2.64 2.64 0 0 1 9.91 8.55 L13.08 26.24 A3.08 3.08 0 0 0 16.07 28.79 H30.68 A3.08 3.08 0 0 0 33.67 26.42 L36.84 12.6 H10.7" fill="none" stroke="#2F80ED"/><circle cx="16.16" cy="36.36" r="2.8" fill="#2F80ED"/><circle cx="30.24" cy="36.36" r="2.8" fill="#2F80ED"/></g><path d="M29.5 36.5 A7 7 0 1 1 43.5 36.5 A7 7 0 1 1 29.5 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M42.8 30.2 L30.2 42.8" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M34.3 31.4 A2.9 2.9 0 0 1 31.4 34.3 A2.9 2.9 0 0 1 28.5 31.4 A2.9 2.9 0 0 1 31.4 28.5 A2.9 2.9 0 0 1 34.3 31.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.5 41.6 A2.9 2.9 0 0 1 41.6 44.5 A2.9 2.9 0 0 1 38.7 41.6 A2.9 2.9 0 0 1 41.6 38.7 A2.9 2.9 0 0 1 44.5 41.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M42.8 30.2 L30.2 42.8" fill="none" stroke="#9B6BFF"/><circle cx="31.4" cy="31.4" r="2.9" fill="#9B6BFF"/><circle cx="41.6" cy="41.6" r="2.9" fill="#9B6BFF"/></g></g></svg>`,
+  parts: {cart: null, mark: null},
+  motion: [{verb: "slide", part: "cart", by: [4, 0], hold: 60, sfx: "rattle"}, {part: "mark", verb: "ring", pivot: [36.5, 36.5], amp: 14, cycles: 2, tone: "none", sfx: "percent", delay: 150}],
+};

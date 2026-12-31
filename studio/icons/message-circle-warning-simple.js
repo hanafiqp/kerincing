@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "message-circle-warning-simple",
+  label: "Message circle warning simple",
+  group: "Round messages",
+  story: "Bubble pops, warning wobbles",
+  color: "#8B6CFF",
+  body: "ui",
+  size: 0.9,
+  simple: "message-circle-warning",
+  line: `<g data-part="face1"><path class="s n" d="M29.93 36.01 L28.13 36.85 L26.24 37.46 L24.29 37.85 L21.82 38 L19.83 37.85 L17.89 37.46 L16 36.84 L14.2 36 L5.8 38.5 L8 30.4 L6.82 28.21 L5.98 25.86 L5.65 24.4 L5.45 22.92 L5.43 20.42 L5.68 18.44 L6.17 16.51 L6.88 14.65 L7.82 12.89 L8.96 11.25 L9.94 10.12 L11.4 8.76 L13.02 7.59 L14.76 6.62 L16.61 5.87 L18.04 5.45 L20.01 5.11 L22 5 L23.98 5.11 L25.94 5.46 L27.84 6.04 L29.65 6.84 L31.36 7.86 L32.93 9.08 L34.01 10.11 L34.99 11.23 L35.86 12.44 L36.85 14.16 L37.45 15.52 L37.93 16.93 L38.28 18.38 L38.53 20.35 L38.57 21.84 L37.61 21.99 L36.67 21.85 L35.73 21.87 L34.8 22.05 L33.91 22.38 L32.3 23.38 L31.05 24.92 L30.59 25.81 L30.27 26.8 L30.16 27.94 L30.11 32.76 L30.16 35.64 Z"/><path d="M29.99 35.98 L29.1 36.43 L27.95 36.92 L27.01 37.24 L26.05 37.51 L25.07 37.72 L24.09 37.88 L23.09 37.97 L22.1 38 L21.1 37.97 L20.11 37.88 L19.12 37.73 L18.14 37.53 L17.18 37.26 L16.24 36.93 L15.32 36.55 L14.2 36 L5.8 38.5 L8 30.4 L7.37 29.33 L6.82 28.21 L6.27 26.81 L5.92 25.62 L5.65 24.4 L5.45 22.92 L5.39 21.67 L5.45 20.17 L5.68 18.44 L5.89 17.47 L6.17 16.51 L6.5 15.57 L6.88 14.65 L7.32 13.75 L7.82 12.89 L8.51 11.85 L9.44 10.68 L10.29 9.77 L11.21 8.92 L12.19 8.15 L13.44 7.33 L14.54 6.73 L15.9 6.13 L17.32 5.65 L18.53 5.35 L20.01 5.11 L21.25 5.01 L22.75 5.01 L23.99 5.11 L25.22 5.3 L26.68 5.66 L28.09 6.14 L29.24 6.64 L30.55 7.35 L31.6 8.03 L32.78 8.94 L33.7 9.79 L34.71 10.89 L35.48 11.88 L36.16 12.91 L36.88 14.23 L37.39 15.37 L37.88 16.78 L38.25 18.23 L38.45 19.46 L38.55 20.7 L38.57 21.95"/></g><g data-part="mark"><path d="M36.5 28.2 V37"/><circle class="pt" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  glyph: `<g data-part="face1"><path class="b" d="M22 5 A16.5 16.5 0 1 1 14.2 36 L5.8 38.5 L8 30.4 A16.5 16.5 0 0 1 22 5 Z"/></g><path class="gap i" d="M36.5 28.2 V37"/><path class="gap b" d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z"/><g data-part="mark"><path class="i" d="M36.5 28.2 V37"/><circle class="pt" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="face1"><path d="M22 5 A16.5 16.5 0 1 1 14.2 36 L5.8 38.5 L8 30.4 A16.5 16.5 0 0 1 22 5 Z" fill="#8B6CFF" stroke="#8B6CFF"/></g><path d="M36.5 28.2 V37" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 V37" fill="none" stroke="#8B6CFF"/><circle cx="36.5" cy="43.4" r="2.5" fill="#8B6CFF"/></g></g></svg>`,
+  parts: {face1: null, mark: null},
+  motion: [{verb: "pop", part: "face1", scale: 1.1, origin: "10% 95%", sfx: "pop"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150}],
+};

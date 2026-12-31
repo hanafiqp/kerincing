@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "map-pin-x-simple",
+  label: "Map pin x simple",
+  group: "Basic places & time",
+  story: "Pin hops, x shakes no",
+  color: "#F04A50",
+  accent: "#FFC83D",
+  body: "plastic",
+  size: 0.5,
+  simple: "map-pin-x",
+  line: `<g data-part="pin"><path class="s n" d="M25.56 34.49 L20 40.48 L15.39 35.54 L12.19 31.86 L9.86 28.79 L8.89 27.3 L8.06 25.83 L7.38 24.37 L6.84 22.92 L6.46 21.46 L6.29 20.35 L6.21 19.24 L6.23 17.91 L6.4 16.53 L6.69 15.19 L7.28 13.48 L8.08 11.89 L9.07 10.42 L10.23 9.1 L11.56 7.93 L13.03 6.94 L14.62 6.14 L16.33 5.55 L18.12 5.19 L20 5.06 L21.88 5.19 L23.68 5.55 L25.38 6.14 L26.97 6.94 L28.44 7.93 L29.77 9.1 L30.93 10.42 L31.92 11.89 L32.72 13.48 L33.18 14.75 L33.6 16.53 L33.77 17.91 L33.78 19.61 L33.61 21.09 L33.16 22.92 L32.3 25.1 L30.63 25.17 L29.56 25.44 L28.55 25.9 L28.06 26.16 L27.17 26.82 L26.78 27.21 L26.12 28.11 L25.41 29.61 L25.17 31.29 L25.15 31.84 L25.24 32.41 L25.68 34.05 Z"/><path class="s lt" d="M24.6 18.9 A4.6 4.6 0 0 1 20 23.5 A4.6 4.6 0 0 1 15.4 18.9 A4.6 4.6 0 0 1 20 14.3 A4.6 4.6 0 0 1 24.6 18.9 Z"/><path d="M25.6 34.44 L23.25 37.02 L20 40.48 L16.34 36.58 L13.85 33.81 L11.82 31.4 L10.2 29.27 L9.3 27.94 L8.61 26.82 L7.91 25.53 L7.4 24.42 L6.91 23.14 L6.59 22.04 L6.37 20.92 L6.23 19.8 L6.2 18.62 L6.27 17.45 L6.44 16.3 L6.75 14.97 L7.11 13.9 L7.56 12.87 L8.08 11.89 L8.81 10.77 L9.63 9.74 L10.55 8.79 L11.56 7.93 L12.46 7.29 L13.61 6.62 L14.83 6.06 L16.11 5.61 L17.21 5.34 L18.59 5.13 L19.76 5.06 L20.95 5.09 L22.33 5.26 L23.45 5.49 L24.75 5.9 L25.99 6.42 L27.16 7.05 L28.09 7.67 L29.12 8.49 L30.07 9.41 L30.93 10.42 L31.69 11.51 L32.34 12.67 L32.89 13.9 L33.25 14.97 L33.56 16.3 L33.73 17.45 L33.8 18.86 L33.75 19.99 L33.6 21.11 L33.31 22.4 L32.9 23.69 L32.36 24.98"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="pin"><path class="b" d="M20 40.48 C11.72 31.74 6.2 25.76 6.2 18.86 C6.2 11.22 12.36 5.06 20 5.06 C27.64 5.06 33.8 11.22 33.8 18.86 C33.8 25.76 28.28 31.74 20 40.48 Z"/><path class="ko n" d="M24.6 18.9 A4.6 4.6 0 0 1 20 23.5 A4.6 4.6 0 0 1 15.4 18.9 A4.6 4.6 0 0 1 20 14.3 A4.6 4.6 0 0 1 24.6 18.9 Z"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="pin"><path d="M20 40.48 C11.72 31.74 6.2 25.76 6.2 18.86 C6.2 11.22 12.36 5.06 20 5.06 C27.64 5.06 33.8 11.22 33.8 18.86 C33.8 25.76 28.28 31.74 20 40.48 Z" fill="#F04A50" stroke="#F04A50"/><path d="M24.6 18.9 A4.6 4.6 0 0 1 20 23.5 A4.6 4.6 0 0 1 15.4 18.9 A4.6 4.6 0 0 1 20 14.3 A4.6 4.6 0 0 1 24.6 18.9 Z" fill="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FFC83D"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {pin: null, mark: null},
+  motion: [{verb: "slide", part: "pin", by: [0, -2], hold: 50, sfx: "touch"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

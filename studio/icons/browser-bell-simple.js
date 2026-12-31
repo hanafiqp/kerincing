@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "browser-bell-simple",
+  label: "Browser bell simple",
+  group: "World & web",
+  story: "Window clicks, bell rings",
+  color: "#FF6FA5",
+  body: "ui",
+  size: 1.3,
+  simple: "browser-bell",
+  line: `<g data-part="window"><path class="s n" d="M22 38 L10 38 L9.01 37.92 L7.59 37.49 L6.72 37.02 L5.59 36.06 L4.72 34.86 L4.18 33.47 L4 32 L4 12 L4.08 11.01 L4.33 10.05 L4.72 9.14 L5.59 7.94 L6.31 7.27 L7.14 6.72 L8.05 6.33 L9.5 6.02 L34 6 L35.47 6.18 L36.86 6.72 L38.06 7.59 L39.02 8.72 L39.67 10.05 L39.98 11.5 L40 22 L38.83 22.08 L36.6 21.9 L35.48 21.94 L33.26 22.26 L32.17 22.55 L30.13 23.45 L28.32 24.73 L26.88 26.39 L26.27 27.29 L25.3 29.16 L24.94 30.13 L24.54 32.13 L24.42 33.1 L24.48 34.09 L24.12 34.98 L23.53 35.89 L23 36.88 Z"/><path d="M22.25 38 L10 38 L9.01 37.92 L8.29 37.75 L7.59 37.49 L6.93 37.15 L6.51 36.88 L5.94 36.41 L5.59 36.06 L5.12 35.49 L4.72 34.86 L4.41 34.18 L4.18 33.47 L4.08 32.99 L4.01 32.25 L4.01 11.75 L4.08 11.01 L4.18 10.53 L4.33 10.05 L4.61 9.36 L4.85 8.93 L5.27 8.31 L5.94 7.59 L6.72 6.98 L7.59 6.51 L8.53 6.18 L9.01 6.08 L9.75 6.01 L34 6 L34.5 6.02 L35.23 6.13 L35.95 6.33 L36.41 6.51 L36.86 6.72 L37.49 7.12 L38.06 7.59 L38.58 8.12 L39.02 8.72 L39.28 9.14 L39.59 9.82 L39.82 10.53 L39.95 11.26 L40 12 L40 22"/><path d="M4 15.5 H40"/><circle class="pt" cx="10.5" cy="10.9" r="1.9"/></g><g data-part="mark"><path class="s ac" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path d="M35 45.2 H38"/></g>`,
+  glyph: `<g data-part="window"><path class="b" d="M10 6 H34 A6 6 0 0 1 40 12 V32 A6 6 0 0 1 34 38 H10 A6 6 0 0 1 4 32 V12 A6 6 0 0 1 10 6 Z"/><path class="ko i" d="M4 15.5 H40"/><circle class="ko pt" cx="10.5" cy="10.9" r="1.9"/></g><path class="gap b" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path class="gap i" d="M35 45.2 H38"/><g data-part="mark"><path class="i" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path class="i" d="M35 45.2 H38"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="window"><path d="M10 6 H34 A6 6 0 0 1 40 12 V32 A6 6 0 0 1 34 38 H10 A6 6 0 0 1 4 32 V12 A6 6 0 0 1 10 6 Z" fill="#FF6FA5" stroke="#FF6FA5"/><path d="M4 15.5 H40" fill="none" stroke="#fff"/><circle cx="10.5" cy="10.9" r="1.9" fill="#fff"/></g><path d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 45.2 H38" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z" fill="none" stroke="#FF6FA5"/><path d="M35 45.2 H38" fill="none" stroke="#FF6FA5"/></g></g></svg>`,
+  parts: {window: null, mark: null},
+  motion: [{verb: "press", part: "window", depth: 1.6, sfx: "click"}, {part: "mark", verb: "ring", pivot: [36.5, 36.5], amp: 18, cycles: 3, tone: "none", sfx: "bike-bell", delay: 150}],
+};

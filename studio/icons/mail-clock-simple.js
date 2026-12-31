@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "mail-clock-simple",
+  label: "Mail clock simple",
+  group: "Mail",
+  story: "Flap lifts, hands tick",
+  color: "#4C8DFF",
+  accent: "#B98CFF",
+  body: "paper",
+  size: 0.6,
+  simple: "mail-clock",
+  line: `<path class="s n" d="M19.5 36.5 L11.5 36.5 L10.5 36.43 L9.53 36.22 L8.15 35.64 L6.92 34.79 L5.9 33.69 L5.13 32.41 L4.66 30.99 L4.5 29.5 L4.5 14.5 L4.57 13.5 L4.94 12.05 L5.61 10.72 L6.55 9.55 L7.72 8.61 L8.59 8.13 L9.53 7.78 L10.5 7.57 L11.5 7.5 L35.5 7.5 L36.99 7.66 L37.95 7.94 L39.28 8.61 L40.45 9.55 L41.39 10.72 L42.06 12.05 L42.34 13.01 L42.48 14 L42.5 21.5 L40 20.54 L38.73 20.16 L37.43 19.89 L36.1 19.74 L34.77 19.7 L33.45 19.78 L32.13 19.97 L30.84 20.28 L29.57 20.7 L28.35 21.22 L27.18 21.85 L26.07 22.58 L25.02 23.4 L24.05 24.31 L23.16 25.3 L22.37 26.37 L21.66 27.5 L21.06 28.69 L20.57 29.92 L20.18 31.19 L19.91 32.5 L19.75 33.82 L19.7 35.15 Z"/><g data-part="mark"><path class="s ac" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4"/></g></g><path d="M19.5 36.5 L11.25 36.5 L10.26 36.39 L9.53 36.22 L8.82 35.97 L7.93 35.52 L7.31 35.1 L6.73 34.62 L6.21 34.08 L5.75 33.49 L5.36 32.85 L5.03 32.18 L4.66 30.99 L4.5 29.75 L4.5 14.5 L4.54 13.75 L4.66 13.01 L4.86 12.29 L5.13 11.59 L5.48 10.93 L5.9 10.31 L6.38 9.73 L7.11 9.05 L7.72 8.61 L8.59 8.13 L9.29 7.86 L10.26 7.61 L11.25 7.5 L35.5 7.5 L36.74 7.61 L37.95 7.94 L38.63 8.24 L39.28 8.61 L39.89 9.05 L40.45 9.55 L40.95 10.11 L41.39 10.72 L41.76 11.37 L42.14 12.29 L42.39 13.26 L42.5 14.25 L42.5 21.5"/><g data-part="flap"><path d="M6.8 12.5 L20.8 20.9 A5 5 0 0 0 26.2 20.9 L40.2 12.5"/></g>`,
+  glyph: `<path class="b" d="M11.5 7.5 H35.5 A7 7 0 0 1 42.5 14.5 V29.5 A7 7 0 0 1 35.5 36.5 H11.5 A7 7 0 0 1 4.5 29.5 V14.5 A7 7 0 0 1 11.5 7.5 Z"/><path class="gap b" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><path class="gap i" d="M35 30.8 V35.4 L38 37.4"/><g data-part="flap"><path class="ko i" d="M6.8 12.5 L20.8 20.9 A5 5 0 0 0 26.2 20.9 L40.2 12.5"/></g><g data-part="mark"><path class="i" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path class="i" d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 7.5 H35.5 A7 7 0 0 1 42.5 14.5 V29.5 A7 7 0 0 1 35.5 36.5 H11.5 A7 7 0 0 1 4.5 29.5 V14.5 A7 7 0 0 1 11.5 7.5 Z" fill="#4C8DFF" stroke="#4C8DFF"/><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="flap"><path d="M6.8 12.5 L20.8 20.9 A5 5 0 0 0 26.2 20.9 L40.2 12.5" fill="none" stroke="#fff"/></g><g data-part="mark"><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="none" stroke="#B98CFF"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#B98CFF"/></g></g></g></svg>`,
+  parts: {mark: null, hands: "mark", flap: null},
+  motion: [{verb: "open", part: "flap", hinge: [24, 12.5], mode: "fold", fold: 0.7, hold: 160, material: "paper"}, {verb: "spin", part: "hands", pivot: [37.5, 35.7], style: "tick", step: 90, steps: 4, delay: 50}],
+};

@@ -117,6 +117,7 @@ test("an icon that is simple already answers to its simple name, and the code sa
   assert.ok(!icons.some((i) => i.name === "clock-simple"));
   assert.equal(find("clock-simple")?.name, "clock");
   assert.equal(search("clock simple")[0].name, "clock");
+  for (const i of icons) if (!i.name.endsWith("-simple")) assert.ok(find(`${i.name}-simple`), i.name); // every icon has a simple form
   assert.equal(isBold("clock-simple", find("clock-simple")), true);
   for (const n of ["clock", "bell-simple"]) assert.equal(isBold(n, find(n)), false, n);
   assert.match(usage("clock", "react", { bold: true }), /look="line" size=\{24\} bold \/>/);

@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "clock-x-simple",
+  label: "Clock x simple",
+  group: "Basic places & time",
+  story: "Hands jump, x shakes no",
+  color: "#2FA8F0",
+  accent: "#FF5263",
+  body: "metal",
+  size: 0.8,
+  simple: "clock-x",
+  line: `<path class="s n" d="M27.23 36.44 L24.9 37.21 L22.47 37.61 L20.02 37.65 L18.07 37.41 L16.16 36.94 L13.87 36.04 L11.75 34.8 L10.2 33.59 L8.81 32.2 L7.33 30.24 L6.15 28.08 L5.32 25.77 L4.91 23.85 L4.72 21.4 L4.84 19.44 L5.32 17.03 L5.96 15.17 L7.07 12.98 L8.49 10.98 L10.2 9.21 L11.75 8 L13.87 6.76 L16.16 5.86 L18.07 5.39 L20.51 5.13 L22.47 5.19 L24.9 5.59 L27.23 6.36 L29 7.22 L31.04 8.58 L32.85 10.24 L34.11 11.75 L35.18 13.4 L36.04 15.17 L36.54 16.56 L37.01 18.47 L37.25 20.42 L37.25 22.38 L37.01 24.33 L36.54 26.24 L36.22 27.17 L34.88 26.11 L34.14 25.76 L32.51 25.2 L31.68 25.11 L30.03 25.27 L29.25 25.53 L27.17 26.81 L26.6 27.4 L25.73 28.78 L25.21 30.34 L25.12 31.16 L25.18 32.02 L25.47 33.63 L26.27 35.15 L26.79 35.83 Z"/><path d="M27.29 36.42 L25.89 36.93 L24.69 37.26 L23.23 37.53 L21.74 37.66 L20.26 37.66 L19.02 37.56 L17.79 37.36 L16.35 37 L14.94 36.51 L13.81 36.01 L12.72 35.42 L11.47 34.6 L10.3 33.67 L9.4 32.82 L8.41 31.72 L7.52 30.52 L6.74 29.25 L6.18 28.14 L5.71 26.99 L5.26 25.57 L4.99 24.36 L4.79 22.89 L4.72 21.65 L4.77 20.16 L4.91 18.93 L5.2 17.47 L5.63 16.04 L6.08 14.88 L6.74 13.55 L7.52 12.28 L8.25 11.28 L9.23 10.15 L10.12 9.29 L11.27 8.35 L12.29 7.64 L13.59 6.91 L14.94 6.29 L16.11 5.87 L17.55 5.49 L19.02 5.24 L20.5 5.13 L21.99 5.15 L23.47 5.31 L24.69 5.54 L25.89 5.87 L27.29 6.38 L28.63 7.02 L29.71 7.64 L30.93 8.5 L31.88 9.29 L32.77 10.15 L33.75 11.28 L34.62 12.48 L35.26 13.55 L35.82 14.66 L36.37 16.04 L36.8 17.47 L37.05 18.68 L37.21 19.91 L37.28 21.4 L37.21 22.89 L37.01 24.36 L36.74 25.57 L36.29 26.99"/><g data-part="hands0"><path d="M21 12.16 V21.4 L27.16 24.92"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<path class="b" d="M37.28 21.4 A16.28 16.28 0 0 1 21 37.68 A16.28 16.28 0 0 1 4.72 21.4 A16.28 16.28 0 0 1 21 5.12 A16.28 16.28 0 0 1 37.28 21.4 Z"/><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="hands0"><path class="ko i" d="M21 12.16 V21.4 L27.16 24.92"/></g><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M37.28 21.4 A16.28 16.28 0 0 1 21 37.68 A16.28 16.28 0 0 1 4.72 21.4 A16.28 16.28 0 0 1 21 5.12 A16.28 16.28 0 0 1 37.28 21.4 Z" fill="#2FA8F0" stroke="#2FA8F0"/><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="hands0"><path d="M21 12.16 V21.4 L27.16 24.92" fill="none" stroke="#fff"/></g><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {hands0: null, mark: null},
+  motion: [{verb: "spin", part: "hands0", pivot: [21, 21.4], style: "tick", step: 90, steps: 4, sfx: "touch"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

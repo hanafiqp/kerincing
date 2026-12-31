@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bell-question-simple",
+  label: "Bell question simple",
+  group: "Reminders",
+  story: "Bell swings, question tilts",
+  color: "#FFB020",
+  accent: "#5B7CFF",
+  body: "metal",
+  size: 0.8,
+  simple: "bell-question",
+  line: `<g data-part="bell"><path class="s n" d="M32.1 21.04 L32.1 17.08 L32.03 15.69 L31.71 13.92 L31.15 12.27 L30.14 10.39 L29.08 9.07 L28.16 8.19 L27.49 7.67 L26.01 6.79 L24.79 6.27 L23.92 6 L22.08 5.66 L20.1 5.59 L19.12 5.66 L17.73 5.89 L16 6.43 L15.19 6.79 L14.06 7.43 L13.37 7.93 L12.41 8.76 L11.83 9.38 L11.06 10.39 L10.41 11.49 L9.89 12.67 L9.49 13.92 L9.23 15.24 L9.1 17.08 L9.1 23.52 L4.96 31.34 L25.32 31.34 L25.79 31.1 L25.8 30.63 L26.04 29.26 L26.37 27.82 L26.53 27.34 L27.42 25.5 L28.02 24.65 L29.08 23.47 L30.33 22.49 L31.71 21.63 Z"/><path d="M32.1 21.29 L32.1 16.84 L32.03 15.67 L31.75 14.1 L31.51 13.24 L31.21 12.41 L30.85 11.62 L30.32 10.68 L29.71 9.8 L29.16 9.15 L28.4 8.4 L27.73 7.85 L26.84 7.24 L26.07 6.82 L25.05 6.37 L23.96 6.01 L22.81 5.76 L21.85 5.64 L20.6 5.58 L19.59 5.62 L18.63 5.72 L17.47 5.96 L16.58 6.21 L15.53 6.63 L14.74 7.02 L13.82 7.6 L13.13 8.12 L12.34 8.84 L11.62 9.63 L10.99 10.5 L10.35 11.62 L9.83 12.82 L9.45 14.1 L9.23 15.22 L9.1 16.84 L9.1 23.52 L4.96 31.34 L25.57 31.34"/><path d="M16 37.32 C16.92 38.98 18.58 39.9 20.6 39.9 C22.62 39.9 24.28 38.98 25.2 37.32"/></g><g data-part="mark"><path class="liq" d="M32.2 31.6 A4.4 4.4 0 1 1 38.4 35.2 C37.1 35.9 36.5 36.6 36.5 37.6"/><circle class="pt ac" cx="36.5" cy="43.6" r="2.3"/></g>`,
+  glyph: `<g data-part="bell"><path class="b" d="M20.6 5.58 C13.7 5.58 9.1 10.64 9.1 17.08 L9.1 23.52 L4.96 31.34 L36.24 31.34 L32.1 23.52 L32.1 17.08 C32.1 10.64 27.5 5.58 20.6 5.58 Z"/><path class="i" d="M16 37.32 C16.92 38.98 18.58 39.9 20.6 39.9 C22.62 39.9 24.28 38.98 25.2 37.32"/></g><path class="gap i" d="M32.2 31.6 A4.4 4.4 0 1 1 38.4 35.2 C37.1 35.9 36.5 36.6 36.5 37.6"/><path class="gap b" d="M38.8 43.6 A2.3 2.3 0 0 1 36.5 45.9 A2.3 2.3 0 0 1 34.2 43.6 A2.3 2.3 0 0 1 36.5 41.3 A2.3 2.3 0 0 1 38.8 43.6 Z"/><g data-part="mark"><path class="i" d="M32.2 31.6 A4.4 4.4 0 1 1 38.4 35.2 C37.1 35.9 36.5 36.6 36.5 37.6"/><circle class="pt" cx="36.5" cy="43.6" r="2.3"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="bell"><path d="M20.6 5.58 C13.7 5.58 9.1 10.64 9.1 17.08 L9.1 23.52 L4.96 31.34 L36.24 31.34 L32.1 23.52 L32.1 17.08 C32.1 10.64 27.5 5.58 20.6 5.58 Z" fill="#FFB020" stroke="#FFB020"/><path d="M16 37.32 C16.92 38.98 18.58 39.9 20.6 39.9 C22.62 39.9 24.28 38.98 25.2 37.32" fill="none" stroke="#FFB020"/></g><path d="M32.2 31.6 A4.4 4.4 0 1 1 38.4 35.2 C37.1 35.9 36.5 36.6 36.5 37.6" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M38.8 43.6 A2.3 2.3 0 0 1 36.5 45.9 A2.3 2.3 0 0 1 34.2 43.6 A2.3 2.3 0 0 1 36.5 41.3 A2.3 2.3 0 0 1 38.8 43.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M32.2 31.6 A4.4 4.4 0 1 1 38.4 35.2 C37.1 35.9 36.5 36.6 36.5 37.6" fill="none" stroke="#5B7CFF"/><circle cx="36.5" cy="43.6" r="2.3" fill="#5B7CFF"/></g></g></svg>`,
+  parts: {bell: null, mark: null},
+  motion: [{verb: "ring", part: "bell", pivot: [20.6, 7], amp: 9, cycles: 2, tone: "bell", pitch: 1180}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], amp: 18, cycles: 2, tone: "none", sfx: "query", delay: 150}],
+};

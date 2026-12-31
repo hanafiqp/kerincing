@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "smartwatch-bell-simple",
+  label: "Smartwatch bell simple",
+  group: "Device actions",
+  story: "Watch taps the wrist, bell rings",
+  color: "#FF8A3D",
+  accent: "#5B7CFF",
+  body: "glass",
+  size: 0.3,
+  simple: "smartwatch-bell",
+  line: `<g data-part="base"><path class="s n" d="M24 35 L14.5 35 L13.54 34.92 L12.18 34.48 L11.35 34.01 L10.29 33.04 L9.74 32.25 L9.33 31.38 L9.02 29.98 L9.02 17.02 L9.19 16.08 L9.52 15.18 L9.99 14.35 L10.61 13.61 L11.35 12.99 L12.18 12.52 L13.08 12.19 L14.02 12.02 L26.5 12 L27.92 12.19 L29.25 12.74 L30.04 13.29 L31.01 14.35 L31.67 15.62 L31.98 17.02 L32 22.5 L30.21 23.41 L29.09 24.12 L27.64 25.47 L26.8 26.46 L26.07 27.51 L25.74 28.06 L25.26 29.23 L24.71 30.99 L24.52 32.18 L24.41 33.93 L24.5 34.51 Z"/><path d="M24 35 L14.5 35 L13.52 34.91 L12.8 34.73 L12.34 34.56 L11.47 34.09 L10.7 33.48 L10.36 33.12 L9.91 32.53 L9.54 31.89 L9.27 31.2 L9.05 30.24 L9 29.5 L9.01 17.25 L9.09 16.52 L9.27 15.8 L9.54 15.11 L9.91 14.47 L10.36 13.88 L10.7 13.52 L11.27 13.05 L11.68 12.78 L12.11 12.54 L12.8 12.27 L13.76 12.05 L14.5 12 L26.5 12 L27.48 12.09 L28.43 12.35 L29.32 12.78 L29.73 13.05 L30.3 13.52 L30.8 14.07 L31.09 14.47 L31.46 15.11 L31.65 15.57 L31.91 16.52 L31.99 17.25 L32 22.5"/><path d="M14 12 L15.5 5 L25.5 5 L27 12 M14 35 L15.5 42 L22.5 42"/></g><g data-part="mark"><path class="s ac" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path class="liq" d="M35 45.2 H38"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M14.5 12 H26.5 A5.5 5.5 0 0 1 32 17.5 V29.5 A5.5 5.5 0 0 1 26.5 35 H14.5 A5.5 5.5 0 0 1 9 29.5 V17.5 A5.5 5.5 0 0 1 14.5 12 Z"/><path class="i" d="M14 12 L15.5 5 H25.5 L27 12"/><path class="i" d="M14 35 L15.5 42 H25.5 L27 35"/></g><path class="gap b" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path class="gap i" d="M35 45.2 H38"/><g data-part="mark"><path class="i" d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z"/><path class="i" d="M35 45.2 H38"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M14.5 12 H26.5 A5.5 5.5 0 0 1 32 17.5 V29.5 A5.5 5.5 0 0 1 26.5 35 H14.5 A5.5 5.5 0 0 1 9 29.5 V17.5 A5.5 5.5 0 0 1 14.5 12 Z" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M14 12 L15.5 5 H25.5 L27 12" fill="none" stroke="#FF8A3D"/><path d="M14 35 L15.5 42 H25.5 L27 35" fill="none" stroke="#FF8A3D"/></g><path d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 45.2 H38" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 C32.6 28.2 30.8 30.8 30.8 33.8 V36.4 L28.6 39.8 H44.4 L42.2 36.4 V33.8 C42.2 30.8 40.4 28.2 36.5 28.2 Z" fill="none" stroke="#5B7CFF"/><path d="M35 45.2 H38" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.8, sfx: "beep", part: "base"}, {part: "mark", verb: "ring", pivot: [36.5, 36.5], amp: 18, cycles: 3, tone: "none", sfx: "bike-bell", delay: 150}],
+};

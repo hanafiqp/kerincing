@@ -7,7 +7,7 @@ import { PACKS, Voice } from "../../../studio/audio.js";
 import { STYLES, applyVariant } from "../../../studio/variants.js";
 import { list as all, load } from "virtual:icons";
 import { stillOf } from "./still.js";
-import { SIMPLE_ALREADY, wordsOf, matches } from "../../../studio/aliases.js";
+import { wordsOf, matches } from "../../../studio/aliases.js";
 import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
 import { codesFor } from "./codes.js";
 import { Line, linePath, shape } from "./line.js";
@@ -28,7 +28,8 @@ const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.
 const basic = (g) => (g === "Basics" ? 2 : g.startsWith("Basic ") ? 1 : 0); // the everyday sets come first
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - basic(a) || a.localeCompare(b));
 const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, ""), simple: url.searchParams.has("simple") };
-const forApps = (i) => i.simple || SIMPLE_ALREADY.has(i.name); // a clock is simple already, so it has no simple version
+const twins = new Set(all.map((i) => i.simple)), alone = (i) => !i.simple && !twins.has(i.name); // a clock is simple already, so it has no simple version
+const forApps = (i) => i.simple || alone(i);
 const bold = (i) => state.simple && !i.simple; // among the simple ones it gets their line and color
 const inGroup = (g) => all.filter((i) => (!g || i.group === g) && (!state.simple || forApps(i))).length;
 if (!inGroup(state.group)) state.group = ""; // a link to a group that has no simple icon
@@ -126,7 +127,7 @@ const sections = groups.map((group) => {
     button.dataset.i = tiles.length;
     button.setAttribute("aria-label", icon.label);
     grid.append(button);
-    const t = { icon, button, words: wordsOf(icon) };
+    const t = { icon, button, words: wordsOf(icon, alone(icon)) };
     button.addEventListener("click", async () => {
       const late = !t.svg; // no drawing yet, so nothing on the tile that could play
       tally(icon.name);

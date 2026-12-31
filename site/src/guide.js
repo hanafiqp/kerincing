@@ -12,7 +12,7 @@ export const features = [
   `${count} animated SVG icons with sound`,
   `${styles.length} styles: ${styles.join(", ")}`,
   `${tones.length} sound tones: ${tones.join(", ")}`,
-  `${simple} simple icons for apps, clear at 16 pixels`,
+  `A bold, simple form of every icon for apps; ${simple} have a second drawing for it`,
   "Follows prefers-reduced-motion",
   "Sound and motion can each be turned off",
   "Command line tool and MCP server",
@@ -24,14 +24,14 @@ const props = [
   ["look", styles.map((s) => `"${s}"`).join(", "), '"fun"', "the style. In mount() this option is called style"],
   ["size", "a number", "48", "width and height in pixels"],
   ["color", "a CSS color", "the icon's own; for simple icons in line, solid, outline and duotone the color of the text", "replaces the main color"],
-  ["bold", "true or false", "false", "for an icon without a simple version, such as clock: true gives it the line and the color of the simple icons"],
+  ["bold", "true or false", "false", "for an icon without a -simple version, such as clock: true gives it the line and the color of the simple icons"],
   ["sound", "true or false", "true", "false: it moves and stays quiet"],
   ["motion", "true or false", "true", "false: it stays still. With sound off too, it is a plain SVG icon"],
 ];
 
 export const guide = `## Key facts
 
-- **${simple} simple icons for apps.** Their names end in \`-simple\`: \`calendar\` is a picture with detail, \`calendar-simple\` is the bold sign for it, clear at 16 pixels. They come in every style. In \`line\` and \`solid\`, which are made to be used together (solid for the chosen item), they take the color of the text around them. An icon that is simple already (\`clock\`, \`star\`, \`check-circle\`) has no second version: add \`bold\` to give it the same line and color.
+- **Every icon has a simple form for apps.** ${simple} have a second drawing, with a name that ends in \`-simple\`: \`calendar\` is a picture with detail, \`calendar-simple\` is the bold sign for it, clear at 16 pixels. The simple icons come in every style. In \`line\` and \`solid\`, which are made to be used together (solid for the chosen item), they take the color of the text around them. The other icons (\`clock\`, \`star\`, \`check-circle\`) are simple already and have no second drawing: add \`bold\` to give them the same line and color. Use these at 20 pixels or more; most stay clear at 16.
 - **${styles.length} styles.** \`line\` and \`outline\` are clean and plain. \`solid\`, \`duotone\` and \`tonal\` are fuller. \`fun\` (the default), \`glass\`, \`dots\`, \`sticker\`, \`alive\` and \`color\` are more playful.
 - **${tones.length} sound tones.** ${tones.join(", ")}. The default is crisp. One tone counts for the whole page.
 - **No audio files.** The browser makes each sound with the Web Audio API, so there are no .mp3 or .wav requests. The one exception is the lion: its roar is a recording that comes along only when you add the lion.

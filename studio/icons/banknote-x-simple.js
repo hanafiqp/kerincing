@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "banknote-x-simple",
+  label: "Banknote x simple",
+  group: "Basic shopping",
+  story: "Notes fan out, x shakes no",
+  color: "#4CC38A",
+  accent: "#FF5263",
+  body: "paper",
+  size: 0.5,
+  simple: "banknote-x",
+  line: `<g data-part="note"><path class="s n" d="M25.23 32.84 L7.8 32.84 L6.82 32.73 L5.89 32.4 L5.06 31.88 L4.69 31.55 L4.07 30.78 L3.84 30.35 L3.51 29.42 L3.43 28.93 L3.43 13.87 L3.65 12.91 L4.07 12.02 L4.69 11.25 L5.46 10.63 L5.89 10.4 L6.82 10.07 L7.8 9.96 L34.69 9.99 L35.18 10.07 L36.11 10.4 L36.94 10.92 L37.64 11.62 L37.93 12.02 L38.16 12.45 L38.49 13.38 L38.6 14.36 L38.6 26.01 L37.3 27.17 L36.76 27.75 L35.61 26.61 L34.94 26.1 L33.47 25.42 L31.9 25.12 L31.12 25.14 L30.33 25.22 L28.83 25.69 L27.5 26.51 L26.94 27.05 L25.98 28.28 L25.23 30.5 L25.16 32.07 Z"/><path class="s lt" d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z"/><path d="M25.23 32.84 L7.55 32.83 L6.82 32.73 L5.89 32.4 L5.25 32.03 L4.52 31.37 L4.07 30.78 L3.73 30.12 L3.51 29.42 L3.41 28.69 L3.41 14.11 L3.51 13.38 L3.65 12.91 L4.07 12.02 L4.52 11.43 L4.87 11.08 L5.25 10.77 L5.89 10.4 L6.82 10.07 L7.8 9.96 L34.2 9.96 L35.18 10.07 L36.11 10.4 L36.94 10.92 L37.64 11.62 L38.05 12.23 L38.27 12.68 L38.54 13.62 L38.6 14.36 L38.6 25.97"/><circle class="pt" cx="10.62" cy="21.4" r="2.4"/><circle class="pt" cx="31.38" cy="21.4" r="2.4"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="note"><path class="b" d="M7.8 9.96 H34.2 A4.4 4.4 0 0 1 38.6 14.36 V28.44 A4.4 4.4 0 0 1 34.2 32.84 H7.8 A4.4 4.4 0 0 1 3.4 28.44 V14.36 A4.4 4.4 0 0 1 7.8 9.96 Z"/><path class="ko i" d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z"/><circle class="ko pt" cx="10.62" cy="21.4" r="2.4"/><circle class="ko pt" cx="31.38" cy="21.4" r="2.4"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="note"><path d="M7.8 9.96 H34.2 A4.4 4.4 0 0 1 38.6 14.36 V28.44 A4.4 4.4 0 0 1 34.2 32.84 H7.8 A4.4 4.4 0 0 1 3.4 28.44 V14.36 A4.4 4.4 0 0 1 7.8 9.96 Z" fill="#4CC38A" stroke="#4CC38A"/><path d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z" fill="none" stroke="#fff"/><circle cx="10.62" cy="21.4" r="2.4" fill="#fff"/><circle cx="31.38" cy="21.4" r="2.4" fill="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {note: null, mark: null},
+  motion: [{verb: "ring", pivot: [4.3, 21.4], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "note"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

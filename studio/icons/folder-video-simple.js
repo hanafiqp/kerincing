@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "folder-video-simple",
+  label: "Folder video simple",
+  group: "Folder types",
+  story: "Slides out and back, then pops",
+  color: "#FFB431",
+  accent: "#FF5C93",
+  body: "paper",
+  size: 1.2,
+  simple: "folder-video",
+  line: `<g data-part="front"><path class="s n" d="M21 38 L9 38 L8.06 37.9 L6.75 37.4 L5.99 36.84 L5.36 36.15 L4.89 35.33 L4.6 34.44 L4.5 33.5 L4.52 10.53 L4.72 9.61 L5.1 8.75 L5.66 7.99 L6.75 7.1 L7.61 6.72 L9 6.5 L16.3 6.5 L17.22 6.6 L18.52 7.08 L19.6 7.94 L22.7 12 L36.5 12 L37.89 12.22 L38.75 12.6 L39.51 13.16 L40.14 13.85 L40.61 14.67 L40.9 15.56 L41 16.5 L41 25.5 L39.15 24.74 L38.18 24.45 L37.18 24.33 L33.04 24.22 L29.49 24.27 L28.17 24.38 L26.94 24.78 L25.73 25.3 L24.61 26.02 L23.63 26.9 L22.71 27.87 L22.04 29.03 L21.56 30.27 L21.19 31.55 L21.03 32.86 L21.1 36.73 Z"/><path d="M21 38 L9 38 L8.27 37.94 L7.33 37.68 L6.89 37.48 L6.28 37.08 L5.57 36.41 L5.28 36.03 L4.92 35.39 L4.61 34.47 L4.5 33.5 L4.51 10.76 L4.66 9.8 L4.82 9.33 L5.14 8.68 L5.73 7.91 L6.28 7.42 L6.68 7.14 L7.11 6.92 L7.8 6.66 L8.76 6.51 L16.3 6.5 L17.03 6.56 L17.51 6.67 L18.2 6.92 L18.84 7.29 L19.41 7.75 L19.9 8.3 L22.7 12 L36.74 12.01 L37.7 12.16 L38.61 12.52 L39.41 13.07 L39.93 13.59 L40.22 13.97 L40.68 14.83 L40.94 15.77 L41 16.5 L41 25.5"/></g><g data-part="mark"><path class="s ac" d="M29.9 30.6 H36.3 A2.5 2.5 0 0 1 38.8 33.1 V39.9 A2.5 2.5 0 0 1 36.3 42.4 H29.9 A2.5 2.5 0 0 1 27.4 39.9 V33.1 A2.5 2.5 0 0 1 29.9 30.6 Z"/><path class="liq" d="M38.8 35.4 L45.2 31.6 V41.4 L38.8 37.6"/></g>`,
+  glyph: `<g data-part="front"><path class="b" d="M4.5 33.5V11A4.5 4.5 0 0 1 9 6.5h7.3a4.5 4.5 0 0 1 3.6 1.8l2.8 3.7h13.8A4.5 4.5 0 0 1 41 16.5V33.5a4.5 4.5 0 0 1-4.5 4.5h-27.5A4.5 4.5 0 0 1 4.5 33.5Z"/></g><path class="gap b" d="M29.9 30.6 H36.3 A2.5 2.5 0 0 1 38.8 33.1 V39.9 A2.5 2.5 0 0 1 36.3 42.4 H29.9 A2.5 2.5 0 0 1 27.4 39.9 V33.1 A2.5 2.5 0 0 1 29.9 30.6 Z"/><path class="gap i" d="M38.8 35.4 L45.2 31.6 V41.4 L38.8 37.6"/><g data-part="mark"><path class="i" d="M29.9 30.6 H36.3 A2.5 2.5 0 0 1 38.8 33.1 V39.9 A2.5 2.5 0 0 1 36.3 42.4 H29.9 A2.5 2.5 0 0 1 27.4 39.9 V33.1 A2.5 2.5 0 0 1 29.9 30.6 Z"/><path class="i" d="M38.8 35.4 L45.2 31.6 V41.4 L38.8 37.6"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="front"><path d="M4.5 33.5V11A4.5 4.5 0 0 1 9 6.5h7.3a4.5 4.5 0 0 1 3.6 1.8l2.8 3.7h13.8A4.5 4.5 0 0 1 41 16.5V33.5a4.5 4.5 0 0 1-4.5 4.5h-27.5A4.5 4.5 0 0 1 4.5 33.5Z" fill="#FFB431" stroke="#FFB431"/></g><path d="M29.9 30.6 H36.3 A2.5 2.5 0 0 1 38.8 33.1 V39.9 A2.5 2.5 0 0 1 36.3 42.4 H29.9 A2.5 2.5 0 0 1 27.4 39.9 V33.1 A2.5 2.5 0 0 1 29.9 30.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.8 35.4 L45.2 31.6 V41.4 L38.8 37.6" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.9 30.6 H36.3 A2.5 2.5 0 0 1 38.8 33.1 V39.9 A2.5 2.5 0 0 1 36.3 42.4 H29.9 A2.5 2.5 0 0 1 27.4 39.9 V33.1 A2.5 2.5 0 0 1 29.9 30.6 Z" fill="none" stroke="#FF5C93"/><path d="M38.8 35.4 L45.2 31.6 V41.4 L38.8 37.6" fill="none" stroke="#FF5C93"/></g></g></svg>`,
+  parts: {front: null, mark: null},
+  motion: [{verb: "slide", part: "front", by: [0, -2], hold: 60, material: "paper"}, {verb: "pop", part: "mark", scale: 1.2, sfx: "shutter", delay: 150}],
+};

@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "search-eye-simple",
+  label: "Search eye simple",
+  group: "Find & link",
+  story: "Lens looks round, eye blinks",
+  color: "#2F9BFF",
+  body: "glass",
+  size: 0.8,
+  simple: "search-eye",
+  line: `<g data-part="base"><path class="liq" d="M23.86 30.27 L22.72 30.75 L21.78 31.05 L20.58 31.33 L19.6 31.46 L18.61 31.52 L17.37 31.48 L16.14 31.33 L15.18 31.12 L14.23 30.83 L13.08 30.38 L11.98 29.81 L10.94 29.14 L9.97 28.37 L9.25 27.69 L8.43 26.77 L7.84 25.98 L7.19 24.92 L6.64 23.81 L6.21 22.66 L5.94 21.7 L5.72 20.49 L5.62 19.5 L5.6 18.51 L5.69 17.28 L5.89 16.06 L6.14 15.1 L6.55 13.93 L6.96 13.03 L7.57 11.96 L8.12 11.14 L8.91 10.19 L9.79 9.31 L10.54 8.67 L11.56 7.97 L12.63 7.36 L13.53 6.95 L14.46 6.61 L15.66 6.29 L16.88 6.09 L18.11 6 L19.1 6.02 L20.33 6.15 L21.3 6.34 L22.49 6.69 L23.41 7.04 L24.52 7.59 L25.37 8.1 L26.37 8.83 L27.12 9.48 L27.97 10.37 L28.6 11.14 L29.28 12.17 L29.87 13.26 L30.26 14.16 L30.65 15.34 L30.93 16.54 L31.08 17.77 L31.12 19.01 L31.06 20 L30.88 21.22 L30.58 22.42 L30.26 23.36 L29.87 24.26 L29.28 25.35"/></g><g data-part="mark"><path class="liq" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  glyph: `<path class="gap b" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><path class="gap b" d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z"/><g data-part="base"><path class="i o" d="M31.12 18.76 A12.76 12.76 0 0 1 18.36 31.52 A12.76 12.76 0 0 1 5.6 18.76 A12.76 12.76 0 0 1 18.36 6 A12.76 12.76 0 0 1 31.12 18.76 Z"/><path class="i o" d="M27.6 28 L36.84 37.24"/></g><g data-part="mark"><path class="i o" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="base"><path d="M31.12 18.76 A12.76 12.76 0 0 1 18.36 31.52 A12.76 12.76 0 0 1 5.6 18.76 A12.76 12.76 0 0 1 18.36 6 A12.76 12.76 0 0 1 31.12 18.76 Z" fill="none" stroke="#2F9BFF" stroke-width="4.8"/><path d="M27.6 28 L36.84 37.24" fill="none" stroke="#2F9BFF" stroke-width="4.8"/></g><g data-part="mark"><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="none" stroke="#2F9BFF" stroke-width="4.8"/><circle cx="36.5" cy="36.5" r="2.2" fill="#2F9BFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [-3, -2], hold: 50, material: "whoosh", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, sfx: "view", delay: 150}],
+};

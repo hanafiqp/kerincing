@@ -8,6 +8,8 @@ import { solidOf } from "./solid.mjs";
 import { SAY } from "./solid-says.mjs";
 
 export const TAIL = "-simple";
+/** Hints for the solid drawing of an icon. */
+export const sayOf = (name) => plain[name]?.say ?? SAY[name];
 const ROOM = 6.4; // as cut() in kit.mjs
 /** The line drawing of an icon. A sign whose own line drawing is simple already (a plus, an arrow) lends it, without the gaps. */
 export const drawingOf = (icon) => {
@@ -54,14 +56,14 @@ export function layers(draw, say = {}, { color = "#5B7CFF", accent } = {}) {
     for (const c of g.children) {
       if (c.children.length || c.tag === "g") { const [node, size] = build(c); if (node.children.length) (size ? full : rest).push([size, node]); continue; }
       const mark = !!c.closest('[data-part="mark"]') && !none;
-      if (c.classes.includes("dot")) { rest.push([0, new Node("circle", { class: "pt", cx: c.attrs.cx, cy: c.attrs.cy, r: c.attrs.r })]); continue; }
+      if (c.classes.includes("dot")) { const lone = mark && accent && !strokesIn(c.closest('[data-part="mark"]'), strokes).some((m) => m.closed && m.el !== c && inside([+c.attrs.cx, +c.attrs.cy], m.pts)); rest.push([0, new Node("circle", { class: lone ? "pt ac" : "pt", cx: c.attrs.cx, cy: c.attrs.cy, r: c.attrs.r })]); continue; }
       const loose = [], tint = none || (mark && accent && !strokesIn(c.closest('[data-part="mark"]'), strokes).some((m) => m.closed && m.el !== c && strokes(c).every((r) => r.pts.every((p) => inside(p, m.pts))))); // ink, where the color would not show
       for (const r of strokes(c)) {
         const body = bodies.find((b) => Number.isInteger(b.n) && long(r.pts) > 0.3 * long(b.pts) && r.pts.filter((p) => b.pts.some((q, i) => i && near(p, b.pts[i - 1], q) < 0.35)).length > 0.95 * r.pts.length), add = (cls, size) => full.push([size, new Node("path", { class: cls, d: r.d })]);
         const bitten = body && !mark && !r.closed && bite(body.pts, signs);
         if (bitten) { if (!eaten.has(body)) full.push([body.area, new Node("path", { class: "s n", d: bitten })]); eaten.add(body); loose.push(r.d); }
         else if (body) add(mark ? "s ac" : "s", body.area);
-        else if (c.classes.includes("full")) add("s ac", 1);
+        else if (c.classes.includes("full")) add(mark ? "s ac liq" : "s ac", 1);
         else if (r.closed && mark) add("s ac", 1);
         else if (r.closed && bodies.some((b) => r.pts.every((p) => inside(p, b.pts)))) add("s lt", 1);
         else loose.push(r.d);
@@ -87,7 +89,7 @@ const fit = (motion, base, parts) => motion.flatMap((s) => {
 });
 // The sound stays, also when the part it came with is not drawn here.
 const named = (m) => (m ?? []).map((s) => s.sfx).filter((s) => s && s !== "none");
-const voiced = (motion, base) => { const lost = named(motion).length ? null : named(base)[0] ?? (base?.some((s) => s.press) ? "click" : null); return lost ? motion.map((s, i) => (i ? s : { ...s, sfx: lost })) : motion; };
+const voiced = (motion, base) => { const has = named(motion), want = named(base), lost = has.length ? (want.length && !has.some((s) => want.includes(s)) ? want[0] : null) : want[0] ?? (base?.some((s) => s.press) ? "click" : null); return lost ? motion.map((s, i) => (i ? s : { ...s, sfx: lost })) : motion; };
 // A motion of its own needs a story of its own.
 const DOES = { press: "gets pressed", pop: "pops", spin: "spins once", "spin:tick": "ticks round", "ring:rattle": "shakes", "ring:swing": "sways", ring: "swings", slide: "slides out and back", open: "opens and shuts", "open:fold": "folds and springs back", tear: "tears off", light: "lights up" };
 const story = (motion) => { const t = [...new Set(motion.map((s) => DOES[`${s.verb}:${s.mode ?? s.style ?? ""}`] ?? DOES[s.verb]))].slice(0, 3).join(", then "); return t[0].toUpperCase() + t.slice(1); };
@@ -96,7 +98,7 @@ const LABEL = { "trash-can": "Trash can" }; // the first one is a pedal bin, thi
 
 /** The simple icon that goes with an icon. */
 export function simple(icon) {
-  const p = plain[icon.name], { none, ...drawn } = layers(drawingOf(icon), SAY[icon.name], icon), tree = parse(drawn.line);
+  const p = plain[icon.name], { none, ...drawn } = layers(drawingOf(icon), sayOf(icon.name), icon), tree = parse(drawn.line);
   const names = tree.querySelectorAll("[data-part]").map((e) => e.attrs["data-part"]), parts = Object.fromEntries(names.map((n) => [n, tree.querySelector(`[data-part="${n}"]`).parentElement.closest("[data-part]")?.attrs["data-part"] ?? null]));
   const { group, color, accent, body, size, time } = icon, motion = voiced(fit(p.motion ?? icon.motion, icon.parts ?? {}, parts), icon.motion);
   return { name: icon.name + TAIL, label: `${LABEL[icon.name] ?? icon.label} simple`, group, story: p.motion && !same(p.motion, icon.motion) ? story(motion) : icon.story, color, ...(accent && !none && { accent }), ...(body && { body }), ...(size != null && { size }), ...(time && { time }), simple: icon.name,

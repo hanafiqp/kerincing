@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bell-map-pin-simple",
+  label: "Bell map pin simple",
+  group: "Reminders",
+  story: "Bell swings, pin lands",
+  color: "#FFB020",
+  accent: "#FF5263",
+  body: "metal",
+  size: 0.8,
+  simple: "bell-map-pin",
+  line: `<g data-part="bell"><path class="s n" d="M32.1 22.03 L32.09 16.61 L31.97 15.24 L31.71 13.92 L31.31 12.67 L30.58 11.11 L29.63 9.71 L28.48 8.47 L27.14 7.43 L25.61 6.6 L23.92 6 L22.08 5.66 L20.6 5.58 L18.65 5.72 L16.84 6.13 L15.19 6.79 L13.71 7.67 L13.04 8.19 L12.12 9.07 L11.06 10.39 L10.05 12.27 L9.39 14.35 L9.13 16.15 L9.1 23.52 L4.96 31.34 L23.33 31.34 L23.73 30.96 L24.23 29.51 L25.45 27.22 L26.76 25.57 L27.51 24.82 L29.66 23.21 L31.1 22.46 L31.61 22.27 Z"/><path d="M32.1 22.03 L32.07 16.14 L31.85 14.54 L31.44 13.03 L31.13 12.21 L30.75 11.43 L30.21 10.5 L29.71 9.8 L29.01 8.99 L28.4 8.4 L27.73 7.85 L27.02 7.36 L26.07 6.82 L25.26 6.45 L24.18 6.08 L23.28 5.85 L22.09 5.66 L21.11 5.59 L20.09 5.59 L19.11 5.66 L18.15 5.8 L17.02 6.08 L16.15 6.37 L15.13 6.82 L14.36 7.24 L13.47 7.85 L12.8 8.4 L12.04 9.15 L11.11 10.32 L10.35 11.62 L9.76 13.03 L9.35 14.54 L9.17 15.67 L9.11 16.61 L9.1 23.52 L4.96 31.34 L23.58 31.34"/><path d="M16 37.32 L16.52 38.09 L16.82 38.42 L17.33 38.87 L17.69 39.12 L18.29 39.43 L18.93 39.67 L19.39 39.78 L20.6 39.9 L21.81 39.78 L22.27 39.67 L22.91 39.43 L23.51 39.12 L23.87 38.87"/></g><g data-part="mark"><path class="s ac" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><circle class="pt" cx="36.5" cy="34.6" r="2"/></g>`,
+  glyph: `<g data-part="bell"><path class="b" d="M20.6 5.58 C13.7 5.58 9.1 10.64 9.1 17.08 L9.1 23.52 L4.96 31.34 L36.24 31.34 L32.1 23.52 L32.1 17.08 C32.1 10.64 27.5 5.58 20.6 5.58 Z"/><path class="i" d="M16 37.32 C16.92 38.98 18.58 39.9 20.6 39.9 C22.62 39.9 24.28 38.98 25.2 37.32"/></g><path class="gap b" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><path class="gap b" d="M38.5 34.6 A2 2 0 0 1 36.5 36.6 A2 2 0 0 1 34.5 34.6 A2 2 0 0 1 36.5 32.6 A2 2 0 0 1 38.5 34.6 Z"/><g data-part="mark"><path class="i" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><circle class="pt" cx="36.5" cy="34.6" r="2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="bell"><path d="M20.6 5.58 C13.7 5.58 9.1 10.64 9.1 17.08 L9.1 23.52 L4.96 31.34 L36.24 31.34 L32.1 23.52 L32.1 17.08 C32.1 10.64 27.5 5.58 20.6 5.58 Z" fill="#FFB020" stroke="#FFB020"/><path d="M16 37.32 C16.92 38.98 18.58 39.9 20.6 39.9 C22.62 39.9 24.28 38.98 25.2 37.32" fill="none" stroke="#FFB020"/></g><path d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.5 34.6 A2 2 0 0 1 36.5 36.6 A2 2 0 0 1 34.5 34.6 A2 2 0 0 1 36.5 32.6 A2 2 0 0 1 38.5 34.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z" fill="none" stroke="#FF5263"/><circle cx="36.5" cy="34.6" r="2" fill="#FF5263"/></g></g></svg>`,
+  parts: {bell: null, mark: null},
+  motion: [{verb: "ring", part: "bell", pivot: [20.6, 7], amp: 9, cycles: 2, tone: "bell", pitch: 1180}, {part: "mark", verb: "slide", by: [0, -2.8], hold: 70, sfx: "drop", delay: 150}],
+};

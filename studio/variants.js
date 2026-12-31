@@ -74,6 +74,7 @@ export const SIMPLE_CSS = `
   ${LINE}[data-variant=outline] .k-v .s, ${LINE}[data-variant=line] .k-v .s, ${LINE}[data-variant=duotone] .k-v .lt { fill: none; }
   ${LINE}[data-variant=duotone] .k-v .s:not(.lt) { fill: var(--c); fill-opacity: .22; }
   ${LINE}[data-variant=fun] .k-v .pt { fill: var(--k-ink, #1b2340); }
+  ${LINE}[data-variant=fun] .k-v .pt.ac { fill: var(--c2, var(--c)); }
   ${FULL} .k-v .b, ${FULL} .k-v .i { stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
   ${FULL} .k-v .i { fill: none; }
   ${FULL} .k-v .o { stroke-width: calc(var(--k-sw) * 1.26); }

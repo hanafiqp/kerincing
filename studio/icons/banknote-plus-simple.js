@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "banknote-plus-simple",
+  label: "Banknote plus simple",
+  group: "Basic shopping",
+  story: "Notes fan out, plus spins in",
+  color: "#4CC38A",
+  accent: "#5B7CFF",
+  body: "paper",
+  size: 0.5,
+  simple: "banknote-plus",
+  line: `<g data-part="note"><path class="s n" d="M24.24 32.84 L7.31 32.81 L6.82 32.73 L5.89 32.4 L5.06 31.88 L4.69 31.55 L4.07 30.78 L3.65 29.89 L3.51 29.42 L3.4 28.44 L3.43 13.87 L3.51 13.38 L3.84 12.45 L4.36 11.62 L5.06 10.92 L5.89 10.4 L6.82 10.07 L7.8 9.96 L34.2 9.96 L35.18 10.07 L36.11 10.4 L36.94 10.92 L37.31 11.25 L37.64 11.62 L38.16 12.45 L38.49 13.38 L38.57 13.87 L38.6 23.1 L37.8 23.26 L35.51 23.24 L34.04 23.63 L32.7 24.38 L31.58 25.45 L30.75 26.77 L30.28 28.29 L30.14 29.04 L30.14 29.86 L29.69 30.16 L28.05 30.27 L27.28 30.5 L25.94 31.24 L25.29 31.69 L24.75 32.24 Z"/><path class="s lt" d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z"/><path d="M24.24 32.84 L7.55 32.83 L6.82 32.73 L5.89 32.4 L5.25 32.03 L4.52 31.37 L4.07 30.78 L3.73 30.12 L3.51 29.42 L3.41 28.69 L3.41 14.11 L3.51 13.38 L3.65 12.91 L4.07 12.02 L4.69 11.25 L5.46 10.63 L6.12 10.29 L6.58 10.13 L7.06 10.02 L7.8 9.96 L34.2 9.96 L34.94 10.02 L35.65 10.21 L36.54 10.63 L36.94 10.92 L37.48 11.43 L38.05 12.23 L38.27 12.68 L38.49 13.38 L38.6 14.36 L38.6 23.25"/><circle class="pt" cx="10.62" cy="21.4" r="2.4"/><circle class="pt" cx="31.38" cy="21.4" r="2.4"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="note"><path class="b" d="M7.8 9.96 H34.2 A4.4 4.4 0 0 1 38.6 14.36 V28.44 A4.4 4.4 0 0 1 34.2 32.84 H7.8 A4.4 4.4 0 0 1 3.4 28.44 V14.36 A4.4 4.4 0 0 1 7.8 9.96 Z"/><path class="ko i" d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z"/><circle class="ko pt" cx="10.62" cy="21.4" r="2.4"/><circle class="ko pt" cx="31.38" cy="21.4" r="2.4"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="note"><path d="M7.8 9.96 H34.2 A4.4 4.4 0 0 1 38.6 14.36 V28.44 A4.4 4.4 0 0 1 34.2 32.84 H7.8 A4.4 4.4 0 0 1 3.4 28.44 V14.36 A4.4 4.4 0 0 1 7.8 9.96 Z" fill="#4CC38A" stroke="#4CC38A"/><path d="M25.93 21.4 A4.93 4.93 0 0 1 21 26.33 A4.93 4.93 0 0 1 16.07 21.4 A4.93 4.93 0 0 1 21 16.47 A4.93 4.93 0 0 1 25.93 21.4 Z" fill="none" stroke="#fff"/><circle cx="10.62" cy="21.4" r="2.4" fill="#fff"/><circle cx="31.38" cy="21.4" r="2.4" fill="#fff"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {note: null, mark: null},
+  motion: [{verb: "ring", pivot: [4.3, 21.4], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "note"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

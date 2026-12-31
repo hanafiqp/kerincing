@@ -8,7 +8,7 @@ import { all } from "../../../studio/icons/index.js";
 import { pack } from "../pack.js";
 import { STYLES } from "../../../studio/variants.js";
 
-import { questions, simple, styles, summary } from "../catalog.js";
+import { questions, styles, summary } from "../catalog.js";
 import { features, promises } from "../guide.js";
 const app = { "@type": "SoftwareApplication", name: "Kerincing Icons", alternateName: "kerincing", url: Astro.site.href, description: summary, featureList: features, applicationCategory: "DeveloperApplication", operatingSystem: "Any", license: "https://opensource.org/license/mit", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://www.npmjs.com/package/kerincing"] };
 const asked = { "@type": "FAQPage", "@id": `${Astro.site.href}#questions`, mainEntity: questions.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
@@ -104,7 +104,7 @@ const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One s
   </section>
 
   <section class="block" id="work">
-    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. {simple} simple icons are drawn for menus and tables, and you keep sound for the moments that matter.</p></div>
+    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. Every icon has a bold, simple form for menus and tables, and you keep sound for the moments that matter.</p></div>
     <dl class="asked three">{promises.map(([what, how]) => <div><dt>{what}</dt><dd>{how}</dd></div>)}</dl>
   </section>
 

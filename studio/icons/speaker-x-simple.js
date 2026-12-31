@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "speaker-x-simple",
+  label: "Speaker x simple",
+  group: "Device actions",
+  story: "Cone thumps, x shakes no",
+  color: "#F5B000",
+  accent: "#FF5263",
+  body: "wood",
+  size: 0.9,
+  simple: "speaker-x",
+  line: `<g data-part="base"><path class="s n" d="M25.89 38.56 L11.71 38.53 L11.22 38.45 L10.29 38.12 L9.46 37.6 L8.76 36.9 L8.24 36.07 L7.91 35.14 L7.8 34.16 L7.8 8.64 L7.91 7.66 L8.05 7.19 L8.47 6.3 L9.09 5.53 L9.46 5.2 L10.29 4.68 L11.22 4.35 L11.71 4.27 L29.8 4.24 L30.29 4.27 L31.25 4.49 L32.14 4.91 L32.54 5.2 L33.24 5.9 L33.76 6.73 L34.09 7.66 L34.2 8.64 L34.2 25.33 L33.51 25.51 L32.67 25.25 L31.83 25.15 L30.16 25.31 L29.37 25.57 L28.58 25.88 L27.19 26.8 L26.6 27.4 L26.13 28.09 L25.71 28.81 L25.42 29.6 L25.27 30.45 L25.15 32.1 L25.54 33.77 L25.97 34.58 L26.45 35.32 L27.55 36.6 L27.36 37.16 L26.71 37.8 Z"/><path d="M26.08 38.56 L11.71 38.53 L10.75 38.31 L9.86 37.89 L9.09 37.27 L8.76 36.9 L8.35 36.29 L8.13 35.84 L7.91 35.14 L7.8 34.16 L7.8 8.64 L7.86 7.9 L7.97 7.42 L8.13 6.96 L8.47 6.3 L9.09 5.53 L9.46 5.2 L10.07 4.79 L10.98 4.41 L11.95 4.25 L30.05 4.25 L30.54 4.3 L31.25 4.49 L31.71 4.68 L32.35 5.05 L32.91 5.53 L33.53 6.3 L33.95 7.19 L34.17 8.15 L34.2 25.49"/><circle class="pt" cx="21" cy="12.16" r="2.8"/><path d="M25.12 30.96 L24.08 31.64 L23.18 32.03 L22.23 32.28 L21 32.4 L19.77 32.28 L18.59 31.94 L17.7 31.52 L16.69 30.8 L15.84 29.92 L15.28 29.1 L14.86 28.21 L14.52 27.03 L14.4 26.05 L14.47 24.82 L14.77 23.62 L15.16 22.72 L15.69 21.88 L16.51 20.96 L17.49 20.21 L18.36 19.75 L19.53 19.37 L20.51 19.22 L21.74 19.24 L22.71 19.42 L23.86 19.85 L24.72 20.35 L25.49 20.96 L26.31 21.88 L26.95 22.94 L27.38 24.09 L27.56 25.06 L27.58 26.29"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M12.2 4.24 H29.8 A4.4 4.4 0 0 1 34.2 8.64 V34.16 A4.4 4.4 0 0 1 29.8 38.56 H12.2 A4.4 4.4 0 0 1 7.8 34.16 V8.64 A4.4 4.4 0 0 1 12.2 4.24 Z"/><circle class="ko pt" cx="21" cy="12.16" r="2.8"/><path class="ko i" d="M27.6 25.8 A6.6 6.6 0 0 1 21 32.4 A6.6 6.6 0 0 1 14.4 25.8 A6.6 6.6 0 0 1 21 19.2 A6.6 6.6 0 0 1 27.6 25.8 Z"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M12.2 4.24 H29.8 A4.4 4.4 0 0 1 34.2 8.64 V34.16 A4.4 4.4 0 0 1 29.8 38.56 H12.2 A4.4 4.4 0 0 1 7.8 34.16 V8.64 A4.4 4.4 0 0 1 12.2 4.24 Z" fill="#F5B000" stroke="#F5B000"/><circle cx="21" cy="12.16" r="2.8" fill="#fff"/><path d="M27.6 25.8 A6.6 6.6 0 0 1 21 32.4 A6.6 6.6 0 0 1 14.4 25.8 A6.6 6.6 0 0 1 21 19.2 A6.6 6.6 0 0 1 27.6 25.8 Z" fill="none" stroke="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.6, sfx: "boot", part: "base"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

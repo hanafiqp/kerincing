@@ -2,14 +2,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SIMPLE_ALREADY } from "../../studio/aliases.js";
 import { all } from "../../studio/icons/index.js";
 import { STYLES, funMarkup, inkOf, seeMarkup, stickerMarkup, weight } from "../../studio/variants.js";
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const { nameOf } = await import("../../studio/mount.js");
 import { stillOf } from "../../site/src/scripts/still.js";
 import { cell } from "../draw/cell.mjs";
-import { from, plain } from "./all.mjs";
+import { PARTS, from, plain } from "./all.mjs";
 import { problems } from "./check.mjs";
 import { PEN } from "./kit.mjs";
 import { fileOf, simple } from "./simple.mjs";
@@ -31,8 +30,8 @@ test("the layers use only classes the styles paint", () => {
   const known = { line: "s ac lt liq n pt", glyph: "b i pt ko gap o n" };
   for (const i of drawn) for (const [layer, names] of Object.entries(known)) for (const [, c] of i[layer].matchAll(/class="([^"]*)"/g)) for (const k of c.split(" ")) assert.ok(names.split(" ").includes(k), `${i.name} ${layer}: ${k}`);
 });
-test("no simple icon is the same picture as its icon in every style (else it goes in SIMPLE_ALREADY, studio/aliases.js)", async () => {
-  for (const n of SIMPLE_ALREADY) { assert.ok(byName.has(n), n); assert.ok(!byName.has(`${n}-simple`), n); }
+test("no simple icon is the same picture as its icon in every style (else take its drawing out of sets/, or put it in PARTS, all.mjs)", async () => {
+  for (const n of PARTS) { assert.ok(byName.has(n), n); assert.ok(!byName.has(`${n}-simple`), n); }
   const same = []; for (const i of drawn) if (await alike(i, byName.get(i.simple))) same.push(i.name); assert.deepEqual(same, []);
 });
 test("bold gives an icon that is simple already the line and the color of the simple ones", async () => {
@@ -44,7 +43,7 @@ test("bold gives an icon that is simple already the line and the color of the si
   assert.equal((await ink(bold, "line")).white, 0, "no paper inside"); assert.ok((await ink(clock, "solid")).white > 50); assert.equal((await ink(bold, "solid")).white, 0, "the hands are holes, not white");
 });
 test("every icon on the list of wanted ones is drawn", () => {
-  for (const [set, names] of Object.entries(wanted)) for (const n of names) assert.ok(plain[n.name ?? n] || SIMPLE_ALREADY.has(n.name ?? n), `${set}: ${n.name ?? n}`);
+  for (const [set, names] of Object.entries(wanted)) for (const n of names) assert.ok(plain[n.name ?? n] || PARTS.has(n.name ?? n), `${set}: ${n.name ?? n}`);
 });
 test("the pen of the drawings is the pen of the style, and no line is thinner than a pixel", () => {
   assert.equal(+weight("line", 24, true), PEN);

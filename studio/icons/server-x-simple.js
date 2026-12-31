@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "server-x-simple",
+  label: "Server x simple",
+  group: "Cloud & servers",
+  story: "Pops, then shakes",
+  color: "#7A6BFF",
+  accent: "#FF5263",
+  body: "metal",
+  size: 1.8,
+  simple: "server-x",
+  line: `<path class="s n" d="M26.91 36.36 L8.22 36.33 L7.33 36.09 L6.54 35.63 L5.89 34.98 L5.43 34.19 L5.28 33.75 L5.16 32.84 L5.16 27.12 L5.28 26.21 L5.63 25.36 L6.19 24.63 L6.92 24.07 L7.33 23.87 L8.22 23.63 L8.68 23.6 L33.78 23.63 L34.67 23.87 L35.08 24.07 L35.46 24.33 L36.11 24.98 L36.37 25.36 L36.72 26.21 L36.81 26.66 L36.84 27.6 L36.26 27.26 L35.6 26.62 L34.08 25.67 L33.25 25.38 L31.55 25.16 L29.86 25.38 L29.05 25.66 L28.26 26 L26.93 27.05 L26.43 27.74 L25.57 29.19 L25.29 29.99 L25.17 30.85 L25.19 31.73 L25.43 33.42 L25.73 34.23 L26.7 35.73 Z"/><path class="s" d="M8.68 6.44 H33.32 A3.52 3.52 0 0 1 36.84 9.96 V15.68 A3.52 3.52 0 0 1 33.32 19.2 H8.68 A3.52 3.52 0 0 1 5.16 15.68 V9.96 A3.52 3.52 0 0 1 8.68 6.44 Z"/><g data-part="led1"><circle class="pt" cx="12.2" cy="12.82" r="2.4"/></g><path d="M27.1 36.36 L8.68 36.36 L8.2 36.33 L7.73 36.23 L7.28 36.07 L6.85 35.85 L6.28 35.41 L5.95 35.06 L5.67 34.67 L5.45 34.24 L5.29 33.79 L5.17 33.08 L5.16 27.12 L5.19 26.64 L5.36 25.94 L5.55 25.5 L5.8 25.09 L6.28 24.55 L6.65 24.24 L7.28 23.89 L7.73 23.73 L8.44 23.61 L33.56 23.61 L34.27 23.73 L34.72 23.89 L35.35 24.24 L35.89 24.72 L36.33 25.29 L36.64 25.94 L36.81 26.64 L36.84 27.37"/><circle class="pt" cx="12.2" cy="29.98" r="2.4"/><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<path class="b" d="M8.68 23.6 H33.32 A3.52 3.52 0 0 1 36.84 27.12 V32.84 A3.52 3.52 0 0 1 33.32 36.36 H8.68 A3.52 3.52 0 0 1 5.16 32.84 V27.12 A3.52 3.52 0 0 1 8.68 23.6 Z"/><path class="b" d="M8.68 6.44 H33.32 A3.52 3.52 0 0 1 36.84 9.96 V15.68 A3.52 3.52 0 0 1 33.32 19.2 H8.68 A3.52 3.52 0 0 1 5.16 15.68 V9.96 A3.52 3.52 0 0 1 8.68 6.44 Z"/><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="led1"><circle class="ko pt" cx="12.2" cy="12.82" r="2.4"/></g><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g><circle class="ko pt" cx="12.2" cy="29.98" r="2.4"/>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.68 23.6 H33.32 A3.52 3.52 0 0 1 36.84 27.12 V32.84 A3.52 3.52 0 0 1 33.32 36.36 H8.68 A3.52 3.52 0 0 1 5.16 32.84 V27.12 A3.52 3.52 0 0 1 8.68 23.6 Z" fill="#7A6BFF" stroke="#7A6BFF"/><path d="M8.68 6.44 H33.32 A3.52 3.52 0 0 1 36.84 9.96 V15.68 A3.52 3.52 0 0 1 33.32 19.2 H8.68 A3.52 3.52 0 0 1 5.16 15.68 V9.96 A3.52 3.52 0 0 1 8.68 6.44 Z" fill="#7A6BFF" stroke="#7A6BFF"/><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="led1"><circle cx="12.2" cy="12.82" r="2.4" fill="#fff"/></g><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g><circle cx="12.2" cy="29.98" r="2.4" fill="#fff"/></g></svg>`,
+  parts: {led1: null, mark: null},
+  motion: [{verb: "pop", part: "led1", scale: 1.45, delay: 0, sfx: "none"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

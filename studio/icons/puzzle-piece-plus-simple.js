@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "puzzle-piece-plus-simple",
+  label: "Puzzle piece plus simple",
+  group: "Everyday actions",
+  story: "Piece snaps in, plus spins in",
+  color: "#2DBE7E",
+  accent: "#5B7CFF",
+  body: "wood",
+  size: 0.1,
+  simple: "puzzle-piece-plus",
+  line: `<g data-part="base"><path class="s" d="M23.12 37.24 L21.44 37.24 L21.76 36.57 L21.97 35.85 L22.06 35.1 L22.05 34.61 L21.98 34.11 L21.79 33.39 L21.48 32.71 L21.06 32.09 L20.36 31.38 L19.53 30.84 L18.83 30.56 L17.85 30.37 L17.36 30.36 L16.61 30.44 L15.89 30.64 L15.43 30.84 L14.79 31.23 L14.41 31.54 L13.9 32.09 L13.61 32.49 L13.36 32.93 L13.09 33.63 L12.94 34.36 L12.9 34.85 L12.95 35.6 L13.05 36.09 L13.29 36.8 L13.52 37.24 L8.24 37.24 L7.76 37.2 L7.29 37.09 L6.63 36.79 L6.06 36.34 L5.75 35.97 L5.39 35.34 L5.25 34.88 L5.17 34.4 L5.16 28.88 L6.07 29.28 L6.8 29.45 L7.3 29.5 L8.04 29.46 L8.53 29.37 L9.24 29.14 L9.69 28.92 L10.11 28.65 L10.69 28.17 L11.02 27.8 L11.44 27.19 L11.76 26.51 L11.9 26.03 L12.04 25.04 L12 24.3 L11.9 23.81 L11.76 23.33 L11.44 22.65 L11.02 22.04 L10.69 21.67 L10.11 21.19 L9.69 20.92 L9.24 20.7 L8.53 20.47 L8.04 20.38 L7.3 20.34 L6.8 20.39 L6.07 20.56 L5.16 20.96 L5.16 15.68 L5.2 15.2 L5.31 14.73 L5.5 14.28 L5.75 13.87 L6.06 13.5 L6.43 13.19 L6.84 12.94 L7.29 12.75 L7.76 12.64 L8.24 12.6 L13.52 12.6 L13.2 11.93 L12.99 11.21 L12.9 10.46 L12.91 9.97 L12.98 9.47 L13.17 8.75 L13.48 8.07 L13.9 7.45 L14.41 6.9 L15 6.45 L15.66 6.1 L16.13 5.92 L16.86 5.76 L17.36 5.72 L18.1 5.76 L18.83 5.92 L19.75 6.32 L20.17 6.59 L20.73 7.07 L21.35 7.85 L21.79 8.75 L22.02 9.72 L22.04 10.71 L21.84 11.69 L21.44 12.6 L26.72 12.6 L27.2 12.64 L27.9 12.83 L28.33 13.05 L28.72 13.34 L29.21 13.87 L29.46 14.28 L29.65 14.73 L29.79 15.44 L29.8 20.96 L30.71 20.56 L31.69 20.36 L32.68 20.38 L33.65 20.61 L34.33 20.92 L35.14 21.5 L35.81 22.23 L36.3 23.1"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M8.24 12.6 H13.52 A4.58 4.58 0 1 1 21.44 12.6 H26.72 A3.08 3.08 0 0 1 29.8 15.68 V20.96 A4.58 4.58 0 1 1 29.8 28.88 V34.16 A3.08 3.08 0 0 1 26.72 37.24 H21.44 A4.58 4.58 0 1 0 13.52 37.24 H8.24 A3.08 3.08 0 0 1 5.16 34.16 V28.88 A4.58 4.58 0 1 0 5.16 20.96 V15.68 A3.08 3.08 0 0 1 8.24 12.6 Z"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M8.24 12.6 H13.52 A4.58 4.58 0 1 1 21.44 12.6 H26.72 A3.08 3.08 0 0 1 29.8 15.68 V20.96 A4.58 4.58 0 1 1 29.8 28.88 V34.16 A3.08 3.08 0 0 1 26.72 37.24 H21.44 A4.58 4.58 0 1 0 13.52 37.24 H8.24 A3.08 3.08 0 0 1 5.16 34.16 V28.88 A4.58 4.58 0 1 0 5.16 20.96 V15.68 A3.08 3.08 0 0 1 8.24 12.6 Z" fill="#2DBE7E" stroke="#2DBE7E"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [-2.4, 0], hold: 50, sfx: "clasp", part: "base"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

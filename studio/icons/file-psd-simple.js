@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "file-psd-simple",
+  label: "File PSD simple",
+  group: "File types",
+  story: "Stacks its layers",
+  color: "#2F8BD9",
+  accent: "#B9C7E2",
+  body: "paper",
+  size: 0.45,
+  simple: "file-psd",
+  line: `<g data-part="page"><path class="s" d="M9.5 19 V9 A4.5 4.5 0 0 1 14 4.5 H28.5 L38.5 14.5 V19"/><path d="M28 4.5 V15 H38.5"/></g><g data-part="band"><path d="M4.2 42 L4.2 27.5 M4.2 27.5 L9.41 27.5 L10.14 27.56 L11.39 27.98 L12.44 28.76 L13.2 29.81 L13.6 31.05 L13.6 32.35 L13.2 33.58 L12.44 34.64 L11.39 35.41 L10.14 35.83 L4.2 35.89 M28.34 29.71 L27.14 28.43 L25.37 27.66 L23.36 27.53 L21.45 28.08 L20.02 29.19 L19.3 30.68 L19.44 32.26 L20.4 33.65 L22.02 34.6 L24 34.94 L25.98 34.99 L27.6 35.94 L28.56 37.34 L28.7 38.92 L27.98 40.4 L26.55 41.52 L24.64 42.06 L22.63 41.94 L20.86 41.17 L19.66 39.89 M34.4 27.5 L34.4 42 M34.4 27.5 L37.8 27.5 L38.71 27.61 L40.08 28.09 L41.32 28.93 L42.36 30.09 L43.14 31.5 L43.63 33.08 L43.8 34.75 L43.63 36.42 L43.14 38 L42.36 39.41 L41.32 40.57 L40.08 41.41 L38.71 41.89 L37.8 42 L34.4 42"/></g>`,
+  glyph: `<g data-part="page"><path class="b" d="M9.5 19 V9 A4.5 4.5 0 0 1 14 4.5 H28.5 L38.5 14.5 V19 Z"/><path class="ko i" d="M28 4.5 V15 H38.5"/></g><g data-part="band"><path class="i" d="M4.2 42 L4.2 27.5"/><path class="i" d="M4.2 27.5 L9.41 27.5 L10.14 27.56 L11.39 27.98 L12.44 28.76 L13.2 29.81 L13.6 31.05 L13.6 32.35 L13.2 33.58 L12.44 34.64 L11.39 35.41 L10.14 35.83 L4.2 35.89"/><path class="i" d="M28.34 29.71 L27.14 28.43 L25.37 27.66 L23.36 27.53 L21.45 28.08 L20.02 29.19 L19.3 30.68 L19.44 32.26 L20.4 33.65 L22.02 34.6 L24 34.94 L25.98 34.99 L27.6 35.94 L28.56 37.34 L28.7 38.92 L27.98 40.4 L26.55 41.52 L24.64 42.06 L22.63 41.94 L20.86 41.17 L19.66 39.89"/><path class="i" d="M34.4 27.5 L34.4 42"/><path class="i" d="M34.4 27.5 L37.8 27.5 L38.71 27.61 L40.08 28.09 L41.32 28.93 L42.36 30.09 L43.14 31.5 L43.63 33.08 L43.8 34.75 L43.63 36.42 L43.14 38 L42.36 39.41 L41.32 40.57 L40.08 41.41 L38.71 41.89 L37.8 42 L34.4 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="page"><path d="M9.5 19 V9 A4.5 4.5 0 0 1 14 4.5 H28.5 L38.5 14.5 V19 Z" fill="#2F8BD9" stroke="#2F8BD9"/><path d="M28 4.5 V15 H38.5" fill="none" stroke="#fff"/></g><g data-part="band"><path d="M4.2 42 L4.2 27.5" fill="none" stroke="#2F8BD9"/><path d="M4.2 27.5 L9.41 27.5 L10.14 27.56 L11.39 27.98 L12.44 28.76 L13.2 29.81 L13.6 31.05 L13.6 32.35 L13.2 33.58 L12.44 34.64 L11.39 35.41 L10.14 35.83 L4.2 35.89" fill="none" stroke="#2F8BD9"/><path d="M28.34 29.71 L27.14 28.43 L25.37 27.66 L23.36 27.53 L21.45 28.08 L20.02 29.19 L19.3 30.68 L19.44 32.26 L20.4 33.65 L22.02 34.6 L24 34.94 L25.98 34.99 L27.6 35.94 L28.56 37.34 L28.7 38.92 L27.98 40.4 L26.55 41.52 L24.64 42.06 L22.63 41.94 L20.86 41.17 L19.66 39.89" fill="none" stroke="#2F8BD9"/><path d="M34.4 27.5 L34.4 42" fill="none" stroke="#2F8BD9"/><path d="M34.4 27.5 L37.8 27.5 L38.71 27.61 L40.08 28.09 L41.32 28.93 L42.36 30.09 L43.14 31.5 L43.63 33.08 L43.8 34.75 L43.63 36.42 L43.14 38 L42.36 39.41 L41.32 40.57 L40.08 41.41 L38.71 41.89 L37.8 42 L34.4 42" fill="none" stroke="#2F8BD9"/></g></g></svg>`,
+  parts: {page: null, band: null},
+  motion: [{verb: "press", part: "page", depth: 1.4, sfx: "none"}, {verb: "pop", part: "band", scale: 1.07, sfx: "rustle"}],
+};

@@ -30,10 +30,10 @@ export default {
 
 ## Not every icon needs one
 
-An icon that is simple already (a clock, a star, an arrow in a circle) gets no simple version: it would be the same picture twice. Those are in `SIMPLE_ALREADY` in
-`studio/aliases.js`, so "clock-simple" still finds the clock, and `bold: true` gives it this line and color. `node tools/plain/twins.mjs name` compares the two in every style:
-up to 0.1 (the style line aside, where the gap counts) it is the same, and the tests say so; from there to about 0.25, look. If you add a name to the list, take its drawing out of
-`sets/` unless a pair is built from it, then run `run.mjs` and the index.
+An icon that is simple already (a clock, a star, an arrow in a circle) gets no simple version: it would be the same picture twice. Every icon
+without a drawing here counts as simple already, so "clock-simple" finds the clock, and `bold: true` gives it this line and color. Draw one only if that is hard to read at 20 px. `node tools/plain/twins.mjs name` compares the two in every style:
+up to 0.1 (the style line aside, where the gap counts) it is the same, and the tests say so; from there to about 0.25, look. Then take the drawing out of
+`sets/`, or add the name to `PARTS` in `all.mjs` if another drawing uses it, and run `run.mjs` and the index.
 
 ## Signs in the corner
 

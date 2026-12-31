@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "stopwatch-check-simple",
+  label: "Stopwatch check simple",
+  group: "Clocks & alarms",
+  story: "Button clicks, check lands",
+  color: "#FF8A3D",
+  accent: "#2FC274",
+  body: "metal",
+  size: 0.2,
+  simple: "stopwatch-check",
+  line: `<g data-part="base"><path class="s n" d="M22.97 37.53 L21 37.68 L19.52 37.6 L18.06 37.35 L16.64 36.94 L15.27 36.37 L13.98 35.66 L12.77 34.8 L11.32 33.46 L10.38 32.32 L9.57 31.08 L8.71 29.3 L8.25 27.9 L7.88 25.96 L7.8 24.48 L7.88 23 L8.13 21.54 L8.71 19.66 L9.33 18.31 L10.38 16.64 L11.32 15.5 L12.77 14.16 L13.98 13.3 L15.72 12.38 L17.11 11.87 L18.55 11.51 L20.51 11.29 L22.48 11.36 L23.94 11.61 L25.82 12.19 L27.6 13.05 L28.84 13.86 L30.33 15.15 L31.62 16.64 L32.67 18.31 L33.46 20.12 L33.87 21.54 L34.12 23 L34.19 24.97 L33.97 26.93 L33.46 28.84 L32.67 30.65 L32.43 31.08 L32.19 31.23 L31.02 30.79 L29.9 30.63 L28.8 30.69 L27.67 30.89 L27.18 31.09 L26.22 31.59 L25.29 32.21 L23.92 33.89 L23.23 35.91 L23.1 36.98 Z"/><path d="M22.99 37.53 L22 37.64 L20.75 37.68 L19.75 37.62 L18.52 37.44 L17.54 37.22 L16.36 36.84 L15.43 36.45 L14.33 35.87 L13.28 35.19 L12.49 34.57 L11.75 33.9 L11.07 33.18 L10.44 32.4 L9.74 31.37 L9.25 30.49 L8.73 29.36 L8.4 28.42 L8.08 27.21 L7.92 26.22 L7.82 25.23 L7.8 24.23 L7.89 22.98 L8.04 22 L8.33 20.78 L8.73 19.6 L9.14 18.69 L9.74 17.59 L10.29 16.76 L10.91 15.97 L11.75 15.06 L12.69 14.23 L13.49 13.63 L14.54 12.97 L15.43 12.51 L16.59 12.04 L17.54 11.74 L18.76 11.47 L19.75 11.34 L20.75 11.28 L21.75 11.3 L22.99 11.43 L23.97 11.62 L25.17 11.96 L26.11 12.31 L27.24 12.85 L28.1 13.35 L28.92 13.92 L29.88 14.72 L30.59 15.41 L31.41 16.36 L31.99 17.17 L32.63 18.24 L33.07 19.14 L33.52 20.31 L33.8 21.27 L34.05 22.49 L34.18 23.73 L34.2 24.73 L34.14 25.73 L33.96 26.96 L33.74 27.94 L33.36 29.12 L32.97 30.05 L32.39 31.15"/><path d="M21 11.28 V5.12 M16.16 5.12 H25.84"/><path d="M30.68 14.8 L33.32 12.16"/><path d="M21 24.48 V17"/></g><g data-part="mark"><path class="liq" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M34.2 24.48 A13.2 13.2 0 0 1 21 37.68 A13.2 13.2 0 0 1 7.8 24.48 A13.2 13.2 0 0 1 21 11.28 A13.2 13.2 0 0 1 34.2 24.48 Z"/><path class="i" d="M21 11.28 V5.12"/><path class="i" d="M16.16 5.12 H25.84"/><path class="i" d="M30.68 14.8 L33.32 12.16"/><path class="ko i" d="M21 24.48 V17"/></g><path class="gap i" d="M29.5 37 L34.5 42 L43.5 31.5"/><g data-part="mark"><path class="i" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M34.2 24.48 A13.2 13.2 0 0 1 21 37.68 A13.2 13.2 0 0 1 7.8 24.48 A13.2 13.2 0 0 1 21 11.28 A13.2 13.2 0 0 1 34.2 24.48 Z" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M21 11.28 V5.12" fill="none" stroke="#FF8A3D"/><path d="M16.16 5.12 H25.84" fill="none" stroke="#FF8A3D"/><path d="M30.68 14.8 L33.32 12.16" fill="none" stroke="#FF8A3D"/><path d="M21 24.48 V17" fill="none" stroke="#fff"/></g><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#2FC274"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.8, sfx: "click", part: "base"}, {verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150}],
+};

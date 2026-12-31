@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "ticket-x-simple",
+  label: "Ticket x simple",
+  group: "Basic shopping",
+  story: "Ticket flicks, x shakes no",
+  color: "#FF5C93",
+  accent: "#FFC83D",
+  body: "paper",
+  size: 0.6,
+  simple: "ticket-x",
+  line: `<g data-part="base"><path class="s" d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52"/><path class="s n" d="M25.01 33.72 L24.52 33.72 L24.52 9.08 L32.88 9.08 L33.36 9.11 L34.28 9.34 L34.72 9.53 L35.51 10.08 L36.14 10.79 L36.58 11.64 L36.72 12.09 L36.84 13.04 L36.84 17 L35.86 17.11 L34.93 17.44 L34.5 17.67 L33.73 18.29 L33.4 18.66 L32.88 19.49 L32.55 20.42 L32.44 21.4 L32.55 22.38 L32.88 23.31 L33.4 24.14 L33.73 24.51 L34.5 25.13 L34.93 25.36 L35.86 25.69 L36.84 25.8 L36.84 27.29 L36.34 27.36 L35.17 26.27 L34.51 25.88 L33.1 25.32 L31.63 25.13 L30.88 25.15 L28.76 25.74 L27.51 26.5 L26.98 27.01 L26.47 27.54 L25.72 28.8 L25.13 30.92 L25.11 31.67 L25.4 33.17 Z"/><circle class="pt" cx="24.52" cy="16.12" r="2.4"/><circle class="pt" cx="24.52" cy="21.4" r="2.4"/><circle class="pt" cx="24.52" cy="26.68" r="2.4"/><path d="M24.52 9.08 L33.38 9.11 L33.86 9.2 L34.34 9.36 L35 9.7 L35.4 9.99 L35.77 10.33 L36.22 10.92 L36.56 11.58 L36.72 12.06 L36.81 12.54 L36.84 17 L36.1 17.06 L35.16 17.33 L34.29 17.81 L33.56 18.47 L32.99 19.27 L32.69 19.95 L32.5 20.66 L32.45 21.65 L32.55 22.38 L32.77 23.08 L33.11 23.74 L33.73 24.51 L34.5 25.13 L35.16 25.47 L35.86 25.69 L36.84 25.8 L36.84 27.53"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52"/><path class="b" d="M24.52 9.08 h8.36 A3.96 3.96 0 0 1 36.84 13.04 V17 a4.4 4.4 0 0 0 0 8.8 v3.96 a3.96 3.96 0 0 1 -3.96 3.96 H24.52"/><circle class="ko pt" cx="24.52" cy="16.12" r="2.4"/><circle class="ko pt" cx="24.52" cy="21.4" r="2.4"/><circle class="ko pt" cx="24.52" cy="26.68" r="2.4"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52" fill="#FF5C93" stroke="#FF5C93"/><path d="M24.52 9.08 h8.36 A3.96 3.96 0 0 1 36.84 13.04 V17 a4.4 4.4 0 0 0 0 8.8 v3.96 a3.96 3.96 0 0 1 -3.96 3.96 H24.52" fill="#FF5C93" stroke="#FF5C93"/><circle cx="24.52" cy="16.12" r="2.4" fill="#fff"/><circle cx="24.52" cy="21.4" r="2.4" fill="#fff"/><circle cx="24.52" cy="26.68" r="2.4" fill="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FFC83D"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 24], amp: 8, cycles: 1, tone: "none", sfx: "touch", part: "base"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

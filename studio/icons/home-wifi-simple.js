@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "home-wifi-simple",
+  label: "Home wifi simple",
+  group: "Home actions",
+  story: "Door knocks, waves pulse",
+  color: "#FF8A3D",
+  accent: "#3F9BFF",
+  body: "wood",
+  size: 2.4,
+  simple: "home-wifi",
+  line: `<g data-part="base"><path class="s n" d="M32.44 23.47 L32.44 16.56 L9.56 16.56 L9.59 33.32 L9.82 34.24 L10.01 34.68 L10.56 35.47 L11.27 36.1 L12.12 36.54 L12.57 36.68 L13.52 36.8 L22.99 36.8 L22.29 35.34 L22.03 34.56 L21.83 32.97 L21.89 32.19 L22.59 29.95 L23.49 28.68 L25.24 27.14 L27.69 25.39 L29.68 24.4 L31.05 23.89 L31.76 23.73 Z"/><path d="M5.16 20.08 L21 6.44 L36.84 20.08 M9.56 16.56 L9.57 33.09 L9.63 33.58 L9.75 34.06 L9.94 34.53 L10.18 34.96 L10.63 35.55 L11 35.89 L11.4 36.18 L12.06 36.52 L12.54 36.68 L13.02 36.77 L22.99 36.8 M32.44 23.47 L32.44 16.56"/><path d="M17.04 36.8 L17.04 27.56 L17.16 26.83 L17.52 26.19 L17.87 25.84 L18.29 25.58 L18.99 25.37 L23.01 25.37 L23.71 25.58 L24.32 26 L24.74 26.61 L24.95 27.31"/></g><g data-part="mark"><path class="liq" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="liq" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><circle class="pt ac" cx="36.5" cy="43.7" r="2.2"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M9.56 16.56 V32.84 a3.96 3.96 0 0 0 3.96 3.96 h14.96 A3.96 3.96 0 0 0 32.44 32.84 V16.56"/><path class="i" d="M5.16 20.08 L21 6.44 l15.84 13.64"/><path class="ko i" d="M17.04 36.8 V27.56 a2.2 2.2 0 0 1 2.2 -2.2 h3.52 a2.2 2.2 0 0 1 2.2 2.2 v9.24"/></g><path class="gap b" d="M28.2 33 C33 28.2 40 28.2 44.8 33 L36.5 43.7 Z"/><path class="gap i" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="gap i" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><path class="gap b" d="M38.7 43.7 A2.2 2.2 0 0 1 36.5 45.9 A2.2 2.2 0 0 1 34.3 43.7 A2.2 2.2 0 0 1 36.5 41.5 A2.2 2.2 0 0 1 38.7 43.7 Z"/><g data-part="mark"><path class="i" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="i" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><circle class="pt" cx="36.5" cy="43.7" r="2.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M9.56 16.56 V32.84 a3.96 3.96 0 0 0 3.96 3.96 h14.96 A3.96 3.96 0 0 0 32.44 32.84 V16.56" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M5.16 20.08 L21 6.44 l15.84 13.64" fill="none" stroke="#FF8A3D"/><path d="M17.04 36.8 V27.56 a2.2 2.2 0 0 1 2.2 -2.2 h3.52 a2.2 2.2 0 0 1 2.2 2.2 v9.24" fill="none" stroke="#fff"/></g><path d="M28.2 33 C33 28.2 40 28.2 44.8 33 L36.5 43.7 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M28.2 33 C33 28.2 40 28.2 44.8 33" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M38.7 43.7 A2.2 2.2 0 0 1 36.5 45.9 A2.2 2.2 0 0 1 34.3 43.7 A2.2 2.2 0 0 1 36.5 41.5 A2.2 2.2 0 0 1 38.7 43.7 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M28.2 33 C33 28.2 40 28.2 44.8 33" fill="none" stroke="#3F9BFF"/><path d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6" fill="none" stroke="#3F9BFF"/><circle cx="36.5" cy="43.7" r="2.2" fill="#3F9BFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 3, cycles: 1, tone: "none", sfx: "chop", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "signal", delay: 150}],
+};
