@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "list-bullet-simple",
+  label: "Bullet list simple",
+  group: "Text format",
+  story: "Bullets pop on, line by line",
+  color: "#FF9F1C",
+  body: "ui",
+  size: 1.1,
+  simple: "list-bullet",
+  line: `<path class="s" d="M10 4 H38 A4 4 0 0 1 42 8 V40 A4 4 0 0 1 38 44 H10 A4 4 0 0 1 6 40 V8 A4 4 0 0 1 10 4 Z"/><g data-part="dot1"><path class="s lt" d="M17.3 13 A3 3 0 0 1 14.3 16 A3 3 0 0 1 11.3 13 A3 3 0 0 1 14.3 10 A3 3 0 0 1 17.3 13 Z"/></g><g data-part="dot2"><path class="s lt" d="M17.3 24 A3 3 0 0 1 14.3 27 A3 3 0 0 1 11.3 24 A3 3 0 0 1 14.3 21 A3 3 0 0 1 17.3 24 Z"/></g><g data-part="dot3"><path class="s lt" d="M17.3 35 A3 3 0 0 1 14.3 38 A3 3 0 0 1 11.3 35 A3 3 0 0 1 14.3 32 A3 3 0 0 1 17.3 35 Z"/></g><g data-part="row1"><path d="M35.7 13 L22.8 13"/></g><g data-part="row2"><path d="M31.7 24 L22.8 24"/></g><g data-part="row3"><path d="M35.7 35 L22.8 35"/></g>`,
+  glyph: `<path class="b" d="M10 4 H38 A4 4 0 0 1 42 8 V40 A4 4 0 0 1 38 44 H10 A4 4 0 0 1 6 40 V8 A4 4 0 0 1 10 4 Z"/><g data-part="row1"><path class="ko i" d="M35.7 13 L22.8 13"/></g><g data-part="dot1"><path class="ko i" d="M17.3 13 A3 3 0 0 1 14.3 16 A3 3 0 0 1 11.3 13 A3 3 0 0 1 14.3 10 A3 3 0 0 1 17.3 13 Z"/></g><g data-part="row2"><path class="ko i" d="M31.7 24 L22.8 24"/></g><g data-part="dot2"><path class="ko i" d="M17.3 24 A3 3 0 0 1 14.3 27 A3 3 0 0 1 11.3 24 A3 3 0 0 1 14.3 21 A3 3 0 0 1 17.3 24 Z"/></g><g data-part="row3"><path class="ko i" d="M35.7 35 L22.8 35"/></g><g data-part="dot3"><path class="ko i" d="M17.3 35 A3 3 0 0 1 14.3 38 A3 3 0 0 1 11.3 35 A3 3 0 0 1 14.3 32 A3 3 0 0 1 17.3 35 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 H38 A4 4 0 0 1 42 8 V40 A4 4 0 0 1 38 44 H10 A4 4 0 0 1 6 40 V8 A4 4 0 0 1 10 4 Z" fill="#FF9F1C" stroke="#FF9F1C"/><g data-part="row1"><path d="M35.7 13 L22.8 13" fill="none" stroke="#fff"/></g><g data-part="dot1"><path d="M17.3 13 A3 3 0 0 1 14.3 16 A3 3 0 0 1 11.3 13 A3 3 0 0 1 14.3 10 A3 3 0 0 1 17.3 13 Z" fill="none" stroke="#fff"/></g><g data-part="row2"><path d="M31.7 24 L22.8 24" fill="none" stroke="#fff"/></g><g data-part="dot2"><path d="M17.3 24 A3 3 0 0 1 14.3 27 A3 3 0 0 1 11.3 24 A3 3 0 0 1 14.3 21 A3 3 0 0 1 17.3 24 Z" fill="none" stroke="#fff"/></g><g data-part="row3"><path d="M35.7 35 L22.8 35" fill="none" stroke="#fff"/></g><g data-part="dot3"><path d="M17.3 35 A3 3 0 0 1 14.3 38 A3 3 0 0 1 11.3 35 A3 3 0 0 1 14.3 32 A3 3 0 0 1 17.3 35 Z" fill="none" stroke="#fff"/></g></g></svg>`,
+  parts: {dot1: null, dot2: null, dot3: null, row1: null, row2: null, row3: null},
+  motion: [{verb: "pop", part: "dot1", scale: 1.5, delay: 0, tone: "none", sfx: "dots"}, {verb: "slide", part: "row1", by: [2.5, 0], hold: 20, material: "none", delay: 40}, {verb: "pop", part: "dot2", scale: 1.5, delay: 130, tone: "none", sfx: "none"}, {verb: "slide", part: "row2", by: [2.5, 0], hold: 20, material: "none", delay: 170}, {verb: "pop", part: "dot3", scale: 1.5, delay: 260, tone: "none", sfx: "none"}, {verb: "slide", part: "row3", by: [2.5, 0], hold: 20, material: "none", delay: 300}],
+};

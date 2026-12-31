@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simple icons</title>
+<style>
+:root{--page:#fff;--ink:#17181c;--muted:#5f626c;--panel:#f4f4f6;--line:#dcdde2;--bar:#c8323a}
+.dark{--page:#15171c;--ink:#f1f2f4;--muted:#a7aab5;--panel:#20232a;--line:#343843;--bar:#ff7a80}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--line);padding:14px clamp(16px,3vw,36px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+h1{font-size:19px;margin:0}.count{flex:1 1 200px;color:var(--muted)}.count i{display:block;height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:4px;max-width:340px}.count b{display:block;height:100%;background:var(--bar);transition:width .5s}
+.pick{display:flex;background:var(--panel);border-radius:10px;padding:3px}.pick button{border:0;background:none;border-radius:8px;padding:6px 12px;cursor:pointer}.pick [aria-pressed=true]{background:var(--page);box-shadow:0 1px 3px #0003}
+main{padding:8px clamp(16px,3vw,36px) 80px}h2{font-size:16px;margin:28px 0 10px}h2 small{color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.t{position:relative;border-radius:14px;background:var(--panel);text-align:center;font-size:12px;color:var(--muted);padding-bottom:8px;min-height:104px}
+.t .i{display:grid;place-items:center;width:100%;height:76px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:14px}.t.wait{opacity:.55;background:none;border:1px dashed var(--line)}.t.wait .i{cursor:default;color:var(--muted)}
+.t.new{outline:2px solid var(--bar)}.t.noted{outline:2px solid #d08a00}.name{overflow-wrap:anywhere;padding:0 6px;line-height:1.3}
+.r{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;opacity:0}.t:hover .r,.r:focus-visible,.noted .r{opacity:1}.r:hover{background:var(--page)}@media(hover:none){.r{opacity:1}}
+.note{color:var(--ink);padding:2px 6px 0;font-style:italic}:focus-visible{outline:2px solid #1f5fd0;outline-offset:1px}
+</style>
+<header><h1>Simple icons</h1><div class="count" role="status"><span id="n">Loading…</span><i><b id="b" style="width:0"></b></i></div>
+<div class="pick" id="size" role="group" aria-label="Size"><button data-v="16">16</button><button data-v="20">20</button><button data-v="24">24</button><button data-v="40" aria-pressed="true">40</button></div>
+<div class="pick" id="look" role="group" aria-label="Style"><button data-v="line" aria-pressed="true">Line</button><button data-v="solid">Solid</button><button data-v="duotone">Duotone</button><button data-v="fun">Fun</button><button data-v="glass">Glass</button></div>
+<div class="pick"><button id="dark" aria-pressed="false">Dark</button><button id="sound" aria-pressed="true">Sound</button></div></header>
+<main id="m"></main>
+<script type="module">
+import { mount } from "/studio/mount.js";
+const $ = (i) => document.getElementById(i), tiles = new Map(), TITLE = { travel: "Travel", hotel: "Hotel & home", people: "People & messages", files: "Files & calendar", money: "Shopping & money", tech: "Technology", tools: "Controls & tools", kolibri: "From the Kolibri pack", signs: "Signs" };
+let size = 40, look = "line", loud = true, first = true, last;
+const show = (t) => { t.at?.destroy(); t.at = mount(t.b, t.icon, { style: look, size, sound: () => loud }); };
+async function load(t, name, m) { t.m = m; t.icon = (await import(`/studio/icons/${name}-simple.js?v=${m}`)).default; t.el.classList.remove("wait"); show(t); if (!first) { t.el.classList.add("new"); setTimeout(() => t.el.classList.remove("new"), 9000); } }
+function tile(name, grid) {
+  const el = document.createElement("div"), b = document.createElement("button"), n = document.createElement("div"), r = document.createElement("button"), q = document.createElement("div");
+  el.className = "t wait"; b.className = "i"; b.type = r.type = "button"; b.textContent = "…"; b.setAttribute("aria-label", name); n.className = "name"; n.textContent = name; r.className = "r"; r.textContent = "✎"; r.title = "Ask for a new drawing"; r.setAttribute("aria-label", `Ask for a new drawing of ${name}`); q.className = "note";
+  r.onclick = async () => { const had = last.notes[name], note = prompt(`What is wrong with "${name}"? Leave empty to take the note away.`, had ?? ""); if (note === null) return; await fetch("/redo", { method: "POST", body: JSON.stringify({ name, note: note.trim() || null }) }); tick(); };
+  el.append(b, n, q, r); grid.append(el); const t = { el, b, q }; tiles.set(name, t); return t;
+}
+async function tick() {
+  let s; try { s = await (await fetch("/state")).json(); } catch { $("n").textContent = "The server stopped. This page is no longer kept up to date."; return; }
+  last = s; let all = 0, done = 0; const jobs = [];
+  for (const [set, names] of Object.entries(s.sets)) {
+    let sec = $(`s-${set}`); if (!sec) { sec = document.createElement("section"); sec.id = `s-${set}`; sec.innerHTML = `<h2>${TITLE[set] ?? set} <small></small></h2><div class="grid"></div>`; $("m").append(sec); }
+    let k = 0; for (const n of names) { all++; const t = tiles.get(n) ?? tile(n, sec.lastChild); if (s.has[n]) { done++; k++; if (t.m !== s.has[n]) jobs.push(load(t, n, s.has[n])); } t.q.textContent = s.notes[n] ?? ""; t.el.classList.toggle("noted", n in s.notes); }
+    sec.querySelector("small").textContent = `${k} of ${names.length}`;
+  }
+  $("n").textContent = `${done} of ${all} icons drawn`; $("b").style.width = `${(100 * done) / all}%`; await Promise.allSettled(jobs); first = false;
+}
+const again = () => { for (const t of tiles.values()) if (t.icon) show(t); };
+for (const [id, set] of [["size", (v) => (size = +v)], ["look", (v) => (look = v)]]) $(id).onclick = (e) => { const v = e.target.dataset.v; if (!v) return; set(v); for (const x of $(id).children) x.setAttribute("aria-pressed", x === e.target); again(); };
+$("dark").onclick = () => $("dark").setAttribute("aria-pressed", document.documentElement.classList.toggle("dark")); $("sound").onclick = () => $("sound").setAttribute("aria-pressed", (loud = !loud));
+await tick(); setInterval(tick, 3000);
+</script></html>

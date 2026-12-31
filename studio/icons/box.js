@@ -5,7 +5,7 @@ const LID = "M8 13 H40 A2 2 0 0 1 42 15 V20 A2 2 0 0 1 40 22 H8 A2 2 0 0 1 6 20 
 const LID_R = "M9 13 H39 A3 3 0 0 1 42 16 V19 A3 3 0 0 1 39 22 H9 A3 3 0 0 1 6 19 V16 A3 3 0 0 1 9 13 Z"; // rounder lid for glyph/line
 const HEART = "M24 21.5 C24 21.5 19 18.5 19 15.6 A2.6 2.6 0 0 1 24 14.6 A2.6 2.6 0 0 1 29 15.6 C29 18.5 24 21.5 24 21.5 Z";
 export default {
-  name: "box", label: "Gift box", group: "Room", story: "Lid lifts, a heart pops out", color: C.base,
+  name: "box", label: "Box", group: "Room", story: "Lid lifts, a heart pops out", color: C.base,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
   <g data-part="body">${solid(BODY, C)}
     <rect class="dt" x="21.5" y="22" width="5" height="10" fill="${C.light}" opacity=".9"/>

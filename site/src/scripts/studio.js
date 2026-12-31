@@ -6,6 +6,7 @@ import { trigger, renderSound } from "../../../studio/player.js";
 import { PACKS, Voice } from "../../../studio/audio.js";
 import { STYLES, applyVariant } from "../../../studio/variants.js";
 import { list as all, load } from "virtual:icons";
+import { stillOf } from "./still.js";
 import { wordsOf, matches } from "../../../studio/aliases.js";
 import { prefs, sound, canRing, onTone, onSound, radios, moveOnHover } from "./shared.js";
 import { codesFor } from "./codes.js";
@@ -26,8 +27,8 @@ const COLORS = [
 const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.searchParams.get(k)) ? url.searchParams.get(k) : or);
 const basic = (g) => (g === "Basics" ? 2 : g.startsWith("Basic ") ? 1 : 0); // the everyday sets come first
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - basic(a) || a.localeCompare(b));
-const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, "") };
-state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (state.group ? i.group === state.group : i.name === "bell")) ?? all[0];
+const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, ""), simple: url.searchParams.has("simple") };
+state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (!state.simple || i.simple) && (state.group ? i.group === state.group : i.name === (state.simple ? "bell-simple" : "bell"))) ?? all[0];
 
 // The icon, style and group live in the address, so a link opens on the same view.
 function remember() {
@@ -35,6 +36,8 @@ function remember() {
   url.searchParams.set("style", state.style);
   if (state.group) url.searchParams.set("group", state.group);
   else url.searchParams.delete("group");
+  if (state.simple) url.searchParams.set("simple", "");
+  else url.searchParams.delete("simple");
   history.replaceState(null, "", url);
 }
 
@@ -141,7 +144,7 @@ function filter() {
   for (const s of sections) {
     let shown = 0;
     for (const t of s.own) {
-      const ok = (!state.group || s.group === state.group) && matches(t.words, typed);
+      const ok = (!state.group || s.group === state.group) && (!state.simple || t.icon.simple) && matches(t.words, typed);
       t.button.hidden = !ok;
       if (ok) shown++;
     }
@@ -457,6 +460,13 @@ for (const b of groupButtons) b.addEventListener("click", () => {
   remember();
   scrollTo({ top: 0, behavior: "instant" });
 });
+$("simple").setAttribute("aria-pressed", String(state.simple));
+$("simple").addEventListener("click", () => {
+  state.simple = !state.simple;
+  $("simple").setAttribute("aria-pressed", String(state.simple));
+  filter();
+  remember();
+});
 const wave = underline($("under"));
 let typed = 0;
 $("q").addEventListener("input", () => {
@@ -487,6 +497,8 @@ function wav(buffer, seconds) {
 }
 // The color drawing, without the parts that only show while it moves.
 const picture = (icon) => {
+  const still = stillOf(icon, state.style, state.color); // a simple icon has its own picture for the styles of an app
+  if (still) return new Blob([still], { type: "image/svg+xml" });
   const svg = new DOMParser().parseFromString(icon.svg, "image/svg+xml").documentElement;
   for (const el of svg.querySelectorAll('[opacity="0"]')) el.remove();
   for (const el of svg.querySelectorAll("*")) { el.removeAttribute("class"); el.removeAttribute("data-part"); }

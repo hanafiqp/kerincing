@@ -45,11 +45,15 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 
 ## In a dashboard or another work app
 
-Use the clean `line` style, keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
+Use the simple icons: their names end in `-simple`. They are bold, stay clear at 16 px, and take the color of your text. `line` and `solid` are a pair, so the chosen item can be solid. Keep navigation silent, and save the sound for what matters, such as a press that copies or saves.
 
 ```jsx
+import search from "./kerincing/icons/search-simple.js";
+
 <Kerincing icon={search} look="line" size={24} sound={false} />
 ```
+
+`npx kerincing search invoice simple` finds only the simple ones.
 
 Nothing plays until someone presses an icon or your code asks for it. Sound and motion can each be turned off, and people who asked their system for less motion never see any.
 

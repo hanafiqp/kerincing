@@ -9,10 +9,11 @@ const load = (source) => import(`data:text/javascript,${encodeURIComponent(sourc
 
 test("the list names every icon and carries no drawings", async () => {
   const { list } = await load(listSource());
-  assert.deepEqual(list.map((i) => i.name), all.map((i) => i.name));
+  const by = (a, b) => (a.name < b.name ? -1 : 1), what = (i) => ({ name: i.name, label: i.label, group: i.group, story: i.story, ...(i.simple && { simple: i.simple }) });
+  assert.deepEqual(list.toSorted(by), all.map(what).toSorted(by));
   assert.ok(!listSource().includes("<svg"));
   const size = gzipSync(listSource()).length;
-  assert.ok(size < 100_000, `${size} bytes`);
+  assert.ok(size < 90_000, `${size} bytes`);
 });
 
 test("every group loads exactly its own icons", async () => {

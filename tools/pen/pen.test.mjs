@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { all } from "../../studio/icons/index.js";
+import { all as every } from "../../studio/icons/index.js";
 import { SHAPES, penned, weight } from "../../studio/variants.js";
 import { checkIcon, runIcon } from "../../studio/verbs.js";
 import { parse } from "../draw/tree.mjs";
@@ -10,6 +10,7 @@ import { MAIN, pathOf, penOf, penText, runs } from "./pen.mjs";
 import { SHUT, SIGNS } from "./signs.mjs";
 import { byHand, withPen } from "./run.mjs";
 
+const all = every.filter((i) => !i.simple); // simple icons are lines already (tools/plain)
 const icon = (name) => all.find((i) => i.name === name);
 const shapes = (i) => parse(penned(i.line, i.pen)).querySelectorAll(SHAPES).filter((e) => e.attrs.display !== "none");
 const open = (e) => !e.classes.includes("dot") && !e.closest(".lit") && (!!e.attrs["stroke-dasharray"] || e.tag === "line" || e.tag === "polyline" || (e.tag === "path" && runs(e.attrs.d).some((r) => !r.closed)));

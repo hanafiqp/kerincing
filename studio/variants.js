@@ -5,6 +5,7 @@
 //   glyph  one-color silhouette with knockout details  -> solid, tonal, glass, dots, sticker, alive
 //   line   strokes; closed main shapes have class "s"  -> fun, outline, line, duotone
 //   svg    the full-color illustration                 -> color
+// A simple icon (icon.simple, "bell-simple") has the same three, all from one bold line drawing; its rules are SIMPLE_CSS.
 // The shown layer is swapped in when the style changes. An icon without
 // glyph/line falls back to deriving those styles from its color drawing:
 //
@@ -56,8 +57,55 @@ export function penned(line, pen = {}) {
 }
 
 // Line weight in grid units. 2 (1px at 24, 2px at 48), never under 1px on screen. The line style has
-// one line where the others have two, so its pen is wider: 2.6.
-export const weight = (style, px) => Math.max(style === "line" ? 2.6 : 2, px > 0 ? 48 / px : 0).toFixed(2);
+// one line where the others have two, so its pen is wider: 2.6. A simple icon is bold: 3.8, almost 2px at 24.
+const PENS = { line: 2.6 }, BOLD = { outline: 2.4, fun: 3 };
+export const weight = (style, px, simple) => Math.max(simple ? BOLD[style] ?? 3.8 : PENS[style] ?? 2, px > 0 ? 48 / px : 0).toFixed(2);
+
+// In these styles a simple icon takes the color of the text around it, as the interface of an app needs.
+const INK = new Set(["line", "solid", "outline", "duotone"]);
+export const inkOf = (style, icon) => (icon.simple && INK.has(style) ? "currentColor" : icon.color);
+
+// Simple icons. b: a full shape · i: a line · pt: a dot · ko: a hole · gap: room round what lies on another shape
+// o: a bolder line, where there is nothing to fill · n: without its edge. In the line drawing: s, ac, lt, liq as everywhere.
+const LINE = "svg[data-simple][data-layer=line]", FULL = "svg[data-simple][data-layer=glyph]";
+export const SIMPLE_CSS = `
+  ${LINE} .k-v .pt { fill: var(--c); stroke: none; }
+  ${LINE} .k-v .n { stroke: none; }
+  ${LINE}[data-variant=outline] .k-v .s, ${LINE}[data-variant=line] .k-v .s, ${LINE}[data-variant=duotone] .k-v .lt { fill: none; }
+  ${LINE}[data-variant=duotone] .k-v .s:not(.lt) { fill: var(--c); fill-opacity: .22; }
+  ${LINE}[data-variant=fun] .k-v .pt { fill: var(--k-ink, #1b2340); }
+  ${FULL} .k-v .b, ${FULL} .k-v .i { stroke: var(--c); stroke-width: var(--k-sw); stroke-linecap: round; stroke-linejoin: round; }
+  ${FULL} .k-v .i { fill: none; }
+  ${FULL} .k-v .o { stroke-width: calc(var(--k-sw) * 1.26); }
+  ${FULL}[data-variant=tonal] .k-v .b:not(.gap) { stroke: color-mix(in srgb, var(--c) 40%, #fff); }
+  ${FULL}[data-variant=tonal] .k-v .pt { fill: var(--c); }
+  ${FULL} .k-v .ko { stroke: var(--k-ko, #fff); }
+  ${FULL}[data-variant=tonal] .k-v .ko { stroke: var(--c); }
+  ${FULL} .k-v .gap { stroke: var(--k-ko, #fff); stroke-width: calc(var(--k-sw) * 2.3); }
+  ${FULL}[data-variant=tonal] .k-v .gap { fill: var(--k-ko, #fff); }
+  ${FULL} .k-v .i.gap, ${FULL}[data-variant=tonal] .k-v .i { fill: none; }
+  ${FULL} .k-v .n, ${FULL} .k-v .pt { stroke: none; }
+  /* Solid: the shapes are painted black and the holes white, and seeThrough() turns white into nothing. */
+  ${FULL}[data-see] .k-v .b, ${FULL}[data-see] .k-v .pt { fill: #000; }
+  ${FULL}[data-see] .k-v .b, ${FULL}[data-see] .k-v .i { stroke: #000; }
+  ${FULL}[data-see] .k-v .ko, ${FULL}[data-see] .k-v .gap { stroke: #fff; }
+  ${FULL}[data-see] .k-v .ko:not(.i), ${FULL}[data-see] .k-v .gap:not(.i) { fill: #fff; }
+  ${FULL}[data-see] .k-v .n, ${FULL}[data-see] .k-v .pt { stroke: none; }
+  ${FULL}[data-glass] .k-v .g-back { stroke: #f00; }
+  ${FULL}[data-glass] .k-v .g-front { stroke: #0f0; }
+  ${FULL}[data-glass] .k-v .g-top { stroke: #00f; }
+  ${FULL}[data-glass] .k-v .i { fill: none; }
+  ${FULL}[data-glass] .k-v .n, ${FULL}[data-glass] .k-v .pt { stroke: none; }
+`;
+
+// White becomes nothing, the rest gets the color of the icon. In the icon's own svg, so currentColor is the color of its text.
+export const seeMarkup = (id, color = "var(--c)") => `<filter id="${id}" x="-12" y="-12" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="a"/><feFlood flood-color="${color}"/><feComposite in2="a" operator="in"/></filter>`;
+let sees = 0;
+function seeThrough(svg) {
+  let f = svg.querySelector(":scope > filter");
+  if (!f) { svg.insertAdjacentHTML("beforeend", seeMarkup(`k-see-${++sees}`)); f = svg.lastElementChild; }
+  return f.id;
+}
 
 // Every style as CSS. Also read by tools/draw, which draws icons without a browser.
 export const STYLE_CSS = `
@@ -102,7 +150,7 @@ export const STYLE_CSS = `
   svg[data-layer] .k-v g { fill: none; stroke: none; }
   svg[data-layer=glyph] .k-v .lit { fill: var(--k-ko, #fff); }
   svg[data-layer=line] .k-v .lit { fill: var(--c); stroke: none; }
-  ` + GLASS_CSS;
+  ` + GLASS_CSS + SIMPLE_CSS;
 
 let css;
 function ensureDefs() {
@@ -242,8 +290,9 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   if (w.dataset.from && w.dataset.from !== "svg") svg.dataset.layer = w.dataset.from.replace("pen", "line");
   else delete svg.dataset.layer;
   svg.toggleAttribute("data-small", px > 0 && px <= 24);
-  svg.style.setProperty("--k-sw", `${weight(style, px)}px`);
-  svg.style.setProperty("--c", color ?? icon.color);
+  svg.toggleAttribute("data-simple", !!icon.simple);
+  svg.style.setProperty("--k-sw", `${weight(style, px, icon.simple)}px`);
+  svg.style.setProperty("--c", color ?? inkOf(style, icon));
   // Accent (leaves, stems, a second material): the icon's own accent, or the look color when a look is set.
   svg.style.setProperty("--c2", color ?? icon.accent ?? icon.color);
   // An icon with a badge has two accents: the badge has the first, the thing under it keeps its own.
@@ -258,8 +307,11 @@ export function applyVariant(svg, style, icon, { size, color } = {}) {
   // Hand-drawn glyphs get tonal from CSS; the filter is only for icons still drawn in color alone.
   if (style === "tonal" && !svg.dataset.layer) w.style.filter = `url(#${tonalFilter(hex())})`;
   // Glyphs are drawn with real corners; the soft filter rounds them all the same way.
+  // Simple icons have round corners already; their solid style makes the holes open instead.
   const edge = edgeSlope(px, globalThis.devicePixelRatio);
-  const soft = svg.dataset.layer === "glyph" ? `url(#${softFilter(edge)}) ` : "";
+  const see = style === "solid" && !!icon.simple && /class="(ko|gap)/.test(icon.glyph);
+  svg.toggleAttribute("data-see", see);
+  const soft = svg.dataset.layer === "glyph" ? `url(#${see ? seeThrough(svg) : softFilter(icon.simple && style !== "glass" ? 0 : edge)}) ` : "";
   if (soft) w.style.filter = soft;
   svg.toggleAttribute("data-glass", style === "glass" && !!soft);
   // The old gloss is only for icons that have no glyph yet.

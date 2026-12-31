@@ -8,8 +8,8 @@ import { EXACT, presets } from "../../studio/sounds.js";
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const { runIcon } = await import("../../studio/verbs.js"), { PACKS } = await import("../../studio/audio.js"), { PRESS } = await import("../../studio/player.js");
 
-const dir = new URL("../../studio/icons/", import.meta.url), icons = {};
-for (const f of readdirSync(dir)) if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js") { const i = (await import(new URL(f, dir))).default; icons[i.name] = i; }
+const dir = new URL("../../studio/icons/", import.meta.url), icons = {}, simple = {}; // simple icons borrow their sound: the last tests
+for (const f of readdirSync(dir)) if (f.endsWith(".js") && f !== "index.js" && f !== "kit.js") { const i = (await import(new URL(f, dir))).default; (i.simple ? simple : icons)[i.name] = i; }
 const sounds = (name) => (icons[name].motion ?? []).map((m) => m.sfx).filter((s) => s && s !== "none");
 // Everything an icon does: when each part starts and stops moving, and every sound with its time.
 // tone: how much longer that tone lets a note and a hiss ring (audio.js).
@@ -162,3 +162,15 @@ test("same meaning, same sound; another meaning, another sound", () => {
   assert.notEqual(print("backspace"), print("braces"));
 });
 test("signs know they are signs", () => { assert.ok(isSign("Basic arrows") && isSign("Math") && !isSign("Animals")); });
+test("a simple icon sounds like the icon it goes with", () => {
+  const other = [], luck = Math.random; Math.random = () => 0.5;
+  try { for (const i of Object.values(simple)) {
+    const base = icons[i.simple], p = played(i); assert.ok(base, i.name); if (!p.heard.length) { other.push(`${i.name} is silent`); continue; }
+    if (p.end > timeFor(i) * 1.7 || Math.min(...p.heard.map((e) => e[1])) > 0.2) other.push(`${i.name} is slow`);
+    if (JSON.stringify(i.motion) === JSON.stringify(base.motion)) { assert.deepEqual(p.heard, played(base).heard, i.name); continue; }
+    const named = (x) => (x.motion ?? []).map((m) => m.sfx).filter((s) => s && s !== "none");
+    if (base.motion && named(base).length && !named(i).some((s) => named(base).includes(s))) other.push(`${i.name}: ${named(i)} / ${named(base)}`);
+    for (const s of named(i)) if (CREATURES[s]) assert.ok(CREATURES[s].split(" ").includes(i.simple), `${i.name} sounds like ${s}`);
+  } } finally { Math.random = luck; }
+  assert.deepEqual(other, []);
+});

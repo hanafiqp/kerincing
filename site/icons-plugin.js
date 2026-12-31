@@ -12,7 +12,14 @@ for (const { name, group } of all) groups.set(group, [...(groups.get(group) ?? [
 const bySlug = new Map([...groups].map(([group, names]) => [slug(group), names]));
 if (bySlug.size !== groups.size) throw new Error("two icon groups have the same address");
 
-export const listSource = () => `export const list = ${JSON.stringify(all.map(({ name, label, group, story }) => ({ name, label, group, story })))};
+// The list goes to every visitor of the studio, so it leaves out what can be worked out: "Bell plus" from bell-plus.
+const plainly = (name) => name[0].toUpperCase() + name.slice(1).replaceAll("-", " ");
+// A simple icon stands right after its icon and shares its words, so there it is a 1, or its own story.
+const twin = new Map(all.filter((i) => i.simple).map((i) => [i.simple, i]));
+const line = (i) => { const t = twin.get(i.name); return [i.name, i.story, t ? (t.story === i.story ? 1 : t.story) : 0, ...(i.label === plainly(i.name) ? [] : [i.label])]; };
+export const listSource = () => `const all = ${JSON.stringify([...groups].map(([group]) => [group, all.filter((i) => i.group === group && !i.simple).map(line)]))};
+export const list = all.flatMap(([group, icons]) => icons.flatMap(([name, story, twin, label = name[0].toUpperCase() + name.slice(1).replaceAll("-", " ")]) => [
+  { name, label, group, story }, ...(twin ? [{ name: name + "-simple", label: \`\${name === "trash-can" ? "Trash can" : label} simple\`, group, story: twin === 1 ? story : twin, simple: name }] : [])]));
 const parts = { ${[...groups.keys()].map((g) => `${JSON.stringify(g)}: () => import("${PART}${slug(g)}")`).join(", ")} };
 const got = new Map();
 // The icons of a group. Asked for again, it is not fetched again, unless it failed.

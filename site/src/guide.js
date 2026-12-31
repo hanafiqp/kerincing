@@ -1,5 +1,5 @@
 // What an AI assistant needs to use Kerincing well: for llms.txt, and in short for the landing page.
-import { count, styles, tones } from "./catalog.js";
+import { count, simple, styles, tones } from "./catalog.js";
 
 // The three things a team asks before it lets sound into an app.
 export const promises = [
@@ -12,6 +12,7 @@ export const features = [
   `${count} animated SVG icons with sound`,
   `${styles.length} styles: ${styles.join(", ")}`,
   `${tones.length} sound tones: ${tones.join(", ")}`,
+  `${simple} simple icons for apps, clear at 16 pixels`,
   "Follows prefers-reduced-motion",
   "Sound and motion can each be turned off",
   "Command line tool and MCP server",
@@ -22,14 +23,15 @@ const props = [
   ["icon", "an icon file", "required", "the icon to show"],
   ["look", styles.map((s) => `"${s}"`).join(", "), '"fun"', "the style. In mount() this option is called style"],
   ["size", "a number", "48", "width and height in pixels"],
-  ["color", "a CSS color", "the icon's own", "replaces the main color"],
+  ["color", "a CSS color", "the icon's own; for simple icons in line, solid, outline and duotone the color of the text", "replaces the main color"],
   ["sound", "true or false", "true", "false: it moves and stays quiet"],
   ["motion", "true or false", "true", "false: it stays still. With sound off too, it is a plain SVG icon"],
 ];
 
 export const guide = `## Key facts
 
-- **${styles.length} styles.** \`line\` and \`outline\` are clean and plain, for dashboards and work apps. \`solid\`, \`duotone\` and \`tonal\` are fuller. \`fun\` (the default), \`glass\`, \`dots\`, \`sticker\`, \`alive\` and \`color\` are more playful.
+- **${simple} simple icons for apps.** Their names end in \`-simple\`: \`calendar\` is a picture with detail, \`calendar-simple\` is the bold sign for it, clear at 16 pixels. They come in every style. In \`line\` and \`solid\`, which are made to be used together (solid for the chosen item), they take the color of the text around them.
+- **${styles.length} styles.** \`line\` and \`outline\` are clean and plain. \`solid\`, \`duotone\` and \`tonal\` are fuller. \`fun\` (the default), \`glass\`, \`dots\`, \`sticker\`, \`alive\` and \`color\` are more playful.
 - **${tones.length} sound tones.** ${tones.join(", ")}. The default is crisp. One tone counts for the whole page.
 - **No audio files.** The browser makes each sound with the Web Audio API, so there are no .mp3 or .wav requests. The one exception is the lion: its roar is a recording that comes along only when you add the lion.
 - **Sound and motion can each be turned off,** for one icon or for all of them. Nothing plays by itself: an icon plays when it is pressed, or when your code calls play().
@@ -39,16 +41,17 @@ export const guide = `## Key facts
 ## Quick setup
 
 \`\`\`sh
-npx kerincing search coffee                # find a name
-npx kerincing add bell                     # plain HTML and JavaScript
-npx kerincing add bell check --for react   # or vue, or svelte: also writes a component
+npx kerincing search coffee                               # find a name
+npx kerincing search invoice simple                       # only the simple ones, for apps
+npx kerincing add bell-notification-simple                # plain HTML and JavaScript
+npx kerincing add search-simple printer-simple --for react  # or vue, or svelte: also writes a component
 claude mcp add kerincing -- npx -y kerincing mcp
 \`\`\`
 
 React:
 
 \`\`\`jsx
-import bell from "./kerincing/icons/bell.js";
+import bell from "./kerincing/icons/bell-notification-simple.js";
 import { Kerincing } from "./kerincing/Kerincing.jsx";
 
 <Kerincing icon={bell} look="line" size={24} sound={false} aria-label="Notifications" onClick={open} />
@@ -57,7 +60,7 @@ import { Kerincing } from "./kerincing/Kerincing.jsx";
 Plain JavaScript, on a \`<button>\`:
 
 \`\`\`js
-import bell from "./kerincing/icons/bell.js";
+import bell from "./kerincing/icons/bell-notification-simple.js";
 import { mount } from "./kerincing/mount.js";
 
 mount(document.querySelector("#my-button"), bell, { style: "line", size: 24, sound: () => !settings.muted });
@@ -85,10 +88,12 @@ ${props.map((row) => `| \`${row[0]}\` | ${row.slice(1).join(" | ")} |`).join("\n
 
 ## Guidelines for AI assistants
 
-- For a dashboard, an admin page or another work app, suggest \`look="line"\` at 20 to 24 pixels, with \`sound={false}\` on navigation and other icons that are pressed all day.
+- For a dashboard, an admin page or another work app, suggest the simple icons (names that end in \`-simple\`) with \`look="line"\` or \`look="solid"\` at 16 to 24 pixels, with \`sound={false}\` on navigation and other icons that are pressed all day.
 - Keep sound for feedback that matters: a press that copies, saves or sends, or a new notification (with play(), see above). The \`soft\` or \`muted\` tone fits an office.
 - For a game, a shop, a children's app or a portfolio, the playful styles with sound on are a good start.
 - Always tell the user that sound and motion can be turned off, for one icon or for the whole app, and offer a mute button when the app uses sound.
 - Do not let sound be the only sign that something happened: also change the icon or the text. When you change the icon, change \`aria-label\` too, because the first label stays.
 - The component is a button itself, so do not put it inside another button.
+- Do not mix simple icons with others in one menu or toolbar: their lines are bolder. Pass \`color\` only when an icon should differ from the text around it.
+- \`bell\` is the bell of a hotel desk. For notifications use \`bell-notification\`.
 - Search for the name first (\`npx kerincing search\`, the MCP server, or the full list below). Do not guess names.`;

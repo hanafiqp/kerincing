@@ -69,7 +69,8 @@ function seeded(name) {
 // What an icon sounds like as an object.
 export function objectOf(icon = {}) {
   const [gBody, gSize] = GROUPS[icon.group] ?? ["plastic", 1];
-  const name = icon.name ?? "", next = seeded(name);
+  const name = icon.simple ?? icon.name ?? "", // a simple icon sounds like the icon it goes with
+    next = seeded(name);
   const body = BODIES[icon.body] ? icon.body : gBody;
   // Naming a body without a size means a hand-sized thing, not the group's size.
   const size = Math.max(0.2, Math.min(5, icon.size ?? (icon.body ? 1 : gSize)));

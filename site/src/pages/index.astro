@@ -12,6 +12,7 @@ import { questions, styles, summary } from "../catalog.js";
 import { features, promises } from "../guide.js";
 const app = { "@type": "SoftwareApplication", name: "Kerincing Icons", alternateName: "kerincing", url: Astro.site.href, description: summary, featureList: features, applicationCategory: "DeveloperApplication", operatingSystem: "Any", license: "https://opensource.org/license/mit", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://www.npmjs.com/package/kerincing"] };
 const asked = { "@type": "FAQPage", "@id": `${Astro.site.href}#questions`, mainEntity: questions.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
+const simple = all.filter((i) => i.simple).length;
 const inGroup = (g) => all.filter((i) => i.group === g).length;
 const groups = new Set(all.map((i) => i.group)).size;
 const kolibri = pack.filter((i) => !i.solid), shown = ["suitcase", "map-pin", "ticket", "camera", "train", "coffee-cup", "receipt", "tent", "wallet", "moon", "ship", "palm-tree"].map((n) => kolibri.find((i) => i.name === n)).filter(Boolean);
@@ -104,7 +105,7 @@ const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One s
   </section>
 
   <section class="block" id="work">
-    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. Use the line style in a dashboard, and keep sound for the moments that matter.</p></div>
+    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. {simple} simple icons are drawn for menus and tables, and you keep sound for the moments that matter.</p></div>
     <dl class="asked three">{promises.map(([what, how]) => <div><dt>{what}</dt><dd>{how}</dd></div>)}</dl>
   </section>
 

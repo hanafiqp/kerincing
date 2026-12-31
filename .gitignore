@@ -6,3 +6,4 @@ node_modules/
 npm/studio/
 npm/icons.json
 *.tgz
+tools/plain/redo.json

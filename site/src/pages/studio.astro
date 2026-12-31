@@ -7,6 +7,7 @@ import { pack } from "../pack.js";
 
 const groups = new Map();
 for (const i of all) groups.set(i.group, [...(groups.get(i.group) ?? []), i]);
+const simple = all.filter((i) => i.simple).length;
 const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
 ---
 <Base page="studio" title={`Icon studio: try ${all.length} animated icons | Kerincing Icons`} description={`Browse all ${all.length} Kerincing icons, choose a style, a color and a tone, and copy the code for your platform.`}>
@@ -26,6 +27,7 @@ const sorted = [...groups].sort((a, b) => a[0].localeCompare(b[0]));
       <button type="button" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" /></svg></button>
       <canvas id="under" aria-hidden="true"></canvas>
     </div>
+    <p class="fit"><button type="button" id="simple" aria-pressed="false">Simple only <span>{simple}</span></button> Bold icons for apps, clear at 16 px. Their names end in -simple.</p>
     <p class="empty" id="lost" role="status" hidden>Some icons could not load. Check your connection and reload the page.</p>
     <div id="stage"><p class="empty" id="boot">Getting the icons…</p></div>
     <p class="empty" id="empty" hidden>No icon matches that. Try a simpler word, or choose All. Still missing? <a id="wanted" href="/request/">Request it</a>.</p>
