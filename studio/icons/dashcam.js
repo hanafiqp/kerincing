@@ -28,7 +28,7 @@ export default {
     <path class="gap" d="M10 13 H38 A6 6 0 0 1 44 19 V31 A6 6 0 0 1 38 37 H10 A6 6 0 0 1 4 31 V19 A6 6 0 0 1 10 13 Z"/>
     <path d="M10 13 H38 A6 6 0 0 1 44 19 V31 A6 6 0 0 1 38 37 H10 A6 6 0 0 1 4 31 V19 A6 6 0 0 1 10 13 Z"/>
     <path class="ko" d="M11.4 25 A7.6 7.6 0 1 0 26.6 25 A7.6 7.6 0 1 0 11.4 25 Z"/>
-    <circle class="ko" cx="19" cy="25" r="3"/>
+    <circle cx="19" cy="25" r="3"/>
     <circle class="ko" cx="36" cy="20" r="2.2"/>
     </g>
     </g>`,

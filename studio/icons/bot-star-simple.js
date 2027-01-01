@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bot-star-simple",
+  label: "Bot star simple",
+  group: "Device states",
+  story: "Robot nods, star twirls",
+  color: "#2FA8F0",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 0.6,
+  simple: "bot-star",
+  line: `<g data-part="base"><path class="s n" d="M22.23 37.24 L10.39 37.22 L9.44 37.04 L8.53 36.69 L7.7 36.17 L6.98 35.52 L6.39 34.74 L5.96 33.87 L5.62 32.45 L5.6 18.76 L5.69 17.79 L6.15 16.41 L6.67 15.58 L7.32 14.86 L8.53 14.03 L9.44 13.68 L10.39 13.5 L31.61 13.5 L32.56 13.68 L33.47 14.03 L34.3 14.55 L35.02 15.2 L35.85 16.41 L36.31 17.79 L36.4 18.76 L36.4 22.18 L34.6 22.53 L33.74 22.88 L32.22 23.92 L31.58 24.59 L31.05 25.39 L29.89 27.76 L29.15 27.98 L27.3 28.29 L26.32 28.54 L25.42 28.94 L24.62 29.48 L23.93 30.14 L23.28 30.86 L22.49 32.57 L22.12 34.42 L22.4 36.31 Z"/><path d="M22.62 37.24 L10.88 37.24 L10.15 37.19 L9.67 37.1 L8.97 36.88 L8.1 36.45 L7.32 35.86 L6.98 35.52 L6.52 34.94 L6.15 34.31 L5.87 33.64 L5.69 32.93 L5.61 32.2 L5.6 18.76 L5.69 17.79 L5.96 16.85 L6.39 15.98 L6.98 15.2 L7.7 14.55 L8.53 14.03 L9.2 13.75 L9.67 13.62 L10.64 13.49 L31.12 13.48 L31.85 13.53 L32.33 13.62 L32.8 13.75 L33.47 14.03 L34.1 14.4 L34.49 14.7 L35.02 15.2 L35.33 15.58 L35.85 16.41 L36.2 17.32 L36.38 18.27 L36.4 22"/><path d="M21 13.48 V7.76"/><circle class="pt" cx="21" cy="6" r="2.8"/><path d="M15.28 21.4 L15.28 23.6 M26.72 21.4 L26.72 23.6 M16.6 30.2 L23.69 30.2"/></g><g data-part="mark"><path class="s ac" d="M36.5 28.6 L39 33.7 L44.5 34.5 L40.5 38.4 L41.5 44 L36.5 41.3 L31.5 44 L32.5 38.4 L28.5 34.5 L34 33.7 Z"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10.88 13.48 H31.12 A5.28 5.28 0 0 1 36.4 18.76 V31.96 A5.28 5.28 0 0 1 31.12 37.24 H10.88 A5.28 5.28 0 0 1 5.6 31.96 V18.76 A5.28 5.28 0 0 1 10.88 13.48 Z"/><path class="i" d="M21 13.48 V7.76"/><circle class="pt" cx="21" cy="6" r="2.8"/><path class="ko i" d="M15.28 21.4 V23.6"/><path class="ko i" d="M26.72 21.4 V23.6"/><path class="ko i" d="M16.6 30.2 H25.4"/></g><path class="gap b" d="M36.5 28.6 L39 33.7 L44.5 34.5 L40.5 38.4 L41.5 44 L36.5 41.3 L31.5 44 L32.5 38.4 L28.5 34.5 L34 33.7 Z"/><g data-part="mark"><path class="i" d="M36.5 28.6 L39 33.7 L44.5 34.5 L40.5 38.4 L41.5 44 L36.5 41.3 L31.5 44 L32.5 38.4 L28.5 34.5 L34 33.7 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10.88 13.48 H31.12 A5.28 5.28 0 0 1 36.4 18.76 V31.96 A5.28 5.28 0 0 1 31.12 37.24 H10.88 A5.28 5.28 0 0 1 5.6 31.96 V18.76 A5.28 5.28 0 0 1 10.88 13.48 Z" fill="#2FA8F0" stroke="#2FA8F0"/><path d="M21 13.48 V7.76" fill="none" stroke="#2FA8F0"/><circle cx="21" cy="6" r="2.8" fill="#2FA8F0"/><path d="M15.28 21.4 V23.6" fill="none" stroke="#fff"/><path d="M26.72 21.4 V23.6" fill="none" stroke="#fff"/><path d="M16.6 30.2 H25.4" fill="none" stroke="#fff"/></g><path d="M36.5 28.6 L39 33.7 L44.5 34.5 L40.5 38.4 L41.5 44 L36.5 41.3 L31.5 44 L32.5 38.4 L28.5 34.5 L34 33.7 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.6 L39 33.7 L44.5 34.5 L40.5 38.4 L41.5 44 L36.5 41.3 L31.5 44 L32.5 38.4 L28.5 34.5 L34 33.7 Z" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "motor", part: "base"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 700, sfx: "sparkle", delay: 150}],
+};

@@ -48,12 +48,12 @@ export default {
     <path class="gap" d="M6.6 26 A17.4 17.4 0 1 0 41.4 26 A17.4 17.4 0 1 0 6.6 26 Z"/>
     <path d="M6.6 26 A17.4 17.4 0 1 0 41.4 26 A17.4 17.4 0 1 0 6.6 26 Z"/>
     <path class="ko" d="M12.6 26 A11.4 11.4 0 1 0 35.4 26 A11.4 11.4 0 1 0 12.6 26 Z"/>
-    <circle class="ko" cx="20" cy="22" r="1.5"/>
-    <circle class="ko" cx="27.6" cy="21" r="1.5"/>
-    <circle class="ko" cx="24" cy="27" r="1.5"/>
-    <circle class="ko" cx="18.6" cy="29.4" r="1.5"/>
-    <circle class="ko" cx="29.6" cy="29.4" r="1.5"/>
-    <circle class="ko" cx="24.4" cy="33" r="1.5"/>
+    <circle cx="20" cy="22" r="1.5"/>
+    <circle cx="27.6" cy="21" r="1.5"/>
+    <circle cx="24" cy="27" r="1.5"/>
+    <circle cx="18.6" cy="29.4" r="1.5"/>
+    <circle cx="29.6" cy="29.4" r="1.5"/>
+    <circle cx="24.4" cy="33" r="1.5"/>
     </g>
     </g>`,
   line: `

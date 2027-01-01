@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "calculator-x-simple",
+  label: "Calculator x simple",
+  group: "Desk & paper actions",
+  story: "Keys tap, x shakes no",
+  color: "#22C55E",
+  accent: "#FF5263",
+  body: "plastic",
+  size: 0.4,
+  simple: "calculator-x",
+  line: `<g data-part="base"><path class="s n" d="M26.24 38.12 L11.27 38.09 L10.78 38.01 L9.85 37.68 L9.02 37.16 L8.32 36.46 L7.8 35.63 L7.47 34.7 L7.36 33.72 L7.36 9.08 L7.47 8.1 L7.8 7.17 L8.32 6.34 L9.02 5.64 L9.85 5.12 L10.31 4.93 L10.78 4.79 L11.76 4.68 L30.24 4.68 L31.22 4.79 L32.15 5.12 L32.98 5.64 L33.35 5.97 L33.97 6.74 L34.39 7.63 L34.61 8.59 L34.64 9.08 L34.64 25.84 L33.07 25.33 L32.24 25.2 L31.39 25.13 L30.55 25.21 L28.98 25.71 L28.2 26.05 L27.5 26.51 L26.9 27.08 L26.41 27.76 L25.57 29.18 L25.31 29.97 L25.12 31.64 L25.21 32.49 L25.45 33.34 L26.11 34.9 L26.61 35.61 L27.26 36.26 L27.65 36.83 L27.07 37.42 Z"/><path d="M26.24 38.12 L11.27 38.09 L10.31 37.87 L9.42 37.45 L8.65 36.83 L8.32 36.46 L7.91 35.85 L7.61 35.17 L7.47 34.7 L7.36 33.72 L7.36 9.08 L7.42 8.34 L7.61 7.63 L7.91 6.95 L8.17 6.53 L8.83 5.8 L9.63 5.23 L10.54 4.85 L11.51 4.69 L30.49 4.69 L30.98 4.74 L31.69 4.93 L32.15 5.12 L32.79 5.49 L33.35 5.97 L33.97 6.74 L34.39 7.63 L34.61 8.59 L34.64 25.76"/><path d="M14.84 12.6 H27.16"/><circle class="pt" cx="14.66" cy="21.84" r="2.4"/><circle class="pt" cx="21" cy="21.84" r="2.4"/><circle class="pt" cx="14.66" cy="30.2" r="2.4"/><circle class="pt" cx="21" cy="30.2" r="2.4"/><path d="M27.34 21.84 L27.34 26.51"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M11.76 4.68 H30.24 A4.4 4.4 0 0 1 34.64 9.08 V33.72 A4.4 4.4 0 0 1 30.24 38.12 H11.76 A4.4 4.4 0 0 1 7.36 33.72 V9.08 A4.4 4.4 0 0 1 11.76 4.68 Z"/><path class="ko i" d="M14.84 12.6 H27.16"/><circle class="ko pt" cx="14.66" cy="21.84" r="2.4"/><circle class="ko pt" cx="21" cy="21.84" r="2.4"/><circle class="ko pt" cx="14.66" cy="30.2" r="2.4"/><circle class="ko pt" cx="21" cy="30.2" r="2.4"/><path class="ko i" d="M27.34 21.84 V30.2"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M11.76 4.68 H30.24 A4.4 4.4 0 0 1 34.64 9.08 V33.72 A4.4 4.4 0 0 1 30.24 38.12 H11.76 A4.4 4.4 0 0 1 7.36 33.72 V9.08 A4.4 4.4 0 0 1 11.76 4.68 Z" fill="#22C55E" stroke="#22C55E"/><path d="M14.84 12.6 H27.16" fill="none" stroke="#fff"/><circle cx="14.66" cy="21.84" r="2.4" fill="#fff"/><circle cx="21" cy="21.84" r="2.4" fill="#fff"/><circle cx="14.66" cy="30.2" r="2.4" fill="#fff"/><circle cx="21" cy="30.2" r="2.4" fill="#fff"/><path d="M27.34 21.84 V30.2" fill="none" stroke="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.8, sfx: "touch", part: "base"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

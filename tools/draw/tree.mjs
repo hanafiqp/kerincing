@@ -29,7 +29,7 @@ export function matrix(text) {
 }
 
 // ---- outline of a path, as points ----
-function pathPoints(d) {
+export function pathPoints(d) {
   const t = d.match(/[a-zA-Z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) ?? [], out = [];
   let i = 0, x = 0, y = 0, sx = 0, sy = 0, cmd = "", px = 0, py = 0;
   const num = () => parseFloat(t[i++]);

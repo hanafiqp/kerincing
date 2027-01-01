@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "fridge-snow-simple",
+  label: "Fridge snow simple",
+  group: "Kitchen & dining actions",
+  story: "Fridge hums, flake turns",
+  color: "#3FC1E3",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 2.6,
+  simple: "fridge-snow",
+  line: `<g data-part="base"><path class="s n" d="M22.48 38.56 L13.08 38.56 L12.1 38.45 L11.17 38.12 L10.34 37.6 L9.64 36.9 L9.12 36.07 L8.79 35.14 L8.68 34.16 L8.68 8.64 L8.71 8.15 L8.93 7.19 L9.35 6.3 L9.97 5.53 L10.34 5.2 L11.17 4.68 L11.63 4.49 L12.59 4.27 L13.08 4.24 L29.41 4.27 L30.37 4.49 L30.83 4.68 L31.66 5.2 L32.36 5.9 L32.88 6.73 L33.21 7.66 L33.32 8.64 L33.32 22.38 L32.64 23.15 L29.64 24.53 L26.93 26.42 L26.12 26.81 L24.72 27.88 L24.14 28.55 L23.68 29.3 L23.1 30.96 L22.92 32.7 L23.01 33.58 L22.71 36.04 L22.75 37.69 Z"/><path d="M22.73 38.56 L13.08 38.56 L12.34 38.5 L11.4 38.23 L10.74 37.89 L10.34 37.6 L9.97 37.27 L9.49 36.71 L9.01 35.84 L8.74 34.9 L8.68 34.16 L8.68 8.64 L8.71 8.15 L8.85 7.42 L9.01 6.96 L9.35 6.3 L9.97 5.53 L10.74 4.91 L11.63 4.49 L12.1 4.35 L12.83 4.25 L29.17 4.25 L29.9 4.35 L30.37 4.49 L30.83 4.68 L31.47 5.05 L32.2 5.71 L32.77 6.51 L33.15 7.42 L33.29 8.15 L33.32 22.51"/><path d="M8.68 16.56 H33.32 M15.28 9.96 V10.84 M15.28 23.16 V28.44"/></g><g data-part="mark"><path class="liq" d="M36.5 28.2 V44.8 M29.3 32.3 L43.7 40.7 M43.7 32.3 L29.3 40.7"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M13.08 4.24 H28.92 A4.4 4.4 0 0 1 33.32 8.64 V34.16 A4.4 4.4 0 0 1 28.92 38.56 H13.08 A4.4 4.4 0 0 1 8.68 34.16 V8.64 A4.4 4.4 0 0 1 13.08 4.24 Z"/><path class="ko i" d="M8.68 16.56 H33.32"/><path class="ko i" d="M15.28 9.96 V10.84"/><path class="ko i" d="M15.28 23.16 V28.44"/></g><path class="gap b" d="M29 36.5 A7.5 7.5 0 1 1 44 36.5 A7.5 7.5 0 1 1 29 36.5 Z"/><path class="gap i" d="M36.5 28.2 V44.8"/><path class="gap i" d="M29.3 32.3 L43.7 40.7"/><path class="gap i" d="M43.7 32.3 L29.3 40.7"/><g data-part="mark"><path class="i" d="M36.5 28.2 V44.8"/><path class="i" d="M29.3 32.3 L43.7 40.7"/><path class="i" d="M43.7 32.3 L29.3 40.7"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M13.08 4.24 H28.92 A4.4 4.4 0 0 1 33.32 8.64 V34.16 A4.4 4.4 0 0 1 28.92 38.56 H13.08 A4.4 4.4 0 0 1 8.68 34.16 V8.64 A4.4 4.4 0 0 1 13.08 4.24 Z" fill="#3FC1E3" stroke="#3FC1E3"/><path d="M8.68 16.56 H33.32" fill="none" stroke="#fff"/><path d="M15.28 9.96 V10.84" fill="none" stroke="#fff"/><path d="M15.28 23.16 V28.44" fill="none" stroke="#fff"/></g><path d="M29 36.5 A7.5 7.5 0 1 1 44 36.5 A7.5 7.5 0 1 1 29 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M36.5 28.2 V44.8" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.3 32.3 L43.7 40.7" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M43.7 32.3 L29.3 40.7" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 V44.8" fill="none" stroke="#FFC83D"/><path d="M29.3 32.3 L43.7 40.7" fill="none" stroke="#FFC83D"/><path d="M43.7 32.3 L29.3 40.7" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.6, sfx: "ice", part: "base"}, {part: "mark", verb: "spin", pivot: [36.5, 36.5], turns: 1, duration: 400, sfx: "ice", delay: 150}],
+};

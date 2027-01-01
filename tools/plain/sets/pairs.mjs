@@ -4,6 +4,7 @@ import { parse } from "../../draw/tree.mjs";
 import { C, P, R, cut, dot, fit, part, uncut } from "../kit.mjs";
 import { BACK, MARKS } from "../marks.mjs";
 import { SAY } from "../solid-says.mjs";
+import { APP } from "../../family/app-pairs.mjs";
 import files from "./files.mjs"; import hotel from "./hotel.mjs"; import kolibri from "./kolibri.mjs"; import money from "./money.mjs"; import people from "./people.mjs";
 import signs from "./signs.mjs"; import tech from "./tech.mjs"; import tools from "./tools.mjs"; import travel from "./travel.mjs";
 const SETS = Object.assign({}, files, hotel, kolibri, money, people, signs, tech, tools, travel), icons = new Map(all.map((i) => [i.name, i]));
@@ -22,6 +23,7 @@ const THINGS = {
   "message": { d: P("M12 5 H32 A7 7 0 0 1 39 12 V26 A7 7 0 0 1 32 33 H21 L12 39.5 V33 H12 A7 7 0 0 1 5 26 V12 A7 7 0 0 1 12 5 Z") },
   "message-circle": { d: P("M22 5 A16.5 16.5 0 1 1 14.2 36 L5.8 38.5 L8 30.4 A16.5 16.5 0 0 1 22 5 Z") },
   "message-square": { d: P("M9.5 5.5 H33.5 A4 4 0 0 1 37.5 9.5 V29.5 A4 4 0 0 1 33.5 33.5 H17 L9.5 40 V33.5 H9.5 A4 4 0 0 1 5.5 29.5 V9.5 A4 4 0 0 1 9.5 5.5 Z") },
+  battery: { fit: { s: 0.88, x: -3, y: -5.2 } },
   shield: { as: "shield", fit: { s: 0.9, x: -4, y: -2.4 } }, cloud: { d: P("M12.5 35 A8.7 8.7 0 0 1 11.6 17.7 A11 11 0 0 1 32.8 16.3 A9.4 9.4 0 0 1 32.5 35 Z") },
   lock: { d: P("M10 18.5 H32 A4.5 4.5 0 0 1 36.5 23 V36 A4.5 4.5 0 0 1 32 40.5 H10 A4.5 4.5 0 0 1 5.5 36 V23 A4.5 4.5 0 0 1 10 18.5 Z") + P("M12.5 18.5 V13 A8.5 8.5 0 0 1 29.5 13 V18.5") },
   diamond: { d: P("M12 6 H32 L40 17 L22 39 L4 17 Z M4 17 H40") }, pencil: { d: P("M29 5.5 L38.5 15 L16 37.5 L5 40 L7.5 28.5 Z M23 11.5 L32.5 21") }, "sd-card": { d: P("M8 9.5 A4 4 0 0 1 12 5.5 H25 L34 14.5 V37 A4 4 0 0 1 30 41 H12 A4 4 0 0 1 8 37 Z M16 13 V18.5 M23.5 13 V18.5") },
@@ -208,7 +210,9 @@ function make(thing, kind, name) {
   return { draw: [t.on && !off ? body : cut(body, sign, room, back), part("mark", sign)].join(""), motion: [...thingSteps, ...signSteps], say: { ...say, ...(say?.under && { under: Object.fromEntries(Object.entries(say.under).map(([n, d]) => [n, shift(d)])) }), ...t.say }, pair: true };
 }
 const out = {};
-for (const [thing, kinds] of Object.entries(LIST)) for (const w of kinds.split(" ")) {
+// The pairs for apps, of things that have a simple drawing. The others are simple already: they take bold.
+const app = Object.values(APP).flatMap((g) => Object.entries(g)).filter(([thing]) => THINGS[thing] || (SETS[thing] && SETS[thing] !== true)).map(([thing, [, signs]]) => [thing, signs]);
+for (const [thing, kinds] of [...Object.entries(LIST), ...app]) for (const w of kinds.split(" ")) {
   const [called, kind = called] = w.split(":"), name = [`${thing}-${LONG[called] ?? called}`, `${thing}-${called}`, `${called}-${thing}`, `${LONG[called] ?? called}-${thing}`].find((n) => icons.has(n));
   if (!name) throw new Error(`there is no icon for ${thing} with ${called}`);
   out[name] = make(thing, kind, name);

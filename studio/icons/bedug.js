@@ -32,7 +32,7 @@ export default {
     <path class="gap" d="M10 7 H38 C41 13 41 25 38 31 H10 C7 25 7 13 10 7 Z"/>
     <path d="M10 7 H38 C41 13 41 25 38 31 H10 C7 25 7 13 10 7 Z"/>
     <path class="ko" d="M15.6 19 A8.4 8.4 0 1 0 32.4 19 A8.4 8.4 0 1 0 15.6 19 Z"/>
-    <circle class="ko" cx="24" cy="19" r="2"/>
+    <circle cx="24" cy="19" r="2"/>
     </g>`,
   line: `
     <g data-part="stand">

@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "stethoscope-plus-simple",
+  label: "Stethoscope plus simple",
+  group: "Care actions",
+  story: "Heart is heard, plus spins in",
+  color: "#8B5CF6",
+  accent: "#5B7CFF",
+  body: "metal",
+  size: 0.3,
+  simple: "stethoscope-plus",
+  line: `<g data-part="base"><path class="s n" d="M32.93 24.01 L31.95 24.01 L31.46 23.93 L30.53 23.6 L29.7 23.08 L29.33 22.75 L28.71 21.98 L28.48 21.55 L28.15 20.62 L28.07 20.13 L28.07 19.15 L28.29 18.19 L28.71 17.3 L29 16.9 L29.7 16.2 L30.53 15.68 L31.46 15.35 L32.44 15.24 L33.42 15.35 L34.35 15.68 L34.78 15.91 L35.55 16.53 L35.88 16.9 L36.4 17.73 L36.73 18.66 L36.81 19.15 L36.81 20.13 L36.59 21.09 L36.17 21.98 L35.88 22.38 L35.18 23.08 L34.64 23.43 L34.36 23.47 L34.28 23.59 L33.91 23.66 L33.84 23.78 L33.57 23.84 Z"/><path d="M9.12 6.44 L6.04 6.44 L6.04 16.37 L6.17 17.61 L6.39 18.58 L6.82 19.74 L7.16 20.41 L7.55 21.05 L7.99 21.65 L8.49 22.21 L9.41 23.04 L10.02 23.48 L10.66 23.86 L11.33 24.19 L12.03 24.46 L13.23 24.77 L13.97 24.88 L14.72 24.92 L15.46 24.9 L16.2 24.81 L17.42 24.53 L18.58 24.09 L19.24 23.74 L19.87 23.34 L20.46 22.89 L21.02 22.39 L21.53 21.84 L21.99 21.25 L22.4 20.63 L22.75 19.97 L23.22 18.82 L23.51 17.61 L23.64 16.37 L23.64 6.44 L20.56 6.44 M14.84 24.92 L14.84 28.69 L14.97 29.93 L15.19 30.9 L15.52 31.84 L15.84 32.51 L16.35 33.37 L16.95 34.16 L17.64 34.88 L18.41 35.52 L19.24 36.06 L20.13 36.51 L21.06 36.85 L22.03 37.09 L23.02 37.22"/><path d="M33.18 23.98 L32.44 24.04 L31.7 23.98 L30.76 23.71 L30.1 23.37 L29.51 22.92 L29 22.38 L28.48 21.55 L28.21 20.86 L28.07 20.13 L28.07 19.15 L28.21 18.42 L28.48 17.73 L28.85 17.09 L29.51 16.36 L30.1 15.91 L30.76 15.57 L31.46 15.35 L32.44 15.24 L33.18 15.3 L33.89 15.49 L34.57 15.79 L35.37 16.36 L35.88 16.9 L36.29 17.51 L36.59 18.19 L36.78 18.9 L36.83 19.89 L36.73 20.62 L36.51 21.32 L36.17 21.98 L35.72 22.57 L34.99 23.23"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M36.84 19.64 A4.4 4.4 0 0 1 32.44 24.04 A4.4 4.4 0 0 1 28.04 19.64 A4.4 4.4 0 0 1 32.44 15.24 A4.4 4.4 0 0 1 36.84 19.64 Z"/><path class="i" d="M9.12 6.44 H6.04 v9.68 a8.8 8.8 0 0 0 17.6 0 V6.44 h-3.08"/><path class="i" d="M14.84 24.92 v3.52 a8.8 8.8 0 0 0 17.6 0 v-3.96"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M36.84 19.64 A4.4 4.4 0 0 1 32.44 24.04 A4.4 4.4 0 0 1 28.04 19.64 A4.4 4.4 0 0 1 32.44 15.24 A4.4 4.4 0 0 1 36.84 19.64 Z" fill="#8B5CF6" stroke="#8B5CF6"/><path d="M9.12 6.44 H6.04 v9.68 a8.8 8.8 0 0 0 17.6 0 V6.44 h-3.08" fill="none" stroke="#8B5CF6"/><path d="M14.84 24.92 v3.52 a8.8 8.8 0 0 0 17.6 0 v-3.96" fill="none" stroke="#8B5CF6"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.8, sfx: "heartbeat", part: "base"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

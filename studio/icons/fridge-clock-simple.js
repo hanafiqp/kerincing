@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "fridge-clock-simple",
+  label: "Fridge clock simple",
+  group: "Kitchen & dining actions",
+  story: "Fridge hums, hands tick",
+  color: "#3FC1E3",
+  accent: "#B98CFF",
+  body: "metal",
+  size: 2.6,
+  simple: "fridge-clock",
+  line: `<g data-part="base"><path class="s n" d="M20.01 38.56 L13.08 38.56 L12.1 38.45 L11.17 38.12 L10.34 37.6 L9.97 37.27 L9.35 36.5 L8.93 35.61 L8.71 34.65 L8.68 34.16 L8.68 8.64 L8.79 7.66 L9.12 6.73 L9.64 5.9 L10.34 5.2 L11.17 4.68 L11.63 4.49 L12.59 4.27 L29.41 4.27 L29.9 4.35 L30.83 4.68 L31.66 5.2 L32.03 5.53 L32.36 5.9 L32.88 6.73 L33.21 7.66 L33.29 8.15 L33.32 19.44 L32.33 19.93 L30.32 20.43 L29.34 20.79 L27.47 21.68 L26.58 22.22 L24.93 23.48 L23.47 24.95 L22.81 25.75 L21.67 27.49 L21.19 28.41 L20.43 30.34 L20.15 31.34 L19.93 32.35 L19.71 34.41 L19.71 35.45 L19.91 37.52 Z"/><path d="M20.01 38.56 L13.08 38.56 L12.34 38.5 L11.86 38.39 L10.95 38.01 L10.15 37.44 L9.49 36.71 L9.23 36.29 L8.93 35.61 L8.74 34.9 L8.68 34.16 L8.68 8.64 L8.71 8.15 L8.85 7.42 L9.12 6.73 L9.49 6.09 L10.15 5.36 L10.95 4.79 L11.86 4.41 L12.83 4.25 L29.17 4.25 L30.14 4.41 L31.05 4.79 L31.85 5.36 L32.51 6.09 L32.99 6.96 L33.26 7.9 L33.32 8.64 L33.32 19.54"/><path d="M8.68 16.56 H33.32 M15.28 9.96 V10.84 M15.28 23.16 V28.44"/></g><g data-part="mark"><path class="s ac" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M13.08 4.24 H28.92 A4.4 4.4 0 0 1 33.32 8.64 V34.16 A4.4 4.4 0 0 1 28.92 38.56 H13.08 A4.4 4.4 0 0 1 8.68 34.16 V8.64 A4.4 4.4 0 0 1 13.08 4.24 Z"/><path class="ko i" d="M8.68 16.56 H33.32"/><path class="ko i" d="M15.28 9.96 V10.84"/><path class="ko i" d="M15.28 23.16 V28.44"/></g><path class="gap b" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><path class="gap i" d="M35 30.8 V35.4 L38 37.4"/><g data-part="mark"><path class="i" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path class="i" d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M13.08 4.24 H28.92 A4.4 4.4 0 0 1 33.32 8.64 V34.16 A4.4 4.4 0 0 1 28.92 38.56 H13.08 A4.4 4.4 0 0 1 8.68 34.16 V8.64 A4.4 4.4 0 0 1 13.08 4.24 Z" fill="#3FC1E3" stroke="#3FC1E3"/><path d="M8.68 16.56 H33.32" fill="none" stroke="#fff"/><path d="M15.28 9.96 V10.84" fill="none" stroke="#fff"/><path d="M15.28 23.16 V28.44" fill="none" stroke="#fff"/></g><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="none" stroke="#B98CFF"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#B98CFF"/></g></g></g></svg>`,
+  parts: {base: null, mark: null, hands: "mark"},
+  motion: [{verb: "press", depth: 1.6, sfx: "ice", part: "base"}, {verb: "spin", part: "hands", pivot: [36.5, 36.5], style: "tick", step: 90, steps: 4, delay: 50}],
+};

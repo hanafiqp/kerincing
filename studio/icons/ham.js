@@ -22,7 +22,7 @@ export default {
     <path class="ko" d="M9.6 23.4 A8.4 8.4 0 1 0 26.4 23.4 A8.4 8.4 0 1 0 9.6 23.4 Z"/>
     </g>
     <g data-part="bone">
-    <circle class="ko" cx="18" cy="23.4" r="3.4"/>
+    <circle cx="18" cy="23.4" r="3.4"/>
     </g>
     </g>`,
   line: `

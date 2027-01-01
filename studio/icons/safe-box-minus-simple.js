@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "safe-box-minus-simple",
+  label: "Safe box minus simple",
+  group: "Money states",
+  story: "Dial clicks, minus slides",
+  color: "#E0453F",
+  accent: "#5B7CFF",
+  body: "metal",
+  size: 3,
+  simple: "safe-box-minus",
+  line: `<g data-part="base"><path class="s n" d="M23.46 34.16 L8.19 34.13 L7.23 33.91 L6.34 33.49 L5.57 32.87 L4.95 32.1 L4.53 31.21 L4.31 30.25 L4.28 29.76 L4.28 9.52 L4.39 8.54 L4.53 8.07 L4.95 7.18 L5.57 6.41 L6.34 5.79 L7.23 5.37 L7.7 5.23 L8.68 5.12 L33.81 5.15 L34.3 5.23 L35.23 5.56 L36.06 6.08 L36.76 6.78 L37.28 7.61 L37.47 8.07 L37.61 8.54 L37.72 9.52 L37.72 29.76 L37.24 30.14 L29.58 30.14 L27.86 30.36 L26.28 31.02 L25.59 31.51 L24.92 32.06 L24.38 32.71 L23.97 33.43 Z"/><path class="s lt" d="M25.58 19.64 A4.58 4.58 0 0 1 21 24.22 A4.58 4.58 0 0 1 16.42 19.64 A4.58 4.58 0 0 1 21 15.06 A4.58 4.58 0 0 1 25.58 19.64 Z"/><path d="M23.36 34.16 L8.19 34.13 L7.7 34.05 L7 33.83 L6.13 33.35 L5.4 32.69 L4.83 31.89 L4.45 30.98 L4.34 30.5 L4.28 29.76 L4.31 9.03 L4.39 8.54 L4.61 7.84 L4.95 7.18 L5.4 6.59 L5.94 6.08 L6.34 5.79 L7 5.45 L7.46 5.29 L7.94 5.18 L8.68 5.12 L33.32 5.12 L34.06 5.18 L34.77 5.37 L35.45 5.67 L36.06 6.08 L36.6 6.59 L37.17 7.39 L37.55 8.3 L37.71 9.27 L37.71 30.01"/><path d="M11.32 34.16 L11.32 38.12"/><path d="M17.74 16.38 L14.49 13.13 M24.26 16.38 L27.51 13.13 M17.74 22.9 L14.49 26.15 M24.26 22.9 L27.51 26.15"/></g><g data-part="mark"><path class="liq" d="M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M8.68 5.12 H33.32 A4.4 4.4 0 0 1 37.72 9.52 V29.76 A4.4 4.4 0 0 1 33.32 34.16 H8.68 A4.4 4.4 0 0 1 4.28 29.76 V9.52 A4.4 4.4 0 0 1 8.68 5.12 Z"/><path class="i" d="M11.32 34.16 V38.12"/><path class="i" d="M30.68 34.16 V38.12"/><path class="ko i" d="M25.58 19.64 A4.58 4.58 0 0 1 21 24.22 A4.58 4.58 0 0 1 16.42 19.64 A4.58 4.58 0 0 1 21 15.06 A4.58 4.58 0 0 1 25.58 19.64 Z"/><path class="ko i" d="M17.74 16.38 L14.49 13.13"/><path class="ko i" d="M24.26 16.38 L27.51 13.13"/><path class="ko i" d="M17.74 22.9 L14.49 26.15"/><path class="ko i" d="M24.26 22.9 L27.51 26.15"/></g><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M8.68 5.12 H33.32 A4.4 4.4 0 0 1 37.72 9.52 V29.76 A4.4 4.4 0 0 1 33.32 34.16 H8.68 A4.4 4.4 0 0 1 4.28 29.76 V9.52 A4.4 4.4 0 0 1 8.68 5.12 Z" fill="#E0453F" stroke="#E0453F"/><path d="M11.32 34.16 V38.12" fill="none" stroke="#E0453F"/><path d="M30.68 34.16 V38.12" fill="none" stroke="#E0453F"/><path d="M25.58 19.64 A4.58 4.58 0 0 1 21 24.22 A4.58 4.58 0 0 1 16.42 19.64 A4.58 4.58 0 0 1 21 15.06 A4.58 4.58 0 0 1 25.58 19.64 Z" fill="none" stroke="#fff"/><path d="M17.74 16.38 L14.49 13.13" fill="none" stroke="#fff"/><path d="M24.26 16.38 L27.51 13.13" fill="none" stroke="#fff"/><path d="M17.74 22.9 L14.49 26.15" fill="none" stroke="#fff"/><path d="M24.26 22.9 L27.51 26.15" fill="none" stroke="#fff"/></g><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.6, sfx: "latch", part: "base"}, {verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150}],
+};

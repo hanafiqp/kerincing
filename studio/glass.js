@@ -16,6 +16,7 @@ export const GLASS_CSS = `
   svg[data-glass][data-layer=glyph] .k-v .g-back { fill: #f00; }
   svg[data-glass][data-layer=glyph] .k-v .g-front { fill: #0f0; }
   svg[data-glass][data-layer=glyph] .k-v .g-top { fill: #00f; }
+  svg[data-glass][data-layer=glyph] .k-v .g-over { mix-blend-mode: normal; }
   svg[data-glass][data-layer=glyph] .k-v .lit { fill: #000; mix-blend-mode: normal; }
 `;
 
@@ -106,6 +107,7 @@ export function sortGlass(w, icon) {
     if (free) { free.said = "front"; front.push(free); }
   }
   for (const e of shapes) e.classList.remove("g-back", "g-front", "g-top");
+  for (const e of w.querySelectorAll(".g-over")) e.classList.remove("g-over");
   let behind = 0;
   for (const m of main) {
     const lead = front[0];
@@ -120,5 +122,19 @@ export function sortGlass(w, icon) {
     m.e.classList.add(`g-${role}`);
   }
   for (const e of shapes) if (e.closest(".ko")) e.classList.add("g-top");
+  // A window is a cut with something drawn in it: the dots of a QR code, the lines on a clipboard. Cut and drawing would get one color.
+  // So the drawing covers the window, in the color of the shape the window is cut in.
+  for (const e of shapes) {
+    if (!e.closest(".ko")) continue;
+    const b = box(e), at = shapes.indexOf(e), ground = seen.findLast((m) => shapes.indexOf(m.e) < at && inside(b, m.b) > 0.85);
+    if (ground) for (const m of seen) if (shapes.indexOf(m.e) > at && inside(m.b, b) > 0.85 && area(m.b) < area(b) * 0.9) {
+      m.e.classList.remove("g-top", "g-back", "g-front"); m.e.classList.add(ground.e.classList.contains("g-back") ? "g-back" : ground.e.classList.contains("g-top") ? "g-top" : "g-front", "g-over");
+      // A group is blended as one picture, so a group of such drawings covers the window too.
+      for (let g = m.e.parentElement; g && g !== w && !g.contains(e); g = g.parentElement) {
+        if (!shapes.every((s) => !g.contains(s) || s.closest(".ko") || s.classList.contains("g-over"))) break;
+        g.classList.add("g-over");
+      }
+    }
+  }
   return behind === 0;
 }

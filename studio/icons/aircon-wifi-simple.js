@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "aircon-wifi-simple",
+  label: "Aircon wifi simple",
+  group: "Room & key actions",
+  story: "Cool air blows, waves pulse",
+  color: "#2FB4D6",
+  accent: "#FFC83D",
+  body: "plastic",
+  size: 1.4,
+  simple: "aircon-wifi",
+  line: `<g data-part="base"><path class="s" d="M8.24 6.44 H33.76 A4.4 4.4 0 0 1 38.16 10.84 V18.32 A4.4 4.4 0 0 1 33.76 22.72 H8.24 A4.4 4.4 0 0 1 3.84 18.32 V10.84 A4.4 4.4 0 0 1 8.24 6.44 Z"/><path d="M11.32 15.68 H30.68"/><path d="M11.32 29.32 L11.24 30.21 L10.95 31.14 L10.51 31.94 L9.4 33.6 L8.98 34.49 L8.76 35.34 L8.68 36.36 M21 29.32 L21 36.36"/></g><g data-part="mark"><path class="liq" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="liq" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><circle class="pt ac" cx="36.5" cy="43.7" r="2.2"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M8.24 6.44 H33.76 A4.4 4.4 0 0 1 38.16 10.84 V18.32 A4.4 4.4 0 0 1 33.76 22.72 H8.24 A4.4 4.4 0 0 1 3.84 18.32 V10.84 A4.4 4.4 0 0 1 8.24 6.44 Z"/><path class="i" d="M11.32 29.32 C11.32 32.4 8.68 32.84 8.68 36.36"/><path class="i" d="M21 29.32 V36.36"/><path class="i" d="M30.68 29.32 C30.68 32.4 33.32 32.84 33.32 36.36"/><path class="ko i" d="M11.32 15.68 H30.68"/></g><path class="gap b" d="M28.2 33 C33 28.2 40 28.2 44.8 33 L36.5 43.7 Z"/><path class="gap i" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="gap i" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><path class="gap b" d="M38.7 43.7 A2.2 2.2 0 0 1 36.5 45.9 A2.2 2.2 0 0 1 34.3 43.7 A2.2 2.2 0 0 1 36.5 41.5 A2.2 2.2 0 0 1 38.7 43.7 Z"/><g data-part="mark"><path class="i" d="M28.2 33 C33 28.2 40 28.2 44.8 33"/><path class="i" d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6"/><circle class="pt" cx="36.5" cy="43.7" r="2.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M8.24 6.44 H33.76 A4.4 4.4 0 0 1 38.16 10.84 V18.32 A4.4 4.4 0 0 1 33.76 22.72 H8.24 A4.4 4.4 0 0 1 3.84 18.32 V10.84 A4.4 4.4 0 0 1 8.24 6.44 Z" fill="#2FB4D6" stroke="#2FB4D6"/><path d="M11.32 29.32 C11.32 32.4 8.68 32.84 8.68 36.36" fill="none" stroke="#2FB4D6"/><path d="M21 29.32 V36.36" fill="none" stroke="#2FB4D6"/><path d="M30.68 29.32 C30.68 32.4 33.32 32.84 33.32 36.36" fill="none" stroke="#2FB4D6"/><path d="M11.32 15.68 H30.68" fill="none" stroke="#fff"/></g><path d="M28.2 33 C33 28.2 40 28.2 44.8 33 L36.5 43.7 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M28.2 33 C33 28.2 40 28.2 44.8 33" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M38.7 43.7 A2.2 2.2 0 0 1 36.5 45.9 A2.2 2.2 0 0 1 34.3 43.7 A2.2 2.2 0 0 1 36.5 41.5 A2.2 2.2 0 0 1 38.7 43.7 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M28.2 33 C33 28.2 40 28.2 44.8 33" fill="none" stroke="#FFC83D"/><path d="M32.6 38.6 C34.8 36.4 38.2 36.4 40.4 38.6" fill="none" stroke="#FFC83D"/><circle cx="36.5" cy="43.7" r="2.2" fill="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [0, 1.6], hold: 50, sfx: "wind", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, origin: "50% 90%", beats: 2, gap: 170, sfx: "signal", delay: 150}],
+};

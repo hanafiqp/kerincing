@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "line-chart-share-simple",
+  label: "Line chart share simple",
+  group: "Chart actions",
+  story: "Line climbs, share spreads",
+  color: "#8B6CFF",
+  body: "ui",
+  size: 0.6,
+  simple: "line-chart-share",
+  line: `<g data-part="base"><path class="liq" d="M5.16 5.56 L5.16 32.84 L5.27 33.82 L5.6 34.75 L6.12 35.58 L6.82 36.28 L7.43 36.69 L7.88 36.91 L8.82 37.18 L9.56 37.24 L21.3 37.24"/><path class="liq" d="M12.64 26.68 L19.24 18.76 L25.4 23.6 L35.96 10.84"/></g><g data-part="mark"><path class="liq" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><circle class="pt" cx="31" cy="36.5" r="3.1"/><circle class="pt" cx="41.8" cy="30.6" r="3.1"/><circle class="pt" cx="41.8" cy="42.4" r="3.1"/></g>`,
+  glyph: `<path class="gap b" d="M31 36.5 L41.8 30.6 V42.4 Z"/><path class="gap i" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><path class="gap b" d="M34.1 36.5 A3.1 3.1 0 0 1 31 39.6 A3.1 3.1 0 0 1 27.9 36.5 A3.1 3.1 0 0 1 31 33.4 A3.1 3.1 0 0 1 34.1 36.5 Z"/><path class="gap b" d="M44.9 30.6 A3.1 3.1 0 0 1 41.8 33.7 A3.1 3.1 0 0 1 38.7 30.6 A3.1 3.1 0 0 1 41.8 27.5 A3.1 3.1 0 0 1 44.9 30.6 Z"/><path class="gap b" d="M44.9 42.4 A3.1 3.1 0 0 1 41.8 45.5 A3.1 3.1 0 0 1 38.7 42.4 A3.1 3.1 0 0 1 41.8 39.3 A3.1 3.1 0 0 1 44.9 42.4 Z"/><g data-part="base"><path class="i o" d="M5.16 5.56 V32.84 A4.4 4.4 0 0 0 9.56 37.24 H37.28"/><path class="i o" d="M12.64 26.68 L19.24 18.76 L25.4 23.6 L35.96 10.84"/></g><g data-part="mark"><path class="i o" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><circle class="pt" cx="31" cy="36.5" r="3.1"/><circle class="pt" cx="41.8" cy="30.6" r="3.1"/><circle class="pt" cx="41.8" cy="42.4" r="3.1"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M31 36.5 L41.8 30.6 V42.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M41.8 30.6 L31 36.5 L41.8 42.4" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M34.1 36.5 A3.1 3.1 0 0 1 31 39.6 A3.1 3.1 0 0 1 27.9 36.5 A3.1 3.1 0 0 1 31 33.4 A3.1 3.1 0 0 1 34.1 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.9 30.6 A3.1 3.1 0 0 1 41.8 33.7 A3.1 3.1 0 0 1 38.7 30.6 A3.1 3.1 0 0 1 41.8 27.5 A3.1 3.1 0 0 1 44.9 30.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.9 42.4 A3.1 3.1 0 0 1 41.8 45.5 A3.1 3.1 0 0 1 38.7 42.4 A3.1 3.1 0 0 1 41.8 39.3 A3.1 3.1 0 0 1 44.9 42.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="base"><path d="M5.16 5.56 V32.84 A4.4 4.4 0 0 0 9.56 37.24 H37.28" fill="none" stroke="#8B6CFF" stroke-width="4.8"/><path d="M12.64 26.68 L19.24 18.76 L25.4 23.6 L35.96 10.84" fill="none" stroke="#8B6CFF" stroke-width="4.8"/></g><g data-part="mark"><path d="M41.8 30.6 L31 36.5 L41.8 42.4" fill="none" stroke="#8B6CFF" stroke-width="4.8"/><circle cx="31" cy="36.5" r="3.1" fill="#8B6CFF"/><circle cx="41.8" cy="30.6" r="3.1" fill="#8B6CFF"/><circle cx="41.8" cy="42.4" r="3.1" fill="#8B6CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [0, -2], hold: 50, sfx: "rise", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, sfx: "spread", delay: 150}],
+};

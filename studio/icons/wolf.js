@@ -35,7 +35,7 @@ export default {
     <path class="ko" d="M24 23 L31 31 L27.6 42 H20.4 L17 31 Z"/>
     <circle class="ko" cx="15.6" cy="23" r="2"/>
     <circle class="ko" cx="32.4" cy="23" r="2"/>
-    <circle class="ko" cx="24" cy="38" r="2.7"/>
+    <circle cx="24" cy="38" r="2.7"/>
     </g>
     </g>`,
   line: `

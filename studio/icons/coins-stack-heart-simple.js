@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "coins-stack-heart-simple",
+  label: "Coins stack heart simple",
+  group: "Money states",
+  story: "Coins stack, heart beats",
+  color: "#FFBE2E",
+  accent: "#FF5C93",
+  body: "metal",
+  size: 0.2,
+  simple: "coins-stack-heart",
+  line: `<path class="s n" d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11 A17 17 0 0 0 20.74 10.33 Z"/><g data-part="base"><path class="s n" d="M22.74 34.78 L21.14 35.94 L19.37 36.8 L17.46 37.32 L15.5 37.5 L13.54 37.32 L11.63 36.8 L9.86 35.94 L8.26 34.78 L6.9 33.36 L5.81 31.71 L5.04 29.9 L4.6 27.98 L4.51 26.01 L4.78 24.05 L5.39 22.18 L6.32 20.44 L7.55 18.9 L8.26 18.22 L9.44 17.32 L11.18 16.39 L12.1 16.04 L13.54 15.68 L15.01 15.51 L15.99 15.51 L17.46 15.68 L18.43 15.9 L19.82 16.39 L20.71 16.81 L22.36 17.9 L23.78 19.26 L24.4 20.03 L25.19 21.29 L25.61 22.18 L26.1 23.57 L26.32 24.54 L26.49 26.01 L26.46 27.49 L26.34 27.84 L25.6 28.52 L24.43 30.14 L24.35 30.47 L23.73 31.64 L23.69 31.98 L23.32 32.9 L23.13 34.2 Z"/><path d="M22.92 34.62 L22.16 35.25 L21.35 35.81 L20.71 36.19 L19.82 36.61 L18.9 36.96 L17.95 37.22 L16.98 37.4 L16.24 37.48 L15.25 37.5 L14.27 37.43 L13.29 37.28 L12.34 37.04 L11.4 36.71 L10.73 36.41 L9.86 35.94 L9.03 35.4 L8.26 34.78 L7.55 34.1 L6.9 33.36 L6.46 32.76 L5.93 31.93 L5.48 31.05 L5.12 30.13 L4.83 29.19 L4.64 28.22 L4.52 27.24 L4.5 26.5 L4.54 25.51 L4.68 24.54 L4.9 23.57 L5.2 22.63 L5.59 21.73 L6.06 20.86 L6.6 20.03 L7.22 19.26 L7.72 18.72 L8.45 18.06 L9.24 17.46 L10.07 16.93 L10.95 16.48 L11.87 16.12 L12.57 15.9 L13.54 15.68 L14.51 15.54 L15.5 15.5 L16.49 15.54 L17.46 15.68 L18.43 15.9 L19.13 16.12 L20.05 16.48 L20.93 16.93 L21.76 17.46 L22.55 18.06 L23.28 18.72 L23.94 19.45 L24.54 20.24 L25.07 21.07 L25.52 21.95 L25.88 22.87 L26.1 23.57 L26.32 24.54 L26.46 25.51 L26.5 26.5 L26.46 27.49"/><path d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11"/></g><g data-part="mark"><path class="s ac" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M26.5 26.5 A11 11 0 0 1 15.5 37.5 A11 11 0 0 1 4.5 26.5 A11 11 0 0 1 15.5 15.5 A11 11 0 0 1 26.5 26.5 Z"/><path class="b" d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11 A17 17 0 0 0 20.74 10.33 Z"/><path class="ko i" d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11"/></g><path class="gap b" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/><g data-part="mark"><path class="i" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M26.5 26.5 A11 11 0 0 1 15.5 37.5 A11 11 0 0 1 4.5 26.5 A11 11 0 0 1 15.5 15.5 A11 11 0 0 1 26.5 26.5 Z" fill="#FFBE2E" stroke="#FFBE2E"/><path d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11 A17 17 0 0 0 20.74 10.33 Z" fill="#FFBE2E" stroke="#FFBE2E"/><path d="M20.74 10.33 A9.5 9.5 0 1 1 32.16 23.11" fill="none" stroke="#fff"/></g><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="none" stroke="#FF5C93"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [0, -2], hold: 50, sfx: "coin", part: "base"}, {verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150}],
+};

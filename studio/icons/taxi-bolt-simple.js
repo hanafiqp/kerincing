@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "taxi-bolt-simple",
+  label: "Taxi bolt simple",
+  group: "Stock & transport actions",
+  story: "Taxi honks, bolt zaps",
+  color: "#FFC21A",
+  accent: "#5B7CFF",
+  body: "metal",
+  size: 2,
+  simple: "taxi-bolt",
+  line: `<g data-part="base"><path class="s n" d="M25.95 33.72 L5.16 33.72 L5.18 23.95 L5.46 22.58 L6.06 21.54 L6.64 21.05 L7.36 20.71 L8.68 20.52 L33.32 20.52 L34.24 20.61 L34.64 20.71 L35.36 21.05 L35.67 21.28 L36.18 21.85 L35.47 22.54 L34.8 23.01 L33.64 24.23 L31.85 26.52 L31.05 27.39 L29.69 29.14 L29.32 29.5 L28.39 30.74 L28.02 31.11 L27.75 31.56 L27.32 31.92 L26.34 33.26 Z"/><path d="M14.84 10.84 V4.68 H27.16 V10.84"/><path d="M25.86 33.72 L5.16 33.72 L5.18 23.93 L5.24 23.42 L5.41 22.73 L5.66 22.13 L6 21.62 L6.58 21.09 L7.12 20.8 L7.73 20.61 L8.43 20.53 L33.32 20.52 L34.27 20.61 L35.07 20.88 L35.73 21.33 L36.24 21.95 M8.68 20.52 L11.67 12.95 L11.89 12.53 L12.16 12.14 L12.48 11.8 L13.04 11.37 L13.46 11.14 L13.91 10.98 L14.37 10.88 L14.84 10.84 L27.16 10.84 L27.63 10.88 L28.09 10.98 L28.75 11.25 L29.15 11.5 L29.52 11.8 L29.84 12.14 L30.23 12.74 L33.32 20.52 M9.56 33.72 L9.56 38.12"/><circle class="pt" cx="12.2" cy="27.12" r="2.6"/><circle class="pt" cx="29.8" cy="27.12" r="2.6"/></g><g data-part="mark"><path class="liq" d="M38.8 28 L31.6 36.8 H41.4 L34.2 45.2"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M5.16 33.72 V24.48 C5.16 21.93 6.39 20.52 8.68 20.52 H33.32 C35.61 20.52 36.84 21.93 36.84 24.48 V33.72 Z"/><path class="i" d="M14.84 10.84 V4.68 H27.16 V10.84"/><path class="i" d="M8.68 20.52 L11.67 12.95 A3.52 3.52 0 0 1 14.84 10.84 H27.16 A3.52 3.52 0 0 1 30.33 12.95 L33.32 20.52"/><path class="i" d="M9.56 33.72 V38.12"/><path class="i" d="M32.44 33.72 V38.12"/><circle class="ko pt" cx="12.2" cy="27.12" r="2.6"/><circle class="ko pt" cx="29.8" cy="27.12" r="2.6"/></g><path class="gap i" d="M38.8 28 L31.6 36.8 H41.4 L34.2 45.2"/><g data-part="mark"><path class="i" d="M38.8 28 L31.6 36.8 H41.4 L34.2 45.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M5.16 33.72 V24.48 C5.16 21.93 6.39 20.52 8.68 20.52 H33.32 C35.61 20.52 36.84 21.93 36.84 24.48 V33.72 Z" fill="#FFC21A" stroke="#FFC21A"/><path d="M14.84 10.84 V4.68 H27.16 V10.84" fill="none" stroke="#FFC21A"/><path d="M8.68 20.52 L11.67 12.95 A3.52 3.52 0 0 1 14.84 10.84 H27.16 A3.52 3.52 0 0 1 30.33 12.95 L33.32 20.52" fill="none" stroke="#FFC21A"/><path d="M9.56 33.72 V38.12" fill="none" stroke="#FFC21A"/><path d="M32.44 33.72 V38.12" fill="none" stroke="#FFC21A"/><circle cx="12.2" cy="27.12" r="2.6" fill="#fff"/><circle cx="29.8" cy="27.12" r="2.6" fill="#fff"/></g><path d="M38.8 28 L31.6 36.8 H41.4 L34.2 45.2" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M38.8 28 L31.6 36.8 H41.4 L34.2 45.2" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [-2.4, 0], hold: 50, sfx: "horn", part: "base"}, {verb: "pop", part: "mark", scale: 1.35, sfx: "zap", delay: 150}],
+};

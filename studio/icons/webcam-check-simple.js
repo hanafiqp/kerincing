@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "webcam-check-simple",
+  label: "Webcam check simple",
+  group: "Device states",
+  story: "Camera looks up, check lands",
+  color: "#06B6D4",
+  accent: "#2FC274",
+  body: "plastic",
+  size: 0.3,
+  simple: "webcam-check",
+  line: `<g data-part="base"><path class="s n" d="M23.5 34.49 L21.54 34.29 L19.61 33.82 L17.77 33.09 L16.05 32.12 L14.47 30.93 L13.4 29.9 L12.75 29.15 L11.61 27.53 L10.7 25.78 L10.34 24.86 L9.91 23.43 L9.58 21.48 L9.51 19.5 L9.71 17.54 L10.18 15.61 L10.91 13.77 L11.88 12.05 L12.75 10.85 L13.4 10.1 L14.85 8.75 L16.47 7.61 L18.22 6.7 L19.61 6.18 L21.54 5.71 L23.01 5.53 L24.5 5.51 L26.46 5.71 L27.91 6.04 L29.78 6.7 L31.53 7.61 L32.76 8.45 L34.25 9.75 L35.55 11.24 L36.64 12.89 L37.3 14.22 L37.82 15.61 L38.29 17.54 L38.49 19.5 L38.42 21.48 L38.2 22.95 L37.66 24.86 L37.09 26.23 L36.12 27.95 L35.25 29.15 L34.6 29.9 L33.15 31.25 L32.39 31.33 L31.89 31.09 L30.42 30.67 L28.98 30.63 L27.64 30.93 L26.74 31.25 L25.59 32 L24.27 33.31 L23.87 34.11 Z"/><path class="s lt" d="M29 20 A5 5 0 0 1 24 25 A5 5 0 0 1 19 20 A5 5 0 0 1 24 15 A5 5 0 0 1 29 20 Z"/><path d="M23.5 34.49 L22.27 34.4 L21.05 34.2 L19.85 33.89 L18.68 33.49 L17.55 32.99 L16.26 32.26 L15.24 31.55 L14.29 30.76 L13.4 29.9 L12.6 28.96 L11.88 27.95 L11.24 26.89 L10.7 25.78 L10.26 24.62 L9.91 23.43 L9.67 22.22 L9.52 20.74 L9.51 19.5 L9.6 18.27 L9.8 17.05 L10.11 15.85 L10.51 14.68 L11.01 13.55 L11.61 12.47 L12.3 11.44 L13.07 10.47 L13.92 9.57 L14.85 8.75 L16.05 7.88 L17.11 7.24 L18.22 6.7 L19.38 6.26 L20.57 5.91 L21.78 5.67 L23.26 5.52 L24.5 5.51 L25.73 5.6 L26.95 5.8 L28.15 6.11 L29.32 6.51 L30.45 7.01 L31.53 7.61 L32.56 8.3 L33.71 9.24 L34.6 10.1 L35.4 11.04 L36.12 12.05 L36.76 13.11 L37.3 14.22 L37.74 15.38 L38.14 16.81 L38.36 18.03 L38.48 19.26 L38.49 20.5 L38.4 21.73 L38.2 22.95 L37.89 24.15 L37.49 25.32 L36.99 26.45 L36.26 27.74 L35.55 28.76 L34.76 29.71 L33.9 30.6 L32.96 31.4"/><path d="M14 42.5 L25.75 42.5"/></g><g data-part="mark"><path class="liq" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M38.5 20 A14.5 14.5 0 0 1 24 34.5 A14.5 14.5 0 0 1 9.5 20 A14.5 14.5 0 0 1 24 5.5 A14.5 14.5 0 0 1 38.5 20 Z"/><path class="i" d="M14 42.5 H34"/><path class="ko i" d="M29 20 A5 5 0 0 1 24 25 A5 5 0 0 1 19 20 A5 5 0 0 1 24 15 A5 5 0 0 1 29 20 Z"/></g><path class="gap i" d="M29.5 37 L34.5 42 L43.5 31.5"/><g data-part="mark"><path class="i" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M38.5 20 A14.5 14.5 0 0 1 24 34.5 A14.5 14.5 0 0 1 9.5 20 A14.5 14.5 0 0 1 24 5.5 A14.5 14.5 0 0 1 38.5 20 Z" fill="#06B6D4" stroke="#06B6D4"/><path d="M14 42.5 H34" fill="none" stroke="#06B6D4"/><path d="M29 20 A5 5 0 0 1 24 25 A5 5 0 0 1 19 20 A5 5 0 0 1 24 15 A5 5 0 0 1 29 20 Z" fill="none" stroke="#fff"/></g><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#2FC274"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "rec", part: "base"}, {verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150}],
+};

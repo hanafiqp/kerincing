@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "umbrella-clock-simple",
+  label: "Umbrella clock simple",
+  group: "Tool actions",
+  story: "Rain drums on it, hands tick",
+  color: "#F0508A",
+  accent: "#B98CFF",
+  body: "cloth",
+  size: 0.4,
+  simple: "umbrella-clock",
+  line: `<g data-part="base"><path class="s" d="M26.49 21.96 L26.09 21.53 L25.46 21.02 L24.93 20.7 L24.16 20.34 L23.34 20.07 L22.47 19.89 L21.57 19.79 L20.66 19.78 L19.76 19.86 L18.88 20.02 L18.04 20.27 L17.44 20.51 L16.71 20.91 L16.21 21.26 L15.64 21.81 L15.28 22.28 L14.92 21.81 L14.35 21.26 L13.67 20.8 L12.92 20.42 L12.11 20.13 L11.25 19.93 L10.35 19.81 L9.45 19.78 L8.54 19.83 L7.65 19.97 L6.8 20.2 L6 20.51 L5.27 20.91 L4.77 21.26 L4.2 21.81 L3.84 22.28 L3.9 20.83 L4.07 19.43 L4.34 18.08 L4.8 16.58 L5.29 15.35 L5.99 14 L6.69 12.92 L7.61 11.74 L8.48 10.81 L9.6 9.81 L10.63 9.04 L11.93 8.24 L13.31 7.56 L14.55 7.07 L16.07 6.61 L17.43 6.31 L19.3 6.07 L21 6 L22.94 6.09 L24.8 6.36 L26.37 6.73 L28.08 7.3 L29.69 8.04 L31.19 8.92 L32.57 9.95 L33.82 11.11 L34.93 12.4 L35.79 13.63 L36.62 15.15 L37.2 16.58 L37.71 18.3 L38 19.89"/><path d="M32.55 19.78 L31.65 19.81 L30.97 19.89 L30.1 20.07 L29.48 20.27 L28.69 20.6 L28.15 20.91 L27.65 21.26 L27.21 21.67"/><path d="M21 20.08 L21 28.48 M19.56 37.21 L19.16 37.5 L18.73 37.74 L18.02 38 L17.54 38.09 L17.04 38.12 L16.54 38.09 L16.06 38 L15.35 37.74 L14.92 37.5 L14.52 37.21 L14.15 36.87 L13.7 36.28 L13.46 35.85 L13.27 35.38 L13.15 34.9 L13.08 34.16"/></g><g data-part="mark"><path class="s ac" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M3.84 22.28 C3.84 12.6 11.32 6 21 6 C30.68 6 38.16 12.6 38.16 22.28 C35.96 18.94 28.92 18.94 26.72 22.28 C24.52 18.94 17.48 18.94 15.28 22.28 C13.08 18.94 6.04 18.94 3.84 22.28 Z"/><path class="i" d="M21 20.08 V34.16 A3.96 3.96 0 0 1 13.08 34.16"/></g><path class="gap b" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><path class="gap i" d="M35 30.8 V35.4 L38 37.4"/><g data-part="mark"><path class="i" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path class="i" d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M3.84 22.28 C3.84 12.6 11.32 6 21 6 C30.68 6 38.16 12.6 38.16 22.28 C35.96 18.94 28.92 18.94 26.72 22.28 C24.52 18.94 17.48 18.94 15.28 22.28 C13.08 18.94 6.04 18.94 3.84 22.28 Z" fill="#F0508A" stroke="#F0508A"/><path d="M21 20.08 V34.16 A3.96 3.96 0 0 1 13.08 34.16" fill="none" stroke="#F0508A"/></g><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="none" stroke="#B98CFF"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#B98CFF"/></g></g></g></svg>`,
+  parts: {base: null, mark: null, hands: "mark"},
+  motion: [{verb: "slide", by: [0, -2], hold: 50, sfx: "rain", part: "base"}, {verb: "spin", part: "hands", pivot: [36.5, 36.5], style: "tick", step: 90, steps: 4, delay: 50}],
+};

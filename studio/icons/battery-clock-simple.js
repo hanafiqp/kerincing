@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "battery-clock-simple",
+  label: "Battery clock simple",
+  group: "Device states",
+  story: "Cells fill up, hands tick",
+  color: "#84CC16",
+  accent: "#B98CFF",
+  body: "metal",
+  size: 0.3,
+  simple: "battery-clock",
+  line: `<g data-part="base"><path class="s n" d="M20.77 28.48 L7.31 28.45 L6.35 28.23 L5.46 27.81 L4.69 27.19 L4.36 26.82 L4.07 26.42 L3.65 25.53 L3.43 24.57 L3.4 13.52 L3.51 12.54 L3.84 11.61 L4.36 10.78 L5.06 10.08 L5.89 9.56 L6.35 9.37 L7.31 9.15 L7.8 9.12 L30.24 9.12 L30.73 9.15 L31.69 9.37 L32.58 9.79 L33.35 10.41 L33.97 11.18 L34.2 11.61 L34.39 12.07 L34.61 13.03 L34.64 19.28 L33.97 19.73 L31.93 20.01 L30.61 20.34 L29.31 20.8 L27.46 21.68 L26.3 22.41 L24.7 23.69 L23.73 24.65 L22.45 26.25 L21.39 28.01 Z"/><path d="M21.01 28.48 L7.31 28.45 L6.35 28.23 L5.67 27.93 L4.87 27.36 L4.36 26.82 L3.95 26.21 L3.65 25.53 L3.51 25.06 L3.41 24.33 L3.41 13.27 L3.57 12.3 L3.95 11.39 L4.36 10.78 L4.69 10.41 L5.46 9.79 L5.89 9.56 L6.58 9.29 L7.31 9.15 L7.8 9.12 L30.24 9.12 L30.98 9.18 L31.69 9.37 L32.58 9.79 L33.17 10.24 L33.52 10.59 L34.09 11.39 L34.47 12.3 L34.61 13.03 L34.64 13.52 L34.64 19.41 M39.04 16.16 L39.04 20"/><path d="M10.88 16.16 V21.44"/><path d="M19.02 16.16 V21.44"/><path d="M27.16 16.16 V21.44"/></g><g data-part="mark"><path class="s ac" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M7.8 9.12 H30.24 A4.4 4.4 0 0 1 34.64 13.52 V24.08 A4.4 4.4 0 0 1 30.24 28.48 H7.8 A4.4 4.4 0 0 1 3.4 24.08 V13.52 A4.4 4.4 0 0 1 7.8 9.12 Z"/><path class="i" d="M39.04 16.16 V21.44"/><path class="ko i" d="M10.88 16.16 V21.44"/><path class="ko i" d="M19.02 16.16 V21.44"/><path class="ko i" d="M27.16 16.16 V21.44"/></g><path class="gap b" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><path class="gap i" d="M35 30.8 V35.4 L38 37.4"/><g data-part="mark"><path class="i" d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z"/><g data-part="hands"><path class="i" d="M35 30.8 V35.4 L38 37.4"/></g></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M7.8 9.12 H30.24 A4.4 4.4 0 0 1 34.64 13.52 V24.08 A4.4 4.4 0 0 1 30.24 28.48 H7.8 A4.4 4.4 0 0 1 3.4 24.08 V13.52 A4.4 4.4 0 0 1 7.8 9.12 Z" fill="#84CC16" stroke="#84CC16"/><path d="M39.04 16.16 V21.44" fill="none" stroke="#84CC16"/><path d="M10.88 16.16 V21.44" fill="none" stroke="#fff"/><path d="M19.02 16.16 V21.44" fill="none" stroke="#fff"/><path d="M27.16 16.16 V21.44" fill="none" stroke="#fff"/></g><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M44 35 A9 9 0 0 1 35 44 A9 9 0 0 1 26 35 A9 9 0 0 1 35 26 A9 9 0 0 1 44 35 Z" fill="none" stroke="#B98CFF"/><g data-part="hands"><path d="M35 30.8 V35.4 L38 37.4" fill="none" stroke="#B98CFF"/></g></g></g></svg>`,
+  parts: {base: null, mark: null, hands: "mark"},
+  motion: [{verb: "slide", by: [0, 2], hold: 50, sfx: "charge", part: "base"}, {verb: "spin", part: "hands", pivot: [36.5, 36.5], style: "tick", step: 90, steps: 4, delay: 50}],
+};

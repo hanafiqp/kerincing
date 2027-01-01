@@ -22,7 +22,7 @@ export default {
     <path d="M10 9 H38 A6 6 0 0 1 44 15 V35 A6 6 0 0 1 38 41 H10 A6 6 0 0 1 4 35 V15 A6 6 0 0 1 10 9 Z"/>
     <path class="ko" d="M23 22 A8 8 0 1 0 39 22 A8 8 0 1 0 23 22 Z"/>
     <path class="ko" d="M10.4 15 H17.6 A1.4 1.4 0 0 1 19 16.4 V21.6 A1.4 1.4 0 0 1 17.6 23 H10.4 A1.4 1.4 0 0 1 9 21.6 V16.4 A1.4 1.4 0 0 1 10.4 15 Z"/>
-    <circle class="ko" cx="31" cy="22" r="3.2"/>
+    <circle cx="31" cy="22" r="3.2"/>
     </g>
     <g data-part="button">
     <path class="gap" d="M11 4 H18 A2 2 0 0 1 20 6 V8 A2 2 0 0 1 18 10 H11 A2 2 0 0 1 9 8 V6 A2 2 0 0 1 11 4 Z"/>

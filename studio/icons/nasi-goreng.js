@@ -24,7 +24,7 @@ export default {
     <path class="gap" d="M8 30 C9 18 17 13 24 13 C31 13 39 18 40 30 Z"/>
     <path d="M8 30 C9 18 17 13 24 13 C31 13 39 18 40 30 Z"/>
     <path class="ko" d="M15 20 C17 14 30 13 33 20 C32 25 27 24 24 26 C20 25 16 25 15 20 Z"/>
-    <circle class="ko" cx="24" cy="19.4" r="2.8"/>
+    <circle cx="24" cy="19.4" r="2.8"/>
     </g>`,
   line: `
     <g data-part="plate">

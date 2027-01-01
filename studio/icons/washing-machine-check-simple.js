@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "washing-machine-check-simple",
+  label: "Washing machine check simple",
+  group: "Laundry & cleaning actions",
+  story: "Drum turns, check lands",
+  color: "#4C6EF5",
+  accent: "#2FC274",
+  body: "metal",
+  size: 2.4,
+  simple: "washing-machine-check",
+  line: `<g data-part="base"><path class="s n" d="M22.72 38.12 L9.95 38.09 L9.46 38.01 L8.53 37.68 L7.7 37.16 L7 36.46 L6.48 35.63 L6.15 34.7 L6.04 33.72 L6.04 9.08 L6.15 8.1 L6.48 7.17 L6.71 6.74 L7.33 5.97 L8.1 5.35 L8.99 4.93 L9.46 4.79 L10.44 4.68 L32.05 4.71 L33.01 4.93 L33.9 5.35 L34.67 5.97 L35.29 6.74 L35.71 7.63 L35.85 8.1 L35.96 9.08 L35.96 30.27 L35.64 30.91 L34.78 31.84 L34.35 32.46 L34.03 32.52 L33.16 31.77 L32.3 31.28 L31.44 30.95 L30.51 30.72 L28.69 30.66 L27.83 30.83 L26.26 31.52 L24.93 32.59 L23.91 33.96 L23.56 34.73 L23.36 35.55 L23.11 37.23 Z"/><path class="s lt" d="M28.92 25.36 A7.92 7.92 0 0 1 21 33.28 A7.92 7.92 0 0 1 13.08 25.36 A7.92 7.92 0 0 1 21 17.44 A7.92 7.92 0 0 1 28.92 25.36 Z"/><path d="M23.11 38.12 L10.44 38.12 L9.7 38.06 L8.76 37.79 L8.31 37.57 L7.7 37.16 L7 36.46 L6.48 35.63 L6.15 34.7 L6.04 33.72 L6.05 8.83 L6.21 7.86 L6.59 6.95 L6.85 6.53 L7.33 5.97 L8.1 5.35 L8.99 4.93 L9.46 4.79 L10.19 4.69 L31.56 4.68 L32.3 4.74 L33.01 4.93 L33.9 5.35 L34.49 5.8 L35.15 6.53 L35.52 7.17 L35.85 8.1 L35.95 8.83 L35.96 30.24"/><circle class="pt" cx="12.9" cy="11.28" r="2.4"/><path d="M22.76 11.28 H28.92"/><path d="M13.08 25.36 C15.93 23.25 18.15 23.25 21 25.36 C23.85 27.47 26.07 27.47 28.92 25.36"/></g><g data-part="mark"><path class="liq" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10.44 4.68 H31.56 A4.4 4.4 0 0 1 35.96 9.08 V33.72 A4.4 4.4 0 0 1 31.56 38.12 H10.44 A4.4 4.4 0 0 1 6.04 33.72 V9.08 A4.4 4.4 0 0 1 10.44 4.68 Z"/><circle class="ko pt" cx="12.9" cy="11.28" r="2.4"/><path class="ko i" d="M22.76 11.28 H28.92"/><path class="ko i" d="M28.92 25.36 A7.92 7.92 0 0 1 21 33.28 A7.92 7.92 0 0 1 13.08 25.36 A7.92 7.92 0 0 1 21 17.44 A7.92 7.92 0 0 1 28.92 25.36 Z"/><path class="ko i" d="M13.08 25.36 C15.93 23.25 18.15 23.25 21 25.36 C23.85 27.47 26.07 27.47 28.92 25.36"/></g><path class="gap i" d="M29.5 37 L34.5 42 L43.5 31.5"/><g data-part="mark"><path class="i" d="M29.5 37 L34.5 42 L43.5 31.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10.44 4.68 H31.56 A4.4 4.4 0 0 1 35.96 9.08 V33.72 A4.4 4.4 0 0 1 31.56 38.12 H10.44 A4.4 4.4 0 0 1 6.04 33.72 V9.08 A4.4 4.4 0 0 1 10.44 4.68 Z" fill="#4C6EF5" stroke="#4C6EF5"/><circle cx="12.9" cy="11.28" r="2.4" fill="#fff"/><path d="M22.76 11.28 H28.92" fill="none" stroke="#fff"/><path d="M28.92 25.36 A7.92 7.92 0 0 1 21 33.28 A7.92 7.92 0 0 1 13.08 25.36 A7.92 7.92 0 0 1 21 17.44 A7.92 7.92 0 0 1 28.92 25.36 Z" fill="none" stroke="#fff"/><path d="M13.08 25.36 C15.93 23.25 18.15 23.25 21 25.36 C23.85 27.47 26.07 27.47 28.92 25.36" fill="none" stroke="#fff"/></g><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.5 37 L34.5 42 L43.5 31.5" fill="none" stroke="#2FC274"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 3, cycles: 1, tone: "none", sfx: "motor", part: "base"}, {verb: "pop", part: "mark", scale: 1.35, sfx: "success", delay: 150}],
+};

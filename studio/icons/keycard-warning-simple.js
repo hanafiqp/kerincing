@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "keycard-warning-simple",
+  label: "Keycard warning simple",
+  group: "Room & key actions",
+  story: "Card taps in, warning wobbles",
+  color: "#D6409F",
+  accent: "#FFC83D",
+  body: "plastic",
+  size: 0.1,
+  simple: "keycard-warning",
+  line: `<g data-part="base"><path class="s n" d="M29.41 37.65 L12.59 37.65 L11.63 37.43 L10.74 37.01 L9.97 36.39 L9.35 35.62 L9.12 35.19 L8.79 34.26 L8.68 33.28 L8.68 9.52 L8.79 8.54 L9.12 7.61 L9.64 6.78 L9.97 6.41 L10.74 5.79 L11.17 5.56 L12.1 5.23 L13.08 5.12 L29.41 5.15 L30.37 5.37 L31.26 5.79 L32.03 6.41 L32.65 7.18 L32.88 7.61 L33.21 8.54 L33.32 9.52 L33.32 22.39 L32.64 23.18 L31.94 23.71 L31.37 24.45 L30.87 25.22 L30.49 26.09 L30.24 27.05 L30.13 28.08 L30.1 30.72 L30.18 32.66 L30.1 33.13 L30.18 34.55 L30.1 37.22 Z"/><path class="s lt" d="M24.52 24.92 A3.52 3.52 0 0 1 21 28.44 A3.52 3.52 0 0 1 17.48 24.92 A3.52 3.52 0 0 1 21 21.4 A3.52 3.52 0 0 1 24.52 24.92 Z"/><path d="M29.66 37.62 L28.92 37.68 L12.59 37.65 L11.86 37.51 L10.95 37.13 L10.15 36.56 L9.49 35.83 L9.12 35.19 L8.93 34.73 L8.74 34.02 L8.68 33.28 L8.68 9.52 L8.79 8.54 L9.01 7.84 L9.35 7.18 L9.64 6.78 L10.15 6.24 L10.74 5.79 L11.17 5.56 L11.86 5.29 L12.59 5.15 L29.17 5.13 L30.14 5.29 L31.05 5.67 L31.66 6.08 L32.03 6.41 L32.65 7.18 L33.07 8.07 L33.29 9.03 L33.32 22.64"/><path d="M15.72 12.6 H26.28"/><path d="M21 28.44 V31.96"/></g><g data-part="mark"><path class="liq" d="M36.5 28.2 V37"/><circle class="pt ac" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M13.08 5.12 H28.92 A4.4 4.4 0 0 1 33.32 9.52 V33.28 A4.4 4.4 0 0 1 28.92 37.68 H13.08 A4.4 4.4 0 0 1 8.68 33.28 V9.52 A4.4 4.4 0 0 1 13.08 5.12 Z"/><path class="ko i" d="M15.72 12.6 H26.28"/><path class="ko i" d="M24.52 24.92 A3.52 3.52 0 0 1 21 28.44 A3.52 3.52 0 0 1 17.48 24.92 A3.52 3.52 0 0 1 21 21.4 A3.52 3.52 0 0 1 24.52 24.92 Z"/><path class="ko i" d="M21 28.44 V31.96"/></g><path class="gap i" d="M36.5 28.2 V37"/><path class="gap b" d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z"/><g data-part="mark"><path class="i" d="M36.5 28.2 V37"/><circle class="pt" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M13.08 5.12 H28.92 A4.4 4.4 0 0 1 33.32 9.52 V33.28 A4.4 4.4 0 0 1 28.92 37.68 H13.08 A4.4 4.4 0 0 1 8.68 33.28 V9.52 A4.4 4.4 0 0 1 13.08 5.12 Z" fill="#D6409F" stroke="#D6409F"/><path d="M15.72 12.6 H26.28" fill="none" stroke="#fff"/><path d="M24.52 24.92 A3.52 3.52 0 0 1 21 28.44 A3.52 3.52 0 0 1 17.48 24.92 A3.52 3.52 0 0 1 21 21.4 A3.52 3.52 0 0 1 24.52 24.92 Z" fill="none" stroke="#fff"/><path d="M21 28.44 V31.96" fill="none" stroke="#fff"/></g><path d="M36.5 28.2 V37" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 V37" fill="none" stroke="#FFC83D"/><circle cx="36.5" cy="43.4" r="2.5" fill="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [0, -2.4], hold: 50, sfx: "swipe", part: "base"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150}],
+};

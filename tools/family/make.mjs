@@ -206,7 +206,7 @@ function add(name, group, base, kind, over = {}) {
   if (m && under) for (const s of hit) s.sfx = under;
   icons[name] = { name, label: over.name ?? say(name), group, story: over.story ?? (m ? `${B.noun}, ${said(off ? "off" : kind)}` : B.noun), color: B.color, ...(m && !face && { accent }), ...(B.accent2 && { accent2: B.accent2 }), body: B.body, size: B.size,
     svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${put("svg")}</svg>`, glyph: put("glyph"), line: put("line"), parts,
-    ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside] } }), motion: [...hit, ...then] };
+    ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside], ...(d.top?.length && { top: d.top }) } }), motion: [...hit, ...then] };
 }
 const family = (group, base, kinds, over) => { for (const k of kinds.split(" ")) add(BASES[base].last ? `${k}-${base}` : `${base}-${k}`, group, base, KIND[k] ?? k, over); };
 
@@ -262,7 +262,7 @@ const from = async (icon, base) => {
   const i = await known(icon), inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["base", "mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
   const wrap = (s) => `<g data-part="base">${taken.reduce((t, p) => t.replaceAll(`data-part="${p}"`, `data-part="${p}0"`), s.replace(/<svg[^>]*>|<\/svg>|<!--.*?-->/g, "").replace(/\s*\n\s*/g, ""))}</g>`;
   const parts = { base: null, ...Object.fromEntries(own.map((p) => [name(p), i.parts?.[p] ?? inside[p] ? name(i.parts?.[p] ?? inside[p]) : "base"])) };
-  return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"] }) };
+  return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"], top: (i.glass?.top ?? []).filter((p) => own.includes(p)).map(name) }) };
 };
 // A base we draw here: parts is a list of [name, what layer() takes, the part it sits in].
 const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C) => { const ls = parts(C); return { ...stack(...ls.map(([p, l]) => (l.svg ? l : layer(p, C, l)))), parts: Object.fromEntries(ls.map(([p, , up]) => [p, up ?? null])), steps: [base.step].flat(), back: ls.filter(([, , up]) => !up).map(([p]) => p) }; } });
@@ -270,7 +270,7 @@ const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C)
 const bare = (key, name, group, story) => add(name ?? key, group, key, null, { noun: story, under: undefined });
 const things = maker({ icons, layer, stack, shades, say });
 const kit = { things, own, bare, from, add, family, draw, colorOf, BASES, solid, icons, disc, box, cap, band, shift, shades, layer, stack, mixed, n, heart, star, HEAD, BODY, BUBBLE, SHIELD };
-for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs", "./signs2.mjs", "./arrows2.mjs", "./layout2.mjs", "./sets2.mjs", "./trips.mjs", "./things2.mjs", "./things3.mjs", "./code.mjs", "./work.mjs", "./things4.mjs", "./pairs2.mjs"]) await (await import(f)).default(kit);
+for (const f of ["./special.mjs", "./basics.mjs", "./signs.mjs", "./arrows.mjs", "./plain.mjs", "./objects.mjs", "./letters.mjs", "./faces.mjs", "./weather.mjs", "./space.mjs", "./sets.mjs", "./layout.mjs", "./text.mjs", "./charts.mjs", "./people.mjs", "./food.mjs", "./animals.mjs", "./places.mjs", "./moving.mjs", "./house.mjs", "./hobby.mjs", "./culture.mjs", "./tech.mjs", "./pairs.mjs", "./signs2.mjs", "./arrows2.mjs", "./layout2.mjs", "./sets2.mjs", "./trips.mjs", "./things2.mjs", "./things3.mjs", "./code.mjs", "./work.mjs", "./things4.mjs", "./pairs2.mjs", "./pairs3.mjs"]) await (await import(f)).default(kit);
 
 const file = (i) => {
   const q = (v) => JSON.stringify(v), tidy = (s) => s.replace(/ {2,}/g, " ").replace(/ Z/g, " Z").replace(/ "/g, '"').replace(/></g, ">\n    <").replace(/`/g, "");

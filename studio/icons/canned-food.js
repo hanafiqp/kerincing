@@ -28,7 +28,7 @@ export default {
     <path d="M9.2 4.6 H38.8 A3.6 3.6 0 0 1 42.4 8.2 V9.4 A3.6 3.6 0 0 1 38.8 13 H9.2 A3.6 3.6 0 0 1 5.6 9.4 V8.2 A3.6 3.6 0 0 1 9.2 4.6 Z"/>
     </g>
     <g data-part="label">
-    <circle class="ko" cx="24" cy="26.6" r="4.4"/>
+    <circle cx="24" cy="26.6" r="4.4"/>
     </g>`,
   line: `
     <g data-part="can">

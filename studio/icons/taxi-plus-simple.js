@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "taxi-plus-simple",
+  label: "Taxi plus simple",
+  group: "Stock & transport actions",
+  story: "Taxi honks, plus spins in",
+  color: "#FFC21A",
+  accent: "#5B7CFF",
+  body: "metal",
+  size: 2,
+  simple: "taxi-plus",
+  line: `<g data-part="base"><path class="s n" d="M23.48 33.72 L5.16 33.72 L5.18 23.95 L5.46 22.58 L5.82 21.85 L6.33 21.28 L6.98 20.86 L7.36 20.71 L8.68 20.52 L33.32 20.52 L34.24 20.61 L34.64 20.71 L35.36 21.05 L35.67 21.28 L36.18 21.85 L36.67 23 L35.94 23.21 L35.21 23.26 L34.5 23.45 L32.57 24.53 L31.53 25.58 L31.08 26.13 L30.72 26.79 L30.24 28.2 L30.12 29.74 L29.83 30.16 L29.03 30.15 L28.3 30.27 L27.55 30.45 L26.89 30.74 L25.59 31.5 L24.54 32.53 L24.15 33.14 Z"/><path d="M14.84 10.84 V4.68 H27.16 V10.84"/><path d="M23.62 33.72 L5.16 33.72 L5.16 24.48 L5.21 23.67 L5.34 22.95 L5.56 22.32 L6 21.62 L6.42 21.2 L6.93 20.88 L7.31 20.73 L7.96 20.57 L8.43 20.53 L33.57 20.53 L34.04 20.57 L34.69 20.73 L35.07 20.88 L35.58 21.2 L35.87 21.47 L36.24 21.95 L36.52 22.52 L36.66 22.95 M8.68 20.52 L11.67 12.95 L11.89 12.53 L12.16 12.14 L12.48 11.8 L13.04 11.37 L13.46 11.14 L13.91 10.98 L14.37 10.88 L14.84 10.84 L27.16 10.84 L27.63 10.88 L28.09 10.98 L28.75 11.25 L29.15 11.5 L29.52 11.8 L29.84 12.14 L30.23 12.74 L33.32 20.52 M9.56 33.72 L9.56 38.12"/><circle class="pt" cx="12.2" cy="27.12" r="2.6"/><circle class="pt" cx="29.8" cy="27.12" r="2.6"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M5.16 33.72 V24.48 C5.16 21.93 6.39 20.52 8.68 20.52 H33.32 C35.61 20.52 36.84 21.93 36.84 24.48 V33.72 Z"/><path class="i" d="M14.84 10.84 V4.68 H27.16 V10.84"/><path class="i" d="M8.68 20.52 L11.67 12.95 A3.52 3.52 0 0 1 14.84 10.84 H27.16 A3.52 3.52 0 0 1 30.33 12.95 L33.32 20.52"/><path class="i" d="M9.56 33.72 V38.12"/><path class="i" d="M32.44 33.72 V38.12"/><circle class="ko pt" cx="12.2" cy="27.12" r="2.6"/><circle class="ko pt" cx="29.8" cy="27.12" r="2.6"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M5.16 33.72 V24.48 C5.16 21.93 6.39 20.52 8.68 20.52 H33.32 C35.61 20.52 36.84 21.93 36.84 24.48 V33.72 Z" fill="#FFC21A" stroke="#FFC21A"/><path d="M14.84 10.84 V4.68 H27.16 V10.84" fill="none" stroke="#FFC21A"/><path d="M8.68 20.52 L11.67 12.95 A3.52 3.52 0 0 1 14.84 10.84 H27.16 A3.52 3.52 0 0 1 30.33 12.95 L33.32 20.52" fill="none" stroke="#FFC21A"/><path d="M9.56 33.72 V38.12" fill="none" stroke="#FFC21A"/><path d="M32.44 33.72 V38.12" fill="none" stroke="#FFC21A"/><circle cx="12.2" cy="27.12" r="2.6" fill="#fff"/><circle cx="29.8" cy="27.12" r="2.6" fill="#fff"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [-2.4, 0], hold: 50, sfx: "horn", part: "base"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

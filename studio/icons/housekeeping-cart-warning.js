@@ -1,0 +1,99 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "housekeeping-cart-warning", label: "Housekeeping cart warning", group: "Laundry & cleaning actions", story: "Cart rolls on, warning wobbles", color: "#15AABF", accent: "#FFC83D",
+  body: "metal", size: 1.8,
+  glass: { front: ["mark"], back: ["base"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="base">
+    <g data-part="cart">
+    <g data-part="wheelB">
+    <circle cx="18" cy="41" r="4" fill="#3A3F4B"/>
+    <circle class="dt" cx="18" cy="41" r="1.6" fill="#D2F4F9"/>
+    <rect class="dt" x="17.2" y="37.6" width="1.6" height="2.4" rx=".8" fill="#D2F4F9"/>
+    </g>
+    <g data-part="wheelF">
+    <circle cx="36" cy="41" r="4" fill="#3A3F4B"/>
+    <circle class="dt" cx="36" cy="41" r="1.6" fill="#D2F4F9"/>
+    <rect class="dt" x="35.2" y="37.6" width="1.6" height="2.4" rx=".8" fill="#D2F4F9"/>
+    </g>
+    <path d="M40 13 H43 V27 H40" fill="none" stroke="#0C7F90" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="sh" d="M17 9 H37 A3 3 0 0 1 40 12 V37 H14 V12 A3 3 0 0 1 17 9 Z" fill="#0C7F90" transform="translate(0 1.2)"/>
+    <path d="M17 9 H37 A3 3 0 0 1 40 12 V37 H14 V12 A3 3 0 0 1 17 9 Z" fill="#15AABF"/>
+    <path d="M18.5 12.5 H35.5 A1.5 1.5 0 0 1 37 14 V22 H17 V14 A1.5 1.5 0 0 1 18.5 12.5 Z" fill="#D2F4F9"/>
+    <path d="M17 25 H37 V34 H17 Z" fill="#D2F4F9"/>
+    <path d="M21.5 16 H32.5 A2 2 0 0 1 34.5 18 V22 H19.5 V18 A2 2 0 0 1 21.5 16 Z" fill="#FF8FB1"/>
+    <rect class="dt" x="19.5" y="19" width="15" height="1.4" fill="#E0628A"/>
+    <path d="M21.5 28 H32.5 A2 2 0 0 1 34.5 30 V34 H19.5 V30 A2 2 0 0 1 21.5 28 Z" fill="#FF8FB1"/>
+    <rect class="dt" x="19.5" y="31" width="15" height="1.4" fill="#E0628A"/>
+    <path class="sh" d="M5 13 H16 V32 A4.5 4.5 0 0 1 11.5 36.5 H9.5 A4.5 4.5 0 0 1 5 32 Z" fill="#5A3DD6" transform="translate(0 1.2)"/>
+    <path d="M5 13 H16 V32 A4.5 4.5 0 0 1 11.5 36.5 H9.5 A4.5 4.5 0 0 1 5 32 Z" fill="#7C5CFA"/>
+    <rect class="dt" x="5" y="13" width="11" height="2.4" fill="#5A3DD6"/>
+    <rect class="hl" x="7" y="18" width="1.6" height="9" rx=".8" fill="#fff" opacity=".35"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="sh" d="M26.9 34.6 A8.7 8.7 0 1 0 44.3 34.6 A8.7 8.7 0 1 0 26.9 34.6 Z" fill="#c1993a" transform="translate(0 1.1)"/>
+    <path d="M26.9 34.6 A8.7 8.7 0 1 0 44.3 34.6 A8.7 8.7 0 1 0 26.9 34.6 Z" fill="#FFC83D"/>
+    <path d="M34.15 30.4 A1.45 1.45 0 0 1 37.05 30.4 L37.05 35.3 A1.45 1.45 0 0 1 34.15 35.3 Z" fill="#fff"/>
+    <path d="M33.92 38.6 A1.68 1.68 0 1 0 37.28 38.6 A1.68 1.68 0 1 0 33.92 38.6 Z" fill="#fff"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="base">
+    <g data-part="cart">
+    <g data-part="wheelB">
+    <circle cx="18" cy="41" r="4"/>
+    <circle class="ko" cx="18" cy="39.4" r="1.3"/>
+    </g>
+    <g data-part="wheelF">
+    <circle cx="36" cy="41" r="4"/>
+    <circle class="ko" cx="36" cy="39.4" r="1.3"/>
+    </g>
+    <path d="M40 12 H44.2 V28 H40 V25.6 H41.8 V14.4 H40 Z"/>
+    <path class="gap" d="M17 9 H37 A3 3 0 0 1 40 12 V37 H14 V12 A3 3 0 0 1 17 9 Z"/>
+    <path d="M17 9 H37 A3 3 0 0 1 40 12 V37 H14 V12 A3 3 0 0 1 17 9 Z"/>
+    <path class="ko" d="M18.5 12.5 H35.5 A1.5 1.5 0 0 1 37 14 V22 H17 V14 A1.5 1.5 0 0 1 18.5 12.5 Z"/>
+    <path class="ko" d="M17 25 H37 V34 H17 Z"/>
+    <path d="M21.5 16 H32.5 A2 2 0 0 1 34.5 18 V22 H19.5 V18 A2 2 0 0 1 21.5 16 Z"/>
+    <path d="M21.5 28 H32.5 A2 2 0 0 1 34.5 30 V34 H19.5 V30 A2 2 0 0 1 21.5 28 Z"/>
+    <path class="gap" d="M5 13 H16 V32 A4.5 4.5 0 0 1 11.5 36.5 H9.5 A4.5 4.5 0 0 1 5 32 Z"/>
+    <path d="M5 13 H16 V32 A4.5 4.5 0 0 1 11.5 36.5 H9.5 A4.5 4.5 0 0 1 5 32 Z"/>
+    <rect class="ko dt" x="5" y="15.5" width="11" height="1.6"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="gap" d="M26.9 34.6 A8.7 8.7 0 1 0 44.3 34.6 A8.7 8.7 0 1 0 26.9 34.6 Z"/>
+    <path d="M26.9 34.6 A8.7 8.7 0 1 0 44.3 34.6 A8.7 8.7 0 1 0 26.9 34.6 Z"/>
+    <path class="ko" d="M34.15 30.4 A1.45 1.45 0 0 1 37.05 30.4 L37.05 35.3 A1.45 1.45 0 0 1 34.15 35.3 Z"/>
+    <path class="ko" d="M33.92 38.6 A1.68 1.68 0 1 0 37.28 38.6 A1.68 1.68 0 1 0 33.92 38.6 Z"/>
+    </g>`,
+  line: `
+    <g data-part="base">
+    <g data-part="cart">
+    <g data-part="wheelB">
+    <circle class="s" cx="18" cy="41" r="4"/>
+    <circle class="dot" cx="18" cy="39.7" r="1"/>
+    </g>
+    <g data-part="wheelF">
+    <circle class="s" cx="36" cy="41" r="4"/>
+    <circle class="dot" cx="36" cy="39.7" r="1"/>
+    </g>
+    <path d="M40 13 H43 V27 H40"/>
+    <path class="s" d="M17 9 H37 A3 3 0 0 1 40 12 V37 H14 V12 A3 3 0 0 1 17 9 Z"/>
+    <path class="s lt" d="M18.5 12.5 H35.5 A1.5 1.5 0 0 1 37 14 V22 H17 V14 A1.5 1.5 0 0 1 18.5 12.5 Z"/>
+    <path class="s" d="M21.5 16 H32.5 A2 2 0 0 1 34.5 18 V22 H19.5 V18 A2 2 0 0 1 21.5 16 Z"/>
+    <path class="s" d="M5 13 H16 V32 A4.5 4.5 0 0 1 11.5 36.5 H9.5 A4.5 4.5 0 0 1 5 32 Z"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <circle class="s ac" cx="35.6" cy="34.6" r="8.7"/>
+    <path d="M35.6 30.4 L35.6 35.3"/>
+    <circle class="dot" cx="35.6" cy="38.6" r="1.4"/>
+    </g>`,
+  pen: { 5: [11, 7.3], 7: "M33.2 19 L20.8 19", 9: [34.4, 6.2] },
+  parts: { base: null, cart: "base", wheelB: "cart", wheelF: "cart", mark: null },
+  motion: [
+    { verb: "slide", by: [-3, 0], hold: 50, sfx: "rattle", part: "base" },
+    { verb: "ring", part: "mark", pivot: [35.6, 34.6], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150 },
+  ],
+};

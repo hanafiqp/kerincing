@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "cat-heart-simple",
+  label: "Cat heart simple",
+  group: "Plant & pet actions",
+  story: "Cat answers, heart beats",
+  color: "#FF9F43",
+  accent: "#FF5C93",
+  body: "creature",
+  size: 0.4,
+  simple: "cat-heart",
+  line: `<g data-part="base"><path class="s n" d="M22.89 36.7 L20.52 36.79 L18.65 36.64 L16.46 36.16 L14.45 35.38 L12.64 34.31 L11.06 32.97 L9.73 31.37 L8.87 29.91 L8.18 28.3 L7.8 27 L7.53 25.62 L7.39 24.17 L7.36 6.44 L15.28 11.28 L16.53 10.96 L17.93 10.73 L21 10.55 L24.07 10.73 L25.47 10.96 L26.72 11.28 L34.64 6.44 L34.64 23.16 L34.58 24.66 L33.9 24.89 L33.16 24.85 L30.97 25.2 L29.56 25.69 L28.19 26.35 L26.95 27.25 L25.81 28.27 L24.44 30.13 L23.79 31.52 L23.16 33.72 L23.01 35.22 L23.1 35.98 Z"/><path d="M22.91 36.69 L21.73 36.78 L20.76 36.8 L19.79 36.76 L18.62 36.63 L17.72 36.48 L16.63 36.21 L15.58 35.86 L14.58 35.44 L13.63 34.95 L12.74 34.38 L11.91 33.75 L11.29 33.19 L10.56 32.43 L9.91 31.61 L9.32 30.72 L8.9 29.97 L8.28 28.56 L7.87 27.26 L7.58 25.88 L7.41 24.43 L7.36 23.16 L7.36 6.44 L15.28 11.28 L16.56 10.96 L18 10.73 L19.54 10.59 L21.13 10.55 L22.72 10.61 L24.25 10.76 L25.67 11 L26.72 11.28 L34.64 6.44 L34.64 23.16 L34.58 24.68"/><circle class="pt" cx="15.28" cy="19.64" r="2.4"/><circle class="pt" cx="26.72" cy="19.64" r="2.4"/><circle class="pt" cx="21" cy="26.68" r="3"/><path d="M2.96 25.36 L12.2 27.12"/></g><g data-part="mark"><path class="s ac" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M7.36 6.44 L15.28 11.28 C18.36 10.31 23.64 10.31 26.72 11.28 L34.64 6.44 V23.16 C34.64 31.52 28.92 36.8 21 36.8 S7.36 31.52 7.36 23.16 Z"/><path class="i" d="M2.96 25.36 L7.82 26.29"/><path class="i" d="M39.04 25.36 L34.18 26.29"/><circle class="ko pt" cx="15.28" cy="19.64" r="2.4"/><circle class="ko pt" cx="26.72" cy="19.64" r="2.4"/><circle class="ko pt" cx="21" cy="26.68" r="3"/><path class="ko i" d="M7.82 26.29 L12.2 27.12"/><path class="ko i" d="M34.18 26.29 L29.8 27.12"/></g><path class="gap b" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/><g data-part="mark"><path class="i" d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M7.36 6.44 L15.28 11.28 C18.36 10.31 23.64 10.31 26.72 11.28 L34.64 6.44 V23.16 C34.64 31.52 28.92 36.8 21 36.8 S7.36 31.52 7.36 23.16 Z" fill="#FF9F43" stroke="#FF9F43"/><path d="M2.96 25.36 L7.82 26.29" fill="none" stroke="#FF9F43"/><path d="M39.04 25.36 L34.18 26.29" fill="none" stroke="#FF9F43"/><circle cx="15.28" cy="19.64" r="2.4" fill="#fff"/><circle cx="26.72" cy="19.64" r="2.4" fill="#fff"/><circle cx="21" cy="26.68" r="3" fill="#fff"/><path d="M7.82 26.29 L12.2 27.12" fill="none" stroke="#fff"/><path d="M34.18 26.29 L29.8 27.12" fill="none" stroke="#fff"/></g><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 44 L30 37.6 A4.2 4.2 0 0 1 36.5 32.4 A4.2 4.2 0 0 1 43 37.6 Z" fill="none" stroke="#FF5C93"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 5, cycles: 1, tone: "none", sfx: "meow", part: "base"}, {verb: "pop", part: "mark", scale: 1.28, beats: 2, gap: 190, tone: "beat", delay: 150}],
+};

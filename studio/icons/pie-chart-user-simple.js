@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "pie-chart-user-simple",
+  label: "Pie chart user simple",
+  group: "Chart actions",
+  story: "Swings",
+  color: "#FF9F1C",
+  accent: "#20C997",
+  body: "ui",
+  size: 0.5,
+  simple: "pie-chart-user",
+  line: `<g data-part="base"><path class="s n" d="M29.23 24.48 L17.92 24.48 L17.92 7.76 L16.45 8.02 L15.01 8.43 L13.62 8.98 L12.3 9.66 L11.04 10.47 L9.88 11.4 L8.81 12.45 L7.56 14 L6.76 15.26 L6.1 16.6 L5.57 17.99 L5.18 19.44 L4.93 20.91 L4.84 22.4 L4.89 23.89 L5.2 25.86 L5.59 27.3 L6.13 28.69 L6.81 30.02 L7.91 31.68 L9.22 33.18 L10.33 34.18 L11.53 35.07 L12.81 35.83 L14.63 36.64 L16.06 37.09 L18.01 37.45 L20 37.56 L21.98 37.4 L23.45 37.11 L25.34 36.5 L25.8 36.3 L26.5 35.85 L26.71 35.43 L26.33 34.13 L26.14 31.76 L26.14 31.24 L26.36 29.72 L27.05 27.72 L27.54 26.75 L28.5 25.38 L28.89 24.97 Z"/><path class="s" d="M24.52 5.12 A13.2 13.2 0 0 1 37.72 18.32 H24.52 Z"/><path d="M29.15 24.48 L17.92 24.48 L17.92 7.76 L16.93 7.92 L15.72 8.21 L14.77 8.51 L13.61 8.98 L12.49 9.55 L11.64 10.06 L10.82 10.64 L9.85 11.43 L9.13 12.12 L8.45 12.85 L7.83 13.63 L7.12 14.66 L6.62 15.53 L6.07 16.65 L5.62 17.82 L5.34 18.77 L5.11 19.75 L4.96 20.73 L4.86 21.73 L4.84 22.73 L4.88 23.73 L4.99 24.72 L5.22 25.95 L5.47 26.92 L5.88 28.1 L6.28 29.01 L6.74 29.9 L7.26 30.76 L7.83 31.58 L8.46 32.36 L9.13 33.09 L10.04 33.94 L11.02 34.72 L11.85 35.28 L12.72 35.78 L13.61 36.22 L14.77 36.69 L15.72 37 L16.69 37.24 L17.68 37.41 L18.92 37.54 L19.92 37.56 L20.92 37.52 L21.91 37.41 L22.9 37.24 L24.11 36.93 L25.05 36.61 L25.98 36.23"/></g><g data-part="mark"><path class="s ac" d="M40.5 32 A4 4 0 0 1 36.5 36 A4 4 0 0 1 32.5 32 A4 4 0 0 1 36.5 28 A4 4 0 0 1 40.5 32 Z"/><path class="liq" d="M29 43.5 C29.6 40.4 32.6 39 36.5 39 S43.4 40.4 44 43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M17.92 7.76 A14.96 14.96 0 1 0 34.64 24.48 H17.92 Z"/><path class="b" d="M24.52 5.12 A13.2 13.2 0 0 1 37.72 18.32 H24.52 Z"/></g><path class="gap b" d="M40.5 32 A4 4 0 0 1 36.5 36 A4 4 0 0 1 32.5 32 A4 4 0 0 1 36.5 28 A4 4 0 0 1 40.5 32 Z"/><path class="gap i" d="M29 43.5 C29.6 40.4 32.6 39 36.5 39 S43.4 40.4 44 43.5"/><g data-part="mark"><path class="i" d="M40.5 32 A4 4 0 0 1 36.5 36 A4 4 0 0 1 32.5 32 A4 4 0 0 1 36.5 28 A4 4 0 0 1 40.5 32 Z"/><path class="i" d="M29 43.5 C29.6 40.4 32.6 39 36.5 39 S43.4 40.4 44 43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M17.92 7.76 A14.96 14.96 0 1 0 34.64 24.48 H17.92 Z" fill="#FF9F1C" stroke="#FF9F1C"/><path d="M24.52 5.12 A13.2 13.2 0 0 1 37.72 18.32 H24.52 Z" fill="#FF9F1C" stroke="#FF9F1C"/></g><path d="M40.5 32 A4 4 0 0 1 36.5 36 A4 4 0 0 1 32.5 32 A4 4 0 0 1 36.5 28 A4 4 0 0 1 40.5 32 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M29 43.5 C29.6 40.4 32.6 39 36.5 39 S43.4 40.4 44 43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M40.5 32 A4 4 0 0 1 36.5 36 A4 4 0 0 1 32.5 32 A4 4 0 0 1 36.5 28 A4 4 0 0 1 40.5 32 Z" fill="none" stroke="#20C997"/><path d="M29 43.5 C29.6 40.4 32.6 39 36.5 39 S43.4 40.4 44 43.5" fill="none" stroke="#20C997"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 7, cycles: 1, tone: "none", sfx: "glide", part: "base"}],
+};

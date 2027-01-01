@@ -19,6 +19,7 @@ export default {
   <path class="s" d="${PIE}"/><path class="dt" d="M${CX} ${CY} L10 37"/>
   <g data-part="slice"><path class="s lt" d="${SLICE}"/></g>`,
   parts: { slice: null },
+  glass: { top: ["slice"] },
   motion: [{ verb: "slide", part: "slice", by: [3.5, -3.5], hold: 520, material: "switch" }],
   pen: { 0: [80, 7.4] },
 };

@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "paw-print-minus-simple",
+  label: "Paw print minus simple",
+  group: "Plant & pet actions",
+  story: "Paw lands, minus slides",
+  color: "#F59E42",
+  accent: "#5B7CFF",
+  body: "creature",
+  size: 0.3,
+  simple: "paw-print-minus",
+  line: `<g data-part="base"><path class="s n" d="M31.74 29.91 L31.36 28.65 L30.62 26.97 L29.91 25.74 L28.79 24.19 L27.5 22.78 L26.44 21.85 L25.33 21.05 L24.17 20.41 L22.99 19.95 L21.79 19.69 L21 19.64 L19.81 19.76 L18.62 20.09 L17.44 20.61 L16.3 21.3 L15.2 22.15 L13.52 23.82 L12.63 24.95 L11.84 26.15 L11.17 27.39 L10.64 28.65 L10.26 29.91 L10.09 30.75 L10 31.96 L10.06 32.98 L10.25 33.91 L10.56 34.75 L10.97 35.49 L11.48 36.14 L12.09 36.68 L12.78 37.11 L13.96 37.53 L15.28 37.68 L16.68 37.54 L20.04 36.69 L21.49 36.64 L22.83 36.86 L23.2 36.33 L23.25 35.3 L23.99 33.36 L24.21 32.91 L25.27 31.74 L26.12 31.11 L27.08 30.64 L28.04 30.28 L30.16 30.11 L31.13 30.17 L31.51 30.12 Z"/><circle class="pt" cx="6.92" cy="19.64" r="4"/><circle class="pt" cx="14.84" cy="9.08" r="4.4"/><circle class="pt" cx="27.16" cy="9.08" r="4.4"/><circle class="pt" cx="35.08" cy="19.64" r="4"/><path d="M31.79 30.1 L31.42 28.82 L30.8 27.33 L30.12 26.07 L29.17 24.67 L28.08 23.37 L27.05 22.36 L25.76 21.34 L24.6 20.63 L23.41 20.1 L22.41 19.8 L21.4 19.65 L20.4 19.67 L19.39 19.85 L18.19 20.25 L17.01 20.85 L15.86 21.61 L15.13 22.2 L14.43 22.85 L13.76 23.55 L12.98 24.48 L12.27 25.46 L11.76 26.28 L11.2 27.33 L10.82 28.18 L10.44 29.25 L10.21 30.1 L10.07 30.94 L10 31.76 L10.04 32.75 L10.15 33.49 L10.34 34.18 L10.59 34.81 L11.14 35.74 L11.56 36.22 L12.02 36.63 L12.54 36.98 L13.11 37.26 L13.71 37.47 L14.36 37.61 L15.28 37.68 L16.28 37.61 L17.18 37.42 L19.32 36.82 L20.49 36.64 L21.76 36.66 L22.9 36.88"/></g><g data-part="mark"><path class="liq" d="M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M21 19.64 C15.72 19.64 10 26.68 10 31.96 C10 35.48 12.2 37.68 15.28 37.68 C17.48 37.68 18.8 36.62 21 36.62 S24.52 37.68 26.72 37.68 C29.8 37.68 32 35.48 32 31.96 C32 26.68 26.28 19.64 21 19.64 Z"/><circle class="pt" cx="6.92" cy="19.64" r="4"/><circle class="pt" cx="14.84" cy="9.08" r="4.4"/><circle class="pt" cx="27.16" cy="9.08" r="4.4"/><circle class="pt" cx="35.08" cy="19.64" r="4"/></g><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M21 19.64 C15.72 19.64 10 26.68 10 31.96 C10 35.48 12.2 37.68 15.28 37.68 C17.48 37.68 18.8 36.62 21 36.62 S24.52 37.68 26.72 37.68 C29.8 37.68 32 35.48 32 31.96 C32 26.68 26.28 19.64 21 19.64 Z" fill="#F59E42" stroke="#F59E42"/><circle cx="6.92" cy="19.64" r="4" fill="#F59E42"/><circle cx="14.84" cy="9.08" r="4.4" fill="#F59E42"/><circle cx="27.16" cy="9.08" r="4.4" fill="#F59E42"/><circle cx="35.08" cy="19.64" r="4" fill="#F59E42"/></g><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "press", depth: 1.8, sfx: "squish", part: "base"}, {verb: "slide", part: "mark", by: [-4, 0], hold: 90, sfx: "remove", delay: 150}],
+};

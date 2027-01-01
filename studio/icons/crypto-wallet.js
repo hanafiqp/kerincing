@@ -24,7 +24,7 @@ export default {
     <path class="gap" d="M4 17 A4 4 0 0 1 8 13 H39 A4 4 0 0 1 43 17 V39 A4 4 0 0 1 39 43 H8 A4 4 0 0 1 4 39 Z"/>
     <path d="M4 17 A4 4 0 0 1 8 13 H39 A4 4 0 0 1 43 17 V39 A4 4 0 0 1 39 43 H8 A4 4 0 0 1 4 39 Z"/>
     <path class="ko" d="M31 23 H44.6 V33 H31 A5 5 0 0 1 31 23 Z"/>
-    <circle class="ko" cx="33" cy="28" r="1.7"/>
+    <circle cx="33" cy="28" r="1.7"/>
     </g>`,
   line: `
     <g data-part="coin">

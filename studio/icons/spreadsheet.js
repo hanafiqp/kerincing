@@ -15,7 +15,7 @@ export default {
   glyph: `
   <path d="${PAGE}"/><path class="gap" d="${EAR}"/><path d="${EAR}"/>
   <rect class="ko" x="14.5" y="17" width="19" height="21" rx="2"/>
-  <path d="M20 17 h2 v21 h-2 Z M14.5 23 H33.5 v2 H14.5 Z M14.5 30 H33.5 v2 H14.5 Z"/>
+  <path d="M20 17 h2 v21 h-2 Z"/><path d="M14.5 23 H33.5 v2 H14.5 Z"/><path d="M14.5 30 H33.5 v2 H14.5 Z"/>
   <rect data-part="c1" x="23" y="33" width="9" height="3.5" rx="1.5" opacity="0"/>
   <rect data-part="c2" x="23" y="26" width="7" height="3.5" rx="1.5" opacity="0"/>
   <rect data-part="c3" x="23" y="19" width="4.5" height="3.5" rx="1.5" opacity="0"/>`,

@@ -7,6 +7,8 @@
 //
 // The generator (tools/family/make.mjs) applies this table; scheme.test.mjs checks the written icons.
 
+import { APP, LONG } from "../family/app-pairs.mjs";
+
 const say = (sound, names) => Object.fromEntries(names.trim().split(/\s+/).map((n) => [n, sound]));
 
 // Icons by name: the sound of the step that tells the story. The other steps are silent.
@@ -137,6 +139,9 @@ export const CREATURES = {
   oink: "pig", neigh: "horse rocking-horse chess-knight", quack: "duck", cluck: "chicken turkey rooster", croak: "frog", trumpet: "elephant", hoot: "owl cuckoo-clock",
   chirp: "bird bird-cage bird-house cricket-insect statue", buzz: "bee beehive bug bug-off ladybug",
 };
+// An animal with a sign (dog-check) shows the animal too.
+for (const [thing, [, signs]] of Object.values(APP).flatMap(Object.entries)) for (const s in CREATURES)
+  if (CREATURES[s].split(" ").includes(thing)) CREATURES[s] += signs.split(" ").map((w) => ` ${thing}-${LONG[w] ?? w}`).join("");
 
 // What the signs of an interface may use: the sounds made for signs, and a few things that everybody knows by ear.
 export const FOR_SIGNS = new Set("none touch key erase pair same clash split updown near grow shrink count rows dots loop rise fall glide step stepup stepdown corners round stamp swipe play pause halt ping look write signal level cog latch vibrate zap charge clasp off add remove deny success alert query sent drop typing coin sparkle shutter phone-ring bike-bell heartbeat rustle clink music pop rattle crunch bubble motor checks leapup leapdown leap sup sub root percent hash greater lesser countdown swap endless merge nudge depart arrive bend uturn on rec glow greet turn knock flap tuck card tune connect greek twirl tie dashes drip view spread".split(" "));

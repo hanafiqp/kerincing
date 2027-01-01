@@ -1,0 +1,59 @@
+// Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
+export default {
+  name: "hard-hat-star", label: "Hard hat star", group: "Tool actions", story: "Hat goes on, star twirls", color: "#FFC21A", accent: "#5B7CFF", accent2: "#8FA6CC",
+  body: "plastic", size: 0.4,
+  glass: { front: ["mark"], back: ["base"] },
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <g data-part="base">
+    <g data-part="hat">
+    <path class="sh" d="M8 31 C8 19 14.5 11 24 11 C33.5 11 40 19 40 31 Z" fill="#D99A00" transform="translate(0 0)"/>
+    <path d="M8 31 C8 19 14.5 11 24 11 C33.5 11 40 19 40 31 Z" fill="#FFC21A"/>
+    <path class="dt" d="M21.5 11.4 V31 H26.5 V11.4 Q24 11 21.5 11.4 Z" fill="#D99A00" opacity=".5"/>
+    <path class="hl" d="M12 25 C12.5 20 15 16.5 18 14.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+    <path class="sh" d="M4 31 H44 V33 A3 3 0 0 1 41 36 H7 A3 3 0 0 1 4 33 Z" fill="#D99A00" transform="translate(0 1.4)"/>
+    <path d="M4 31 H44 V33 A3 3 0 0 1 41 36 H7 A3 3 0 0 1 4 33 Z" fill="#FFC21A"/>
+    <path d="M21 18 H27 A2.5 2.5 0 0 1 29.5 20.5 V24.5 A2.5 2.5 0 0 1 27 27 H21 A2.5 2.5 0 0 1 18.5 24.5 V20.5 A2.5 2.5 0 0 1 21 18 Z" fill="#3D4A66"/>
+    <circle cx="24" cy="22.5" r="3" fill="#8FA6CC"/>
+    <circle data-part="lamp" cx="24" cy="22.5" r="3.6" fill="#FFF08A" opacity="0"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="sh" d="M35.6 24.8 L38.66 30.99 L45.49 31.99 L40.55 36.81 L41.71 43.61 L35.6 40.4 L29.49 43.61 L30.65 36.81 L25.71 31.99 L32.54 30.99 Z" fill="#4861c9" transform="translate(0 1.1)"/>
+    <path d="M35.6 24.8 L38.66 30.99 L45.49 31.99 L40.55 36.81 L41.71 43.61 L35.6 40.4 L29.49 43.61 L30.65 36.81 L25.71 31.99 L32.54 30.99 Z" fill="#5B7CFF"/>
+    </g>
+    </svg>`,
+  glyph: `
+    <g data-part="base">
+    <g data-part="hat">
+    <path d="M8 31 C8 19 14.5 11 24 11 C33.5 11 40 19 40 31 Z"/>
+    <path class="gap" d="M4 31 H44 V33 A3 3 0 0 1 41 36 H7 A3 3 0 0 1 4 33 Z"/>
+    <path d="M4 31 H44 V33 A3 3 0 0 1 41 36 H7 A3 3 0 0 1 4 33 Z"/>
+    <path class="ko" d="M21 18 H27 A2.5 2.5 0 0 1 29.5 20.5 V24.5 A2.5 2.5 0 0 1 27 27 H21 A2.5 2.5 0 0 1 18.5 24.5 V20.5 A2.5 2.5 0 0 1 21 18 Z"/>
+    <circle cx="24" cy="22.5" r="2.4"/>
+    <circle data-part="lamp" class="lit" cx="24" cy="22.5" r="3.6" opacity="0"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="gap" d="M35.6 24.8 L38.66 30.99 L45.49 31.99 L40.55 36.81 L41.71 43.61 L35.6 40.4 L29.49 43.61 L30.65 36.81 L25.71 31.99 L32.54 30.99 Z"/>
+    <path d="M35.6 24.8 L38.66 30.99 L45.49 31.99 L40.55 36.81 L41.71 43.61 L35.6 40.4 L29.49 43.61 L30.65 36.81 L25.71 31.99 L32.54 30.99 Z"/>
+    </g>`,
+  line: `
+    <g data-part="base">
+    <g data-part="hat">
+    <path class="s" d="M8 31 C8 19 14.5 11 24 11 C33.5 11 40 19 40 31 Z"/>
+    <path class="dt" d="M24 13 V18"/>
+    <path class="s" d="M4 31 H44 V33 A3 3 0 0 1 41 36 H7 A3 3 0 0 1 4 33 Z"/>
+    <path class="s a2" d="M21 18 H27 A2.5 2.5 0 0 1 29.5 20.5 V24.5 A2.5 2.5 0 0 1 27 27 H21 A2.5 2.5 0 0 1 18.5 24.5 V20.5 A2.5 2.5 0 0 1 21 18 Z"/>
+    <rect data-part="lamp" class="lit" x="19.5" y="19" width="9" height="7" rx="1.6" opacity="0"/>
+    </g>
+    </g>
+    <g data-part="mark">
+    <path class="s ac" d="M35.6 24.8 L38.66 30.99 L45.49 31.99 L40.55 36.81 L41.71 43.61 L35.6 40.4 L29.49 43.61 L30.65 36.81 L25.71 31.99 L32.54 30.99 Z"/>
+    </g>`,
+  pen: { 0: [37.4, 6.5], 2: "M42.7 33.49 L5.3 33.49" },
+  parts: { base: null, hat: "base", lamp: "hat", mark: null },
+  motion: [
+    { verb: "slide", by: [0, -2], hold: 50, sfx: "knock", part: "base" },
+    { verb: "spin", part: "mark", pivot: [35.6, 35.2], turns: 1, duration: 700, sfx: "sparkle", delay: 150 },
+  ],
+};

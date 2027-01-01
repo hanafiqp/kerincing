@@ -17,7 +17,7 @@ jobs:
       # The icon families must match the drawings in tools/family.
       - run: node --test tools/family/family.test.mjs
       # These need the site's packages (sharp draws the pictures), so they run after it.
-      - run: node --test tools/plain/plain.test.mjs tools/draw/draw.test.mjs tools/draw/variants.test.mjs tools/pen/pen.test.mjs tools/sound/sound.test.mjs tools/sound/scheme.test.mjs
+      - run: node --test tools/plain/plain.test.mjs tools/draw/draw.test.mjs tools/draw/variants.test.mjs tools/draw/glass.test.mjs tools/pen/pen.test.mjs tools/sound/sound.test.mjs tools/sound/scheme.test.mjs
       - uses: actions/setup-go@v5
         with: { go-version-file: go.mod }
       - run: go test ./...
