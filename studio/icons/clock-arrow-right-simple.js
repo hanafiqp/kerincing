@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "clock-arrow-right-simple",
+  label: "Clock arrow right simple",
+  group: "Clocks & alarms",
+  story: "Hands jump, arrow darts",
+  color: "#2FA8F0",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 0.8,
+  simple: "clock-arrow-right",
+  line: `<path class="s n" d="M22.47 37.61 L20.51 37.67 L18.55 37.49 L17.1 37.21 L15.23 36.62 L13.43 35.82 L11.75 34.8 L10.58 33.91 L9.15 32.56 L7.89 31.05 L7.07 29.82 L6.15 28.08 L5.46 26.24 L4.99 24.33 L4.75 22.38 L4.75 20.42 L4.99 18.47 L5.61 16.09 L6.36 14.27 L7.6 12.15 L8.81 10.6 L10.58 8.89 L12.16 7.73 L13.87 6.76 L16.16 5.86 L18.07 5.39 L20.51 5.13 L22.47 5.19 L24.9 5.59 L27.23 6.36 L29 7.22 L30.65 8.29 L32.51 9.89 L33.82 11.36 L34.93 12.98 L35.85 14.72 L36.54 16.56 L37.01 18.47 L37.25 20.42 L37.25 22.38 L37.09 23.85 L36.22 24.3 L34.61 24.81 L33.87 25.25 L32.62 26.43 L32.1 27.07 L31.7 27.82 L31.03 30.17 L29.33 30.13 L28.37 30.19 L27.38 30.34 L26.46 30.66 L24.83 31.67 L24.15 32.33 L23.6 33.09 L23.2 33.93 L22.86 34.81 L22.67 35.73 L22.65 36.66 Z"/><path d="M22.49 37.61 L21.25 37.68 L19.76 37.63 L18.53 37.49 L17.31 37.26 L16.11 36.93 L14.94 36.51 L13.81 36.01 L12.72 35.42 L11.67 34.74 L10.68 33.99 L9.75 33.17 L8.89 32.28 L8.1 31.33 L7.38 30.32 L6.74 29.25 L6.18 28.14 L5.71 26.99 L5.33 25.81 L5.04 24.61 L4.84 23.38 L4.74 22.14 L4.74 20.66 L4.84 19.42 L5.04 18.19 L5.33 16.99 L5.71 15.81 L6.18 14.66 L6.74 13.55 L7.38 12.48 L8.1 11.47 L8.89 10.52 L9.75 9.63 L10.68 8.81 L11.67 8.06 L12.72 7.38 L13.81 6.79 L14.94 6.29 L16.11 5.87 L17.31 5.54 L18.77 5.27 L20.01 5.15 L21.25 5.12 L22.49 5.19 L23.72 5.35 L24.93 5.6 L26.13 5.95 L27.29 6.38 L28.41 6.91 L29.5 7.51 L30.53 8.2 L31.51 8.96 L32.42 9.8 L33.27 10.7 L34.05 11.67 L34.89 12.9 L35.49 13.99 L36.02 15.11 L36.45 16.27 L36.8 17.47 L37.09 18.93 L37.23 20.16 L37.28 21.4 L37.23 22.64 L37.09 23.87"/><g data-part="hands0"><path d="M21 12.16 V21.4 L27.16 24.92"/></g><g data-part="mark"><path class="liq" d="M29 36.5 H43.5 M37.5 30.5 L43.5 36.5 L37.5 42.5"/></g>`,
+  glyph: `<path class="b" d="M37.28 21.4 A16.28 16.28 0 0 1 21 37.68 A16.28 16.28 0 0 1 4.72 21.4 A16.28 16.28 0 0 1 21 5.12 A16.28 16.28 0 0 1 37.28 21.4 Z"/><path class="gap i" d="M29 36.5 H43.5"/><path class="gap i" d="M37.5 30.5 L43.5 36.5 L37.5 42.5"/><g data-part="hands0"><path class="ko i" d="M21 12.16 V21.4 L27.16 24.92"/></g><g data-part="mark"><path class="i" d="M29 36.5 H43.5"/><path class="i" d="M37.5 30.5 L43.5 36.5 L37.5 42.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M37.28 21.4 A16.28 16.28 0 0 1 21 37.68 A16.28 16.28 0 0 1 4.72 21.4 A16.28 16.28 0 0 1 21 5.12 A16.28 16.28 0 0 1 37.28 21.4 Z" fill="#2FA8F0" stroke="#2FA8F0"/><path d="M29 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M37.5 30.5 L43.5 36.5 L37.5 42.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="hands0"><path d="M21 12.16 V21.4 L27.16 24.92" fill="none" stroke="#fff"/></g><g data-part="mark"><path d="M29 36.5 H43.5" fill="none" stroke="#FFC83D"/><path d="M37.5 30.5 L43.5 36.5 L37.5 42.5" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {hands0: null, mark: null},
+  motion: [{verb: "spin", part: "hands0", pivot: [21, 21.4], style: "tick", step: 90, steps: 4}, {part: "mark", verb: "slide", by: [3.4, 0], hold: 70, sfx: "glide", delay: 150}],
+};

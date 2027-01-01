@@ -20,6 +20,24 @@ export const mv = (d, { a = 0, s = 1, x = 0, y = 0, cx = 24, cy = 24 } = {}) => 
   return d.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, p, q) => { const u = (p - cx) * s, v = (q - cy) * s; return `${r(cx + u * Math.cos(t) - v * Math.sin(t) + x)} ${r(cy + u * Math.sin(t) + v * Math.cos(t) + y)}`; });
 };
 
+/** Make a whole drawing smaller or larger (s) about the middle, and shift it (x, y). Any path; the line keeps its width. */
+export function fit(markup, { s = 1, x = 0, y = 0 } = {}) {
+  if (s === 1 && !x && !y) return markup;
+  const X = (v) => r((v - 24) * s + 24 + x), Y = (v) => r((v - 24) * s + 24 + y), k = (v) => r(v * s), AT = { M: "XY", L: "XY", T: "XY", H: "X", V: "Y", C: "XYXYXY", S: "XYXY", Q: "XYXY", A: "kkaffXY", Z: "" };
+  const path = (d) => {
+    const t = d.match(/[a-zA-Z]|[-+]?(?:\d+\.?\d*|\.\d+)/g) ?? []; let out = "", i = 0, c = "", first = true;
+    while (i < t.length) {
+      if (/[a-zA-Z]/.test(t[i])) c = t[i++]; const abs = c === c.toUpperCase() || (first && c === "m"), how = AT[c.toUpperCase()]; if (how == null) throw new Error(`fit(): ${c}`); first = false;
+      const v = []; for (const h of how) { if (h === "f" && t[i].length > 1) { v.push(t[i][0]); t[i] = t[i].slice(1); continue; } const q = +t[i++]; v.push(h === "a" || h === "f" ? q : !abs || h === "k" ? k(q) : h === "X" ? X(q) : Y(q)); }
+      out += `${out ? " " : ""}${c}${v.join(" ")}`; if (c === "M") c = "L"; if (c === "m") c = "l";
+    }
+    return out;
+  };
+  const tree = parse(markup);
+  for (const e of tree.querySelectorAll("path, circle, rect")) { const a = e.attrs; if (a.d) a.d = path(a.d); for (const [n, f] of [["cx", X], ["cy", Y], ["x", X], ["y", Y], ["width", k], ["height", k], ["rx", k]]) if (a[n] != null) a[n] = f(+a[n]); if (a.r != null && !e.classes.includes("dot")) a.r = k(+a.r); }
+  return tree.children[0].children.join("");
+}
+
 // ---- signs in the lower right corner ----
 export const SIGN = {
   check: P("M29.5 37 L34.5 42 L43.5 31.5"), plus: P("M36.5 29.5 V43.5 M29.5 36.5 H43.5"), minus: P("M29.5 36.5 H43.5"), x: P("M31.5 31.5 L42 42 M42 31.5 L31.5 42"),
@@ -36,8 +54,9 @@ export const near = (pts, tol) => { // fewer points, at most tol away from the l
 /** Take away what lies closer than `room` to `sign` (its middle lines), so the sign stands free. Works on any drawing, also with parts. */
 /** What cut() was given and what it returned. The solid style needs the drawing before the cut. */
 export const uncut = [];
-export function cut(markup, sign, room = 6.4) {
-  const left = away(markup, sign, room); uncut.push({ left, markup, sign }); return left;
+/** back: a closed path, for a sign that needs all of its outline free and not only its strokes. */
+export function cut(markup, sign, room = 6.4, back = "") {
+  const left = away(markup, back ? sign + P(back) : sign, room); uncut.push({ left, markup, sign, back }); return left;
 }
 function away(markup, sign, room) {
   const stop = parse(sign).querySelectorAll("path, circle, rect").flatMap((e) => runs(pathOf(e), 0.5).flatMap((q) => q.pts)), hit = (p) => stop.some((q) => dist(p, q) < room), tree = parse(markup);

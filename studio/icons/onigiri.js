@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "onigiri", label: "Onigiri", group: "Snacks & sweets", story: "Wrapped for the train", color: "#A3B1CC", accent: "#26315C",
+  name: "onigiri", label: "Onigiri", group: "Snacks & sweets", story: "Wrapped for the train", color: "#A3B1CC", accent: "#2F8A62",
   body: "food", size: 0.3,
   glass: { front: ["rice"], back: [], top: ["wrap"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -13,8 +13,8 @@ export default {
     <circle cx="30.4" cy="23.6" r="2" fill="#fff"/>
     </g>
     <g data-part="wrap">
-    <path class="sh" d="M17.4 28 H30.6 A2.4 2.4 0 0 1 33 30.4 V42 A2.4 2.4 0 0 1 30.6 44.4 H17.4 A2.4 2.4 0 0 1 15 42 V30.4 A2.4 2.4 0 0 1 17.4 28 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M17.4 28 H30.6 A2.4 2.4 0 0 1 33 30.4 V42 A2.4 2.4 0 0 1 30.6 44.4 H17.4 A2.4 2.4 0 0 1 15 42 V30.4 A2.4 2.4 0 0 1 17.4 28 Z" fill="#26315C"/>
+    <path class="sh" d="M17.4 28 H30.6 A2.4 2.4 0 0 1 33 30.4 V42 A2.4 2.4 0 0 1 30.6 44.4 H17.4 A2.4 2.4 0 0 1 15 42 V30.4 A2.4 2.4 0 0 1 17.4 28 Z" fill="#276b55" transform="translate(0 1.6)"/>
+    <path d="M17.4 28 H30.6 A2.4 2.4 0 0 1 33 30.4 V42 A2.4 2.4 0 0 1 30.6 44.4 H17.4 A2.4 2.4 0 0 1 15 42 V30.4 A2.4 2.4 0 0 1 17.4 28 Z" fill="#2F8A62"/>
     <path d="M20 36 L28 36" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </g>

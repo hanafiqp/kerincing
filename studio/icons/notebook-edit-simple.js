@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "notebook-edit-simple",
+  label: "Notebook edit simple",
+  group: "Reading & notes",
+  story: "Pages flip, pencil scribbles",
+  color: "#C98A55",
+  accent: "#5B7CFF",
+  body: "paper",
+  size: 0.5,
+  simple: "notebook-edit",
+  line: `<g data-part="base"><path class="s n" d="M22.87 37.24 L13.96 37.24 L12.99 37.15 L12.05 36.88 L10.78 36.17 L10.06 35.52 L9.23 34.31 L8.77 32.93 L8.68 31.96 L8.68 10.84 L8.77 9.87 L9.04 8.93 L9.75 7.66 L10.78 6.63 L11.61 6.11 L12.52 5.76 L13.47 5.58 L29.8 5.56 L31.24 5.76 L32.58 6.35 L33.7 7.28 L34.53 8.49 L34.88 9.4 L35.08 10.84 L35.08 24.1 L32.27 27.09 L30.48 28.82 L28.04 31.35 L25.53 33.72 L24.39 34.95 L23.5 36.42 Z"/><path d="M23.12 37.24 L13.96 37.24 L13.47 37.22 L12.75 37.1 L12.05 36.88 L11.61 36.69 L11.18 36.45 L10.59 36.02 L10.06 35.52 L9.75 35.14 L9.35 34.53 L9.13 34.09 L8.82 33.17 L8.7 32.45 L8.68 31.96 L8.69 10.6 L8.77 9.87 L9.04 8.93 L9.47 8.06 L10.06 7.28 L10.78 6.63 L11.61 6.11 L12.28 5.83 L12.75 5.7 L13.72 5.57 L30.04 5.57 L30.77 5.65 L31.48 5.83 L32.15 6.11 L32.78 6.48 L33.36 6.94 L33.7 7.28 L34.29 8.06 L34.72 8.93 L34.94 9.63 L35.03 10.11 L35.08 10.84 L35.08 24.01"/><path d="M18.36 14.36 h8.8 M18.36 21.4 h8.8"/><path d="M5.16 13.48 h6.16 M5.16 21.4 h6.16 M5.16 29.32 h6.16"/></g><g data-part="mark"><path class="s ac" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M13.96 5.56 H29.8 A5.28 5.28 0 0 1 35.08 10.84 V31.96 A5.28 5.28 0 0 1 29.8 37.24 H13.96 A5.28 5.28 0 0 1 8.68 31.96 V10.84 A5.28 5.28 0 0 1 13.96 5.56 Z"/><path class="i" d="M5.16 13.48 L8.95 13.48"/><path class="i" d="M5.16 21.4 L8.95 21.4"/><path class="i" d="M5.16 29.32 L8.95 29.32"/><path class="ko i" d="M18.36 14.36 h8.8"/><path class="ko i" d="M18.36 21.4 h8.8"/><path class="ko i" d="M8.95 13.48 L11.32 13.48"/><path class="ko i" d="M8.95 21.4 L11.32 21.4"/><path class="ko i" d="M8.95 29.32 L11.32 29.32"/></g><path class="gap b" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/><g data-part="mark"><path class="i" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M13.96 5.56 H29.8 A5.28 5.28 0 0 1 35.08 10.84 V31.96 A5.28 5.28 0 0 1 29.8 37.24 H13.96 A5.28 5.28 0 0 1 8.68 31.96 V10.84 A5.28 5.28 0 0 1 13.96 5.56 Z" fill="#C98A55" stroke="#C98A55"/><path d="M5.16 13.48 L8.95 13.48" fill="none" stroke="#C98A55"/><path d="M5.16 21.4 L8.95 21.4" fill="none" stroke="#C98A55"/><path d="M5.16 29.32 L8.95 29.32" fill="none" stroke="#C98A55"/><path d="M18.36 14.36 h8.8" fill="none" stroke="#fff"/><path d="M18.36 21.4 h8.8" fill="none" stroke="#fff"/><path d="M8.95 13.48 L11.32 13.48" fill="none" stroke="#fff"/><path d="M8.95 21.4 L11.32 21.4" fill="none" stroke="#fff"/><path d="M8.95 29.32 L11.32 29.32" fill="none" stroke="#fff"/></g><path d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 5, cycles: 1, tone: "none", sfx: "rustle", part: "base"}, {verb: "ring", part: "mark", pivot: [42.5, 30.5], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150}],
+};

@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bag-arrow-down-simple",
+  label: "Bag arrow down simple",
+  group: "Cart & bag",
+  story: "Bag swings, arrow darts",
+  color: "#FF8A3D",
+  accent: "#5B7CFF",
+  body: "paper",
+  size: 1.3,
+  simple: "bag-arrow-down",
+  line: `<g data-part="base"><path class="s n" d="M25 41 L8.51 40.97 L7.57 40.75 L6.71 40.3 L6.32 40 L5.68 39.27 L5.23 38.41 L5 37.47 L5 36.5 L7 17.2 L7.26 16.25 L7.8 15.44 L8.58 14.85 L9.03 14.66 L10 14.5 L30.49 14.54 L30.97 14.66 L31.83 15.11 L32.2 15.44 L32.74 16.25 L33 17.2 L33.62 23.14 L32.11 24.44 L31.46 25.14 L30.5 26.8 L30.27 27.8 L30.15 28.79 L30.14 30.61 L29.92 31.19 L28.24 31.56 L26.74 32.39 L25.52 33.6 L24.96 34.31 L24.3 35.92 L24.21 36.77 L24.21 38.51 L24.39 39.37 L24.74 40.17 Z"/><path d="M25 41 L8.51 40.97 L7.8 40.83 L6.91 40.43 L6.32 40 L5.68 39.27 L5.32 38.64 L5.15 38.18 L5 37.47 L4.98 36.74 L7 17.2 L7.09 16.72 L7.26 16.25 L7.64 15.63 L8.17 15.11 L8.58 14.85 L9.03 14.66 L9.75 14.51 L30 14.5 L30.73 14.59 L31.42 14.85 L32.02 15.27 L32.5 15.83 L32.84 16.48 L33 17.2 L33.62 23.14"/><path d="M13.5 21.5 V12 A6.5 6.5 0 0 1 26.5 12 V21.5"/></g><g data-part="mark"><path class="liq" d="M36.5 29 V43 M30.5 37.5 L36.5 43.5 L42.5 37.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10 14.5 H30 A3 3 0 0 1 33 17.2 L35 36.5 A4 4 0 0 1 31 41 H9 A4 4 0 0 1 5 36.5 L7 17.2 A3 3 0 0 1 10 14.5 Z"/><path class="i" d="M13.5 14 L13.52 11.5 L13.67 10.52 L13.8 10.04 L14.17 9.12 L14.41 8.68 L14.99 7.86 L15.32 7.49 L16.06 6.83 L16.89 6.29 L17.34 6.07 L17.8 5.88 L18.76 5.62 L19.25 5.54 L20.25 5.5 L20.75 5.54 L21.72 5.73 L22.66 6.07 L23.11 6.29 L23.53 6.54 L24.32 7.15 L25.01 7.86 L25.32 8.26 L25.59 8.68 L26.03 9.57 L26.33 10.52 L26.42 11.01 L26.5 12 L26.5 14.5"/><path class="ko i" d="M13.5 21.5 L13.5 14"/><path class="ko i" d="M26.5 14.5 L26.5 21.5"/></g><path class="gap i" d="M36.5 29 V43"/><path class="gap i" d="M30.5 37.5 L36.5 43.5 L42.5 37.5"/><g data-part="mark"><path class="i" d="M36.5 29 V43"/><path class="i" d="M30.5 37.5 L36.5 43.5 L42.5 37.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10 14.5 H30 A3 3 0 0 1 33 17.2 L35 36.5 A4 4 0 0 1 31 41 H9 A4 4 0 0 1 5 36.5 L7 17.2 A3 3 0 0 1 10 14.5 Z" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M13.5 14 L13.52 11.5 L13.67 10.52 L13.8 10.04 L14.17 9.12 L14.41 8.68 L14.99 7.86 L15.32 7.49 L16.06 6.83 L16.89 6.29 L17.34 6.07 L17.8 5.88 L18.76 5.62 L19.25 5.54 L20.25 5.5 L20.75 5.54 L21.72 5.73 L22.66 6.07 L23.11 6.29 L23.53 6.54 L24.32 7.15 L25.01 7.86 L25.32 8.26 L25.59 8.68 L26.03 9.57 L26.33 10.52 L26.42 11.01 L26.5 12 L26.5 14.5" fill="none" stroke="#FF8A3D"/><path d="M13.5 21.5 L13.5 14" fill="none" stroke="#fff"/><path d="M26.5 14.5 L26.5 21.5" fill="none" stroke="#fff"/></g><path d="M36.5 29 V43" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M30.5 37.5 L36.5 43.5 L42.5 37.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29 V43" fill="none" stroke="#5B7CFF"/><path d="M30.5 37.5 L36.5 43.5 L42.5 37.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 7], amp: 6, cycles: 1, tone: "none", sfx: "rustle", part: "base"}, {part: "mark", verb: "slide", by: [0, 3.4], hold: 70, sfx: "fall", delay: 150}],
+};

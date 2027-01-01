@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "bot-warning-simple",
+  label: "Bot warning simple",
+  group: "Calls & robots",
+  story: "Head tilts, warning wobbles",
+  color: "#2FA8F0",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 0.8,
+  simple: "bot-warning",
+  line: `<g data-part="bot"><path class="s n" d="M29.64 37.24 L10.39 37.22 L9.44 37.04 L8.53 36.69 L7.7 36.17 L6.98 35.52 L6.39 34.74 L5.96 33.87 L5.62 32.45 L5.6 18.76 L5.69 17.79 L6.15 16.41 L6.67 15.58 L7.32 14.86 L8.1 14.27 L8.97 13.84 L9.91 13.57 L10.88 13.48 L31.61 13.5 L32.56 13.68 L33.47 14.03 L34.68 14.86 L35.61 15.98 L36.2 17.32 L36.4 18.76 L36.4 21.69 L34.5 22.18 L33.6 22.54 L32.76 23.04 L32 23.69 L31.35 24.46 L30.82 25.36 L30.43 26.35 L30.2 27.43 L30.14 28.57 L30.17 32 L30.1 32.59 L30.17 33.21 L30.1 34.21 L30.19 36.01 L30.1 36.82 Z"/><path d="M29.87 37.24 L10.64 37.23 L9.67 37.1 L8.97 36.88 L8.1 36.45 L7.51 36.02 L6.82 35.33 L6.27 34.53 L5.96 33.87 L5.8 33.4 L5.62 32.45 L5.61 18.52 L5.74 17.55 L6.05 16.63 L6.39 15.98 L6.67 15.58 L7.15 15.03 L7.7 14.55 L8.31 14.15 L8.97 13.84 L9.67 13.62 L10.15 13.53 L10.88 13.48 L31.12 13.48 L32.09 13.57 L32.56 13.68 L33.25 13.93 L33.69 14.15 L34.3 14.55 L34.68 14.86 L35.18 15.39 L35.61 15.98 L35.85 16.41 L36.2 17.32 L36.38 18.27 L36.4 21.75"/><path d="M21 13.48 V7.76"/><circle class="pt" cx="21" cy="6" r="2.8"/><path d="M15.28 21.4 V23.6 M26.72 21.4 V23.6 M16.6 30.2 H25.4"/></g><g data-part="mark"><path class="liq" d="M36.5 28.2 V37"/><circle class="pt ac" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  glyph: `<g data-part="bot"><path class="b" d="M10.88 13.48 H31.12 A5.28 5.28 0 0 1 36.4 18.76 V31.96 A5.28 5.28 0 0 1 31.12 37.24 H10.88 A5.28 5.28 0 0 1 5.6 31.96 V18.76 A5.28 5.28 0 0 1 10.88 13.48 Z"/><path class="i" d="M21 13.48 V7.76"/><circle class="pt" cx="21" cy="6" r="2.8"/><path class="ko i" d="M15.28 21.4 V23.6"/><path class="ko i" d="M26.72 21.4 V23.6"/><path class="ko i" d="M16.6 30.2 H25.4"/></g><path class="gap i" d="M36.5 28.2 V37"/><path class="gap b" d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z"/><g data-part="mark"><path class="i" d="M36.5 28.2 V37"/><circle class="pt" cx="36.5" cy="43.4" r="2.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="bot"><path d="M10.88 13.48 H31.12 A5.28 5.28 0 0 1 36.4 18.76 V31.96 A5.28 5.28 0 0 1 31.12 37.24 H10.88 A5.28 5.28 0 0 1 5.6 31.96 V18.76 A5.28 5.28 0 0 1 10.88 13.48 Z" fill="#2FA8F0" stroke="#2FA8F0"/><path d="M21 13.48 V7.76" fill="none" stroke="#2FA8F0"/><circle cx="21" cy="6" r="2.8" fill="#2FA8F0"/><path d="M15.28 21.4 V23.6" fill="none" stroke="#fff"/><path d="M26.72 21.4 V23.6" fill="none" stroke="#fff"/><path d="M16.6 30.2 H25.4" fill="none" stroke="#fff"/></g><path d="M36.5 28.2 V37" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M39 43.4 A2.5 2.5 0 0 1 36.5 45.9 A2.5 2.5 0 0 1 34 43.4 A2.5 2.5 0 0 1 36.5 40.9 A2.5 2.5 0 0 1 39 43.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 V37" fill="none" stroke="#FFC83D"/><circle cx="36.5" cy="43.4" r="2.5" fill="#FFC83D"/></g></g></svg>`,
+  parts: {bot: null, mark: null},
+  motion: [{verb: "ring", part: "bot", pivot: [21, 37.2], amp: 6, cycles: 1, tone: "none", sfx: "motor"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], amp: 15, cycles: 3, tone: "none", sfx: "alert", delay: 150}],
+};

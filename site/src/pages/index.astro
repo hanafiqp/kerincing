@@ -8,25 +8,24 @@ import { all } from "../../../studio/icons/index.js";
 import { pack } from "../pack.js";
 import { STYLES } from "../../../studio/variants.js";
 
-import { questions, styles, summary } from "../catalog.js";
+import { count, questions, styles, summary } from "../catalog.js";
 import { features, promises } from "../guide.js";
 const app = { "@type": "SoftwareApplication", name: "Kerincing Icons", alternateName: "kerincing", url: Astro.site.href, description: summary, featureList: features, applicationCategory: "DeveloperApplication", operatingSystem: "Any", license: "https://opensource.org/license/mit", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://www.npmjs.com/package/kerincing"] };
 const asked = { "@type": "FAQPage", "@id": `${Astro.site.href}#questions`, mainEntity: questions.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
-const simple = all.filter((i) => i.simple).length;
-const inGroup = (g) => all.filter((i) => i.group === g).length;
+const inGroup = (g) => all.filter((i) => i.group === g && !i.simple).length;
 const groups = new Set(all.map((i) => i.group)).size;
 const kolibri = pack.filter((i) => !i.solid), shown = ["suitcase", "map-pin", "ticket", "camera", "train", "coffee-cup", "receipt", "tent", "wallet", "moon", "ship", "palm-tree"].map((n) => kolibri.find((i) => i.name === n)).filter(Boolean);
 const tints = ["#d9464d", "#f2a922", "#3aa76d", "#8e5bd0", "#3f7fe0", "#e0703a"];
 const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One small bell"], ["crowd", "Crowd", "Many more, not quite in tune"], ["room", "Room", "A short echo"]];
 ---
-<Base page="landing" title="Kerincing Icons: free animated SVG icons with sound" description={`${all.length} animated SVG icons that move and make a sound, in ${styles.length} styles. Free and MIT licensed, for HTML, React, Vue and Svelte. By hanafiqp.`} data={[app, asked]}>
+<Base page="landing" title="Kerincing Icons: free animated SVG icons with sound" description={`${count} animated SVG icons that move and make a sound, in ${styles.length} styles. Free and MIT licensed, for HTML, React, Vue and Svelte. By hanafiqp.`} data={[app, asked]}>
 <main>
   <section class="hero" id="hero">
     <canvas aria-hidden="true"></canvas>
     <div class="hangers" aria-hidden="true">{wheel.slice(0, 26).map((name) => <span class="hung" hidden data-icon={name} set:html={icons[name].svg} />)}</div>
     <h1 aria-label="Icons that move and jingle">{["Icons that", "move and jingle"].map((line, n) => <span aria-hidden="true">{n ? <> </> : null}{line.split(" ").map((w, i) => <>{i ? " " : ""}<b>{[...w].map((c) => <i>{c}</i>)}</b></>)}</span>)}</h1>
     <div class="pitch">
-      <p>{all.length} icons that move and make a sound when you touch them. Eleven styles, from clean line to full color, and seven tones. Free to use, and easy to keep quiet.</p>
+      <p>{count} icons that move and make a sound when you touch them. Eleven styles, from clean line to full color, and seven tones. Free to use, and easy to keep quiet.</p>
       <div class="go">
         <button type="button" class="button" id="wake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H7.5 L12.5 5.5 V18.5 L7.5 14.5 H4 Z" fill="currentColor" /><path d="M15.8 9.2 A4 4 0 0 1 15.8 14.8 M18.4 6.8 A7.4 7.4 0 0 1 18.4 17.2" /></svg><span>Turn the sound on</span></button>
         <a class="button plain" href="/studio/">Open the studio</a>
@@ -105,7 +104,7 @@ const layers = [["strike", "Strike", "A tick of noise"], ["ring", "Ring", "One s
   </section>
 
   <section class="block" id="work">
-    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. {simple} simple icons are drawn for menus and tables, and you keep sound for the moments that matter.</p></div>
+    <div class="head"><h2>Quiet enough for work</h2><p>Playful by default, plain when you need it. Every icon has a bold, simple form for menus and tables, and you keep sound for the moments that matter.</p></div>
     <dl class="asked three">{promises.map(([what, how]) => <div><dt>{what}</dt><dd>{how}</dd></div>)}</dl>
   </section>
 

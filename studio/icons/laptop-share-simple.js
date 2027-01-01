@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "laptop-share-simple",
+  label: "Laptop share simple",
+  group: "Screens",
+  story: "Laptop hops, share spreads",
+  color: "#5B6CFF",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 1.2,
+  simple: "laptop-share",
+  line: `<g data-part="base"><path class="s" d="M27.62 27.56 L10.64 27.55 L9.93 27.43 L9.48 27.27 L8.85 26.92 L8.31 26.44 L8 26.07 L7.65 25.44 L7.49 24.99 L7.37 24.28 L7.37 11.04 L7.43 10.56 L7.56 10.1 L7.75 9.66 L8 9.25 L8.31 8.88 L8.66 8.55 L9.05 8.27 L9.48 8.05 L10.16 7.83 L10.88 7.76 L31.12 7.76 L31.6 7.79 L32.07 7.89 L32.52 8.05 L32.95 8.27 L33.52 8.71 L34 9.25 L34.35 9.88 L34.51 10.33 L34.61 10.8 L34.64 11.28 L34.63 24.28"/><path d="M3.84 34.6 L21.5 34.6"/></g><g data-part="mark"><path class="liq" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><circle class="pt ac" cx="31" cy="36.5" r="3.1"/><circle class="pt ac" cx="41.8" cy="30.6" r="3.1"/><circle class="pt ac" cx="41.8" cy="42.4" r="3.1"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10.88 7.76 H31.12 A3.52 3.52 0 0 1 34.64 11.28 V24.04 A3.52 3.52 0 0 1 31.12 27.56 H10.88 A3.52 3.52 0 0 1 7.36 24.04 V11.28 A3.52 3.52 0 0 1 10.88 7.76 Z"/><path class="i" d="M3.84 34.6 H38.16"/></g><path class="gap b" d="M31 36.5 L41.8 30.6 V42.4 Z"/><path class="gap i" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><path class="gap b" d="M34.1 36.5 A3.1 3.1 0 0 1 31 39.6 A3.1 3.1 0 0 1 27.9 36.5 A3.1 3.1 0 0 1 31 33.4 A3.1 3.1 0 0 1 34.1 36.5 Z"/><path class="gap b" d="M44.9 30.6 A3.1 3.1 0 0 1 41.8 33.7 A3.1 3.1 0 0 1 38.7 30.6 A3.1 3.1 0 0 1 41.8 27.5 A3.1 3.1 0 0 1 44.9 30.6 Z"/><path class="gap b" d="M44.9 42.4 A3.1 3.1 0 0 1 41.8 45.5 A3.1 3.1 0 0 1 38.7 42.4 A3.1 3.1 0 0 1 41.8 39.3 A3.1 3.1 0 0 1 44.9 42.4 Z"/><g data-part="mark"><path class="i" d="M41.8 30.6 L31 36.5 L41.8 42.4"/><circle class="pt" cx="31" cy="36.5" r="3.1"/><circle class="pt" cx="41.8" cy="30.6" r="3.1"/><circle class="pt" cx="41.8" cy="42.4" r="3.1"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10.88 7.76 H31.12 A3.52 3.52 0 0 1 34.64 11.28 V24.04 A3.52 3.52 0 0 1 31.12 27.56 H10.88 A3.52 3.52 0 0 1 7.36 24.04 V11.28 A3.52 3.52 0 0 1 10.88 7.76 Z" fill="#5B6CFF" stroke="#5B6CFF"/><path d="M3.84 34.6 H38.16" fill="none" stroke="#5B6CFF"/></g><path d="M31 36.5 L41.8 30.6 V42.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M41.8 30.6 L31 36.5 L41.8 42.4" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M34.1 36.5 A3.1 3.1 0 0 1 31 39.6 A3.1 3.1 0 0 1 27.9 36.5 A3.1 3.1 0 0 1 31 33.4 A3.1 3.1 0 0 1 34.1 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.9 30.6 A3.1 3.1 0 0 1 41.8 33.7 A3.1 3.1 0 0 1 38.7 30.6 A3.1 3.1 0 0 1 41.8 27.5 A3.1 3.1 0 0 1 44.9 30.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.9 42.4 A3.1 3.1 0 0 1 41.8 45.5 A3.1 3.1 0 0 1 38.7 42.4 A3.1 3.1 0 0 1 41.8 39.3 A3.1 3.1 0 0 1 44.9 42.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M41.8 30.6 L31 36.5 L41.8 42.4" fill="none" stroke="#FFC83D"/><circle cx="31" cy="36.5" r="3.1" fill="#FFC83D"/><circle cx="41.8" cy="30.6" r="3.1" fill="#FFC83D"/><circle cx="41.8" cy="42.4" r="3.1" fill="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [0, -2.4], hold: 50, sfx: "typing", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, sfx: "spread", delay: 150}],
+};

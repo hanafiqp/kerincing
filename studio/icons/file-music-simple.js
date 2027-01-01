@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "file-music-simple",
+  label: "File music simple",
+  group: "File actions",
+  story: "Page lifts, note dances",
+  color: "#4D8BF5",
+  body: "paper",
+  size: 0.9,
+  simple: "file-music",
+  line: `<g data-part="page"><path class="s n" d="M36 23.5 L36 15.5 L25 4.5 L10.51 4.52 L9.09 4.88 L8.22 5.34 L7.46 5.96 L6.59 7.14 L6.1 8.52 L6 9.5 L6.02 36.99 L6.38 38.41 L6.84 39.28 L7.46 40.04 L8.22 40.66 L9.09 41.12 L10.51 41.48 L23 41.5 L24.14 38.28 L24.7 37.36 L26 35.77 L27.58 34.59 L28.62 29.03 L29.42 27.29 L29.94 26.44 L31.41 25.2 L32.27 24.75 L33.18 24.45 L35.07 24.06 Z"/><path d="M36 23.75 L36 15.5 L25 4.5 L10.51 4.52 L9.55 4.72 L8.64 5.09 L8.02 5.48 L7.64 5.8 L6.98 6.52 L6.59 7.14 L6.29 7.82 L6.1 8.52 L6 9.5 L6 36.5 L6.02 36.99 L6.15 37.71 L6.48 38.64 L6.71 39.07 L7.13 39.67 L7.64 40.2 L8.02 40.52 L8.64 40.91 L9.09 41.12 L9.79 41.35 L10.27 41.45 L11 41.5 L23 41.5 M25 4.5 L25 15.5 L36 15.5"/></g><g data-part="mark"><path d="M34.8 42.4 V30.6 L43.2 28.8 V40.2"/><circle class="pt" cx="32.6" cy="42.6" r="3.1"/><circle class="pt" cx="41" cy="40.4" r="3.1"/></g>`,
+  glyph: `<g data-part="page"><path class="b" d="M25 4.5 H11 A5 5 0 0 0 6 9.5 V36.5 A5 5 0 0 0 11 41.5 H31 A5 5 0 0 0 36 36.5 V15.5 Z"/><path class="ko i" d="M25 4.5 V15.5 H36"/></g><path class="gap b" d="M32.6 42.6 L34.8 30.6 L43.2 28.8 L41 40.4 Z"/><path class="gap i" d="M34.8 42.4 V30.6 L43.2 28.8 V40.2"/><path class="gap b" d="M35.7 42.6 A3.1 3.1 0 0 1 32.6 45.7 A3.1 3.1 0 0 1 29.5 42.6 A3.1 3.1 0 0 1 32.6 39.5 A3.1 3.1 0 0 1 35.7 42.6 Z"/><path class="gap b" d="M44.1 40.4 A3.1 3.1 0 0 1 41 43.5 A3.1 3.1 0 0 1 37.9 40.4 A3.1 3.1 0 0 1 41 37.3 A3.1 3.1 0 0 1 44.1 40.4 Z"/><g data-part="mark"><path class="i" d="M34.8 42.4 V30.6 L43.2 28.8 V40.2"/><circle class="pt" cx="32.6" cy="42.6" r="3.1"/><circle class="pt" cx="41" cy="40.4" r="3.1"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="page"><path d="M25 4.5 H11 A5 5 0 0 0 6 9.5 V36.5 A5 5 0 0 0 11 41.5 H31 A5 5 0 0 0 36 36.5 V15.5 Z" fill="#4D8BF5" stroke="#4D8BF5"/><path d="M25 4.5 V15.5 H36" fill="none" stroke="#fff"/></g><path d="M32.6 42.6 L34.8 30.6 L43.2 28.8 L41 40.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M34.8 42.4 V30.6 L43.2 28.8 V40.2" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M35.7 42.6 A3.1 3.1 0 0 1 32.6 45.7 A3.1 3.1 0 0 1 29.5 42.6 A3.1 3.1 0 0 1 32.6 39.5 A3.1 3.1 0 0 1 35.7 42.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M44.1 40.4 A3.1 3.1 0 0 1 41 43.5 A3.1 3.1 0 0 1 37.9 40.4 A3.1 3.1 0 0 1 41 37.3 A3.1 3.1 0 0 1 44.1 40.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M34.8 42.4 V30.6 L43.2 28.8 V40.2" fill="none" stroke="#4D8BF5"/><circle cx="32.6" cy="42.6" r="3.1" fill="#4D8BF5"/><circle cx="41" cy="40.4" r="3.1" fill="#4D8BF5"/></g></g></svg>`,
+  parts: {page: null, mark: null},
+  motion: [{verb: "slide", part: "page", by: [0, -2.5], hold: 60, sfx: "rustle"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], amp: 14, cycles: 3, tone: "none", sfx: "music", delay: 150}],
+};

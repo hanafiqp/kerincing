@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "clipboard-edit-simple",
+  label: "Clipboard edit simple",
+  group: "Basic documents",
+  story: "Clip snaps, pencil scribbles",
+  color: "#1FA5A5",
+  accent: "#FF8F4A",
+  body: "wood",
+  size: 0.9,
+  simple: "clipboard-edit",
+  line: `<path class="s n" d="M34.2 24.94 L34.17 12.11 L33.95 11.15 L33.53 10.26 L32.91 9.49 L32.14 8.87 L31.25 8.45 L30.29 8.23 L29.8 8.2 L12.2 8.2 L11.22 8.31 L10.29 8.64 L9.46 9.16 L8.76 9.86 L8.47 10.26 L8.05 11.15 L7.91 11.62 L7.8 12.6 L7.8 32.84 L7.91 33.82 L8.24 34.75 L8.76 35.58 L9.46 36.28 L9.86 36.57 L10.29 36.8 L11.22 37.13 L12.2 37.24 L22.96 37.24 L23.5 36.46 L23.82 35.74 L24.28 35.06 L31.35 28 L33.66 25.6 Z"/><g data-part="clip"><path class="s" d="M17.48 4.68 H24.52 A2.64 2.64 0 0 1 27.16 7.32 V9.52 A2.64 2.64 0 0 1 24.52 12.16 H17.48 A2.64 2.64 0 0 1 14.84 9.52 V7.32 A2.64 2.64 0 0 1 17.48 4.68 Z"/></g><g data-part="mark"><path class="s ac" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/></g><path d="M14.84 8.2 L11.71 8.23 L10.98 8.37 L10.29 8.64 L9.46 9.16 L8.76 9.86 L8.35 10.47 L7.97 11.38 L7.86 11.86 L7.8 12.6 L7.8 32.84 L7.86 33.58 L7.97 34.06 L8.24 34.75 L8.47 35.18 L8.76 35.58 L9.27 36.12 L10.07 36.69 L10.52 36.91 L11.22 37.13 L12.2 37.24 L23.11 37.24 M34.2 24.84 L34.2 12.6 L34.09 11.62 L33.87 10.92 L33.39 10.05 L32.91 9.49 L32.14 8.87 L31.48 8.53 L30.78 8.31 L30.05 8.21 L27.16 8.2"/>`,
+  glyph: `<path class="b" d="M14.84 8.2 H12.2 A4.4 4.4 0 0 0 7.8 12.6 V32.84 A4.4 4.4 0 0 0 12.2 37.24 H29.8 A4.4 4.4 0 0 0 34.2 32.84 V12.6 A4.4 4.4 0 0 0 29.8 8.2 H27.16"/><g data-part="clip"><path class="gap b" d="M17.48 4.68 H24.52 A2.64 2.64 0 0 1 27.16 7.32 V9.52 A2.64 2.64 0 0 1 24.52 12.16 H17.48 A2.64 2.64 0 0 1 14.84 9.52 V7.32 A2.64 2.64 0 0 1 17.48 4.68 Z"/><path class="b" d="M17.48 4.68 H24.52 A2.64 2.64 0 0 1 27.16 7.32 V9.52 A2.64 2.64 0 0 1 24.52 12.16 H17.48 A2.64 2.64 0 0 1 14.84 9.52 V7.32 A2.64 2.64 0 0 1 17.48 4.68 Z"/></g><path class="gap b" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/><g data-part="mark"><path class="i" d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.84 8.2 H12.2 A4.4 4.4 0 0 0 7.8 12.6 V32.84 A4.4 4.4 0 0 0 12.2 37.24 H29.8 A4.4 4.4 0 0 0 34.2 32.84 V12.6 A4.4 4.4 0 0 0 29.8 8.2 H27.16" fill="#1FA5A5" stroke="#1FA5A5"/><g data-part="clip"><path d="M17.48 4.68 H24.52 A2.64 2.64 0 0 1 27.16 7.32 V9.52 A2.64 2.64 0 0 1 24.52 12.16 H17.48 A2.64 2.64 0 0 1 14.84 9.52 V7.32 A2.64 2.64 0 0 1 17.48 4.68 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M17.48 4.68 H24.52 A2.64 2.64 0 0 1 27.16 7.32 V9.52 A2.64 2.64 0 0 1 24.52 12.16 H17.48 A2.64 2.64 0 0 1 14.84 9.52 V7.32 A2.64 2.64 0 0 1 17.48 4.68 Z" fill="#1FA5A5" stroke="#1FA5A5"/></g><path d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M39.5 28.8 L43.8 33.1 L33.6 43.3 L28.6 44 L29.3 39 Z" fill="none" stroke="#FF8F4A"/></g></g></svg>`,
+  parts: {clip: null, mark: null},
+  motion: [{verb: "slide", by: [0, -2], hold: 50, material: "stapler", part: "clip", sfx: "touch"}, {verb: "ring", part: "mark", pivot: [42.5, 30.5], style: "rattle", amp: 10, cycles: 4, tone: "none", sfx: "write", delay: 150}],
+};

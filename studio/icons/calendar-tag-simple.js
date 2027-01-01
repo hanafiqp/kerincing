@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "calendar-tag-simple",
+  label: "Calendar tag simple",
+  group: "Plans on the calendar",
+  story: "Slides out and back, then swings",
+  color: "#FF6B5E",
+  accent: "#2FC274",
+  body: "paper",
+  size: 0.8,
+  simple: "calendar-tag",
+  line: `<g data-part="page"><path class="s n" d="M24 41 L11.5 41 L10.5 40.93 L9.05 40.56 L7.72 39.89 L6.55 38.95 L5.61 37.78 L5.13 36.91 L4.78 35.97 L4.57 35 L4.5 34 L4.5 15 L4.66 13.51 L5.13 12.09 L5.9 10.81 L6.55 10.05 L7.31 9.4 L8.59 8.63 L9.53 8.28 L10.5 8.07 L11.5 8 L31.5 8 L32.5 8.07 L33.47 8.28 L34.41 8.63 L35.69 9.4 L36.45 10.05 L37.1 10.81 L37.64 11.65 L38.06 12.55 L38.34 13.51 L38.48 14.5 L38.5 22.5 L37.35 22.7 L36.21 22.62 L28.64 22.66 L27.19 22.87 L25.92 23.46 L24.75 24.23 L23.85 25.3 L23.13 26.49 L22.77 27.89 L22.62 29.32 L22.67 33.28 L22.6 36.75 L23.14 38.96 L23.63 39.98 Z"/><path d="M24.25 41 L11.5 41 L10.26 40.89 L9.53 40.72 L8.82 40.47 L8.15 40.14 L7.51 39.75 L6.92 39.29 L6.38 38.77 L5.9 38.19 L5.48 37.57 L5.03 36.68 L4.78 35.97 L4.61 35.24 L4.5 34.25 L4.5 14.75 L4.66 13.51 L4.94 12.55 L5.48 11.43 L6.05 10.61 L6.55 10.05 L7.11 9.55 L7.72 9.11 L8.37 8.74 L9.53 8.28 L10.26 8.11 L11 8.02 L31.75 8 L32.99 8.16 L33.95 8.44 L34.63 8.74 L35.49 9.25 L36.08 9.71 L36.62 10.23 L37.1 10.81 L37.52 11.43 L37.87 12.09 L38.14 12.79 L38.39 13.76 L38.5 14.75 L38.5 22.75"/><path d="M4.5 18.5 H38.5 M13.5 4 V11.5 M29.5 4 V11.5"/></g><g data-part="mark"><path class="s ac" d="M29 29 H36.6 L45 37.4 L37.4 45 L29 36.6 Z"/><circle class="pt" cx="34" cy="34" r="1.9"/></g>`,
+  glyph: `<g data-part="page"><path class="b" d="M11.5 8 H31.5 A7 7 0 0 1 38.5 15 V34 A7 7 0 0 1 31.5 41 H11.5 A7 7 0 0 1 4.5 34 V15 A7 7 0 0 1 11.5 8 Z"/><path class="i" d="M13.5 4 L13.5 8"/><path class="i" d="M29.5 4 L29.5 8"/><path class="ko i" d="M4.5 18.5 H38.5"/><path class="ko i" d="M13.5 8 L13.5 11.5"/><path class="ko i" d="M29.5 8 L29.5 11.5"/></g><path class="gap b" d="M29 29 H36.6 L45 37.4 L37.4 45 L29 36.6 Z"/><path class="gap b" d="M35.9 34 A1.9 1.9 0 0 1 34 35.9 A1.9 1.9 0 0 1 32.1 34 A1.9 1.9 0 0 1 34 32.1 A1.9 1.9 0 0 1 35.9 34 Z"/><g data-part="mark"><path class="i" d="M29 29 H36.6 L45 37.4 L37.4 45 L29 36.6 Z"/><circle class="pt" cx="34" cy="34" r="1.9"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="page"><path d="M11.5 8 H31.5 A7 7 0 0 1 38.5 15 V34 A7 7 0 0 1 31.5 41 H11.5 A7 7 0 0 1 4.5 34 V15 A7 7 0 0 1 11.5 8 Z" fill="#FF6B5E" stroke="#FF6B5E"/><path d="M13.5 4 L13.5 8" fill="none" stroke="#FF6B5E"/><path d="M29.5 4 L29.5 8" fill="none" stroke="#FF6B5E"/><path d="M4.5 18.5 H38.5" fill="none" stroke="#fff"/><path d="M13.5 8 L13.5 11.5" fill="none" stroke="#fff"/><path d="M29.5 8 L29.5 11.5" fill="none" stroke="#fff"/></g><path d="M29 29 H36.6 L45 37.4 L37.4 45 L29 36.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35.9 34 A1.9 1.9 0 0 1 34 35.9 A1.9 1.9 0 0 1 32.1 34 A1.9 1.9 0 0 1 34 32.1 A1.9 1.9 0 0 1 35.9 34 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M29 29 H36.6 L45 37.4 L37.4 45 L29 36.6 Z" fill="none" stroke="#2FC274"/><circle cx="34" cy="34" r="1.9" fill="#2FC274"/></g></g></svg>`,
+  parts: {page: null, mark: null},
+  motion: [{verb: "slide", part: "page", by: [0, -2], hold: 60, material: "paper"}, {part: "mark", verb: "ring", pivot: [36.5, 36.5], amp: 14, cycles: 2, tone: "none", sfx: "tuck", delay: 150}],
+};

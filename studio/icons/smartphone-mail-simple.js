@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "smartphone-mail-simple",
+  label: "Smartphone mail simple",
+  group: "Screens",
+  story: "Phone buzzes, letter hops",
+  color: "#0EA5E9",
+  accent: "#FFC83D",
+  body: "glass",
+  size: 0.5,
+  simple: "smartphone-mail",
+  line: `<g data-part="base"><path class="s n" d="M21.48 38.56 L15.72 38.56 L14.28 38.36 L12.94 37.77 L12.16 37.18 L11.51 36.46 L10.8 35.19 L10.53 34.25 L10.44 33.28 L10.44 9.52 L10.53 8.55 L10.99 7.17 L11.51 6.34 L12.16 5.62 L12.94 5.03 L13.81 4.6 L14.75 4.33 L15.72 4.24 L26.28 4.24 L27.25 4.33 L28.63 4.79 L29.46 5.31 L30.49 6.34 L31.2 7.61 L31.47 8.55 L31.56 9.52 L31.56 23.38 L30.85 23.66 L29.98 23.62 L28.29 23.89 L26.71 24.52 L25.94 24.91 L25.25 25.42 L23.95 26.56 L23.42 27.25 L22.47 28.69 L22.15 29.5 L21.73 31.18 L21.61 32.88 L21.67 34.55 L21.61 36.15 L21.7 36.95 L21.63 37.74 Z"/><path d="M21.37 38.56 L15.48 38.55 L14.75 38.47 L14.04 38.29 L13.59 38.11 L12.94 37.77 L12.35 37.34 L11.99 37.01 L11.51 36.46 L11.23 36.06 L10.89 35.41 L10.71 34.96 L10.49 34.01 L10.44 33.28 L10.44 9.52 L10.49 8.79 L10.71 7.84 L10.99 7.17 L11.36 6.54 L11.66 6.15 L12.16 5.62 L12.74 5.16 L13.15 4.91 L13.81 4.6 L14.28 4.44 L14.75 4.33 L15.48 4.25 L26.77 4.26 L27.49 4.38 L28.19 4.6 L29.06 5.03 L29.65 5.46 L30.01 5.79 L30.49 6.34 L31.01 7.17 L31.36 8.08 L31.54 9.03 L31.56 23.38"/><path d="M18.8 31.96 L21.49 31.96"/></g><g data-part="mark"><path class="s ac" d="M30.5 30 H42.5 A2.5 2.5 0 0 1 45 32.5 V41.1 A2.5 2.5 0 0 1 42.5 43.6 H30.5 A2.5 2.5 0 0 1 28 41.1 V32.5 A2.5 2.5 0 0 1 30.5 30 Z"/><path d="M29.2 32.4 L36.5 38 L43.8 32.4"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M15.72 4.24 H26.28 A5.28 5.28 0 0 1 31.56 9.52 V33.28 A5.28 5.28 0 0 1 26.28 38.56 H15.72 A5.28 5.28 0 0 1 10.44 33.28 V9.52 A5.28 5.28 0 0 1 15.72 4.24 Z"/><path class="ko i" d="M18.8 31.96 h4.4"/></g><path class="gap b" d="M30.5 30 H42.5 A2.5 2.5 0 0 1 45 32.5 V41.1 A2.5 2.5 0 0 1 42.5 43.6 H30.5 A2.5 2.5 0 0 1 28 41.1 V32.5 A2.5 2.5 0 0 1 30.5 30 Z"/><path class="gap i" d="M29.2 32.4 L36.5 38 L43.8 32.4"/><g data-part="mark"><path class="i" d="M30.5 30 H42.5 A2.5 2.5 0 0 1 45 32.5 V41.1 A2.5 2.5 0 0 1 42.5 43.6 H30.5 A2.5 2.5 0 0 1 28 41.1 V32.5 A2.5 2.5 0 0 1 30.5 30 Z"/><path class="i" d="M29.2 32.4 L36.5 38 L43.8 32.4"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M15.72 4.24 H26.28 A5.28 5.28 0 0 1 31.56 9.52 V33.28 A5.28 5.28 0 0 1 26.28 38.56 H15.72 A5.28 5.28 0 0 1 10.44 33.28 V9.52 A5.28 5.28 0 0 1 15.72 4.24 Z" fill="#0EA5E9" stroke="#0EA5E9"/><path d="M18.8 31.96 h4.4" fill="none" stroke="#fff"/></g><path d="M30.5 30 H42.5 A2.5 2.5 0 0 1 45 32.5 V41.1 A2.5 2.5 0 0 1 42.5 43.6 H30.5 A2.5 2.5 0 0 1 28 41.1 V32.5 A2.5 2.5 0 0 1 30.5 30 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M29.2 32.4 L36.5 38 L43.8 32.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M30.5 30 H42.5 A2.5 2.5 0 0 1 45 32.5 V41.1 A2.5 2.5 0 0 1 42.5 43.6 H30.5 A2.5 2.5 0 0 1 28 41.1 V32.5 A2.5 2.5 0 0 1 30.5 30 Z" fill="none" stroke="#FFC83D"/><path d="M29.2 32.4 L36.5 38 L43.8 32.4" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 5, cycles: 3, tone: "none", sfx: "vibrate", part: "base"}, {part: "mark", verb: "slide", by: [0, -2.6], hold: 70, sfx: "rustle", delay: 150}],
+};

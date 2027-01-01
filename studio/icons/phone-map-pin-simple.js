@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "phone-map-pin-simple",
+  label: "Phone map pin simple",
+  group: "Calls & robots",
+  story: "Handset rattles, pin lands",
+  color: "#22C55E",
+  accent: "#FF5263",
+  body: "plastic",
+  size: 0.7,
+  simple: "phone-map-pin",
+  line: `<g data-part="handset"><path class="s n" d="M22.94 34.97 L21.26 34.27 L19.25 33.27 L17.36 32.11 L15.57 30.81 L13.91 29.37 L12.37 27.8 L10.96 26.1 L9.69 24.28 L8.35 21.94 L7.39 19.88 L6.59 17.71 L5.95 15.45 L5.47 13.1 L5.16 10.66 L5.22 9.67 L5.34 9.18 L5.77 8.28 L6.06 7.88 L6.78 7.2 L7.21 6.93 L8.13 6.56 L9.12 6.44 L14.84 6.44 L18.36 14.8 L13.96 18.32 L14.86 20.04 L16.21 22.06 L17.79 23.92 L18.83 24.95 L19.95 25.9 L21.94 27.29 L24.08 28.44 L27.6 24.04 L28.04 24.23 L27.39 25.04 L26.63 25.69 L25.99 26.46 L25.41 27.27 L24.26 29.44 L23.53 31.73 L23.31 33.14 L23.24 34.54 Z"/><path d="M23.16 35.05 L21.26 34.27 L19.25 33.27 L17.54 32.23 L15.75 30.95 L14.23 29.67 L12.67 28.12 L11.23 26.45 L10.05 24.84 L8.88 22.94 L7.85 20.93 L6.97 18.81 L6.25 16.59 L5.84 14.99 L5.55 13.57 L5.32 12.13 L5.16 10.66 L5.16 10.16 L5.22 9.67 L5.34 9.18 L5.53 8.72 L5.77 8.28 L6.06 7.88 L6.59 7.35 L6.99 7.06 L7.43 6.82 L8.13 6.56 L8.62 6.47 L9.12 6.44 L14.84 6.44 L18.36 14.8 L13.96 18.32 L14.86 20.04 L16.06 21.87 L16.81 22.83 L17.79 23.92 L18.83 24.95 L19.76 25.74 L20.93 26.63 L21.94 27.29 L23 27.9 L24.08 28.44 L27.6 24.04 L28.05 24.23"/></g><g data-part="mark"><path class="s ac" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><circle class="pt" cx="36.5" cy="34.6" r="2"/></g>`,
+  glyph: `<g data-part="handset"><path class="b" d="M14.84 6.44 l3.52 8.36 l-4.4 3.52 c2.02 4.4 5.72 8.1 10.12 10.12 l3.52 -4.4 l8.36 3.52 v5.28 a3.96 3.96 0 0 1 -4.22 3.96 C17.04 35.92 6.48 25.36 5.16 10.66 A3.96 3.96 0 0 1 9.12 6.44 Z"/></g><path class="gap b" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><path class="gap b" d="M38.5 34.6 A2 2 0 0 1 36.5 36.6 A2 2 0 0 1 34.5 34.6 A2 2 0 0 1 36.5 32.6 A2 2 0 0 1 38.5 34.6 Z"/><g data-part="mark"><path class="i" d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z"/><circle class="pt" cx="36.5" cy="34.6" r="2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="handset"><path d="M14.84 6.44 l3.52 8.36 l-4.4 3.52 c2.02 4.4 5.72 8.1 10.12 10.12 l3.52 -4.4 l8.36 3.52 v5.28 a3.96 3.96 0 0 1 -4.22 3.96 C17.04 35.92 6.48 25.36 5.16 10.66 A3.96 3.96 0 0 1 9.12 6.44 Z" fill="#22C55E" stroke="#22C55E"/></g><path d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.5 34.6 A2 2 0 0 1 36.5 36.6 A2 2 0 0 1 34.5 34.6 A2 2 0 0 1 36.5 32.6 A2 2 0 0 1 38.5 34.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 45.2 C32 41 29.6 38 29.6 34.6 A6.9 6.9 0 0 1 43.4 34.6 C43.4 38 41 41 36.5 45.2 Z" fill="none" stroke="#FF5263"/><circle cx="36.5" cy="34.6" r="2" fill="#FF5263"/></g></g></svg>`,
+  parts: {handset: null, mark: null},
+  motion: [{verb: "ring", part: "handset", pivot: [21, 21.4], style: "rattle", amp: 7, cycles: 3, tone: "none", sfx: "phone-ring"}, {part: "mark", verb: "slide", by: [0, -2.8], hold: 70, sfx: "drop", delay: 150}],
+};

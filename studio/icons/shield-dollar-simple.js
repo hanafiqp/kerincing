@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "shield-dollar-simple",
+  label: "Shield dollar simple",
+  group: "Money actions",
+  story: "Shield takes a hit, dollar chimes",
+  color: "#6C8CFF",
+  body: "metal",
+  size: 1.5,
+  simple: "shield-dollar",
+  line: `<g data-part="shield"><path class="s n" d="M25.88 35.74 L24.72 36.53 L23.08 37.49 L21.79 38.13 L20 38.88 L18.21 38.13 L16.92 37.49 L15.28 36.53 L14.12 35.74 L12.32 34.29 L10.71 32.66 L9.31 30.88 L8.36 29.34 L7.37 27.28 L6.77 25.53 L6.27 23.21 L6.07 21.26 L6.05 9.45 L20 4.32 L33.95 9.45 L33.89 21.75 L31.93 23.35 L31.38 23.97 L30.93 24.71 L30.45 25.28 L28.79 26.44 L27.05 28.46 L26.71 29.03 L25.98 30.84 L25.7 32.09 L25.66 33.36 L25.86 35.18 Z"/><path d="M25.88 35.74 L24.52 36.66 L23.08 37.49 L21.57 38.23 L20 38.88 L18.43 38.23 L16.92 37.49 L15.48 36.66 L14.12 35.74 L12.84 34.74 L11.66 33.66 L10.56 32.49 L9.71 31.43 L9.06 30.51 L8.47 29.54 L7.55 27.71 L7.13 26.64 L6.77 25.53 L6.49 24.39 L6.31 23.45 L6.13 22 L6.05 20.5 L6.05 9.45 L20 4.32 L33.95 9.45 L33.95 20.25 L33.89 21.75"/></g><g data-part="mark"><path d="M41 32.2 C40 30.8 38.4 30.2 36.5 30.2 C33.9 30.2 32 31.4 32 33.4 C32 37.8 41.2 35.6 41.2 39.9 C41.2 42 39.2 43.2 36.5 43.2 C34.4 43.2 32.7 42.5 31.7 41 M36.5 27.8 V30 M36.5 43.4 V45.6"/></g>`,
+  glyph: `<g data-part="shield"><path class="b" d="M20 4.32 L33.95 9.45 V20.25 C33.95 29.25 28.1 35.82 20 38.88 C11.9 35.82 6.05 29.25 6.05 20.25 V9.45 Z"/></g><path class="gap i" d="M41 32.2 C40 30.8 38.4 30.2 36.5 30.2 C33.9 30.2 32 31.4 32 33.4 C32 37.8 41.2 35.6 41.2 39.9 C41.2 42 39.2 43.2 36.5 43.2 C34.4 43.2 32.7 42.5 31.7 41"/><path class="gap i" d="M36.5 27.8 V30"/><path class="gap i" d="M36.5 43.4 V45.6"/><g data-part="mark"><path class="i" d="M41 32.2 C40 30.8 38.4 30.2 36.5 30.2 C33.9 30.2 32 31.4 32 33.4 C32 37.8 41.2 35.6 41.2 39.9 C41.2 42 39.2 43.2 36.5 43.2 C34.4 43.2 32.7 42.5 31.7 41"/><path class="i" d="M36.5 27.8 V30"/><path class="i" d="M36.5 43.4 V45.6"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="shield"><path d="M20 4.32 L33.95 9.45 V20.25 C33.95 29.25 28.1 35.82 20 38.88 C11.9 35.82 6.05 29.25 6.05 20.25 V9.45 Z" fill="#6C8CFF" stroke="#6C8CFF"/></g><path d="M41 32.2 C40 30.8 38.4 30.2 36.5 30.2 C33.9 30.2 32 31.4 32 33.4 C32 37.8 41.2 35.6 41.2 39.9 C41.2 42 39.2 43.2 36.5 43.2 C34.4 43.2 32.7 42.5 31.7 41" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M36.5 27.8 V30" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M36.5 43.4 V45.6" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M41 32.2 C40 30.8 38.4 30.2 36.5 30.2 C33.9 30.2 32 31.4 32 33.4 C32 37.8 41.2 35.6 41.2 39.9 C41.2 42 39.2 43.2 36.5 43.2 C34.4 43.2 32.7 42.5 31.7 41" fill="none" stroke="#6C8CFF"/><path d="M36.5 27.8 V30" fill="none" stroke="#6C8CFF"/><path d="M36.5 43.4 V45.6" fill="none" stroke="#6C8CFF"/></g></g></svg>`,
+  parts: {shield: null, mark: null},
+  motion: [{verb: "press", part: "shield", depth: 2, sfx: "clink"}, {part: "mark", verb: "pop", scale: 1.2, sfx: "coin", delay: 150}],
+};

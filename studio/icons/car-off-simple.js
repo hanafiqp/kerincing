@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "car-off-simple",
+  label: "Car off simple",
+  group: "Travel actions",
+  story: "Car idles, line strikes it out",
+  color: "#E5484D",
+  accent: "#FFC83D",
+  body: "metal",
+  size: 2,
+  simple: "car-off",
+  line: `<g data-part="base"><path class="s" d="M20.29 11.21 L21.02 11.06 L21.75 11 L28.2 11 L28.94 11.04 L29.92 11.24 L30.84 11.6 L31.7 12.11 L32.46 12.74 L33.1 13.5 L38.5 21.2 L39.97 21.66 L40.85 22.12 L41.43 22.57 L41.78 22.93 L42.09 23.31 L42.48 23.95 L42.68 24.4 L42.89 25.12 L43 26.1 L42.99 32.25 L42.84 32.97 L42.64 33.43"/><path class="s" d="M18.9 35 A4.7 4.7 0 0 1 14.2 39.7 A4.7 4.7 0 0 1 9.5 35 A4.7 4.7 0 0 1 14.2 30.3 A4.7 4.7 0 0 1 18.9 35 Z"/><path d="M9.5 35 L7.75 34.99 L7.26 34.91 L6.79 34.75 L6.36 34.51 L5.97 34.21 L5.63 33.84 L5.25 33.21 L5.09 32.74 L5 32 L5 26.5 L5.1 25.54 L5.38 24.62 L5.84 23.76 L6.45 23.01 L6.81 22.69 L7.4 22.27 L8.04 21.94 L8.73 21.7 L12.03 21.09 M19 35 L25.75 35"/><path d="M30.5 21.3 L38 21.3"/></g><g data-part="mark"><path class="liq" d="M6.5 6.5 L41.5 41.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M9.5 35H8a3 3 0 0 1-3-3v-5.5a5 5 0 0 1 4.2-4.9l3.3-.6 4.3-7.2A6 6 0 0 1 22 11h6.2a6 6 0 0 1 4.9 2.5l5.4 7.7 1 .3a4.8 4.8 0 0 1 3.5 4.6V32a3 3 0 0 1-3 3h-1.5 Z"/><path class="gap b" d="M18.9 35 A4.7 4.7 0 0 1 14.2 39.7 A4.7 4.7 0 0 1 9.5 35 A4.7 4.7 0 0 1 14.2 30.3 A4.7 4.7 0 0 1 18.9 35 Z"/><path class="b" d="M18.9 35 A4.7 4.7 0 0 1 14.2 39.7 A4.7 4.7 0 0 1 9.5 35 A4.7 4.7 0 0 1 14.2 30.3 A4.7 4.7 0 0 1 18.9 35 Z"/><path class="gap b" d="M38.5 35 A4.7 4.7 0 0 1 33.8 39.7 A4.7 4.7 0 0 1 29.1 35 A4.7 4.7 0 0 1 33.8 30.3 A4.7 4.7 0 0 1 38.5 35 Z"/><path class="b" d="M38.5 35 A4.7 4.7 0 0 1 33.8 39.7 A4.7 4.7 0 0 1 29.1 35 A4.7 4.7 0 0 1 33.8 30.3 A4.7 4.7 0 0 1 38.5 35 Z"/><path class="i" d="M19 35h10"/><path class="ko i" d="M13 21.3h25"/></g><path class="gap i" d="M6.5 6.5 L41.5 41.5"/><g data-part="mark"><path class="i" d="M6.5 6.5 L41.5 41.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M9.5 35H8a3 3 0 0 1-3-3v-5.5a5 5 0 0 1 4.2-4.9l3.3-.6 4.3-7.2A6 6 0 0 1 22 11h6.2a6 6 0 0 1 4.9 2.5l5.4 7.7 1 .3a4.8 4.8 0 0 1 3.5 4.6V32a3 3 0 0 1-3 3h-1.5 Z" fill="#E5484D" stroke="#E5484D"/><path d="M18.9 35 A4.7 4.7 0 0 1 14.2 39.7 A4.7 4.7 0 0 1 9.5 35 A4.7 4.7 0 0 1 14.2 30.3 A4.7 4.7 0 0 1 18.9 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M18.9 35 A4.7 4.7 0 0 1 14.2 39.7 A4.7 4.7 0 0 1 9.5 35 A4.7 4.7 0 0 1 14.2 30.3 A4.7 4.7 0 0 1 18.9 35 Z" fill="#E5484D" stroke="#E5484D"/><path d="M38.5 35 A4.7 4.7 0 0 1 33.8 39.7 A4.7 4.7 0 0 1 29.1 35 A4.7 4.7 0 0 1 33.8 30.3 A4.7 4.7 0 0 1 38.5 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.5 35 A4.7 4.7 0 0 1 33.8 39.7 A4.7 4.7 0 0 1 29.1 35 A4.7 4.7 0 0 1 33.8 30.3 A4.7 4.7 0 0 1 38.5 35 Z" fill="#E5484D" stroke="#E5484D"/><path d="M19 35h10" fill="none" stroke="#E5484D"/><path d="M13 21.3h25" fill="none" stroke="#fff"/></g><path d="M6.5 6.5 L41.5 41.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M6.5 6.5 L41.5 41.5" fill="none" stroke="#FFC83D"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [-2.4, 0], hold: 50, sfx: "engine", part: "base"}, {verb: "pop", part: "mark", scale: 1.1, origin: "0% 0%", sfx: "off", delay: 150}],
+};

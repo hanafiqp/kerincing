@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "ticket-download-simple",
+  label: "Ticket download simple",
+  group: "Tickets & parcels",
+  story: "Ticket flicks, arrow drops in",
+  color: "#FF5C93",
+  accent: "#2FC274",
+  body: "paper",
+  size: 0.6,
+  simple: "ticket-download",
+  line: `<g data-part="base"><path class="s" d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52"/><path class="s n" d="M25.01 33.72 L24.52 33.72 L24.52 9.08 L32.88 9.08 L33.36 9.11 L34.28 9.34 L34.72 9.53 L35.51 10.08 L36.14 10.79 L36.58 11.64 L36.72 12.09 L36.84 13.04 L36.84 17 L35.86 17.11 L34.93 17.44 L34.1 17.96 L33.4 18.66 L32.88 19.49 L32.55 20.42 L32.44 21.4 L32.55 22.38 L32.11 23.02 L31.24 24 L30.9 24.6 L30.59 25.21 L30.23 26.6 L29.83 26.88 L29.31 27.03 L28.41 27.54 L26.74 28.84 L25.65 30.65 L25.41 31.69 L25.23 33.25 Z"/><circle class="pt" cx="24.52" cy="16.12" r="2.4"/><circle class="pt" cx="24.52" cy="21.4" r="2.4"/><circle class="pt" cx="24.52" cy="26.68" r="2.4"/><path d="M24.52 9.08 L33.38 9.11 L33.86 9.2 L34.34 9.36 L35 9.7 L35.4 9.99 L35.77 10.33 L36.22 10.92 L36.56 11.58 L36.72 12.06 L36.81 12.54 L36.84 17 L35.86 17.11 L34.93 17.44 L34.1 17.96 L33.4 18.66 L32.88 19.49 L32.55 20.42 L32.44 21.4 L32.55 22.38"/></g><g data-part="mark"><path class="liq" d="M36.5 27.6 V37.4 M31.6 33 L36.5 37.9 L41.4 33 M29.3 44.4 H43.7"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52"/><path class="b" d="M24.52 9.08 h8.36 A3.96 3.96 0 0 1 36.84 13.04 V17 a4.4 4.4 0 0 0 0 8.8 v3.96 a3.96 3.96 0 0 1 -3.96 3.96 H24.52"/><circle class="ko pt" cx="24.52" cy="16.12" r="2.4"/><circle class="ko pt" cx="24.52" cy="21.4" r="2.4"/><circle class="ko pt" cx="24.52" cy="26.68" r="2.4"/></g><path class="gap i" d="M36.5 27.6 V37.4"/><path class="gap i" d="M31.6 33 L36.5 37.9 L41.4 33"/><path class="gap i" d="M29.3 44.4 H43.7"/><g data-part="mark"><path class="i" d="M36.5 27.6 V37.4"/><path class="i" d="M31.6 33 L36.5 37.9 L41.4 33"/><path class="i" d="M29.3 44.4 H43.7"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M24.52 9.08 H9.12 A3.96 3.96 0 0 0 5.16 13.04 V17 a4.4 4.4 0 0 1 0 8.8 v3.96 A3.96 3.96 0 0 0 9.12 33.72 H24.52" fill="#FF5C93" stroke="#FF5C93"/><path d="M24.52 9.08 h8.36 A3.96 3.96 0 0 1 36.84 13.04 V17 a4.4 4.4 0 0 0 0 8.8 v3.96 a3.96 3.96 0 0 1 -3.96 3.96 H24.52" fill="#FF5C93" stroke="#FF5C93"/><circle cx="24.52" cy="16.12" r="2.4" fill="#fff"/><circle cx="24.52" cy="21.4" r="2.4" fill="#fff"/><circle cx="24.52" cy="26.68" r="2.4" fill="#fff"/></g><path d="M36.5 27.6 V37.4" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M31.6 33 L36.5 37.9 L41.4 33" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.3 44.4 H43.7" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 27.6 V37.4" fill="none" stroke="#2FC274"/><path d="M31.6 33 L36.5 37.9 L41.4 33" fill="none" stroke="#2FC274"/><path d="M29.3 44.4 H43.7" fill="none" stroke="#2FC274"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 24], amp: 8, cycles: 1, tone: "none", sfx: "snip", part: "base"}, {verb: "slide", part: "mark", by: [0, 3.5], hold: 80, sfx: "drop", delay: 150}],
+};

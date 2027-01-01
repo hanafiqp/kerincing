@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "truck-snow-simple",
+  label: "Truck snow simple",
+  group: "Tickets & parcels",
+  story: "Truck pulls up, flake turns",
+  color: "#FF8A3D",
+  accent: "#3F9BFF",
+  body: "metal",
+  size: 3,
+  simple: "truck-snow",
+  line: `<g data-part="base"><path class="s n" d="M23 31 L7 31 L6.53 30.96 L5.64 30.67 L5.24 30.43 L4.57 29.76 L4.15 28.93 L4 28 L4 10 L4.15 9.07 L4.33 8.64 L4.57 8.24 L5.24 7.57 L6.07 7.15 L7 7 L21 7 L21.93 7.15 L22.36 7.33 L22.76 7.57 L23.43 8.24 L23.85 9.07 L24 10 L24 28.5 L23.95 28.85 L23.42 29.78 L23.46 29.93 L23.15 30.6 L23.19 30.74 L23.11 30.93 Z"/><path class="s" d="M17.5 32 A4 4 0 0 1 13.5 36 A4 4 0 0 1 9.5 32 A4 4 0 0 1 13.5 28 A4 4 0 0 1 17.5 32 Z"/><path d="M9.5 31 L6.75 30.99 L6.26 30.91 L5.79 30.75 L5.16 30.37 L4.63 29.84 L4.25 29.21 L4.04 28.49 L4 28 L4.01 9.75 L4.09 9.26 L4.25 8.79 L4.49 8.36 L4.79 7.97 L5.16 7.63 L5.57 7.36 L6.03 7.16 L6.51 7.04 L7 7 L21.25 7.01 L21.74 7.09 L22.43 7.36 L23.03 7.79 L23.37 8.16 L23.64 8.57 L23.84 9.03 L23.96 9.51 L24 10 L24 28.5 M23 31 L17.5 31 M24 14 L31.5 14 L38.5 21 L38.5 22"/></g><g data-part="mark"><path class="liq" d="M36.5 28.2 V44.8 M29.3 32.3 L43.7 40.7 M43.7 32.3 L29.3 40.7"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M9.5 31 H7 A3 3 0 0 1 4 28 V10 A3 3 0 0 1 7 7 H21 A3 3 0 0 1 24 10 V31 H17.5"/><path class="gap b" d="M17.5 32 A4 4 0 0 1 13.5 36 A4 4 0 0 1 9.5 32 A4 4 0 0 1 13.5 28 A4 4 0 0 1 17.5 32 Z"/><path class="b" d="M17.5 32 A4 4 0 0 1 13.5 36 A4 4 0 0 1 9.5 32 A4 4 0 0 1 13.5 28 A4 4 0 0 1 17.5 32 Z"/><path class="i" d="M24 14 H31.5 L38.5 21 V31 H24"/></g><path class="gap b" d="M29 36.5 A7.5 7.5 0 1 1 44 36.5 A7.5 7.5 0 1 1 29 36.5 Z"/><path class="gap i" d="M36.5 28.2 V44.8"/><path class="gap i" d="M29.3 32.3 L43.7 40.7"/><path class="gap i" d="M43.7 32.3 L29.3 40.7"/><g data-part="mark"><path class="i" d="M36.5 28.2 V44.8"/><path class="i" d="M29.3 32.3 L43.7 40.7"/><path class="i" d="M43.7 32.3 L29.3 40.7"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M9.5 31 H7 A3 3 0 0 1 4 28 V10 A3 3 0 0 1 7 7 H21 A3 3 0 0 1 24 10 V31 H17.5" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M17.5 32 A4 4 0 0 1 13.5 36 A4 4 0 0 1 9.5 32 A4 4 0 0 1 13.5 28 A4 4 0 0 1 17.5 32 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M17.5 32 A4 4 0 0 1 13.5 36 A4 4 0 0 1 9.5 32 A4 4 0 0 1 13.5 28 A4 4 0 0 1 17.5 32 Z" fill="#FF8A3D" stroke="#FF8A3D"/><path d="M24 14 H31.5 L38.5 21 V31 H24" fill="none" stroke="#FF8A3D"/></g><path d="M29 36.5 A7.5 7.5 0 1 1 44 36.5 A7.5 7.5 0 1 1 29 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M36.5 28.2 V44.8" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.3 32.3 L43.7 40.7" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M43.7 32.3 L29.3 40.7" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 28.2 V44.8" fill="none" stroke="#3F9BFF"/><path d="M29.3 32.3 L43.7 40.7" fill="none" stroke="#3F9BFF"/><path d="M43.7 32.3 L29.3 40.7" fill="none" stroke="#3F9BFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", part: "base", by: [-1.5, 0], hold: 50, sfx: "engine"}, {part: "mark", verb: "spin", pivot: [36.5, 36.5], turns: 1, duration: 400, sfx: "ice", delay: 150}],
+};

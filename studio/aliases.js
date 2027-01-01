@@ -42,15 +42,31 @@ const also = {
   "radioactive": "radiation", "reply": "arrow-reply", "sandals": "flip-flops", "shop-basket": "shopping-basket", "signpost": "street-sign", "toast-slice": "toast", "windup-key": "wind-up-key", "wine-barrel": "barrel",
   "edit-square": "square-pen compose", "road-sign-arrow-right": "directions turn-right",
   "keycard": "key-card", "parking-sign": "parking", "pie-chart": "chart-pie", "printer": "print", "banknote": "cash", "bell": "concierge-bell bell-concierge service-bell reception-bell", "first-aid-kit": "first-aid", "trending-up": "trend-up", "trending-down": "trend-down", "ram-stick": "ram memory", "api-key": "api", "calendar-check": "booking reservation", "broom": "housekeeping cleaning", "swimming-pool": "pool", "elevator": "lift", "washing-machine": "laundry", "file-zip": "zip", "file-csv": "csv", "clipboard-check": "checklist", "power": "power-off", "ai-sparkles": "ai", "aircon": "air-conditioner ac",
+  "if-else": "condition branch-logic conditional", "switch-case": "multi-branch", "loop-code": "for-loop while-loop", "try-catch": "error-handling", "mutex": "semaphore", "stack-trace": "traceback backtrace", "code-minify": "minify uglify", "code-bundle": "bundle bundler", "hot-reload": "live-reload", "garbage-collector": "gc", "binary-tree": "bst", "dependency-graph": "dag",
+  "access-token": "token jwt bearer-token", "ssl-certificate": "ssl tls https", "one-time-code": "otp one-time-password verification-code", "single-sign-on": "sso", "rate-limit": "throttle", "message-queue": "message-broker", "event-bus": "events", "ip-address": "ip", "web-crawler": "scraper",
+  "uptime": "availability sla", "latency": "response-time ping-time", "bandwidth": "throughput", "status-page": "service-status", "server-fire": "outage incident", "on-call": "on-duty", "runbook": "playbook", "audit-log": "audit audit-trail", "log-stream": "live-logs", "auto-scaling": "autoscale scale-up", "kill-switch": "emergency-stop", "build-passed": "ci-passed", "build-failed": "ci-failed", "build-running": "ci-running",
+  "database-schema": "schema erd", "table-index": "db-index", "database-replica": "replica replication", "database-shard": "shard partition", "database-migration": "migration", "etl-pipeline": "etl", "query-result": "result-set",
+  "language-model": "llm", "fine-tuning": "fine-tune", "multi-agent": "agents", "tool-call": "function-call", "text-to-speech": "tts read-aloud", "speech-to-text": "stt dictation transcribe", "object-detection": "bounding-box", "classification": "classifier",
+  "tooltip": "hint", "bottom-sheet": "sheet", "toast-message": "snackbar toast-notification", "pagination": "page-numbers", "step-progress": "stepper wizard steps", "tab-bar": "tabs", "skeleton-loader": "skeleton placeholder-loading", "empty-state": "no-data no-results", "progress-ring": "progress-circle", "command-palette": "command-menu", "search-bar": "search-input search-field", "theme-dark": "dark-mode night-mode", "theme-light": "light-mode", "theme-auto": "system-theme", "closed-captions": "cc captions", "accessibility": "a11y universal-access", "screen-reader": "read-out", "filter-chip": "chip", "input-error": "invalid-field", "floating-button": "fab", "badge-count": "notification-count unread-count", "avatar-placeholder": "no-avatar",
+  "purchase-order": "po", "price-quote": "quotation estimate", "packing-slip": "packing-list", "delivery-note": "surat-jalan", "payslip": "salary-slip", "overdue-invoice": "unpaid-invoice", "terms-document": "terms agreement", "tax-form": "tax-return", "bank-transfer": "wire-transfer card-transfer", "chargeback": "refund", "nest-egg": "pension retirement", "interest-rate": "interest", "home-insurance": "insurance", "payment-link": "pay-link",
+  "stock-shelf": "inventory", "stock-count": "stock-opname stocktake", "out-of-stock": "sold-out", "sales-terminal": "pos point-of-sale", "shipping-label": "address-label", "return-parcel": "return-item", "barcode-gun": "handheld-scanner", "open-24-hours": "24-hours 24-7",
+  "bathroom-sign": "restroom wc", "jacuzzi": "hot-tub whirlpool", "connecting-rooms": "adjoining-rooms", "room-clean": "vacant-clean", "room-out-of-order": "out-of-order", "early-check-in": "early-arrival", "late-checkout": "late-departure", "booking-grid": "tape-chart room-chart", "channel-manager": "ota-sync", "walk-in-guest": "walk-in", "breakfast-included": "bed-and-breakfast", "wake-up-call": "morning-call",
+  "blueprint": "floor-plan", "walking-frame": "walker", "door-hinge": "hinge", "coil-spring": "coil", "cherry-blossom": "sakura", "minaret": "mosque-tower", "sword-and-shield": "combat", "soto-ayam": "soto", "sambal-cobek": "sambal", "gerobak": "food-cart", "warung": "kiosk",
 };
 export const ALIASES = Object.fromEntries(Object.entries(also).map(([name, words]) => [name, words.split(" ")]));
 // Other icon sets put the words in another order or shorten them: circle-plus, house-plus, image-up.
 const SWAPS = [[/^(.+)-(circle|square|octagon)$/, "$2-$1"], [/^home-/, "house-"], [/^alarm-/, "alarm-clock-"], [/^bag-/, "shopping-bag-"], [/^filter-/, "funnel-"], [/^bulb-/, "lightbulb-"], [/^(\w+(?:-\w+)?)-arrow-(up|down)$/, "$1-$2"], [/-settings$/, "-cog"], [/-edit$/, "-pen"], [/-question$/, "-question-mark"]];
 export const swapsOf = (name) => (name === "alarm-clock" ? [] : SWAPS.filter(([from]) => from.test(name) && name !== "filter-funnel").map(([from, to]) => name.replace(from, to)));
+const tailed = (names) => names.map((a) => `${a}-simple`);
 // A simple icon goes by the other names of its icon too: "delete-simple" is the trash-can-simple.
-export const aliasesOf = (name) => (name.endsWith("-simple") ? aliasesOf(name.slice(0, -7)).map((a) => `${a}-simple`) : [...(ALIASES[name] ?? []), ...swapsOf(name)]);
+// alone: there is no simple version, because the icon is simple already. Then "clock-simple" means the clock.
+export const aliasesOf = (name, alone = false) => {
+  if (name.endsWith("-simple")) return tailed(aliasesOf(name.slice(0, -7)));
+  const own = [...(ALIASES[name] ?? []), ...swapsOf(name)];
+  return alone ? [...own, ...tailed([name, ...own])] : own;
+};
 
 // All the words an icon can be found by, and whether what someone typed matches them.
 // One or two letters must start a word, or "x" would find every box and text.
-export const wordsOf = (i) => ` ${i.name} ${i.name.replaceAll("-", " ")} ${i.label} ${i.group} ${i.story} ${aliasesOf(i.name).join(" ")}`.toLowerCase();
+export const wordsOf = (i, alone) => ` ${i.name} ${i.name.replaceAll("-", " ")} ${i.label} ${i.group} ${i.story} ${aliasesOf(i.name, alone).join(" ")}`.toLowerCase();
 export const matches = (words, typed) => typed.toLowerCase().split(/\s+/).filter(Boolean).every((w) => words.includes(w.length < 3 ? ` ${w}` : w));

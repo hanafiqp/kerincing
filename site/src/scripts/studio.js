@@ -28,9 +28,12 @@ const url = new URL(location.href), asked = (k, list, or) => (list.includes(url.
 const basic = (g) => (g === "Basics" ? 2 : g.startsWith("Basic ") ? 1 : 0); // the everyday sets come first
 const groups = [...new Set(all.map((i) => i.group))].sort((a, b) => basic(b) - basic(a) || a.localeCompare(b));
 const state = { sound: true, motion: true, size: 40, color: undefined, style: asked("style", STYLES, "fun"), group: asked("group", groups, ""), simple: url.searchParams.has("simple") };
-const inGroup = (g) => all.filter((i) => (!g || i.group === g) && (!state.simple || i.simple)).length;
-if (!inGroup(state.group)) state.group = ""; // a link to a group that has no simple icon
-state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (!state.simple || i.simple) && (state.group ? i.group === state.group : i.name === (state.simple ? "bell-simple" : "bell"))) ?? all[0];
+const twins = new Set(all.map((i) => i.simple)), alone = (i) => !i.simple && !twins.has(i.name); // a clock is simple already, so it has no simple version
+const forApps = (i) => i.simple || alone(i);
+const bold = (i) => state.simple && alone(i); // among the simple ones it gets their line and color
+state.icon = all.find((i) => i.name === url.searchParams.get("icon")) ?? all.find((i) => (!state.simple || forApps(i)) && (state.group ? i.group === state.group : i.name === (state.simple ? "bell-simple" : "bell"))) ?? all[0];
+const simpleOf = (i) => all.find((x) => x.simple === i.name) ?? i; // its simple version, or itself
+if (state.simple) state.icon = simpleOf(state.icon);
 
 // The icon, style and group live in the address, so a link opens on the same view.
 function remember() {
@@ -52,7 +55,7 @@ let version = 0; // goes up with every new style or color
 const live = (t) => {
   hidePicture(t.svg);
   t.svg.classList.remove("resting");
-  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color });
+  applyVariant(t.svg, state.style, t.icon, { size: state.size, color: state.color, bold: bold(t.icon) });
 };
 const pictureOf = (t) => (state.style === "glass" ? glassPicture(t.icon, { ...state, svg: t.svg }) : null);
 function dress(t) {
@@ -89,7 +92,7 @@ const ready = getter({ tiles, load, came: (list) => list.forEach(show), lost: (y
 function show(t) {
   if (t.svg || !near.has(t)) return;
   const still = state.style === "glass";
-  t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
+  t.svg = mount(t.button, t.icon, { style: still ? "solid" : state.style, size: state.size, color: state.color, bold: bold(t.icon), sound: playing.sound, motion: () => { wake(t); return playing.motion(); } }).svg;
   t.svg.style.width = t.svg.style.height = "var(--size)";
   t.version = version;
   if (still) { t.svg.classList.add("resting"); rest(t); }
@@ -124,7 +127,7 @@ const sections = groups.map((group) => {
     button.dataset.i = tiles.length;
     button.setAttribute("aria-label", icon.label);
     grid.append(button);
-    const t = { icon, button, words: wordsOf(icon) };
+    const t = { icon, button, words: wordsOf(icon, alone(icon)) };
     button.addEventListener("click", async () => {
       const late = !t.svg; // no drawing yet, so nothing on the tile that could play
       tally(icon.name);
@@ -146,7 +149,7 @@ function filter() {
   for (const s of sections) {
     let shown = 0;
     for (const t of s.own) {
-      const ok = (!state.group || s.group === state.group) && (!state.simple || t.icon.simple) && matches(t.words, typed);
+      const ok = (!state.group || s.group === state.group) && (!state.simple || forApps(t.icon)) && matches(t.words, typed);
       t.button.hidden = !ok;
       if (ok) shown++;
     }
@@ -154,7 +157,6 @@ function filter() {
     any ||= shown > 0;
   }
   $("empty").hidden = any;
-  $("unsimple").hidden = !state.simple;
   $("wanted").href = `/request/?icon=${encodeURIComponent($("q").value.trim())}`;
   $("clear").hidden = !$("q").value;
 }
@@ -249,7 +251,7 @@ function drawChosen() {
   const { icon, style, color } = state;
   if (!icon.svg) return;
   mounted?.destroy();
-  mounted = mount($("preview"), icon, { style, size: 148, color, ...playing });
+  mounted = mount($("preview"), icon, { style, size: 148, color, bold: bold(icon), ...playing });
   $("preview").removeAttribute("title");
   $("preview").setAttribute("aria-label", `Play ${icon.label}`);
   $("name").textContent = icon.label;
@@ -267,7 +269,7 @@ function drawLooks() {
   if (!state.icon.svg) return;
   for (const b of $("looks").children) {
     b.firstElementChild.replaceChildren();
-    mount(b.firstElementChild, state.icon, { style: b.dataset.value, size: 30, color: state.color, sound: false });
+    mount(b.firstElementChild, state.icon, { style: b.dataset.value, size: 30, color: state.color, bold: bold(state.icon), sound: false });
     b.firstElementChild.removeAttribute("title");
   }
 }
@@ -280,7 +282,7 @@ function fly(from) {
     { transform: "none" },
   ], { duration: 420, easing: "cubic-bezier(.2, .9, .25, 1.12)" });
 }
-const fillCode = () => codesFor(state.icon, { ...state, tone: prefs.tone });
+const fillCode = () => codesFor(state.icon, { ...state, bold: bold(state.icon), tone: prefs.tone });
 const mark = (name) => { for (const x of tiles) x.button.setAttribute("aria-pressed", String(x.icon.name === name)); };
 const settle = chooser({ ready, put, stay: (t) => mark(t.icon.name) });
 async function choose(t, { quiet = false } = {}) {
@@ -463,21 +465,16 @@ for (const b of groupButtons) b.addEventListener("click", () => {
   remember();
   scrollTo({ top: 0, behavior: "instant" });
 });
-// With simple icons only, a group without one has nothing to show: its button goes, the others count again.
-function countGroups() {
-  $("simple").setAttribute("aria-pressed", String(state.simple));
-  for (const b of groupButtons) {
-    const n = inGroup(b.dataset.group);
-    b.hidden = !n;
-    b.querySelector("span").textContent = n;
-  }
-}
-countGroups();
+const pressSimple = () => $("simple").setAttribute("aria-pressed", String(state.simple));
+pressSimple();
 $("simple").addEventListener("click", () => {
   state.simple = !state.simple;
-  if (!inGroup(state.group)) state.group = "";
-  countGroups();
-  markGroup();
+  pressSimple();
+  const next = state.simple ? simpleOf(state.icon) : state.icon; // the detailed bell makes room for the simple one
+  if (next.name !== state.icon.name) choose(tiles.find((t) => t.icon.name === next.name), { quiet: true });
+  else if (alone(next)) { drawChosen(); drawLooks(); fillCode(); }
+  version++;
+  for (const t of near) if (t.svg) dress(t);
   filter();
   remember();
 });
@@ -511,7 +508,7 @@ function wav(buffer, seconds) {
 }
 // The color drawing, without the parts that only show while it moves.
 const picture = (icon) => {
-  const still = stillOf(icon, state.style, state.color); // a simple icon has its own picture for the styles of an app
+  const still = stillOf(icon, state.style, state.color, bold(icon)); // a simple icon has its own picture for the styles of an app
   if (still) return new Blob([still], { type: "image/svg+xml" });
   const svg = new DOMParser().parseFromString(icon.svg, "image/svg+xml").documentElement;
   for (const el of svg.querySelectorAll('[opacity="0"]')) el.remove();

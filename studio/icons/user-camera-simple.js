@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "user-camera-simple",
+  label: "User camera simple",
+  group: "User roles",
+  story: "Head turns, shutter snaps",
+  color: "#12B5CB",
+  accent: "#9B6BFF",
+  body: "creature",
+  size: 0.8,
+  simple: "user-camera",
+  line: `<path class="s n" d="M21.5 42 L4.5 42 L4.61 40.14 L4.93 38.4 L5.31 37.17 L5.8 36.02 L6.39 34.95 L7.34 33.64 L8.17 32.75 L9.1 31.93 L10.11 31.2 L11.6 30.36 L13.23 29.67 L14.55 29.25 L15.94 28.93 L17.39 28.69 L19.44 28.52 L21.03 28.51 L24.1 28.76 L23.91 29.27 L22.88 30.56 L22.37 31.53 L21.75 33.63 L21.61 36.36 L21.7 36.9 L21.61 37.44 L21.69 38.52 L21.61 40.78 L21.67 41.35 Z"/><g data-part="head"><path class="s" d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z"/></g><g data-part="mark"><path class="s ac" d="M30.5 32.6 H31.6 L33.4 29.8 H39.6 L41.4 32.6 H42.5 A2.5 2.5 0 0 1 45 35.1 V41.4 A2.5 2.5 0 0 1 42.5 43.9 H30.5 A2.5 2.5 0 0 1 28 41.4 V35.1 A2.5 2.5 0 0 1 30.5 32.6 Z"/><circle class="pt" cx="36.5" cy="38.1" r="2.3"/></g><path d="M4.5 42 L4.59 40.35 L4.84 38.79 L5.25 37.33 L5.91 35.79 L6.65 34.55 L7.53 33.42 L8.54 32.4 L9.86 31.37 L11.14 30.59 L12.75 29.85 L14.5 29.27 L16.14 28.89 L18.13 28.61 L19.96 28.51 L22.1 28.55 L24.13 28.76"/>`,
+  glyph: `<path class="b" d="M4.5 42 C4.5 33.5 11 28.5 20.5 28.5 S36.5 33.5 36.5 42 Z"/><g data-part="head"><path class="b" d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z"/></g><path class="gap b" d="M30.5 32.6 H31.6 L33.4 29.8 H39.6 L41.4 32.6 H42.5 A2.5 2.5 0 0 1 45 35.1 V41.4 A2.5 2.5 0 0 1 42.5 43.9 H30.5 A2.5 2.5 0 0 1 28 41.4 V35.1 A2.5 2.5 0 0 1 30.5 32.6 Z"/><path class="gap b" d="M38.8 38.1 A2.3 2.3 0 0 1 36.5 40.4 A2.3 2.3 0 0 1 34.2 38.1 A2.3 2.3 0 0 1 36.5 35.8 A2.3 2.3 0 0 1 38.8 38.1 Z"/><g data-part="mark"><path class="i" d="M30.5 32.6 H31.6 L33.4 29.8 H39.6 L41.4 32.6 H42.5 A2.5 2.5 0 0 1 45 35.1 V41.4 A2.5 2.5 0 0 1 42.5 43.9 H30.5 A2.5 2.5 0 0 1 28 41.4 V35.1 A2.5 2.5 0 0 1 30.5 32.6 Z"/><circle class="pt" cx="36.5" cy="38.1" r="2.3"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 42 C4.5 33.5 11 28.5 20.5 28.5 S36.5 33.5 36.5 42 Z" fill="#12B5CB" stroke="#12B5CB"/><g data-part="head"><path d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z" fill="#12B5CB" stroke="#12B5CB"/></g><path d="M30.5 32.6 H31.6 L33.4 29.8 H39.6 L41.4 32.6 H42.5 A2.5 2.5 0 0 1 45 35.1 V41.4 A2.5 2.5 0 0 1 42.5 43.9 H30.5 A2.5 2.5 0 0 1 28 41.4 V35.1 A2.5 2.5 0 0 1 30.5 32.6 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.8 38.1 A2.3 2.3 0 0 1 36.5 40.4 A2.3 2.3 0 0 1 34.2 38.1 A2.3 2.3 0 0 1 36.5 35.8 A2.3 2.3 0 0 1 38.8 38.1 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M30.5 32.6 H31.6 L33.4 29.8 H39.6 L41.4 32.6 H42.5 A2.5 2.5 0 0 1 45 35.1 V41.4 A2.5 2.5 0 0 1 42.5 43.9 H30.5 A2.5 2.5 0 0 1 28 41.4 V35.1 A2.5 2.5 0 0 1 30.5 32.6 Z" fill="none" stroke="#9B6BFF"/><circle cx="36.5" cy="38.1" r="2.3" fill="#9B6BFF"/></g></g></svg>`,
+  parts: {head: null, mark: null},
+  motion: [{verb: "ring", part: "head", pivot: [20.5, 23], amp: 9, cycles: 1, tone: "none", sfx: "rustle"}, {part: "mark", verb: "pop", scale: 1.3, sfx: "shutter", delay: 150}],
+};

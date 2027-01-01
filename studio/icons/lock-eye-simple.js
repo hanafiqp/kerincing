@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "lock-eye-simple",
+  label: "Lock eye simple",
+  group: "Locks & keys",
+  story: "Shackle springs, eye blinks",
+  color: "#F43F5E",
+  body: "metal",
+  size: 0.7,
+  simple: "lock-eye",
+  line: `<g data-part="bow"><path class="s n" d="M22.5 40.5 L9.53 40.48 L8.61 40.28 L7.75 39.9 L6.99 39.34 L6.36 38.65 L5.72 37.39 L5.5 36 L5.52 22.53 L5.89 21.17 L6.36 20.35 L6.99 19.66 L7.75 19.1 L8.61 18.72 L9.53 18.52 L32 18.5 L33.39 18.72 L34.65 19.36 L35.64 20.35 L36.11 21.17 L36.4 22.06 L36.5 23 L35.54 23.54 L33.64 23.82 L30.88 24.67 L29.14 25.54 L26.76 27.3 L24.63 29.46 L22.8 32.06 L22.22 33.01 L21.7 34.03 L21.36 35.11 L21.32 37.36 L21.53 38.46 L22.01 39.5 Z"/><path d="M22.5 40.5 L9.51 40.47 L8.56 40.26 L7.89 39.98 L7.09 39.43 L6.42 38.72 L6.02 38.11 L5.74 37.44 L5.56 36.73 L5.51 36.24 L5.5 23 L5.56 22.27 L5.82 21.33 L6.14 20.68 L6.57 20.09 L7.28 19.42 L8.11 18.92 L8.8 18.66 L9.76 18.51 L32.49 18.53 L33.2 18.66 L34.11 19.02 L34.72 19.42 L35.43 20.09 L35.86 20.68 L36.26 21.56 L36.44 22.27 L36.5 23.25"/><path d="M12.5 18.5 V13 A8.5 8.5 0 0 1 29.5 13 V18.5"/></g><g data-part="mark"><path class="s ac" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  glyph: `<g data-part="bow"><path class="b" d="M10 18.5 H32 A4.5 4.5 0 0 1 36.5 23 V36 A4.5 4.5 0 0 1 32 40.5 H10 A4.5 4.5 0 0 1 5.5 36 V23 A4.5 4.5 0 0 1 10 18.5 Z"/><path class="i" d="M12.5 18.5 V13 A8.5 8.5 0 0 1 29.5 13 V18.5"/></g><path class="gap b" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><path class="gap b" d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z"/><g data-part="mark"><path class="i" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="bow"><path d="M10 18.5 H32 A4.5 4.5 0 0 1 36.5 23 V36 A4.5 4.5 0 0 1 32 40.5 H10 A4.5 4.5 0 0 1 5.5 36 V23 A4.5 4.5 0 0 1 10 18.5 Z" fill="#F43F5E" stroke="#F43F5E"/><path d="M12.5 18.5 V13 A8.5 8.5 0 0 1 29.5 13 V18.5" fill="none" stroke="#F43F5E"/></g><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="none" stroke="#F43F5E"/><circle cx="36.5" cy="36.5" r="2.2" fill="#F43F5E"/></g></g></svg>`,
+  parts: {bow: null, mark: null},
+  motion: [{verb: "slide", part: "bow", by: [0, -3.6], hold: 260, material: "switch"}, {part: "mark", verb: "pop", scale: 1.2, sfx: "view", delay: 150}],
+};

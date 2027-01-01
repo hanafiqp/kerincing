@@ -35,11 +35,13 @@ async function main() {
   switch (command) {
     case "add": {
       if (!rest.length) return fail("Which icon? For example: kerincing add bell");
-      const { add } = await import("../src/add.js"), { find } = await import("../src/catalog.js");
+      const { add } = await import("../src/add.js"), { find, isBold } = await import("../src/catalog.js");
       const r = add(rest, values.dir, { force: values.force, framework: values.for });
       console.log(`Added ${rest.map((n) => find(n).name).join(", ")} to ${values.dir} (${r.written.length} files written, ${r.unchanged.length} already there)`);
       if (r.kept.length) console.log(`Kept these files, which differ from kerincing ${version} (you changed them, or they came with an older version):\n  ${r.kept.join("\n  ")}\nUse --force to replace them.`);
-      return console.log(`\n${usage(find(rest[0]).name, values.for)}`);
+      const plain = rest.slice(1).filter((n) => isBold(n, find(n))).map((n) => find(n).name);
+      if (plain.length) console.log(`Simple already: ${plain.join(", ")}. Add bold there, and the line is as wide as that of the -simple icons.`);
+      return console.log(`\n${usage(find(rest[0]).name, values.for, { bold: isBold(rest[0], find(rest[0])) })}`);
     }
     case "search": {
       const hits = search(rest.join(" "));

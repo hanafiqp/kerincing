@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "headphones-mic-simple",
+  label: "Headphones mic simple",
+  group: "Sound actions",
+  story: "Headphones nod, mic taps",
+  color: "#C026D3",
+  accent: "#FF8F4A",
+  body: "plastic",
+  size: 0.5,
+  simple: "headphones-mic",
+  line: `<g data-part="base"><path class="s" d="M7.8 24.04 H8.68 A3.52 3.52 0 0 1 12.2 27.56 V33.72 A3.52 3.52 0 0 1 8.68 37.24 H7.8 A3.52 3.52 0 0 1 4.28 33.72 V27.56 A3.52 3.52 0 0 1 7.8 24.04 Z"/><path d="M4.28 28.44 L4.29 21.78 L4.37 20.54 L4.5 19.55 L4.81 18.09 L5.34 16.43 L6.03 14.83 L6.75 13.53 L7.74 12.09 L8.87 10.77 L10.14 9.57 L11.52 8.51 L13.22 7.48 L14.8 6.75 L16.45 6.19 L18.15 5.8 L19.88 5.6 L21.62 5.57 L23.36 5.73 L25.31 6.12 L26.96 6.66 L28.78 7.48 L30.48 8.51 L31.86 9.57 L33.13 10.77 L34.41 12.29 L35.38 13.74 L36.29 15.51 L36.98 17.37 L37.41 19.06 L37.65 20.79 L37.72 22.77"/></g><g data-part="mark"><path class="s ac liq" d="M35.3 29.4 H37.7 V35 H35.3 Z"/><path class="liq" d="M29.4 35 A7.1 7.1 0 0 0 43.6 35 M36.5 42.1 V45.4"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M33.32 24.04 H34.2 A3.52 3.52 0 0 1 37.72 27.56 V33.72 A3.52 3.52 0 0 1 34.2 37.24 H33.32 A3.52 3.52 0 0 1 29.8 33.72 V27.56 A3.52 3.52 0 0 1 33.32 24.04 Z"/><path class="b" d="M7.8 24.04 H8.68 A3.52 3.52 0 0 1 12.2 27.56 V33.72 A3.52 3.52 0 0 1 8.68 37.24 H7.8 A3.52 3.52 0 0 1 4.28 33.72 V27.56 A3.52 3.52 0 0 1 7.8 24.04 Z"/><path class="i" d="M4.28 28.44 V22.28 A16.72 16.72 0 0 1 37.72 22.28 V28.44"/></g><path class="gap b" d="M29.4 35 L35.3 29.4 H37.7 L43.6 35 A7.1 7.1 0 0 1 29.4 35 Z"/><path class="gap b" d="M35.3 29.4 H37.7 V35 H35.3 Z"/><path class="gap i" d="M29.4 35 A7.1 7.1 0 0 0 43.6 35"/><path class="gap i" d="M36.5 42.1 V45.4"/><g data-part="mark"><path class="b" d="M35.3 29.4 H37.7 V35 H35.3 Z"/><path class="i" d="M29.4 35 A7.1 7.1 0 0 0 43.6 35"/><path class="i" d="M36.5 42.1 V45.4"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M33.32 24.04 H34.2 A3.52 3.52 0 0 1 37.72 27.56 V33.72 A3.52 3.52 0 0 1 34.2 37.24 H33.32 A3.52 3.52 0 0 1 29.8 33.72 V27.56 A3.52 3.52 0 0 1 33.32 24.04 Z" fill="#C026D3" stroke="#C026D3"/><path d="M7.8 24.04 H8.68 A3.52 3.52 0 0 1 12.2 27.56 V33.72 A3.52 3.52 0 0 1 8.68 37.24 H7.8 A3.52 3.52 0 0 1 4.28 33.72 V27.56 A3.52 3.52 0 0 1 7.8 24.04 Z" fill="#C026D3" stroke="#C026D3"/><path d="M4.28 28.44 V22.28 A16.72 16.72 0 0 1 37.72 22.28 V28.44" fill="none" stroke="#C026D3"/></g><path d="M29.4 35 L35.3 29.4 H37.7 L43.6 35 A7.1 7.1 0 0 1 29.4 35 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M35.3 29.4 H37.7 V35 H35.3 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M29.4 35 A7.1 7.1 0 0 0 43.6 35" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M36.5 42.1 V45.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M35.3 29.4 H37.7 V35 H35.3 Z" fill="#FF8F4A" stroke="#FF8F4A"/><path d="M29.4 35 A7.1 7.1 0 0 0 43.6 35" fill="none" stroke="#FF8F4A"/><path d="M36.5 42.1 V45.4" fill="none" stroke="#FF8F4A"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "music", part: "base"}, {part: "mark", verb: "press", depth: 1.8, sfx: "pop", delay: 150}],
+};

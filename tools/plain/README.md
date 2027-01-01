@@ -28,6 +28,13 @@ export default {
 7. The usual meaning wins: people must know it without the label. But it must still be the thing its `label` says.
 8. **Drawn by us.** Think of the real object. Do not write down the paths of another icon set from memory.
 
+## Not every icon needs one
+
+An icon that is simple already (a clock, a star, an arrow in a circle) gets no simple version: it would be the same picture twice. Every icon
+without a drawing here counts as simple already, so "clock-simple" finds the clock, and `bold: true` gives it this line and color. Draw one only if that is hard to read at 20 px. `node tools/plain/twins.mjs name` compares the two in every style:
+up to 0.1 (the style line aside, where the gap counts) it is the same, and the tests say so; from there to about 0.25, look. Then take the drawing out of
+`sets/`, or add the name to `PARTS` in `all.mjs` if another drawing uses it, and run `run.mjs` and the index.
+
 ## Signs in the corner
 
 `pair(drawing, "check")` puts a sign from `SIGN` at the lower right and cuts the drawing away round it. Shrink or shift the drawing

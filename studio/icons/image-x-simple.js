@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "image-x-simple",
+  label: "Image x simple",
+  group: "Interface",
+  story: "Sun hops, x shakes no",
+  color: "#3F9BFF",
+  accent: "#FF5263",
+  body: "paper",
+  size: 0.9,
+  simple: "image-x",
+  line: `<path class="s n" d="M26.21 35.48 L11.32 35.48 L9.88 35.31 L8.96 35.01 L8.1 34.57 L7.32 34 L6.64 33.32 L5.83 32.12 L5.46 31.22 L5.24 30.28 L5.16 29.32 L5.18 13 L5.46 11.58 L5.83 10.68 L6.34 9.86 L7.32 8.8 L8.1 8.23 L8.96 7.79 L9.88 7.49 L10.84 7.34 L30.68 7.32 L32.12 7.49 L33.48 7.99 L34.3 8.5 L35.04 9.12 L35.93 10.26 L36.37 11.12 L36.67 12.04 L36.84 13.48 L36.84 27.34 L36.29 27.26 L34.99 26.2 L34.24 25.73 L33.46 25.42 L31.85 25.14 L30.23 25.27 L29.47 25.5 L28.7 25.79 L27.34 26.65 L26.77 27.22 L25.51 29.27 L25.16 30.86 L25.11 31.66 L25.36 33.29 L25.67 34.08 L26.12 34.83 Z"/><g data-part="sun"><path class="s lt" d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z"/></g><path d="M26.46 35.48 L11.32 35.48 L10.58 35.44 L9.37 35.16 L8.24 34.65 L7.24 33.93 L6.71 33.4 L6.25 32.82 L5.75 31.96 L5.48 31.27 L5.24 30.31 L5.16 29.57 L5.16 13.23 L5.34 12.01 L5.56 11.3 L5.87 10.62 L6.25 9.98 L6.71 9.4 L7.62 8.56 L8.46 8.03 L9.37 7.64 L10.33 7.4 L11.32 7.32 L30.93 7.32 L31.67 7.4 L32.39 7.56 L33.32 7.91 L33.97 8.27 L34.95 9.04 L35.75 9.98 L36.13 10.62 L36.44 11.3 L36.76 12.49 L36.84 13.48 L36.84 27.59"/><path d="M6.48 31.52 L14.84 23.6 L21 28.88 L28.48 20.96 L32.93 25.17"/><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<path class="b" d="M11.32 7.32 H30.68 A6.16 6.16 0 0 1 36.84 13.48 V29.32 A6.16 6.16 0 0 1 30.68 35.48 H11.32 A6.16 6.16 0 0 1 5.16 29.32 V13.48 A6.16 6.16 0 0 1 11.32 7.32 Z"/><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="sun"><path class="ko i" d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z"/></g><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g><path class="ko i" d="M6.48 31.52 L14.84 23.6 l6.16 5.28 l7.48 -7.92 l8.36 7.92"/>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.32 7.32 H30.68 A6.16 6.16 0 0 1 36.84 13.48 V29.32 A6.16 6.16 0 0 1 30.68 35.48 H11.32 A6.16 6.16 0 0 1 5.16 29.32 V13.48 A6.16 6.16 0 0 1 11.32 7.32 Z" fill="#3F9BFF" stroke="#3F9BFF"/><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="sun"><path d="M17.48 16.56 A2.64 2.64 0 0 1 14.84 19.2 A2.64 2.64 0 0 1 12.2 16.56 A2.64 2.64 0 0 1 14.84 13.92 A2.64 2.64 0 0 1 17.48 16.56 Z" fill="none" stroke="#fff"/></g><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g><path d="M6.48 31.52 L14.84 23.6 l6.16 5.28 l7.48 -7.92 l8.36 7.92" fill="none" stroke="#fff"/></g></svg>`,
+  parts: {sun: null, mark: null},
+  motion: [{verb: "slide", part: "sun", by: [14, 0], hold: 100, sfx: "shutter"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

@@ -28,7 +28,8 @@ for (const [name, also] of Object.entries(ALIASES)) {
 }
 // The word orders of other sets (circle-plus) are added after the hand-written names, and give way to them.
 for (const i of catalog) {
-  const more = (i.name.endsWith("-simple") ? aliasesOf(i.name) : swapsOf(i.name)).filter((a) => !taken.has(a) && taken.add(a));
+  const alone = !i.name.endsWith("-simple") && !names.has(`${i.name}-simple`);
+  const more = aliasesOf(i.name, alone).filter((a) => !taken.has(a) && taken.add(a));
   if (more.length) i.also = [...(i.also ?? []), ...more];
 }
 writeFileSync(at("../icons.json"), JSON.stringify(catalog, null, 1) + "\n");

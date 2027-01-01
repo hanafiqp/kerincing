@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "credit-card-eye-simple",
+  label: "Credit card eye simple",
+  group: "Card & cash",
+  story: "Card swipes, eye blinks",
+  color: "#FF6B5B",
+  accent: "#3F9BFF",
+  body: "plastic",
+  size: 0.4,
+  simple: "credit-card-eye",
+  line: `<g data-part="base"><path class="s n" d="M21.5 34.5 L10 34.5 L9.01 34.42 L7.59 33.99 L6.72 33.52 L5.94 32.91 L4.98 31.78 L4.51 30.91 L4.18 29.97 L4 28.5 L4 13.5 L4.18 12.03 L4.72 10.64 L5.59 9.44 L6.72 8.48 L8.05 7.83 L9.01 7.58 L10 7.5 L35.5 7.52 L36.47 7.68 L37.86 8.22 L39.06 9.09 L39.73 9.81 L40.49 11.09 L40.82 12.03 L40.98 13 L41 24 L40.02 23.99 L38.2 23.61 L37.28 23.52 L36.36 23.6 L35.43 23.54 L34.51 23.65 L32.7 24.07 L30.93 24.64 L29.24 25.47 L26.92 27.13 L25.53 28.47 L23.61 30.78 L22.01 33.5 Z"/><path d="M21.5 34.5 L10 34.5 L9.01 34.42 L8.29 34.25 L7.59 33.99 L6.93 33.65 L6.51 33.38 L5.94 32.91 L5.59 32.56 L5.12 31.99 L4.72 31.36 L4.41 30.68 L4.18 29.97 L4.08 29.49 L4.01 28.75 L4 13.5 L4.05 12.76 L4.18 12.03 L4.41 11.32 L4.72 10.64 L5.12 10.01 L5.42 9.62 L5.94 9.09 L6.51 8.62 L7.14 8.22 L7.82 7.91 L8.53 7.68 L9.26 7.55 L10 7.5 L35.25 7.51 L35.99 7.58 L36.47 7.68 L37.18 7.91 L37.64 8.11 L38.28 8.48 L38.88 8.92 L39.24 9.26 L39.73 9.81 L40.15 10.43 L40.49 11.09 L40.75 11.79 L40.87 12.27 L40.98 13 L41 13.5 L41 24"/><path d="M4 16.8 H41 M12 26 H17"/></g><g data-part="mark"><path class="s ac" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M10 7.5 H35 A6 6 0 0 1 41 13.5 V28.5 A6 6 0 0 1 35 34.5 H10 A6 6 0 0 1 4 28.5 V13.5 A6 6 0 0 1 10 7.5 Z"/><path class="ko i" d="M4 16.8 H41"/><path class="ko i" d="M12 26 H17"/></g><path class="gap b" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><path class="gap b" d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z"/><g data-part="mark"><path class="i" d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z"/><circle class="pt" cx="36.5" cy="36.5" r="2.2"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M10 7.5 H35 A6 6 0 0 1 41 13.5 V28.5 A6 6 0 0 1 35 34.5 H10 A6 6 0 0 1 4 28.5 V13.5 A6 6 0 0 1 10 7.5 Z" fill="#FF6B5B" stroke="#FF6B5B"/><path d="M4 16.8 H41" fill="none" stroke="#fff"/><path d="M12 26 H17" fill="none" stroke="#fff"/></g><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M38.7 36.5 A2.2 2.2 0 0 1 36.5 38.7 A2.2 2.2 0 0 1 34.3 36.5 A2.2 2.2 0 0 1 36.5 34.3 A2.2 2.2 0 0 1 38.7 36.5 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M27.6 36.5 C30 32 33 29.9 36.5 29.9 S43 32 45.4 36.5 C43 41 40 43.1 36.5 43.1 S30 41 27.6 36.5 Z" fill="none" stroke="#3F9BFF"/><circle cx="36.5" cy="36.5" r="2.2" fill="#3F9BFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "slide", by: [5, 0], hold: 50, material: "zip", part: "base"}, {part: "mark", verb: "pop", scale: 1.3, sfx: "view", delay: 150}],
+};

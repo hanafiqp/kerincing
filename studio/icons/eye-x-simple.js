@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "eye-x-simple",
+  label: "Eye x simple",
+  group: "Basic tools",
+  story: "Eye blinks, x shakes no",
+  color: "#0EA5E9",
+  accent: "#FF5263",
+  body: "creature",
+  size: 0.5,
+  simple: "eye-x",
+  line: `<g data-part="eye"><path class="s n" d="M24.76 32.06 L22.92 32.32 L20.51 32.39 L18.62 32.27 L16.35 31.88 L14.61 31.37 L12.55 30.51 L10.98 29.64 L9.12 28.31 L7.72 27.06 L6.07 25.27 L4.54 23.22 L3.4 21.4 L4.84 19.15 L6.39 17.15 L7.72 15.74 L9.12 14.49 L10.6 13.41 L12.15 12.49 L13.77 11.74 L15.47 11.15 L17.24 10.74 L18.62 10.53 L20.51 10.41 L22.44 10.45 L24.3 10.66 L26.09 11.03 L27.81 11.58 L29.45 12.29 L31.02 13.16 L32.52 14.2 L34.28 15.74 L35.93 17.53 L37.46 19.58 L38.6 21.4 L37.16 23.65 L35.29 26.02 L34.84 26.12 L33.73 25.55 L32.55 25.19 L31.38 25.13 L29.62 25.4 L28.57 25.89 L27.54 26.47 L26.7 27.29 L26.01 28.24 L25.74 28.76 L25.5 29.3 L25.36 29.88 L25.13 31.63 Z"/><path class="s lt" d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z"/><path d="M24.98 32.02 L23.62 32.24 L22.21 32.37 L20.51 32.39 L19.08 32.32 L17.7 32.14 L16.35 31.88 L15.04 31.52 L13.57 30.98 L12.35 30.41 L11.17 29.76 L10.03 29.01 L8.94 28.16 L7.89 27.23 L6.71 26.02 L5.75 24.88 L4.84 23.65 L3.4 21.4 L3.96 20.47 L4.69 19.36 L5.6 18.12 L6.39 17.15 L7.38 16.08 L8.41 15.09 L9.48 14.2 L10.6 13.41 L11.56 12.81 L12.75 12.19 L13.77 11.74 L15.04 11.28 L16.13 10.98 L17.47 10.69 L18.62 10.53 L19.79 10.43 L21 10.4 L22.21 10.43 L23.38 10.53 L24.53 10.69 L25.87 10.98 L26.96 11.28 L28.23 11.74 L29.25 12.19 L30.44 12.81 L31.59 13.53 L32.7 14.35 L33.77 15.25 L34.96 16.42 L35.93 17.53 L36.86 18.73 L37.75 20.02 L38.6 21.4 L37.9 22.56 L37.01 23.86 L36.09 25.08 L35.12 26.2"/></g><g data-part="mark"><path class="liq" d="M31.5 31.5 L42 42 M42 31.5 L31.5 42"/></g>`,
+  glyph: `<g data-part="eye"><path class="b" d="M3.4 21.4 c4.22 -7.3 10.12 -11 17.6 -11 S34.38 14.1 38.6 21.4 c-4.22 7.3 -10.12 11 -17.6 11 S7.62 28.7 3.4 21.4 Z"/><path class="ko i" d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z"/></g><path class="gap i" d="M31.5 31.5 L42 42"/><path class="gap i" d="M42 31.5 L31.5 42"/><g data-part="mark"><path class="i" d="M31.5 31.5 L42 42"/><path class="i" d="M42 31.5 L31.5 42"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="eye"><path d="M3.4 21.4 c4.22 -7.3 10.12 -11 17.6 -11 S34.38 14.1 38.6 21.4 c-4.22 7.3 -10.12 11 -17.6 11 S7.62 28.7 3.4 21.4 Z" fill="#0EA5E9" stroke="#0EA5E9"/><path d="M25.84 21.4 A4.84 4.84 0 0 1 21 26.24 A4.84 4.84 0 0 1 16.16 21.4 A4.84 4.84 0 0 1 21 16.56 A4.84 4.84 0 0 1 25.84 21.4 Z" fill="none" stroke="#fff"/></g><path d="M31.5 31.5 L42 42" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 31.5 L42 42" fill="none" stroke="#FF5263"/><path d="M42 31.5 L31.5 42" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {eye: null, mark: null},
+  motion: [{verb: "open", part: "eye", hinge: [21, 21.4], mode: "fold", fold: 0.2, hold: 30, material: "soft", sfx: "touch"}, {verb: "ring", part: "mark", pivot: [36.5, 36.5], style: "rattle", amp: 16, cycles: 3, tone: "none", sfx: "deny", delay: 150}],
+};

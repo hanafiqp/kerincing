@@ -37,7 +37,7 @@ export function solidOf(draw, say = {}) {
   let from = draw;
   for (let again = true; again; ) { // back to before the cut; the sign gets room of its own instead
     again = false;
-    for (const { left, markup, sign } of uncut) if (left !== markup && left.length > 20 && from.includes(left) && from.replace(left, "").includes(sign)) { from = from.replace(left, () => markup + (say.bare ? "" : `<g class="room">${sign.replace(/ data-part="[^"]*"/g, "")}</g>`)); again = true; }
+    for (const { left, markup, sign, back } of uncut) if (left !== markup && left.length > 20 && from.includes(left) && from.replace(left, "").includes(sign)) { from = from.replace(left, () => markup + (say.bare ? "" : `<g class="room">${back ? `<path d="${back}"/>` : ""}${sign.replace(/ data-part="[^"]*"/g, "")}</g>`)); again = true; }
   }
   const tree = parse(from), top = tree.children[0], all = [], rooms = tree.querySelectorAll(".room");
   for (const el of tree.querySelectorAll("path, circle, rect, ellipse, line, polyline, polygon")) if (!el.closest(".room") && el.attrs.display !== "none") all.push(...strokes(el));

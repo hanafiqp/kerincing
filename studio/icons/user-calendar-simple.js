@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "user-calendar-simple",
+  label: "User calendar simple",
+  group: "User roles",
+  story: "Head turns, page flips",
+  color: "#12B5CB",
+  accent: "#FF5263",
+  body: "creature",
+  size: 0.8,
+  simple: "user-calendar",
+  line: `<path class="s n" d="M22 42 L4.5 42 L4.56 40.59 L4.74 39.25 L5.05 37.98 L5.46 36.78 L5.98 35.66 L6.84 34.28 L7.61 33.33 L8.47 32.47 L9.43 31.68 L10.84 30.76 L12 30.17 L13.66 29.52 L15 29.13 L16.42 28.84 L18.4 28.58 L19.97 28.51 L21.56 28.52 L23.36 28.66 L22.52 30.66 L22.26 31.72 L22.1 34.39 L22.17 37.51 L22.13 41.35 Z"/><g data-part="head"><path class="s" d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z"/></g><g data-part="mark"><path class="s ac" d="M31.5 30.4 H41.5 A3 3 0 0 1 44.5 33.4 V41.4 A3 3 0 0 1 41.5 44.4 H31.5 A3 3 0 0 1 28.5 41.4 V33.4 A3 3 0 0 1 31.5 30.4 Z"/><path class="liq" d="M28.5 36.4 H44.5 M32.6 27.8 V30.4 M40.4 27.8 V30.4"/></g><path d="M4.5 42 L4.59 40.35 L4.84 38.79 L5.25 37.33 L5.82 35.98 L6.54 34.72 L7.4 33.58 L8.39 32.54 L9.69 31.49 L10.95 30.7 L12.54 29.94 L14.05 29.4 L15.66 28.98 L17.62 28.66 L19.43 28.52 L21.57 28.52 L23.38 28.66"/>`,
+  glyph: `<path class="b" d="M4.5 42 C4.5 33.5 11 28.5 20.5 28.5 S36.5 33.5 36.5 42 Z"/><g data-part="head"><path class="b" d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z"/></g><path class="gap b" d="M31.5 30.4 H41.5 A3 3 0 0 1 44.5 33.4 V41.4 A3 3 0 0 1 41.5 44.4 H31.5 A3 3 0 0 1 28.5 41.4 V33.4 A3 3 0 0 1 31.5 30.4 Z"/><path class="gap i" d="M28.5 36.4 H44.5"/><path class="gap i" d="M32.6 27.8 V30.4"/><path class="gap i" d="M40.4 27.8 V30.4"/><g data-part="mark"><path class="i" d="M31.5 30.4 H41.5 A3 3 0 0 1 44.5 33.4 V41.4 A3 3 0 0 1 41.5 44.4 H31.5 A3 3 0 0 1 28.5 41.4 V33.4 A3 3 0 0 1 31.5 30.4 Z"/><path class="i" d="M28.5 36.4 H44.5"/><path class="i" d="M32.6 27.8 V30.4"/><path class="i" d="M40.4 27.8 V30.4"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 42 C4.5 33.5 11 28.5 20.5 28.5 S36.5 33.5 36.5 42 Z" fill="#12B5CB" stroke="#12B5CB"/><g data-part="head"><path d="M28.5 13.5 A8 8 0 0 1 20.5 21.5 A8 8 0 0 1 12.5 13.5 A8 8 0 0 1 20.5 5.5 A8 8 0 0 1 28.5 13.5 Z" fill="#12B5CB" stroke="#12B5CB"/></g><path d="M31.5 30.4 H41.5 A3 3 0 0 1 44.5 33.4 V41.4 A3 3 0 0 1 41.5 44.4 H31.5 A3 3 0 0 1 28.5 41.4 V33.4 A3 3 0 0 1 31.5 30.4 Z" fill="#fff" stroke="#fff" stroke-width="8.8"/><path d="M28.5 36.4 H44.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M32.6 27.8 V30.4" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M40.4 27.8 V30.4" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M31.5 30.4 H41.5 A3 3 0 0 1 44.5 33.4 V41.4 A3 3 0 0 1 41.5 44.4 H31.5 A3 3 0 0 1 28.5 41.4 V33.4 A3 3 0 0 1 31.5 30.4 Z" fill="none" stroke="#FF5263"/><path d="M28.5 36.4 H44.5" fill="none" stroke="#FF5263"/><path d="M32.6 27.8 V30.4" fill="none" stroke="#FF5263"/><path d="M40.4 27.8 V30.4" fill="none" stroke="#FF5263"/></g></g></svg>`,
+  parts: {head: null, mark: null},
+  motion: [{verb: "ring", part: "head", pivot: [20.5, 23], amp: 9, cycles: 1, tone: "none", sfx: "rustle"}, {part: "mark", verb: "slide", by: [0, -2.0999999999999996], hold: 70, sfx: "card", delay: 150}],
+};

@@ -1,0 +1,16 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "cloud-plus-simple",
+  label: "Cloud plus simple",
+  group: "Cloud & servers",
+  story: "Cloud drifts, plus spins in",
+  color: "#4DA6F2",
+  body: "cloth",
+  size: 1.6,
+  simple: "cloud-plus",
+  line: `<g data-part="cloud"><path class="s n" d="M23 35 L12.01 34.97 L10.55 34.69 L9.62 34.38 L8.72 33.96 L7.48 33.14 L6.4 32.13 L5.51 30.95 L4.83 29.64 L4.5 28.71 L4.28 27.74 L4.18 26.76 L4.18 25.77 L4.4 24.31 L4.86 22.9 L5.3 22.01 L5.83 21.18 L6.8 20.07 L7.55 19.42 L8.37 18.86 L9.69 18.21 L10.63 17.9 L11.6 17.7 L11.99 16.26 L12.35 15.34 L13.05 14.03 L13.92 12.82 L14.59 12.09 L15.71 11.11 L16.52 10.54 L17.83 9.84 L19.23 9.31 L20.68 8.98 L21.66 8.87 L23.15 8.88 L24.62 9.08 L26.06 9.48 L27.42 10.07 L28.7 10.84 L30.21 12.12 L31.18 13.24 L32.23 14.93 L32.8 16.3 L33.77 16.47 L34.72 16.74 L36.08 17.32 L36.92 17.82 L37.71 18.42 L38.77 19.45 L39.65 20.63 L40.34 21.94 L40.81 23.34 L41.06 24.8 L39.4 23.83 L38.49 23.45 L37.54 23.24 L35.59 23.23 L34.64 23.43 L33.73 23.8 L32.12 24.9 L31.45 25.61 L30.91 26.45 L30.23 28.33 L29.97 30.17 L28.91 30.15 L27.89 30.31 L26.95 30.64 L26.11 31.13 L25.28 31.71 L24.58 32.41 L24.02 33.22 L23.62 34.1 Z"/><path d="M23.25 35 L12.5 35 L11.26 34.86 L10.06 34.54 L9.13 34.17 L8.26 33.69 L7.25 32.95 L6.53 32.27 L5.74 31.3 L5.21 30.45 L4.7 29.32 L4.41 28.36 L4.27 27.63 L4.17 26.63 L4.19 25.64 L4.32 24.65 L4.57 23.68 L4.83 22.98 L5.26 22.08 L5.65 21.44 L6.1 20.84 L6.77 20.1 L7.52 19.45 L8.13 19.01 L8.77 18.63 L9.68 18.21 L10.62 17.9 L11.6 17.7 L11.91 16.5 L12.35 15.34 L12.8 14.46 L13.47 13.41 L14.08 12.63 L14.95 11.74 L15.91 10.96 L16.95 10.29 L18.29 9.64 L19.71 9.18 L21.17 8.92 L22.66 8.85 L23.89 8.95 L25.35 9.25 L26.75 9.75 L28.07 10.43 L28.9 10.98 L29.67 11.6 L30.38 12.29 L31.03 13.05 L31.61 13.85 L31.99 14.49 L32.44 15.38 L32.8 16.3 L33.78 16.47 L34.5 16.66 L35.2 16.91 L36.11 17.33 L36.96 17.85 L37.56 18.29 L38.65 19.31 L39.56 20.49 L40.27 21.8 L40.63 22.72 L40.83 23.44 L41.07 24.92"/></g><g data-part="mark"><path d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="cloud"><path class="b" d="M12.5 35 A8.7 8.7 0 0 1 11.6 17.7 A11 11 0 0 1 32.8 16.3 A9.4 9.4 0 0 1 32.5 35 Z"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="cloud"><path d="M12.5 35 A8.7 8.7 0 0 1 11.6 17.7 A11 11 0 0 1 32.8 16.3 A9.4 9.4 0 0 1 32.5 35 Z" fill="#4DA6F2" stroke="#4DA6F2"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#4DA6F2"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#4DA6F2"/></g></g></svg>`,
+  parts: {cloud: null, mark: null},
+  motion: [{verb: "slide", part: "cloud", by: [2.4, 0], hold: 40, material: "whoosh"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

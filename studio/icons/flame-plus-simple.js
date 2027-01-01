@@ -1,0 +1,17 @@
+// Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
+export default {
+  name: "flame-plus-simple",
+  label: "Flame plus simple",
+  group: "Everyday actions",
+  story: "Flame licks, plus spins in",
+  color: "#FF8A3D",
+  accent: "#5B7CFF",
+  body: "glass",
+  size: 0.3,
+  simple: "flame-plus",
+  line: `<g data-part="base"><path class="s n" d="M23.38 38.37 L21 38.56 L19.56 38.49 L18.17 38.29 L16.82 37.95 L15.54 37.5 L14.33 36.93 L13.2 36.25 L12.15 35.47 L11.2 34.59 L10.34 33.62 L9.6 32.56 L8.97 31.43 L8.47 30.22 L8.1 28.95 L7.94 28.07 L7.8 26.24 L7.89 24.67 L8.16 23.18 L8.59 21.78 L9.16 20.46 L10.09 18.82 L11.18 17.33 L12.39 15.98 L13.34 15.06 L13.59 16.1 L13.92 17.03 L14.6 18.22 L15.49 19.18 L16.6 19.9 L17.73 17.95 L18.28 16.69 L18.85 14.94 L19.17 13.57 L19.46 11.68 L19.58 10.23 L19.6 8.26 L19.49 6.26 L19.24 4.24 L19.5 5.16 L20.08 6.35 L20.66 7.23 L21.6 8.4 L23.29 10.14 L28.54 15.04 L29.81 16.38 L31 17.79 L32.05 19.28 L32.73 20.45 L33.46 22.1 L33.86 23.41 L31.93 25.08 L30.97 26.42 L30.58 27.11 L30.32 27.89 L30.14 29.58 L29.87 30.12 L28.19 30.24 L26.63 30.79 L25.28 31.71 L24.21 32.93 L23.47 34.38 L23.27 35.16 L23.24 37.58 Z"/><path d="M23.38 38.37 L21.96 38.53 L20.76 38.56 L19.32 38.47 L17.94 38.24 L16.61 37.89 L15.34 37.41 L14.14 36.82 L13.02 36.13 L11.99 35.33 L11.05 34.43 L10.21 33.45 L9.49 32.38 L8.88 31.23 L8.4 30.02 L8.06 28.74 L7.88 27.62 L7.8 25.97 L7.93 24.42 L8.23 22.94 L8.77 21.33 L9.48 19.82 L10.35 18.43 L11.47 16.98 L12.7 15.66 L13.34 15.06 L13.59 16.1 L13.83 16.81 L14.13 17.46 L14.47 18.04 L14.88 18.57 L15.33 19.04 L15.84 19.44 L16.6 19.9 L17.21 18.93 L17.75 17.92 L18.38 16.42 L18.87 14.86 L19.24 13.23 L19.48 11.55 L19.59 9.82 L19.6 8.06 L19.49 6.29 L19.24 4.24 L19.5 5.16 L20 6.2 L20.66 7.23 L21.48 8.25 L23.29 10.14 L27.05 13.6 L28.54 15.04 L29.97 16.55 L31.14 17.97 L32.17 19.47 L32.93 20.85 L33.54 22.32 L33.91 23.64"/></g><g data-part="mark"><path class="liq" d="M36.5 29.5 V43.5 M29.5 36.5 H43.5"/></g>`,
+  glyph: `<g data-part="base"><path class="b" d="M19.24 4.24 C20.56 10.84 34.2 15.68 34.2 26.24 C34.2 33.28 28.3 38.56 21 38.56 C13.7 38.56 7.8 33.28 7.8 26.24 C7.8 21.4 10.44 17.7 13.34 15.06 C13.78 17.44 14.84 19.02 16.6 19.9 C19.5 15.68 20.12 9.96 19.24 4.24 Z"/></g><path class="gap i" d="M36.5 29.5 V43.5"/><path class="gap i" d="M29.5 36.5 H43.5"/><g data-part="mark"><path class="i" d="M36.5 29.5 V43.5"/><path class="i" d="M29.5 36.5 H43.5"/></g>`,
+  svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><g data-part="base"><path d="M19.24 4.24 C20.56 10.84 34.2 15.68 34.2 26.24 C34.2 33.28 28.3 38.56 21 38.56 C13.7 38.56 7.8 33.28 7.8 26.24 C7.8 21.4 10.44 17.7 13.34 15.06 C13.78 17.44 14.84 19.02 16.6 19.9 C19.5 15.68 20.12 9.96 19.24 4.24 Z" fill="#FF8A3D" stroke="#FF8A3D"/></g><path d="M36.5 29.5 V43.5" fill="none" stroke="#fff" stroke-width="8.8"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#fff" stroke-width="8.8"/><g data-part="mark"><path d="M36.5 29.5 V43.5" fill="none" stroke="#5B7CFF"/><path d="M29.5 36.5 H43.5" fill="none" stroke="#5B7CFF"/></g></g></svg>`,
+  parts: {base: null, mark: null},
+  motion: [{verb: "ring", pivot: [24, 42], amp: 6, cycles: 1, tone: "none", sfx: "fire", part: "base"}, {verb: "spin", part: "mark", pivot: [36.5, 36.5], turns: 1, duration: 520, sfx: "add", delay: 150}],
+};

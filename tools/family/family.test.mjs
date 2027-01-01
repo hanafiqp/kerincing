@@ -57,3 +57,18 @@ test("names people already use keep their drawing", async () => {
   assert.ok(ALIASES["x-circle"].includes("cancel-circle"));
   assert.ok(ALIASES["download-circle"].includes("save-circle"));
 });
+
+// The fun style draws marks in dark ink. On a dark shape of the same part they would be lost. (A mark in a part of its own is not seen here.)
+test("no mark lies on a dark shape of its own part in the fun style", async () => {
+  const { all } = await import("../../studio/icons/index.js"), lost = [];
+  const dark = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 75; };
+  for (const i of all) for (const [, part] of i.line.matchAll(/<g[^>]*>([\s\S]*?)<\/g>/g)) {
+    let on = null; // the color of the shape below
+    for (const [el] of part.matchAll(/<(?:path|circle|rect|ellipse)[^>]*>/g)) {
+      const c = (el.match(/class="([^"]+)"/)?.[1] ?? "").split(" ");
+      if (c.includes("s")) on = c.includes("lt") ? null : c.includes("ac") ? i.accent ?? i.color : i.color;
+      else if (on && /^#[0-9a-f]{6}$/i.test(on) && dark(on)) { lost.push(i.name); break; }
+    }
+  }
+  assert.deepEqual([...new Set(lost)], []);
+});
