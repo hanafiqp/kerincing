@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { groups, search, usage, version } from "../src/catalog.js";
 
@@ -7,6 +8,7 @@ const HELP = `kerincing ${version}: icons that move and make a sound
   kerincing add <name...>    copy icons and their runtime into ./kerincing
       --dir <folder>         copy somewhere else
       --for <framework>      add a component too: react, vue or svelte
+      --ts                   add types too; on by itself in a folder with a tsconfig.json
       --force                overwrite files you changed
   kerincing search <words>   find icons
   kerincing list [group]     list the groups, or the icons in one group
@@ -24,6 +26,7 @@ async function main() {
     options: {
       dir: { type: "string", default: "kerincing" },
       for: { type: "string" },
+      ts: { type: "boolean", default: existsSync("tsconfig.json") },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -36,7 +39,7 @@ async function main() {
     case "add": {
       if (!rest.length) return fail("Which icon? For example: kerincing add bell");
       const { add } = await import("../src/add.js"), { find, isBold } = await import("../src/catalog.js");
-      const r = add(rest, values.dir, { force: values.force, framework: values.for });
+      const r = add(rest, values.dir, { force: values.force, framework: values.for, types: values.ts });
       console.log(`Added ${rest.map((n) => find(n).name).join(", ")} to ${values.dir} (${r.written.length} files written, ${r.unchanged.length} already there)`);
       if (r.kept.length) console.log(`Kept these files, which differ from kerincing ${version} (you changed them, or they came with an older version):\n  ${r.kept.join("\n  ")}\nUse --force to replace them.`);
       const plain = rest.slice(1).filter((n) => isBold(n, find(n))).map((n) => find(n).name);

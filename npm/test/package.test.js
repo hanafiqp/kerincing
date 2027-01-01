@@ -2,14 +2,16 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { STYLES as shipped } from "../src/catalog.js";
+import { TONES } from "../src/types.js";
 import { WRAPPERS } from "../src/wrappers.js";
+import { PACKS } from "../../studio/audio.js";
 import { STYLES } from "../../studio/variants.js";
 
 const pkg = fileURLToPath(new URL("..", import.meta.url));
@@ -44,6 +46,41 @@ test("a recording comes along with its icon only", () => {
   assert.match(readFileSync(join(dir, "zoo", sample), "utf8"), /CC0/);
   run("add", "bell", "tiger", "--dir", "quiet");
   assert.ok(!readdirSync(join(dir, "quiet")).includes("samples"));
+});
+
+test("the tones in the types match the studio", () => assert.deepEqual(TONES, Object.keys(PACKS)));
+
+test("the types hold in a strict TypeScript project", () => {
+  const at = join(dir, "typed");
+  mkdirSync(at);
+  writeFileSync(join(at, "tsconfig.json"), JSON.stringify({ compilerOptions: { strict: true, module: "ESNext", moduleResolution: "Bundler", target: "ES2022", lib: ["ES2022", "DOM"], jsx: "react-jsx", noEmit: true, typeRoots: [join(pkg, "node_modules/@types")], paths: { react: [join(pkg, "node_modules/@types/react")], "react/*": [join(pkg, "node_modules/@types/react/*")] } }, include: ["*.tsx"] }));
+  execFileSync(process.execPath, [bin, "add", "bell", "search-simple", "--for", "react"], { cwd: at, stdio: "ignore" }); // the tsconfig.json alone turns the types on
+  writeFileSync(join(at, "app.tsx"), `import bell from "./kerincing/icons/bell.js";
+import { Kerincing } from "./kerincing/Kerincing.jsx";
+import { mount } from "./kerincing/mount.js";
+import { setPack } from "./kerincing/audio.js";
+export const good = <Kerincing icon={bell} look="line" size={24} sound={() => false} aria-label="Alerts" onClick={(e) => e.currentTarget.blur()} />;
+mount(document.createElement("button"), bell, { style: "solid" }).destroy();
+setPack("soft");
+// @ts-expect-error
+export const noSuchStyle = <Kerincing icon={bell} look="lines" />;
+// @ts-expect-error
+setPack("loud");
+`);
+  const tsc = join(pkg, "node_modules/typescript/bin/tsc");
+  try { execFileSync(process.execPath, [tsc, "-p", at], { encoding: "utf8" }); } catch (e) { assert.fail(e.stdout); }
+});
+
+test("Vue and Svelte get a TypeScript component, and only when asked", () => {
+  for (const [framework, file] of [["vue", "Kerincing.vue"], ["svelte", "Kerincing.svelte"]]) {
+    run("add", "bell", "--for", framework, "--dir", `${framework}-ts`, "--ts");
+    run("add", "bell", "--for", framework, "--dir", `${framework}-js`);
+    assert.match(readFileSync(join(dir, `${framework}-ts`, file), "utf8"), /lang="ts"[^]*type Icon/);
+    assert.doesNotMatch(readFileSync(join(dir, `${framework}-js`, file), "utf8"), /lang="ts"/);
+    assert.ok(!readdirSync(join(dir, `${framework}-js`), { recursive: true }).some((f) => f.endsWith(".d.ts")));
+  }
+  // Every change for TypeScript must still find its place in the component.
+  for (const { source, typed = [] } of Object.values(WRAPPERS)) for (const [from] of typed) assert.ok(source.includes(from), from);
 });
 
 test("add keeps a file you changed, unless forced", () => {

@@ -2,7 +2,7 @@
 
 # Kerincing Icons
 
-**5,000+ icons that move and make a sound when you press them.**
+**5,000+ free SVG icons for apps and websites. Simple when you need it, with motion and sound when you want it.**
 
 [Website](https://kerincing.vercel.app) · [Studio](https://kerincing.vercel.app/studio/) · [All icons](https://kerincing.vercel.app/icons/) · [npm](https://www.npmjs.com/package/kerincing) · [Request an icon](https://kerincing.vercel.app/request/)
 
@@ -12,6 +12,7 @@
 
 </div>
 
+- **Ready for your app.** Every icon has a simple form for menus, tables and toolbars, in `line` and `solid`, that takes the color of your text.
 - **Every icon has its own motion and its own sound.** A cup steams, a gong rings, a cat meows.
 - **Sounds made on the spot.** The browser makes each one as it plays, with no audio files. Only the lion is a recording of a real one.
 - **You own the code.** The icon and its small runtime are copied into your project. Nothing to load from a server.
@@ -40,6 +41,8 @@ npx kerincing add coffee-cup     # copies the icon and its runtime into ./kerinc
 ```jsx
 <Kerincing icon={coffeeCup} look="fun" size={48} />
 ```
+
+**TypeScript:** in a folder with a `tsconfig.json`, `add` writes the types too. Elsewhere, ask for them with `--ts`.
 
 **Flutter, SwiftUI and Compose:** the [studio](https://kerincing.vercel.app/studio/) gives you the picture, the sound and the code. Motion is for the web only, for now.
 

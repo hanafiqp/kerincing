@@ -1,5 +1,6 @@
 // A small component per framework, copied next to the icons. Each one only mounts and cleans up;
 // drawing, motion and sound stay in mount.js.
+// typed: changes that make the component TypeScript, for a project that uses it. React gets a .d.ts instead (types.js).
 export const WRAPPERS = {
   react: { file: "Kerincing.jsx", source: `"use client";
 import { useEffect, useRef } from "react";
@@ -36,7 +37,15 @@ onBeforeUnmount(() => mounted?.destroy());
 </script>
 
 <template><button ref="el" type="button" /></template>
-` },
+`, typed: [
+    ['<script setup>', '<script setup lang="ts">'],
+    ['import { onBeforeUnmount, ref, watchPostEffect } from "vue";\nimport { mount } from', 'import { onBeforeUnmount, ref, watchPostEffect, type PropType } from "vue";\nimport { mount, type Icon, type Mounted, type Style } from'],
+    ['type: Object, required', 'type: Object as PropType<Icon>, required'],
+    ['look: { type: String,', 'look: { type: String as PropType<Style>,'],
+    ['ref(null)', 'ref<HTMLButtonElement | null>(null)'],
+    ['let mounted;', 'let mounted: Mounted | undefined;'],
+    ['mounted = el.value && mount(', 'if (el.value) mounted = mount('],
+  ] },
   svelte: { file: "Kerincing.svelte", source: `<script>
   import { mount } from "./mount.js";
 
@@ -47,5 +56,12 @@ onBeforeUnmount(() => mounted?.destroy());
 </script>
 
 <button bind:this={el} type="button" {...rest}></button>
-` },
+`, typed: [
+    ['<script>\n  import { mount } from "./mount.js";', '<script lang="ts">\n  import type { HTMLButtonAttributes } from "svelte/elements";\n  import { mount, type Icon, type MountOptions, type Style } from "./mount.js";\n\n  type Props = Omit<HTMLButtonAttributes, "color" | "children"> & Omit<MountOptions, "style"> & { icon: Icon; look?: Style };'],
+    ['...rest } = $props()', '...rest }: Props = $props()'],
+    ['let el;', 'let el: HTMLButtonElement;'],
+  ] },
 };
+
+// The component's source, in TypeScript when types is set.
+export const sourceOf = ({ source, typed = [] }, types) => (types ? typed : []).reduce((code, [from, to]) => code.replace(from, () => to), source);
