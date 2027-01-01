@@ -17,6 +17,7 @@ export const features = [
   "Sound and motion can each be turned off",
   "Command line tool and MCP server",
   "Works with HTML, React, Vue and Svelte",
+  "Types for TypeScript",
 ];
 
 const props = [

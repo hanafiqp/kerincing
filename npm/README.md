@@ -1,6 +1,7 @@
-# Kerincing
+# Kerincing Icons
 
-5,000+ icons that move and make a sound when pressed. Every sound is made as it plays,
+5,000+ free SVG icons for apps and websites. Every icon has a simple form for menus, tables and toolbars,
+and can move and make a sound when pressed. Every sound is made as it plays,
 except the roar of the lion: that is a real one, and it only comes along when you add the lion.
 [Try them in the studio](https://kerincing.vercel.app/studio/).
 
@@ -61,6 +62,11 @@ import { Kerincing } from "./kerincing/Kerincing.jsx";
 
 <Kerincing icon={bell} look="fun" size={48} />
 ```
+
+## TypeScript
+
+In a folder with a `tsconfig.json`, `add` writes the types too: a `.d.ts` next to each icon, and a typed component.
+In a monorepo, or anywhere else, ask for them with `--ts`.
 
 ## Tones
 

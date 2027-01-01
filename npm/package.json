@@ -1,7 +1,7 @@
 {
   "name": "kerincing",
   "version": "0.6.0",
-  "description": "Icons that move and make a sound: copy them into your project, or let your coding agent pick them over MCP.",
+  "description": "5,000+ SVG icons for apps: simple line and solid styles, plus playful ones with optional motion and sound. For HTML, React, Vue and Svelte, with TypeScript types and an MCP server.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -35,6 +35,8 @@
     "react",
     "vue",
     "svelte",
+    "typescript",
+    "dashboard",
     "mcp",
     "mcp-server"
   ],
@@ -46,5 +48,9 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
   }
 }
