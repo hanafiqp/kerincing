@@ -60,12 +60,12 @@ export function solidOf(draw, say = {}) {
     else if (share > 0.3 && !r.dot && !r.full && !r.closed) r.kind = "both";
   }
   const none = !bodies.length && !all.some((r) => r.full);
-  // Write it again: in each group the shapes first, large before small, then the room round signs, then lines and holes.
+  // Write it again: in each group the shapes first, large before small, then the lines and holes in the order they pile up: those of the thing, the room round its sign, the sign.
   const shape = (d, cls) => Object.assign(new Node("path", { ...(cls && { class: cls }), d }));
   const build = (g) => {
     const full = [], rest = [], out = new Node(g.tag, Object.fromEntries(Object.entries(g.attrs).filter(([k]) => k !== "class")));
     for (const c of g.children) {
-      if (c.classes.includes("room")) { for (const el of c.querySelectorAll("path, circle, rect")) for (const r of strokes(el)) rest.push([1, shape(r.d, r.closed ? "h" : "hn")]); continue; }
+      if (c.classes.includes("room")) { for (const r of rest) r[0] -= 9; /* what stands before the room is cut by it, lines too */ for (const el of c.querySelectorAll("path, circle, rect")) for (const r of strokes(el)) rest.push([1, shape(r.d, r.closed ? "h" : "hn")]); continue; }
       if (c.children.length || c.tag === "g") { const [node, size] = build(c); if (node.children.length) (size ? full : rest).push([size || 2, node]); continue; }
       for (const r of all.filter((x) => x.el === c)) {
         if (r.kind === "body") { const both = []; if (r.over) both.push(shape(r.d, "h")); both.push(shape(r.shut && !r.closed ? `${r.d} Z` : r.d, "b")); full.push([r.area, ...both]); }

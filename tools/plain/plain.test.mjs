@@ -8,6 +8,7 @@ globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const { nameOf } = await import("../../studio/mount.js");
 import { stillOf } from "../../site/src/scripts/still.js";
 import { cell } from "../draw/cell.mjs";
+import { parse } from "../draw/tree.mjs";
 import { PARTS, from, plain } from "./all.mjs";
 import { problems } from "./check.mjs";
 import { PEN } from "./kit.mjs";
@@ -87,4 +88,8 @@ test("the picture file of a simple icon stands on its own", () => {
   for (const i of drawn) for (const s of ["line", "outline", "duotone", "solid"]) { const t = stillOf(i, s); assert.doesNotMatch(t, /class=|data-part|var\(|undefined/, `${i.name} ${s}`); assert.match(t, /currentColor/); assert.match(t, /<(path|circle)/, i.name); }
   assert.equal(stillOf(byName.get("plus"), "line"), null);
   assert.equal(stillOf(byName.get("plus-simple"), "glass"), null);
+});
+test("the room round a sign is cut out of the thing, not drawn under it", () => {
+  const under = all.filter((i) => i.simple && parse(i.glyph).querySelectorAll("path, circle, rect")[0]?.classes.includes("gap")).map((i) => i.name);
+  assert.deepEqual(under, []);
 });
