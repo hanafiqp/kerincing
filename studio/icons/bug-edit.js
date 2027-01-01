@@ -83,7 +83,7 @@ export default {
     <path class="s ac" d="M28.53 41.67 L28.95 36.44 L38.43 26.96 Q39.98 25.41 41.54 26.96 L43.24 28.66 Q44.79 30.22 43.24 31.77 L33.76 41.25 Z"/>
     <path class="dt" d="M28.95 36.44 L33.76 41.25"/>
     </g>`,
-  pen: {},
+  pen: { 2: [43.3, 6.2], 3: [28.7, 6.2] },
   parts: { base: null, beetle: "base", wingL: "beetle", wingR: "beetle", mark: null },
   motion: [
     { verb: "ring", pivot: [24, 42], amp: 7, cycles: 1, tone: "none", sfx: "buzz", part: "base" },

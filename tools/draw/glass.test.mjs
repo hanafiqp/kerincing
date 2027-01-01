@@ -4,7 +4,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { all } from "../../studio/icons/index.js";
+import { sortGlass } from "../../studio/glass.js";
 import { cell } from "./cell.mjs";
+import { parse } from "./tree.mjs";
 const sharp = createRequire(new URL("../../site/package.json", import.meta.url))("sharp");
 const load = async (n) => (await import(`../../studio/icons/${n}.js`)).default;
 
@@ -20,6 +22,24 @@ const group = (part) => new RegExp(`<g data-part="${part}">(?:(?!<g)[\\s\\S])*?<
 const CASES = [["cloud-clock", group("hands")], ["zoom-in", group("sign")], ["desk-fan", group("blades")], ["ham", group("bone")], ["canned-food", group("label")]];
 for (const [name, piece] of CASES) for (const style of ["glass", "solid"])
   test(`${name}: the detail on the pale shape shows in ${style}`, async () => { const n = await seen(name, piece, style); assert.ok(n > 12, `only ${n} pixels`); });
+
+// Pale windows in a pair: the head of the person on a tablet lies wholly on its screen, and must not take the color of the tablet.
+test("who stands before a window stays one picture", async () => {
+  const icon = await load("tablet-user"), tree = parse(icon.glyph); sortGlass(tree.children[0], icon);
+  const mark = tree.querySelector('[data-part="mark"]'), drawn = mark.querySelectorAll("path").filter((e) => !e.classes.includes("gap"));
+  assert.ok(drawn.length === 2 && drawn.every((e) => e.classes.includes("g-front")), "head and shoulders are the same glass");
+  assert.ok(mark.classes.includes("g-over"), "and cover the screen");
+});
+test("what fills its window stays dark, in pairs too", async () => {
+  for (const n of ["tent", "tent-check", "juice-glass", "tunnel", "suit-jacket"]) {
+    const icon = await load(n), tree = parse(icon.glyph); sortGlass(tree.children[0], icon);
+    assert.ok(icon.glass.filled, n);
+    assert.deepEqual(tree.querySelectorAll(".g-over").filter((e) => !e.closest('[data-part="mark"]')).map(String), [], n);
+  }
+});
+test("the panels of a door show in glass", async () => {
+  for (const n of ["door", "door-check"]) assert.ok(await seen(n, /<rect class="ko dt"[^>]*>/, "glass") > 40, n);
+});
 
 test("the mouth of a bear and the chart on a whiteboard are not cut out of what is cut out already", async () => {
   const { onPale } = await import("../family/thing.mjs"), { disc } = await import("../family/shape.mjs");

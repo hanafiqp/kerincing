@@ -126,6 +126,7 @@ A sign also gets one short low thump under its first clear note, made by the des
 
 **Glass style.** The biggest shape of the `glyph` becomes the frosted sheet; smaller shapes lying on it are details; the rest is dark, behind it, and blurred through it.
 If the guess is wrong, say it per part: `glass: { front: ["lid"], back: ["body"], top: ["badge"] }`.
+A shape drawn on a cut-out (`ko`) covers it, so the hands of a clock show. If the shape fills the cut-out (juice in a glass), it should stay dark: `glass: { filled: true }`.
 
 **Object sounds (`sfx`).** When the thing makes a sound of its own (an engine, a call, a tune), give it that:
 add `sfx: "<preset>"` to the step whose motion is the main action; it replaces that step's default sound.

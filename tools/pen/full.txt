@@ -1,9 +1,6 @@
 artboard
 bacteria
 bug
-bug-edit
-bug-search
-bug-settings
 cell-tower
 crib
 dharma-wheel
@@ -29,7 +26,6 @@ picnic-table
 rainbow
 set-square
 ship-wheel
-stethoscope-star
 swim-ring
 table-row-add
 teddy-bear

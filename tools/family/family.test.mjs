@@ -47,6 +47,10 @@ test("no two icons have the same label", async () => {
   for (const i of all) by.set(i.label.toLowerCase(), [...(by.get(i.label.toLowerCase()) ?? []), i.name]);
   assert.deepEqual([...by.values()].filter((v) => v.length > 1), []);
 });
+test("a thing keeps its own words with a sign on it", async () => {
+  const want = { "qr-code-check": "QR code check", "sim-card": "SIM card", "sim-card-lock": "SIM card lock", "tv-off": "TV off", "aircon-off": "Air conditioner off", "scales-justice-plus": "Scales of justice plus", "paw-print-off": "Paw print off" };
+  for (const [name, label] of Object.entries(want)) assert.equal((await import(`../../studio/icons/${name}.js`)).default.label, label);
+});
 test("groups without a place in the studio's list come last", async () => {
   const { ORDER, inOrder } = await import("../../studio/order.js");
   assert.ok(ORDER.length > 99);

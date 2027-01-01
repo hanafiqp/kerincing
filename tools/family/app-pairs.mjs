@@ -81,7 +81,7 @@ export const APP = {
   "Care actions": {
     "pill-bottle": [["tilt", 8, "shaker", "plastic", 0.2, "Pills rattle"], "check plus minus x clock search warning lock off star user sync"],
     "blood-drop": [["hop", 2.4, "drip", "ui", 0.2, "Drop falls"], "check plus minus x search clock heart warning off up down"],
-    stethoscope: [["push", 1.8, "heartbeat", "metal", 0.3, "Heart is heard"], "check plus x clock heart search user star"],
+    stethoscope: [["push", 1.8, "heartbeat", "metal", 0.3, "Heart is heard"], "check plus x clock heart search user"],
     tooth: [["hop", -2, "sparkle", "ceramic", 0.1, "Tooth shines"], "check plus minus x heart star warning off clock search"],
     "hospital-bed": [["slide", 2.4, "rattle", "metal", 2.4, "Bed rolls in"], "check plus minus x clock user warning heart off"],
     ambulance: [["slide", 2.4, "siren", "metal", 3, "Siren sounds"], "check plus x clock off phone map-pin warning user bolt"],

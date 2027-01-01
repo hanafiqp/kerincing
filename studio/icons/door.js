@@ -18,7 +18,7 @@ export default {
     <rect x="25" y="23.5" width="7" height="3" rx="1.5" fill="${C.brass}"/></g>
 </svg>`,
   glyph: `
-  <path d="${FRAME}"/><path class="ko" d="${DOOR}"/>
+  <path fill-rule="evenodd" d="${FRAME} ${DOOR}"/>
   <g data-part="door"><path class="gap" d="${DOOR}"/><path d="${DOOR}"/>
     <rect class="ko dt" x="17" y="12" width="14" height="8" rx="1.2"/><rect class="ko dt" x="17" y="30" width="14" height="10" rx="1.2"/>
     <rect class="ko" x="25" y="23.5" width="7" height="3" rx="1.5"/></g>`,

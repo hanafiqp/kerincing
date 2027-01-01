@@ -25,6 +25,7 @@ export const SIGNS = {
   minimize: { 0: "M42.6 5.4 L29 19 M28.7 8.6 V19.3 H39.4", 1: "M5.4 42.6 L19 29 M19.3 39.4 V28.7 H8.6" },
   minus: { 0: "M6 24 H42" },
   // The same edge drawn more than once: the gap is cut at the same place in each.
+  "bug-edit": { 2: [43.3, 6.2], 3: [28.7, 6.2] }, "bug-search": { 2: [43.3, 6.2], 3: [28.7, 6.2] }, "bug-settings": { 2: [43.3, 6.2], 3: [28.7, 6.2] },
   envelope: { 0: [38.7, 6.4], 4: [49.7, 6.4] },
   passport: { 0: [26.7, 6.5], 3: [29, 6.5], 6: [29, 6.5] },
   // The case is one line, so there is room to see how full it is.
