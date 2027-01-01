@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "multimeter", label: "Multimeter", group: "Outdoors & workshop", story: "Is there still power on it", color: "#FFBE2E", accent: "#26315C",
+  name: "multimeter", label: "Multimeter", group: "Outdoors & workshop", story: "Is there still power on it", color: "#FFBE2E", accent: "#FF8A3D",
   body: "plastic", size: 1,
   glass: { front: ["dial"], back: ["leads", "body"], top: ["screen"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -19,8 +19,8 @@ export default {
     <path d="M16.6 7.6 H31.4 A2 2 0 0 1 33.4 9.6 V15 A2 2 0 0 1 31.4 17 H16.6 A2 2 0 0 1 14.6 15 V9.6 A2 2 0 0 1 16.6 7.6 Z" fill="#26315C"/>
     </g>
     <g data-part="dial">
-    <path class="sh" d="M17 27.4 A7 7 0 1 0 31 27.4 A7 7 0 1 0 17 27.4 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M17 27.4 A7 7 0 1 0 31 27.4 A7 7 0 1 0 17 27.4 Z" fill="#26315C"/>
+    <path class="sh" d="M17 27.4 A7 7 0 1 0 31 27.4 A7 7 0 1 0 17 27.4 Z" fill="#c16b3a" transform="translate(0 1.6)"/>
+    <path d="M17 27.4 A7 7 0 1 0 31 27.4 A7 7 0 1 0 17 27.4 Z" fill="#FF8A3D"/>
     <path d="M24 27.4 L27.4 23.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </svg>`,

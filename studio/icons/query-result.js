@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "query-result", label: "Query result", group: "Data at work", story: "Three rows found", color: "#4A90FF", accent: "#FF8A3D",
+  name: "query-result", label: "Query result", group: "Data at work", story: "Two rows found", color: "#4A90FF", accent: "#FF8A3D",
   body: "ui", size: 0.5,
   glass: { front: ["table", "count"], back: [], top: ["top"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -7,7 +7,7 @@ export default {
     <g data-part="phone">
     <path class="sh" d="M10 2.6 H28 A6 6 0 0 1 34 8.6 V39.4 A6 6 0 0 1 28 45.4 H10 A6 6 0 0 1 4 39.4 V8.6 A6 6 0 0 1 10 2.6 Z" fill="#6b49c3" transform="translate(0 1.6)"/>
     <path d="M10 2.6 H28 A6 6 0 0 1 34 8.6 V39.4 A6 6 0 0 1 28 45.4 H10 A6 6 0 0 1 4 39.4 V8.6 A6 6 0 0 1 10 2.6 Z" fill="#8B5CF6"/>
-    <path d="M11 11.6 L27 11.6 M11 19.6 L22 19.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15.6 8.6 L22.4 8.6 M10 39 L17 39" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="button">
     <path class="sh" d="M23.4 33 A10.6 10.6 0 1 0 44.6 33 A10.6 10.6 0 1 0 23.4 33 Z" fill="#c14979" transform="translate(0 1.6)"/>
@@ -19,8 +19,8 @@ export default {
     <g data-part="phone">
     <path class="gap" d="M10 2.6 H28 A6 6 0 0 1 34 8.6 V39.4 A6 6 0 0 1 28 45.4 H10 A6 6 0 0 1 4 39.4 V8.6 A6 6 0 0 1 10 2.6 Z"/>
     <path d="M10 2.6 H28 A6 6 0 0 1 34 8.6 V39.4 A6 6 0 0 1 28 45.4 H10 A6 6 0 0 1 4 39.4 V8.6 A6 6 0 0 1 10 2.6 Z"/>
-    <path class="ko" d="M11 11.74 Q11 13.44 12.7 13.44 L25.3 13.44 Q27 13.44 27 11.74 L27 11.46 Q27 9.76 25.3 9.76 L12.7 9.76 Q11 9.76 11 11.46 Z"/>
-    <path class="ko" d="M11 19.74 Q11 21.44 12.7 21.44 L20.3 21.44 Q22 21.44 22 19.74 L22 19.46 Q22 17.76 20.3 17.76 L12.7 17.76 Q11 17.76 11 19.46 Z"/>
+    <path class="ko" d="M15.6 8.74 Q15.6 10.44 17.3 10.44 L20.7 10.44 Q22.4 10.44 22.4 8.74 L22.4 8.46 Q22.4 6.76 20.7 6.76 L17.3 6.76 Q15.6 6.76 15.6 8.46 Z"/>
+    <path class="ko" d="M10 39.14 Q10 40.84 11.7 40.84 L15.3 40.84 Q17 40.84 17 39.14 L17 38.86 Q17 37.16 15.3 37.16 L11.7 37.16 Q10 37.16 10 38.86 Z"/>
     </g>
     <g data-part="button">
     <path class="gap" d="M23.4 33 A10.6 10.6 0 1 0 44.6 33 A10.6 10.6 0 1 0 23.4 33 Z"/>
@@ -31,7 +31,7 @@ export default {
   line: `
     <g data-part="phone">
     <path class="s" d="M10 2.6 H28 A6 6 0 0 1 34 8.6 V39.4 A6 6 0 0 1 28 45.4 H10 A6 6 0 0 1 4 39.4 V8.6 A6 6 0 0 1 10 2.6 Z"/>
-    <path d="M11 11.6 L27 11.6 M11 19.6 L22 19.6"/>
+    <path d="M15.6 8.6 L22.4 8.6 M10 39 L17 39"/>
     </g>
     <g data-part="button">
     <path class="s ac" d="M23.4 33 A10.6 10.6 0 1 0 44.6 33 A10.6 10.6 0 1 0 23.4 33 Z"/>

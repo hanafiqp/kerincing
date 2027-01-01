@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "guitar-amp", label: "Guitar amp", group: "Play & wonders", story: "Turn it up", color: "#FF5263", accent: "#26315C",
+  name: "guitar-amp", label: "Guitar amp", group: "Play & wonders", story: "Turn it up", color: "#FF5263", accent: "#6674C8",
   body: "wood", size: 1.4,
   glass: { front: ["amp"], back: [], top: ["cone"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -11,8 +11,8 @@ export default {
     <circle cx="37" cy="14" r="2.4" fill="#fff"/>
     </g>
     <g data-part="cone">
-    <path class="sh" d="M14 30 A10 10 0 1 0 34 30 A10 10 0 1 0 14 30 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M14 30 A10 10 0 1 0 34 30 A10 10 0 1 0 14 30 Z" fill="#26315C"/>
+    <path class="sh" d="M14 30 A10 10 0 1 0 34 30 A10 10 0 1 0 14 30 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M14 30 A10 10 0 1 0 34 30 A10 10 0 1 0 14 30 Z" fill="#6674C8"/>
     <path d="M19 30 L19.21 28.57 L19.82 27.25 L20.79 26.17 L22.02 25.41 L23.42 25.03 L24.87 25.08" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </svg>`,

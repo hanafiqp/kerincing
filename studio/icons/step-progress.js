@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "step-progress", label: "Step progress", group: "UI parts", story: "Two down, one to go", color: "#16B8C4", accent: "#FF8A3D",
+  name: "step-progress", label: "Step progress", group: "UI parts", story: "One done, one under way", color: "#16B8C4", accent: "#FF8A3D",
   body: "ui", size: 0.5,
   glass: { front: ["done", "now", "next"], back: ["wire"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

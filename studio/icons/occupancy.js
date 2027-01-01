@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "occupancy", label: "Occupancy", group: "Hotel desk", story: "Three rooms left tonight", color: "#4A90FF", accent: "#FFBE2E",
+  name: "occupancy", label: "Occupancy", group: "Hotel desk", story: "One room left tonight", color: "#4A90FF", accent: "#FFBE2E",
   body: "stone", size: 2,
   glass: { front: ["house"], back: [], top: ["full", "empty", "way"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

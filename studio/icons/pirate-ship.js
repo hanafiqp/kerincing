@@ -1,13 +1,13 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pirate-ship", label: "Pirate ship", group: "Boats", story: "Arr, hand over the snacks", color: "#A9683A", accent: "#26315C",
+  name: "pirate-ship", label: "Pirate ship", group: "Boats", story: "Arr, hand over the snacks", color: "#A9683A", accent: "#6674C8",
   body: "wood", size: 5,
   glass: { front: ["sail", "hull"], back: ["mast"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">
     <g data-part="sail">
-    <path class="sh" d="M9 7 C18 4 30 4 39 7 C36 14 36 20 39 26 C30 23 18 23 9 26 C12 20 12 14 9 7 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M9 7 C18 4 30 4 39 7 C36 14 36 20 39 26 C30 23 18 23 9 26 C12 20 12 14 9 7 Z" fill="#26315C"/>
+    <path class="sh" d="M9 7 C18 4 30 4 39 7 C36 14 36 20 39 26 C30 23 18 23 9 26 C12 20 12 14 9 7 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M9 7 C18 4 30 4 39 7 C36 14 36 20 39 26 C30 23 18 23 9 26 C12 20 12 14 9 7 Z" fill="#6674C8"/>
     <path d="M20.6 19.4 L27.4 19.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="20" cy="13" r="2.5" fill="#fff"/>
     <circle cx="28" cy="13" r="2.5" fill="#fff"/>

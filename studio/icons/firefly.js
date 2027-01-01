@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "firefly", label: "Firefly", group: "Insects & small animals", story: "A lamp of its own", color: "#26315C", accent: "#FFBE2E",
+  name: "firefly", label: "Firefly", group: "Insects & small animals", story: "A lamp of its own", color: "#6674C8", accent: "#FFBE2E",
   body: "creature", size: 0.1,
   glass: { front: ["glow", "body", "lamp", "head"], back: ["wings"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -21,20 +21,20 @@ export default {
     <path d="M27 19 C36 17 44 21 45 28 C37 31 29 28 26 23 Z" fill="#7C8DB5"/>
     </g>
     <g data-part="body">
-    <path class="sh" d="M17 20 H31 V31 H17 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M17 20 H31 V31 H17 Z" fill="#26315C"/>
+    <path class="sh" d="M17 20 H31 V31 H17 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M17 20 H31 V31 H17 Z" fill="#6674C8"/>
     </g>
     <g data-part="lamp">
     <path class="sh" d="M17 30 H31 C31 38 28 43 24 44.6 C20 43 17 38 17 30 Z" fill="#c1922f" transform="translate(0 1.6)"/>
     <path d="M17 30 H31 C31 38 28 43 24 44.6 C20 43 17 38 17 30 Z" fill="#FFBE2E"/>
     </g>
     <g data-part="head">
-    <path class="sh" d="M17.4 14 A6.6 6.6 0 1 0 30.6 14 A6.6 6.6 0 1 0 17.4 14 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M17.4 14 A6.6 6.6 0 1 0 30.6 14 A6.6 6.6 0 1 0 17.4 14 Z" fill="#26315C"/>
-    <path class="sh" d="M20.09 8.95 Q21.22 8.32 20.59 7.18 L18.86 4.06 Q18.22 2.92 17.09 3.55 L16.91 3.65 Q15.78 4.28 16.41 5.42 L18.14 8.54 Q18.78 9.68 19.91 9.05 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M20.09 8.95 Q21.22 8.32 20.59 7.18 L18.86 4.06 Q18.22 2.92 17.09 3.55 L16.91 3.65 Q15.78 4.28 16.41 5.42 L18.14 8.54 Q18.78 9.68 19.91 9.05 Z" fill="#26315C"/>
-    <path class="sh" d="M28.09 9.05 Q29.22 9.68 29.86 8.54 L31.59 5.42 Q32.22 4.28 31.09 3.65 L30.91 3.55 Q29.78 2.92 29.14 4.06 L27.41 7.18 Q26.78 8.32 27.91 8.95 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M28.09 9.05 Q29.22 9.68 29.86 8.54 L31.59 5.42 Q32.22 4.28 31.09 3.65 L30.91 3.55 Q29.78 2.92 29.14 4.06 L27.41 7.18 Q26.78 8.32 27.91 8.95 Z" fill="#26315C"/>
+    <path class="sh" d="M17.4 14 A6.6 6.6 0 1 0 30.6 14 A6.6 6.6 0 1 0 17.4 14 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M17.4 14 A6.6 6.6 0 1 0 30.6 14 A6.6 6.6 0 1 0 17.4 14 Z" fill="#6674C8"/>
+    <path class="sh" d="M20.09 8.95 Q21.22 8.32 20.59 7.18 L18.86 4.06 Q18.22 2.92 17.09 3.55 L16.91 3.65 Q15.78 4.28 16.41 5.42 L18.14 8.54 Q18.78 9.68 19.91 9.05 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M20.09 8.95 Q21.22 8.32 20.59 7.18 L18.86 4.06 Q18.22 2.92 17.09 3.55 L16.91 3.65 Q15.78 4.28 16.41 5.42 L18.14 8.54 Q18.78 9.68 19.91 9.05 Z" fill="#6674C8"/>
+    <path class="sh" d="M28.09 9.05 Q29.22 9.68 29.86 8.54 L31.59 5.42 Q32.22 4.28 31.09 3.65 L30.91 3.55 Q29.78 2.92 29.14 4.06 L27.41 7.18 Q26.78 8.32 27.91 8.95 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M28.09 9.05 Q29.22 9.68 29.86 8.54 L31.59 5.42 Q32.22 4.28 31.09 3.65 L30.91 3.55 Q29.78 2.92 29.14 4.06 L27.41 7.18 Q26.78 8.32 27.91 8.95 Z" fill="#6674C8"/>
     <circle cx="21.4" cy="14" r="1.6" fill="#fff"/>
     <circle cx="26.6" cy="14" r="1.6" fill="#fff"/>
     </g>

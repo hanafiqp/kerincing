@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "star-hotel", label: "Star hotel", group: "Hotel desk", story: "Five of them, at last", color: "#4A90FF", accent: "#FFBE2E",
+  name: "star-hotel", label: "Star hotel", group: "Hotel desk", story: "Three stars and a good bed", color: "#4A90FF", accent: "#FFBE2E",
   body: "stone", size: 3,
   glass: { front: ["tower", "stars"], back: [], top: ["way"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

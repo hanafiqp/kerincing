@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "anglerfish", label: "Anglerfish", group: "Sea animals", story: "Follow the nice light", color: "#26315C", accent: "#FFBE2E",
+  name: "anglerfish", label: "Anglerfish", group: "Sea animals", story: "Follow the nice light", color: "#6674C8", accent: "#FFBE2E",
   body: "creature", size: 1,
   glass: { front: ["lamp", "light", "body"], back: [], top: ["teeth", "eye"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -13,8 +13,8 @@ export default {
     <path d="M6.2 13 A4.2 4.2 0 1 0 14.6 13 A4.2 4.2 0 1 0 6.2 13 Z" fill="#FFBE2E"/>
     </g>
     <g data-part="body">
-    <path class="sh" d="M5 27 C8 18 18 14 27 15 C33 15.6 37 19 38.4 23 L45 17 V39 L38 33 C35 39 29 43.6 21 43.6 C12 43.6 7 38 6 33 L20 31 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M5 27 C8 18 18 14 27 15 C33 15.6 37 19 38.4 23 L45 17 V39 L38 33 C35 39 29 43.6 21 43.6 C12 43.6 7 38 6 33 L20 31 Z" fill="#26315C"/>
+    <path class="sh" d="M5 27 C8 18 18 14 27 15 C33 15.6 37 19 38.4 23 L45 17 V39 L38 33 C35 39 29 43.6 21 43.6 C12 43.6 7 38 6 33 L20 31 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M5 27 C8 18 18 14 27 15 C33 15.6 37 19 38.4 23 L45 17 V39 L38 33 C35 39 29 43.6 21 43.6 C12 43.6 7 38 6 33 L20 31 Z" fill="#6674C8"/>
     </g>
     <g data-part="teeth">
     <path class="sh" d="M8 27 L11 31.6 L13.6 26.6 Z" fill="#c1922f" transform="translate(0 1.6)"/>

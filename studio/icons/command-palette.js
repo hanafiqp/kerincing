@@ -1,17 +1,17 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "command-palette", label: "Command palette", group: "UI parts", story: "Type what you want", color: "#26315C", accent: "#4A90FF",
+  name: "command-palette", label: "Command palette", group: "UI parts", story: "Type what you want", color: "#6674C8", accent: "#FFBE2E",
   body: "ui", size: 0.5,
   glass: { front: ["box"], back: [], top: ["pick"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="box">
-    <path class="sh" d="M9 5 H39 A6 6 0 0 1 45 11 V37 A6 6 0 0 1 39 43 H9 A6 6 0 0 1 3 37 V11 A6 6 0 0 1 9 5 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M9 5 H39 A6 6 0 0 1 45 11 V37 A6 6 0 0 1 39 43 H9 A6 6 0 0 1 3 37 V11 A6 6 0 0 1 9 5 Z" fill="#26315C"/>
+    <path class="sh" d="M9 5 H39 A6 6 0 0 1 45 11 V37 A6 6 0 0 1 39 43 H9 A6 6 0 0 1 3 37 V11 A6 6 0 0 1 9 5 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M9 5 H39 A6 6 0 0 1 45 11 V37 A6 6 0 0 1 39 43 H9 A6 6 0 0 1 3 37 V11 A6 6 0 0 1 9 5 Z" fill="#6674C8"/>
     <path d="M10 11.6 L14 15 L10 18.4 M20 15 L32 15 M11 36.6 L26 36.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="pick">
-    <path class="sh" d="M9.6 23 H38.4 A3 3 0 0 1 41.4 26 V28.6 A3 3 0 0 1 38.4 31.6 H9.6 A3 3 0 0 1 6.6 28.6 V26 A3 3 0 0 1 9.6 23 Z" fill="#3b70c9" transform="translate(0 1.6)"/>
-    <path d="M9.6 23 H38.4 A3 3 0 0 1 41.4 26 V28.6 A3 3 0 0 1 38.4 31.6 H9.6 A3 3 0 0 1 6.6 28.6 V26 A3 3 0 0 1 9.6 23 Z" fill="#4A90FF"/>
+    <path class="sh" d="M9.6 23 H38.4 A3 3 0 0 1 41.4 26 V28.6 A3 3 0 0 1 38.4 31.6 H9.6 A3 3 0 0 1 6.6 28.6 V26 A3 3 0 0 1 9.6 23 Z" fill="#c1922f" transform="translate(0 1.6)"/>
+    <path d="M9.6 23 H38.4 A3 3 0 0 1 41.4 26 V28.6 A3 3 0 0 1 38.4 31.6 H9.6 A3 3 0 0 1 6.6 28.6 V26 A3 3 0 0 1 9.6 23 Z" fill="#FFBE2E"/>
     </g>
     </svg>`,
   glyph: `

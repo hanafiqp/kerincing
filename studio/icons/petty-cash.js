@@ -2,53 +2,57 @@
 export default {
   name: "petty-cash", label: "Petty cash", group: "Money matters", story: "For stamps and biscuits", color: "#16B8C4", accent: "#FFBE2E",
   body: "metal", size: 0.6,
-  glass: { front: ["lock"], back: ["handle", "box"], top: [] },
+  glass: { front: ["tin"], back: ["coins"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-    <g data-part="handle">
-    <path class="sh" d="M16.2 14 Q18.2 14 18.2 12 L18.2 10.8 Q18.2 7.6 21.4 7.6 L26.6 7.6 Q29.8 7.6 29.8 10.8 L29.8 12 Q29.8 14 31.8 14 L32.2 14 Q34.2 14 34.2 12 L34.2 7.2 Q34.2 3.2 30.2 3.2 L17.8 3.2 Q13.8 3.2 13.8 7.2 L13.8 12 Q13.8 14 15.8 14 Z" fill="#606e92" transform="translate(0 1.6)"/>
-    <path d="M16.2 14 Q18.2 14 18.2 12 L18.2 10.8 Q18.2 7.6 21.4 7.6 L26.6 7.6 Q29.8 7.6 29.8 10.8 L29.8 12 Q29.8 14 31.8 14 L32.2 14 Q34.2 14 34.2 12 L34.2 7.2 Q34.2 3.2 30.2 3.2 L17.8 3.2 Q13.8 3.2 13.8 7.2 L13.8 12 Q13.8 14 15.8 14 Z" fill="#7C8DB5"/>
+    <g data-part="coins">
+    <path class="sh" d="M6 17.4 A8.6 8.6 0 1 0 23.2 17.4 A8.6 8.6 0 1 0 6 17.4 Z" fill="#c1922f" transform="translate(0 1.6)"/>
+    <path d="M6 17.4 A8.6 8.6 0 1 0 23.2 17.4 A8.6 8.6 0 1 0 6 17.4 Z" fill="#FFBE2E"/>
+    <path class="sh" d="M25 17.4 A8.6 8.6 0 1 0 42.2 17.4 A8.6 8.6 0 1 0 25 17.4 Z" fill="#c1922f" transform="translate(0 1.6)"/>
+    <path d="M25 17.4 A8.6 8.6 0 1 0 42.2 17.4 A8.6 8.6 0 1 0 25 17.4 Z" fill="#FFBE2E"/>
+    <path class="sh" d="M15.4 12 A8.6 8.6 0 1 0 32.6 12 A8.6 8.6 0 1 0 15.4 12 Z" fill="#c1922f" transform="translate(0 1.6)"/>
+    <path d="M15.4 12 A8.6 8.6 0 1 0 32.6 12 A8.6 8.6 0 1 0 15.4 12 Z" fill="#FFBE2E"/>
+    <path d="M24 8.6 L24 15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <g data-part="box">
-    <path class="sh" d="M8 12 H40 A5 5 0 0 1 45 17 V39 A5 5 0 0 1 40 44 H8 A5 5 0 0 1 3 39 V17 A5 5 0 0 1 8 12 Z" fill="#148d9e" transform="translate(0 1.6)"/>
-    <path d="M8 12 H40 A5 5 0 0 1 45 17 V39 A5 5 0 0 1 40 44 H8 A5 5 0 0 1 3 39 V17 A5 5 0 0 1 8 12 Z" fill="#16B8C4"/>
-    <path d="M4.4 23 L43.6 23" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g data-part="lock">
-    <path class="sh" d="M18.6 26 A5.4 5.4 0 1 0 29.4 26 A5.4 5.4 0 1 0 18.6 26 Z" fill="#c1922f" transform="translate(0 1.6)"/>
-    <path d="M18.6 26 A5.4 5.4 0 1 0 29.4 26 A5.4 5.4 0 1 0 18.6 26 Z" fill="#FFBE2E"/>
-    <circle cx="24" cy="26" r="1.7" fill="#26315C"/>
+    <g data-part="tin">
+    <path class="sh" d="M9 24 H39 A4.4 4.4 0 0 1 43.4 28.4 V40.6 A4.4 4.4 0 0 1 39 45 H9 A4.4 4.4 0 0 1 4.6 40.6 V28.4 A4.4 4.4 0 0 1 9 24 Z" fill="#148d9e" transform="translate(0 1.6)"/>
+    <path d="M9 24 H39 A4.4 4.4 0 0 1 43.4 28.4 V40.6 A4.4 4.4 0 0 1 39 45 H9 A4.4 4.4 0 0 1 4.6 40.6 V28.4 A4.4 4.4 0 0 1 9 24 Z" fill="#16B8C4"/>
+    <path class="sh" d="M5.4 21 H42.6 A3 3 0 0 1 45.6 24 V26 A3 3 0 0 1 42.6 29 H5.4 A3 3 0 0 1 2.4 26 V24 A3 3 0 0 1 5.4 21 Z" fill="#148d9e" transform="translate(0 1.6)"/>
+    <path d="M5.4 21 H42.6 A3 3 0 0 1 45.6 24 V26 A3 3 0 0 1 42.6 29 H5.4 A3 3 0 0 1 2.4 26 V24 A3 3 0 0 1 5.4 21 Z" fill="#16B8C4"/>
+    <path d="M20 37 L28 37" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </svg>`,
   glyph: `
-    <g data-part="handle">
-    <path class="gap" d="M16.2 14 Q18.2 14 18.2 12 L18.2 10.8 Q18.2 7.6 21.4 7.6 L26.6 7.6 Q29.8 7.6 29.8 10.8 L29.8 12 Q29.8 14 31.8 14 L32.2 14 Q34.2 14 34.2 12 L34.2 7.2 Q34.2 3.2 30.2 3.2 L17.8 3.2 Q13.8 3.2 13.8 7.2 L13.8 12 Q13.8 14 15.8 14 Z"/>
-    <path d="M16.2 14 Q18.2 14 18.2 12 L18.2 10.8 Q18.2 7.6 21.4 7.6 L26.6 7.6 Q29.8 7.6 29.8 10.8 L29.8 12 Q29.8 14 31.8 14 L32.2 14 Q34.2 14 34.2 12 L34.2 7.2 Q34.2 3.2 30.2 3.2 L17.8 3.2 Q13.8 3.2 13.8 7.2 L13.8 12 Q13.8 14 15.8 14 Z"/>
+    <g data-part="coins">
+    <path class="gap" d="M6 17.4 A8.6 8.6 0 1 0 23.2 17.4 A8.6 8.6 0 1 0 6 17.4 Z"/>
+    <path d="M6 17.4 A8.6 8.6 0 1 0 23.2 17.4 A8.6 8.6 0 1 0 6 17.4 Z"/>
+    <path class="gap" d="M25 17.4 A8.6 8.6 0 1 0 42.2 17.4 A8.6 8.6 0 1 0 25 17.4 Z"/>
+    <path d="M25 17.4 A8.6 8.6 0 1 0 42.2 17.4 A8.6 8.6 0 1 0 25 17.4 Z"/>
+    <path class="gap" d="M15.4 12 A8.6 8.6 0 1 0 32.6 12 A8.6 8.6 0 1 0 15.4 12 Z"/>
+    <path d="M15.4 12 A8.6 8.6 0 1 0 32.6 12 A8.6 8.6 0 1 0 15.4 12 Z"/>
+    <path class="ko" d="M23.86 8.6 Q22.16 8.6 22.16 10.3 L22.16 13.3 Q22.16 15 23.86 15 L24.14 15 Q25.84 15 25.84 13.3 L25.84 10.3 Q25.84 8.6 24.14 8.6 Z"/>
     </g>
-    <g data-part="box">
-    <path class="gap" d="M8 12 H40 A5 5 0 0 1 45 17 V39 A5 5 0 0 1 40 44 H8 A5 5 0 0 1 3 39 V17 A5 5 0 0 1 8 12 Z"/>
-    <path d="M8 12 H40 A5 5 0 0 1 45 17 V39 A5 5 0 0 1 40 44 H8 A5 5 0 0 1 3 39 V17 A5 5 0 0 1 8 12 Z"/>
-    <path class="ko" d="M4.4 23.11 Q4.4 24.51 5.8 24.51 L42.2 24.51 Q43.6 24.51 43.6 23.11 L43.6 22.89 Q43.6 21.49 42.2 21.49 L5.8 21.49 Q4.4 21.49 4.4 22.89 Z"/>
-    </g>
-    <g data-part="lock">
-    <path class="gap" d="M18.6 26 A5.4 5.4 0 1 0 29.4 26 A5.4 5.4 0 1 0 18.6 26 Z"/>
-    <path d="M18.6 26 A5.4 5.4 0 1 0 29.4 26 A5.4 5.4 0 1 0 18.6 26 Z"/>
-    <circle class="ko" cx="24" cy="26" r="1.7"/>
+    <g data-part="tin">
+    <path class="gap" d="M9 24 H39 A4.4 4.4 0 0 1 43.4 28.4 V40.6 A4.4 4.4 0 0 1 39 45 H9 A4.4 4.4 0 0 1 4.6 40.6 V28.4 A4.4 4.4 0 0 1 9 24 Z"/>
+    <path d="M9 24 H39 A4.4 4.4 0 0 1 43.4 28.4 V40.6 A4.4 4.4 0 0 1 39 45 H9 A4.4 4.4 0 0 1 4.6 40.6 V28.4 A4.4 4.4 0 0 1 9 24 Z"/>
+    <path class="gap" d="M5.4 21 H42.6 A3 3 0 0 1 45.6 24 V26 A3 3 0 0 1 42.6 29 H5.4 A3 3 0 0 1 2.4 26 V24 A3 3 0 0 1 5.4 21 Z"/>
+    <path d="M5.4 21 H42.6 A3 3 0 0 1 45.6 24 V26 A3 3 0 0 1 42.6 29 H5.4 A3 3 0 0 1 2.4 26 V24 A3 3 0 0 1 5.4 21 Z"/>
+    <path class="ko" d="M20 37.14 Q20 38.84 21.7 38.84 L26.3 38.84 Q28 38.84 28 37.14 L28 36.86 Q28 35.16 26.3 35.16 L21.7 35.16 Q20 35.16 20 36.86 Z"/>
     </g>`,
   line: `
-    <g data-part="handle">
-    <path class="s ac" d="M16.2 14 Q18.2 14 18.2 12 L18.2 10.8 Q18.2 7.6 21.4 7.6 L26.6 7.6 Q29.8 7.6 29.8 10.8 L29.8 12 Q29.8 14 31.8 14 L32.2 14 Q34.2 14 34.2 12 L34.2 7.2 Q34.2 3.2 30.2 3.2 L17.8 3.2 Q13.8 3.2 13.8 7.2 L13.8 12 Q13.8 14 15.8 14 Z"/>
+    <g data-part="coins">
+    <path class="s ac" d="M6 17.4 A8.6 8.6 0 1 0 23.2 17.4 A8.6 8.6 0 1 0 6 17.4 Z"/>
+    <path class="s ac" d="M25 17.4 A8.6 8.6 0 1 0 42.2 17.4 A8.6 8.6 0 1 0 25 17.4 Z"/>
+    <path class="s ac" d="M15.4 12 A8.6 8.6 0 1 0 32.6 12 A8.6 8.6 0 1 0 15.4 12 Z"/>
+    <path d="M24 8.6 L24 15"/>
     </g>
-    <g data-part="box">
-    <path class="s" d="M8 12 H40 A5 5 0 0 1 45 17 V39 A5 5 0 0 1 40 44 H8 A5 5 0 0 1 3 39 V17 A5 5 0 0 1 8 12 Z"/>
-    <path d="M4.4 23 L43.6 23"/>
-    </g>
-    <g data-part="lock">
-    <path class="s ac" d="M18.6 26 A5.4 5.4 0 1 0 29.4 26 A5.4 5.4 0 1 0 18.6 26 Z"/>
-    <circle class="dot" cx="24" cy="26" r="1.44"/>
+    <g data-part="tin">
+    <path class="s" d="M9 24 H39 A4.4 4.4 0 0 1 43.4 28.4 V40.6 A4.4 4.4 0 0 1 39 45 H9 A4.4 4.4 0 0 1 4.6 40.6 V28.4 A4.4 4.4 0 0 1 9 24 Z"/>
+    <path class="s" d="M5.4 21 H42.6 A3 3 0 0 1 45.6 24 V26 A3 3 0 0 1 42.6 29 H5.4 A3 3 0 0 1 2.4 26 V24 A3 3 0 0 1 5.4 21 Z"/>
+    <path d="M20 37 L28 37"/>
     </g>`,
-  pen: { 0: "M16 14 L16 9.7 Q16 5.4 20.3 5.4 L27.7 5.4 Q32 5.4 32 9.7 L32 14", 1: [53, 7.4] },
-  parts: { handle: null, box: null, lock: null },
+  pen: { 4: [42.8, 7.4], 5: [55.4, 6.9] },
+  parts: { coins: null, tin: null },
   motion: [
-    { verb: "press", part: "lock", depth: 2, sfx: "clasp" },
+    { verb: "slide", part: "coins", by: [0, -4], hold: 50, sfx: "coin" },
   ],
 };

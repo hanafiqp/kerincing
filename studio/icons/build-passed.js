@@ -1,12 +1,12 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "build-passed", label: "Build passed", group: "Running & uptime", story: "Green at the first try", color: "#26315C", accent: "#2FC274",
+  name: "build-passed", label: "Build passed", group: "Running & uptime", story: "Green at the first try", color: "#7C8DB5", accent: "#2FC274",
   body: "ui", size: 0.5,
   glass: { front: ["label"], back: ["state"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="label">
-    <path class="sh" d="M9 12 H25 V36 H9 A6 6 0 0 1 3 30 V18 A6 6 0 0 1 9 12 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M9 12 H25 V36 H9 A6 6 0 0 1 3 30 V18 A6 6 0 0 1 9 12 Z" fill="#26315C"/>
+    <path class="sh" d="M9 12 H25 V36 H9 A6 6 0 0 1 3 30 V18 A6 6 0 0 1 9 12 Z" fill="#606e92" transform="translate(0 1.6)"/>
+    <path d="M9 12 H25 V36 H9 A6 6 0 0 1 3 30 V18 A6 6 0 0 1 9 12 Z" fill="#7C8DB5"/>
     <path d="M11.2 19.6 L7.4 24 L11.2 28.4 M16.8 19.6 L20.6 24 L16.8 28.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="state">

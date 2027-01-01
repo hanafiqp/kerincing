@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "coal-cart", label: "Coal cart", group: "Energy", story: "Mind your head down there", color: "#26315C", accent: "#FF8A3D",
+  name: "coal-cart", label: "Coal cart", group: "Energy", story: "Mind your head down there", color: "#6674C8", accent: "#FF8A3D",
   body: "metal", size: 3,
   glass: { front: ["cart", "wheels"], back: ["coal"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -14,8 +14,8 @@ export default {
     <path d="M28 15 A6 6 0 1 0 40 15 A6 6 0 1 0 28 15 Z" fill="#7C8DB5"/>
     </g>
     <g data-part="cart">
-    <path class="sh" d="M3 17 H45 L40 34 A3 3 0 0 1 37 36.4 H11 A3 3 0 0 1 8 34 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M3 17 H45 L40 34 A3 3 0 0 1 37 36.4 H11 A3 3 0 0 1 8 34 Z" fill="#26315C"/>
+    <path class="sh" d="M3 17 H45 L40 34 A3 3 0 0 1 37 36.4 H11 A3 3 0 0 1 8 34 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M3 17 H45 L40 34 A3 3 0 0 1 37 36.4 H11 A3 3 0 0 1 8 34 Z" fill="#6674C8"/>
     <path d="M13 25.6 L35 25.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="wheels">

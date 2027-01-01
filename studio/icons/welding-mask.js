@@ -1,12 +1,12 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "welding-mask", label: "Welding mask", group: "Outdoors & workshop", story: "Never look at the light", color: "#26315C", accent: "#FF8A3D",
+  name: "welding-mask", label: "Welding mask", group: "Outdoors & workshop", story: "Never look at the light", color: "#6674C8", accent: "#FF8A3D",
   body: "metal", size: 1,
   glass: { front: ["mask", "sparks"], back: [], top: ["visor"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="mask">
-    <path class="sh" d="M9 15 A15 12 0 0 1 39 15 V27 C39 36 33 44.6 24 44.6 C15 44.6 9 36 9 27 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M9 15 A15 12 0 0 1 39 15 V27 C39 36 33 44.6 24 44.6 C15 44.6 9 36 9 27 Z" fill="#26315C"/>
+    <path class="sh" d="M9 15 A15 12 0 0 1 39 15 V27 C39 36 33 44.6 24 44.6 C15 44.6 9 36 9 27 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M9 15 A15 12 0 0 1 39 15 V27 C39 36 33 44.6 24 44.6 C15 44.6 9 36 9 27 Z" fill="#6674C8"/>
     <path d="M20 36.6 L28 36.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="visor">

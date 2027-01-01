@@ -1,13 +1,13 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "beaver", label: "Beaver", group: "Wild animals", story: "Dam good work", color: "#A9683A", accent: "#5E3A22",
+  name: "beaver", label: "Beaver", group: "Wild animals", story: "Dam good work", color: "#A9683A", accent: "#D9A15C",
   body: "creature", size: 1,
   glass: { front: ["tail", "body"], back: [], top: ["log", "teeth"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="tail">
-    <path class="sh" d="M10.28 26.24 L16.03 28.56 A5.4 5.4 22 0 1 19.01 35.59 L18.56 36.7 A5.4 5.4 22 0 1 11.53 39.69 L5.79 37.36 A5.4 5.4 22 0 1 2.8 30.33 L3.25 29.22 A5.4 5.4 22 0 1 10.28 26.24 Z" fill="#4a3026" transform="translate(0 1.6)"/>
-    <path d="M10.28 26.24 L16.03 28.56 A5.4 5.4 22 0 1 19.01 35.59 L18.56 36.7 A5.4 5.4 22 0 1 11.53 39.69 L5.79 37.36 A5.4 5.4 22 0 1 2.8 30.33 L3.25 29.22 A5.4 5.4 22 0 1 10.28 26.24 Z" fill="#5E3A22"/>
-    <path d="M6.36 31.13 L14.71 34.5" fill="none" stroke="#FFE3B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="sh" d="M10.28 26.24 L16.03 28.56 A5.4 5.4 22 0 1 19.01 35.59 L18.56 36.7 A5.4 5.4 22 0 1 11.53 39.69 L5.79 37.36 A5.4 5.4 22 0 1 2.8 30.33 L3.25 29.22 A5.4 5.4 22 0 1 10.28 26.24 Z" fill="#a57c51" transform="translate(0 1.6)"/>
+    <path d="M10.28 26.24 L16.03 28.56 A5.4 5.4 22 0 1 19.01 35.59 L18.56 36.7 A5.4 5.4 22 0 1 11.53 39.69 L5.79 37.36 A5.4 5.4 22 0 1 2.8 30.33 L3.25 29.22 A5.4 5.4 22 0 1 10.28 26.24 Z" fill="#D9A15C"/>
+    <path d="M6.36 31.13 L14.71 34.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="body">
     <path class="sh" d="M15 43 C13 32 17 23 24 20 C22 12 27 5 35 5 C42 5 45.6 10 45 16 C44.6 20 41 22.6 38 23 C41 30 41 38 38 44.6 H17 Z" fill="#815237" transform="translate(0 1.6)"/>

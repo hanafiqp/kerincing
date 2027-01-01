@@ -1,12 +1,12 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "log-stream", label: "Log stream", group: "Running & uptime", story: "Lines keep falling", color: "#26315C", accent: "#16B8C4",
+  name: "log-stream", label: "Log stream", group: "Running & uptime", story: "Lines keep falling", color: "#6674C8", accent: "#16B8C4",
   body: "ui", size: 0.5,
   glass: { front: ["screen"], back: ["flow"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="screen">
-    <path class="sh" d="M8 4 H40 A5 5 0 0 1 45 9 V26 A5 5 0 0 1 40 31 H8 A5 5 0 0 1 3 26 V9 A5 5 0 0 1 8 4 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M8 4 H40 A5 5 0 0 1 45 9 V26 A5 5 0 0 1 40 31 H8 A5 5 0 0 1 3 26 V9 A5 5 0 0 1 8 4 Z" fill="#26315C"/>
+    <path class="sh" d="M8 4 H40 A5 5 0 0 1 45 9 V26 A5 5 0 0 1 40 31 H8 A5 5 0 0 1 3 26 V9 A5 5 0 0 1 8 4 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M8 4 H40 A5 5 0 0 1 45 9 V26 A5 5 0 0 1 40 31 H8 A5 5 0 0 1 3 26 V9 A5 5 0 0 1 8 4 Z" fill="#6674C8"/>
     <path d="M10 12 L13 12 M18 12 L37 12 M10 20 L13 20 M18 20 L30 20" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="flow">

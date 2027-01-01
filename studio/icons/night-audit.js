@@ -1,12 +1,12 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "night-audit", label: "Night audit", group: "Hotel desk", story: "The day closes at two", color: "#26315C", accent: "#FFBE2E",
+  name: "night-audit", label: "Night audit", group: "Hotel desk", story: "The day closes at two", color: "#6674C8", accent: "#FFBE2E",
   body: "ui", size: 0.6,
   glass: { front: ["book"], back: [], top: ["moon"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="book">
-    <path class="sh" d="M7.6 15 H30.4 A4.6 4.6 0 0 1 35 19.6 V40.4 A4.6 4.6 0 0 1 30.4 45 H7.6 A4.6 4.6 0 0 1 3 40.4 V19.6 A4.6 4.6 0 0 1 7.6 15 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M7.6 15 H30.4 A4.6 4.6 0 0 1 35 19.6 V40.4 A4.6 4.6 0 0 1 30.4 45 H7.6 A4.6 4.6 0 0 1 3 40.4 V19.6 A4.6 4.6 0 0 1 7.6 15 Z" fill="#26315C"/>
+    <path class="sh" d="M7.6 15 H30.4 A4.6 4.6 0 0 1 35 19.6 V40.4 A4.6 4.6 0 0 1 30.4 45 H7.6 A4.6 4.6 0 0 1 3 40.4 V19.6 A4.6 4.6 0 0 1 7.6 15 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M7.6 15 H30.4 A4.6 4.6 0 0 1 35 19.6 V40.4 A4.6 4.6 0 0 1 30.4 45 H7.6 A4.6 4.6 0 0 1 3 40.4 V19.6 A4.6 4.6 0 0 1 7.6 15 Z" fill="#6674C8"/>
     <path d="M10 24 L27 24 M10 31 L22 31 M10 38 L17 38" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="moon">

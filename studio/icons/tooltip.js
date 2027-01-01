@@ -1,12 +1,12 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tooltip", label: "Tooltip", group: "UI parts", story: "Psst, this button saves", color: "#26315C", accent: "#4A90FF",
+  name: "tooltip", label: "Tooltip", group: "UI parts", story: "Psst, this button saves", color: "#6674C8", accent: "#4A90FF",
   body: "ui", size: 0.5,
   glass: { front: ["tip"], back: ["button"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="tip">
-    <path class="sh" d="M8 4 H40 A5 5 0 0 1 45 9 V20 A5 5 0 0 1 40 25 H30 L24 31.4 L18 25 H8 A5 5 0 0 1 3 20 V9 A5 5 0 0 1 8 4 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M8 4 H40 A5 5 0 0 1 45 9 V20 A5 5 0 0 1 40 25 H30 L24 31.4 L18 25 H8 A5 5 0 0 1 3 20 V9 A5 5 0 0 1 8 4 Z" fill="#26315C"/>
+    <path class="sh" d="M8 4 H40 A5 5 0 0 1 45 9 V20 A5 5 0 0 1 40 25 H30 L24 31.4 L18 25 H8 A5 5 0 0 1 3 20 V9 A5 5 0 0 1 8 4 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M8 4 H40 A5 5 0 0 1 45 9 V20 A5 5 0 0 1 40 25 H30 L24 31.4 L18 25 H8 A5 5 0 0 1 3 20 V9 A5 5 0 0 1 8 4 Z" fill="#6674C8"/>
     <path d="M11 11 L37 11 M11 18 L26 18" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="button">

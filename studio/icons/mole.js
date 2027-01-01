@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mole", label: "Mole", group: "Wild animals", story: "Made a hill in your lawn", color: "#26315C", accent: "#FF5C93",
+  name: "mole", label: "Mole", group: "Wild animals", story: "Made a hill in your lawn", color: "#7C8DB5", accent: "#FF5C93",
   body: "creature", size: 0.6,
   glass: { front: ["hands", "body"], back: [], top: ["nose", "hill"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -11,8 +11,8 @@ export default {
     <path d="M34.4 30 A5 5 0 1 0 44.4 30 A5 5 0 1 0 34.4 30 Z" fill="#FF5C93"/>
     </g>
     <g data-part="body">
-    <path class="sh" d="M24 6 C34 6 38 15 38 26 V36 H10 V26 C10 15 14 6 24 6 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M24 6 C34 6 38 15 38 26 V36 H10 V26 C10 15 14 6 24 6 Z" fill="#26315C"/>
+    <path class="sh" d="M24 6 C34 6 38 15 38 26 V36 H10 V26 C10 15 14 6 24 6 Z" fill="#606e92" transform="translate(0 1.6)"/>
+    <path d="M24 6 C34 6 38 15 38 26 V36 H10 V26 C10 15 14 6 24 6 Z" fill="#7C8DB5"/>
     <circle cx="18" cy="17" r="1.6" fill="#fff"/>
     <circle cx="30" cy="17" r="1.6" fill="#fff"/>
     </g>

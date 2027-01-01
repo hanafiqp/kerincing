@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "expense-report", label: "Expense report", group: "Business papers", story: "Lunch was for work, really", color: "#FF8A3D", accent: "#26315C",
+  name: "expense-report", label: "Expense report", group: "Business papers", story: "Lunch was for work, really", color: "#FF8A3D", accent: "#4A90FF",
   body: "paper", size: 0.5,
   glass: { front: ["up"], back: ["page"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -10,8 +10,8 @@ export default {
     <path d="M11 11.6 L27 11.6 M11 19.6 L22 19.6 M11 27.6 L17 27.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="up">
-    <path class="sh" d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#26315C"/>
+    <path class="sh" d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#3b70c9" transform="translate(0 1.6)"/>
+    <path d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#4A90FF"/>
     <path d="M35 39.4 L35 29 M30.6 33 L35 28.6 L39.4 33" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </svg>`,

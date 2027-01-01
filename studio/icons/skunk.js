@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "skunk", label: "Skunk", group: "Wild animals", story: "You will know it was here", color: "#26315C", accent: "#A3B1CC",
+  name: "skunk", label: "Skunk", group: "Wild animals", story: "You will know it was here", color: "#6674C8", accent: "#A3B1CC",
   body: "creature", size: 1,
   glass: { front: ["tail", "body"], back: [], top: ["stripe"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -9,8 +9,8 @@ export default {
     <path d="M17 41 C5 39 2 28 5 18 C7 9 15 3 22 5 C28 7 27 14 22 15 C17 17 16 22 18 27 Z" fill="#A3B1CC"/>
     </g>
     <g data-part="body">
-    <path class="sh" d="M16 42 C14 32 20 25 29 25 C31 21 36 20 39 22 C44 25 45 30 45 32 C45 35 42 36 39 36 C38 39 38 42 38 45 H32 V41 H24 V45 H18 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M16 42 C14 32 20 25 29 25 C31 21 36 20 39 22 C44 25 45 30 45 32 C45 35 42 36 39 36 C38 39 38 42 38 45 H32 V41 H24 V45 H18 Z" fill="#26315C"/>
+    <path class="sh" d="M16 42 C14 32 20 25 29 25 C31 21 36 20 39 22 C44 25 45 30 45 32 C45 35 42 36 39 36 C38 39 38 42 38 45 H32 V41 H24 V45 H18 Z" fill="#505ba0" transform="translate(0 1.6)"/>
+    <path d="M16 42 C14 32 20 25 29 25 C31 21 36 20 39 22 C44 25 45 30 45 32 C45 35 42 36 39 36 C38 39 38 42 38 45 H32 V41 H24 V45 H18 Z" fill="#6674C8"/>
     <circle cx="38.6" cy="28" r="1.8" fill="#fff"/>
     </g>
     <g data-part="stripe">

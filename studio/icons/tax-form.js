@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tax-form", label: "Tax form", group: "Business papers", story: "Once a year, every year", color: "#FF5263", accent: "#26315C",
+  name: "tax-form", label: "Tax form", group: "Business papers", story: "Once a year, every year", color: "#FF5263", accent: "#8B5CF6",
   body: "paper", size: 0.5,
   glass: { front: ["stamp"], back: ["page"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -10,8 +10,8 @@ export default {
     <path d="M11 11.6 L27 11.6 M11 19.6 L22 19.6 M11 27.6 L17 27.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="stamp">
-    <path class="sh" d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#26315C"/>
+    <path class="sh" d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#6b49c3" transform="translate(0 1.6)"/>
+    <path d="M24.6 34 A10.4 10.4 0 1 0 45.4 34 A10.4 10.4 0 1 0 24.6 34 Z" fill="#8B5CF6"/>
     <path d="M39 30 L31 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="31.4" cy="30.6" r="2" fill="#fff"/>
     <circle cx="38.6" cy="37.4" r="2" fill="#fff"/>

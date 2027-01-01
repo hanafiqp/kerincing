@@ -1,7 +1,7 @@
 // Small drawings that code.mjs, work.mjs and things4.mjs share.
 import { box, cap, disc, poly, thick } from "./shape.mjs";
 
-export const C = { R: "#FF5263", B: "#4A90FF", G: "#2FC274", Y: "#FFBE2E", P: "#FF5C93", V: "#8B5CF6", T: "#16B8C4", O: "#FF8A3D", WOOD: "#C98A3A", BROWN: "#A9683A", GREY: "#7C8DB5", STEEL: "#A3B1CC", INK: "#26315C", W: "#fff", CREAM: "#FFE3B0" };
+export const C = { R: "#FF5263", B: "#4A90FF", G: "#2FC274", Y: "#FFBE2E", P: "#FF5C93", V: "#8B5CF6", T: "#16B8C4", O: "#FF8A3D", WOOD: "#C98A3A", BROWN: "#A9683A", GREY: "#7C8DB5", STEEL: "#A3B1CC", INK: "#26315C", DUSK: "#6674C8", W: "#fff", CREAM: "#FFE3B0" };
 // The two strokes of an arrow's head at the end of a line.
 export const tip = (pts, h = 5.4) => { const [a, b] = pts.slice(-2), t = Math.atan2(b[1] - a[1], b[0] - a[0]), at = (d) => [b[0] - h * Math.cos(t + d), b[1] - h * Math.sin(t + d)]; return [at(0.8), b.slice(0, 2), at(-0.8)]; };
 // An arrow as shapes, and as lines to cut out.

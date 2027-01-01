@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "pinisi", label: "Pinisi", group: "Indonesia", story: "Two masts, seven sails", color: "#A9683A", accent: "#FFE3B0",
+  name: "pinisi", label: "Pinisi", group: "Indonesia", story: "Two masts and a fair wind", color: "#A9683A", accent: "#FFE3B0",
   body: "wood", size: 6,
   glass: { front: ["sails", "hull"], back: ["masts"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,26 +1,26 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "yeti", label: "Yeti", group: "Tales & fantasy", story: "Just wants to be left alone", color: "#9CC4E8", accent: "#26315C",
+  name: "yeti", label: "Yeti", group: "Tales & fantasy", story: "Just wants to be left alone", color: "#9CC4E8", accent: "#FFE3B0",
   body: "creature", size: 6,
   glass: { front: ["face"], back: ["horns", "fur"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">
     <g data-part="horns">
-    <path class="sh" d="M14 12 C8 11 5 6 6 2.6 C11 4 15 6 18 9 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M14 12 C8 11 5 6 6 2.6 C11 4 15 6 18 9 Z" fill="#26315C"/>
-    <path class="sh" d="M34 12 C40 11 43 6 42 2.6 C37 4 33 6 30 9 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M34 12 C40 11 43 6 42 2.6 C37 4 33 6 30 9 Z" fill="#26315C"/>
+    <path class="sh" d="M14 12 C8 11 5 6 6 2.6 C11 4 15 6 18 9 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
+    <path d="M14 12 C8 11 5 6 6 2.6 C11 4 15 6 18 9 Z" fill="#FFE3B0"/>
+    <path class="sh" d="M34 12 C40 11 43 6 42 2.6 C37 4 33 6 30 9 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
+    <path d="M34 12 C40 11 43 6 42 2.6 C37 4 33 6 30 9 Z" fill="#FFE3B0"/>
     </g>
     <g data-part="fur">
     <path class="sh" d="M24 4 C34 4 40 10 41 18 L45 23 L41.6 26 L44 32 L39 33 L39 39 L33 38.6 L29 44.6 L24 41 L19 44.6 L15 38.6 L9 39 L9 33 L4 32 L6.4 26 L3 23 L7 18 C8 10 14 4 24 4 Z" fill="#7896b8" transform="translate(0 1.6)"/>
     <path d="M24 4 C34 4 40 10 41 18 L45 23 L41.6 26 L44 32 L39 33 L39 39 L33 38.6 L29 44.6 L24 41 L19 44.6 L15 38.6 L9 39 L9 33 L4 32 L6.4 26 L3 23 L7 18 C8 10 14 4 24 4 Z" fill="#9CC4E8"/>
     </g>
     <g data-part="face">
-    <path class="sh" d="M24 13 C31 13 35 17 35 23 C35 30 30 34 24 34 C18 34 13 30 13 23 C13 17 17 13 24 13 Z" fill="#202951" transform="translate(0 1.6)"/>
-    <path d="M24 13 C31 13 35 17 35 23 C35 30 30 34 24 34 C18 34 13 30 13 23 C13 17 17 13 24 13 Z" fill="#26315C"/>
-    <path d="M20 28.4 L28 28.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="19.4" cy="21.6" r="2" fill="#fff"/>
-    <circle cx="28.6" cy="21.6" r="2" fill="#fff"/>
+    <path class="sh" d="M24 13 C31 13 35 17 35 23 C35 30 30 34 24 34 C18 34 13 30 13 23 C13 17 17 13 24 13 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
+    <path d="M24 13 C31 13 35 17 35 23 C35 30 30 34 24 34 C18 34 13 30 13 23 C13 17 17 13 24 13 Z" fill="#FFE3B0"/>
+    <path d="M20 28.4 L28 28.4" fill="none" stroke="#26315C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="19.4" cy="21.6" r="2" fill="#26315C"/>
+    <circle cx="28.6" cy="21.6" r="2" fill="#26315C"/>
     </g>
     </g>
     </svg>`,

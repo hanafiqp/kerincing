@@ -1,13 +1,16 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shipping-label", label: "Shipping label", group: "Stock & sales", story: "This side up", color: "#C98A3A", accent: "#26315C",
+  name: "shipping-label", label: "Shipping label", group: "Stock & sales", story: "This side up", color: "#C98A3A", accent: "#FFE3B0",
   body: "wood", size: 1,
-  glass: { front: ["up"], back: ["box"], top: [] },
+  glass: { front: ["label"], back: ["box"], top: ["up"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="box">
     <path class="sh" d="M7.6 6 H40.4 A4.6 4.6 0 0 1 45 10.6 V39.4 A4.6 4.6 0 0 1 40.4 44 H7.6 A4.6 4.6 0 0 1 3 39.4 V10.6 A4.6 4.6 0 0 1 7.6 6 Z" fill="#996b37" transform="translate(0 1.6)"/>
     <path d="M7.6 6 H40.4 A4.6 4.6 0 0 1 45 10.6 V39.4 A4.6 4.6 0 0 1 40.4 44 H7.6 A4.6 4.6 0 0 1 3 39.4 V10.6 A4.6 4.6 0 0 1 7.6 6 Z" fill="#C98A3A"/>
-    <path d="M11.6 12 H27.4 A2.6 2.6 0 0 1 30 14.6 V35.4 A2.6 2.6 0 0 1 27.4 38 H11.6 A2.6 2.6 0 0 1 9 35.4 V14.6 A2.6 2.6 0 0 1 11.6 12 Z" fill="#f3e5d4"/>
+    </g>
+    <g data-part="label">
+    <path class="sh" d="M10.8 11 H28.2 A2.8 2.8 0 0 1 31 13.8 V36.2 A2.8 2.8 0 0 1 28.2 39 H10.8 A2.8 2.8 0 0 1 8 36.2 V13.8 A2.8 2.8 0 0 1 10.8 11 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
+    <path d="M10.8 11 H28.2 A2.8 2.8 0 0 1 31 13.8 V36.2 A2.8 2.8 0 0 1 28.2 39 H10.8 A2.8 2.8 0 0 1 8 36.2 V13.8 A2.8 2.8 0 0 1 10.8 11 Z" fill="#FFE3B0"/>
     <path d="M13.6 18 L25.4 18 M13.6 24 L21 24 M14 31 L14 33.4 M19.4 31 L19.4 33.4 M25 31 L25 33.4" fill="none" stroke="#26315C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="up">
@@ -21,7 +24,10 @@ export default {
     <g data-part="box">
     <path class="gap" d="M7.6 6 H40.4 A4.6 4.6 0 0 1 45 10.6 V39.4 A4.6 4.6 0 0 1 40.4 44 H7.6 A4.6 4.6 0 0 1 3 39.4 V10.6 A4.6 4.6 0 0 1 7.6 6 Z"/>
     <path d="M7.6 6 H40.4 A4.6 4.6 0 0 1 45 10.6 V39.4 A4.6 4.6 0 0 1 40.4 44 H7.6 A4.6 4.6 0 0 1 3 39.4 V10.6 A4.6 4.6 0 0 1 7.6 6 Z"/>
-    <path class="ko" d="M11.6 12 H27.4 A2.6 2.6 0 0 1 30 14.6 V35.4 A2.6 2.6 0 0 1 27.4 38 H11.6 A2.6 2.6 0 0 1 9 35.4 V14.6 A2.6 2.6 0 0 1 11.6 12 Z"/>
+    </g>
+    <g data-part="label">
+    <path class="gap" d="M10.8 11 H28.2 A2.8 2.8 0 0 1 31 13.8 V36.2 A2.8 2.8 0 0 1 28.2 39 H10.8 A2.8 2.8 0 0 1 8 36.2 V13.8 A2.8 2.8 0 0 1 10.8 11 Z"/>
+    <path d="M10.8 11 H28.2 A2.8 2.8 0 0 1 31 13.8 V36.2 A2.8 2.8 0 0 1 28.2 39 H10.8 A2.8 2.8 0 0 1 8 36.2 V13.8 A2.8 2.8 0 0 1 10.8 11 Z"/>
     <path class="ko" d="M13.6 18.1 Q13.6 19.3 14.8 19.3 L24.2 19.3 Q25.4 19.3 25.4 18.1 L25.4 17.9 Q25.4 16.7 24.2 16.7 L14.8 16.7 Q13.6 16.7 13.6 17.9 Z"/>
     <path class="ko" d="M13.6 24.1 Q13.6 25.3 14.8 25.3 L19.8 25.3 Q21 25.3 21 24.1 L21 23.9 Q21 22.7 19.8 22.7 L14.8 22.7 Q13.6 22.7 13.6 23.9 Z"/>
     <path class="ko" d="M13.9 31 Q12.7 31 12.7 32.2 L12.7 32.2 Q12.7 33.4 13.9 33.4 L14.1 33.4 Q15.3 33.4 15.3 32.2 L15.3 32.2 Q15.3 31 14.1 31 Z"/>
@@ -37,17 +43,19 @@ export default {
   line: `
     <g data-part="box">
     <path class="s" d="M7.6 6 H40.4 A4.6 4.6 0 0 1 45 10.6 V39.4 A4.6 4.6 0 0 1 40.4 44 H7.6 A4.6 4.6 0 0 1 3 39.4 V10.6 A4.6 4.6 0 0 1 7.6 6 Z"/>
-    <path class="s lt" d="M11.6 12 H27.4 A2.6 2.6 0 0 1 30 14.6 V35.4 A2.6 2.6 0 0 1 27.4 38 H11.6 A2.6 2.6 0 0 1 9 35.4 V14.6 A2.6 2.6 0 0 1 11.6 12 Z"/>
+    </g>
+    <g data-part="label">
+    <path class="s ac" d="M10.8 11 H28.2 A2.8 2.8 0 0 1 31 13.8 V36.2 A2.8 2.8 0 0 1 28.2 39 H10.8 A2.8 2.8 0 0 1 8 36.2 V13.8 A2.8 2.8 0 0 1 10.8 11 Z"/>
     <path d="M13.6 18 L25.4 18 M13.6 24 L21 24 M14 31 L14 33.4 M19.4 31 L19.4 33.4 M25 31 L25 33.4"/>
     </g>
     <g data-part="up">
     <path class="s ac" d="M37.59 38 Q39.3 38 39.3 36.29 L39.3 25.71 Q39.3 24 37.59 24 L37.21 24 Q35.5 24 35.5 25.71 L35.5 36.29 Q35.5 38 37.21 38 Z"/>
     <path class="s ac" d="M34.04 27.71 Q35.14 28.85 36.27 27.75 L36.68 27.35 Q37.4 26.65 38.12 27.35 L38.53 27.75 Q39.66 28.85 40.76 27.71 L41.12 27.35 Q42.31 26.12 41.08 24.93 L38.12 22.05 Q37.4 21.35 36.68 22.05 L33.72 24.93 Q32.49 26.12 33.68 27.35 Z"/>
     </g>`,
-  pen: { 0: [41.6, 7.4], 3: "M37.4 38 L37.4 24", 4: "M33.81 27.48 L37.4 24 L40.99 27.48" },
-  parts: { box: null, up: null },
+  pen: { 0: [41.6, 7.4], 1: [22.4, 6.9], 3: "M37.4 38 L37.4 24", 4: "M33.81 27.48 L37.4 24 L40.99 27.48" },
+  parts: { box: null, label: null, up: null },
   motion: [
-    { verb: "press", part: "box", depth: 1.8, sfx: "stamp" },
+    { verb: "press", part: "label", depth: 1.8, sfx: "stamp" },
     { verb: "slide", part: "up", by: [0, -3], hold: 50, sfx: "none" },
   ],
 };
