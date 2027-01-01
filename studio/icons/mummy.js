@@ -1,13 +1,13 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "mummy", label: "Mummy", group: "Tales & fantasy", story: "Two thousand years of sleep", color: "#FFE3B0", accent: "#A9683A",
+  name: "mummy", label: "Mummy", group: "Tales & fantasy", story: "Two thousand years of sleep", color: "#CDB27A", accent: "#A9683A",
   body: "creature", size: 2,
   glass: { front: ["gap"], back: ["head", "tail"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">
     <g data-part="head">
-    <path class="sh" d="M24 3 C34 3 39 11 39 21 C39 34 33 45 24 45 C15 45 9 34 9 21 C9 11 14 3 24 3 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
-    <path d="M24 3 C34 3 39 11 39 21 C39 34 33 45 24 45 C15 45 9 34 9 21 C9 11 14 3 24 3 Z" fill="#FFE3B0"/>
+    <path class="sh" d="M24 3 C34 3 39 11 39 21 C39 34 33 45 24 45 C15 45 9 34 9 21 C9 11 14 3 24 3 Z" fill="#9c8967" transform="translate(0 1.6)"/>
+    <path d="M24 3 C34 3 39 11 39 21 C39 34 33 45 24 45 C15 45 9 34 9 21 C9 11 14 3 24 3 Z" fill="#CDB27A"/>
     <path d="M12 13 L34 9 M10.6 29 L37 27 M13 36.6 L34 34" fill="none" stroke="#A9683A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g data-part="gap">
@@ -17,8 +17,8 @@ export default {
     <circle cx="29" cy="20.5" r="2" fill="#FFBE2E"/>
     </g>
     <g data-part="tail">
-    <path class="sh" d="M31.93 39.29 Q31.59 40.85 33.15 41.2 L39 42.5 Q41.92 43.15 43.47 40.58 L44.81 38.35 Q45.63 36.98 44.26 36.15 L43.74 35.85 Q42.37 35.02 41.55 36.39 L41.22 36.94 Q40.08 38.85 37.9 38.36 L33.97 37.49 Q32.41 37.15 32.07 38.71 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
-    <path d="M31.93 39.29 Q31.59 40.85 33.15 41.2 L39 42.5 Q41.92 43.15 43.47 40.58 L44.81 38.35 Q45.63 36.98 44.26 36.15 L43.74 35.85 Q42.37 35.02 41.55 36.39 L41.22 36.94 Q40.08 38.85 37.9 38.36 L33.97 37.49 Q32.41 37.15 32.07 38.71 Z" fill="#FFE3B0"/>
+    <path class="sh" d="M31.93 39.29 Q31.59 40.85 33.15 41.2 L39 42.5 Q41.92 43.15 43.47 40.58 L44.81 38.35 Q45.63 36.98 44.26 36.15 L43.74 35.85 Q42.37 35.02 41.55 36.39 L41.22 36.94 Q40.08 38.85 37.9 38.36 L33.97 37.49 Q32.41 37.15 32.07 38.71 Z" fill="#9c8967" transform="translate(0 1.6)"/>
+    <path d="M31.93 39.29 Q31.59 40.85 33.15 41.2 L39 42.5 Q41.92 43.15 43.47 40.58 L44.81 38.35 Q45.63 36.98 44.26 36.15 L43.74 35.85 Q42.37 35.02 41.55 36.39 L41.22 36.94 Q40.08 38.85 37.9 38.36 L33.97 37.49 Q32.41 37.15 32.07 38.71 Z" fill="#CDB27A"/>
     </g>
     </g>
     </svg>`,

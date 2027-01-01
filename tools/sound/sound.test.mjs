@@ -127,3 +127,9 @@ test("the desk adds no late copies: they carve holes in a sound and make it nasa
   assert.ok(made.includes("createDynamicsCompressor"));
   assert.ok(!made.includes("createDelay"), "the desk delays the sound");
 });
+// An unknown name is silent: the player falls back to the verb's own sound, or to none.
+test("every sound an icon asks for exists", async () => {
+  const { all } = await import("../../studio/icons/index.js"), { verbs } = await import("../../studio/verbs.js");
+  const wrong = all.flatMap((i) => (i.motion ?? []).flatMap((m) => [verbs[m.verb] ? [] : `${i.name}: verb ${m.verb}`, m.sfx == null || presets[m.sfx] ? [] : `${i.name}: ${m.sfx}`].flat()));
+  assert.deepEqual(wrong, []);
+});

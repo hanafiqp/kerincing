@@ -57,7 +57,7 @@ export default {
   pen: { 0: [6.2, 7.2], 4: "M24 2.9 L24 16.5", 5: "M7.25 13.53 L24 10.91 L40.75 13.53" },
   parts: { strip: null, lamps: null, plane: null },
   motion: [
-    { verb: "slide", part: "plane", by: [0, -3], hold: 50, sfx: "aircraft" },
+    { verb: "slide", part: "plane", by: [0, -3], hold: 50, sfx: "jet" },
     { verb: "pop", part: "lamps", scale: 1.2, sfx: "none" },
   ],
 };

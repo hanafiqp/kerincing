@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "garden-view", label: "Garden view", group: "Beds & views", story: "The roses are out", color: "#BFE8C8", accent: "#C98A3A",
+  name: "garden-view", label: "Garden view", group: "Beds & views", story: "The roses are out", color: "#7CCB92", accent: "#C98A3A",
   body: "wood", size: 2,
   glass: { front: ["bloom"], back: ["frame", "scene", "sill"], top: ["green"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -9,8 +9,8 @@ export default {
     <path d="M8 3 H40 A5 5 0 0 1 45 8 V34 A5 5 0 0 1 40 39 H8 A5 5 0 0 1 3 34 V8 A5 5 0 0 1 8 3 Z" fill="#C98A3A"/>
     </g>
     <g data-part="scene">
-    <path class="sh" d="M10.4 8 H37.6 A2.4 2.4 0 0 1 40 10.4 V31.6 A2.4 2.4 0 0 1 37.6 34 H10.4 A2.4 2.4 0 0 1 8 31.6 V10.4 A2.4 2.4 0 0 1 10.4 8 Z" fill="#92b1a0" transform="translate(0 1.6)"/>
-    <path d="M10.4 8 H37.6 A2.4 2.4 0 0 1 40 10.4 V31.6 A2.4 2.4 0 0 1 37.6 34 H10.4 A2.4 2.4 0 0 1 8 31.6 V10.4 A2.4 2.4 0 0 1 10.4 8 Z" fill="#BFE8C8"/>
+    <path class="sh" d="M10.4 8 H37.6 A2.4 2.4 0 0 1 40 10.4 V31.6 A2.4 2.4 0 0 1 37.6 34 H10.4 A2.4 2.4 0 0 1 8 31.6 V10.4 A2.4 2.4 0 0 1 10.4 8 Z" fill="#609b79" transform="translate(0 1.6)"/>
+    <path d="M10.4 8 H37.6 A2.4 2.4 0 0 1 40 10.4 V31.6 A2.4 2.4 0 0 1 37.6 34 H10.4 A2.4 2.4 0 0 1 8 31.6 V10.4 A2.4 2.4 0 0 1 10.4 8 Z" fill="#7CCB92"/>
     </g>
     <g data-part="bloom">
     <path class="sh" d="M12.6 19 A5.4 5.4 0 1 0 23.4 19 A5.4 5.4 0 1 0 12.6 19 Z" fill="#c14979" transform="translate(0 1.6)"/>

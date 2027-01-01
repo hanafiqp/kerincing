@@ -1,19 +1,19 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "alpaca", label: "Alpaca", group: "More animals", story: "Just back from the hairdresser", color: "#FFE3B0", accent: "#D9A066",
+  name: "alpaca", label: "Alpaca", group: "More animals", story: "Just back from the hairdresser", color: "#E3B06A", accent: "#A9683A",
   body: "creature", size: 1,
   glass: { front: ["head"], back: ["ears"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="all">
     <g data-part="ears">
-    <path class="sh" d="M14 11 C9 9 8 5 9 2.6 C14 3 17 6 18 9 Z" fill="#a57c58" transform="translate(0 1.6)"/>
-    <path d="M14 11 C9 9 8 5 9 2.6 C14 3 17 6 18 9 Z" fill="#D9A066"/>
-    <path class="sh" d="M34 11 C39 9 40 5 39 2.6 C34 3 31 6 30 9 Z" fill="#a57c58" transform="translate(0 1.6)"/>
-    <path d="M34 11 C39 9 40 5 39 2.6 C34 3 31 6 30 9 Z" fill="#D9A066"/>
+    <path class="sh" d="M14 11 C9 9 8 5 9 2.6 C14 3 17 6 18 9 Z" fill="#815237" transform="translate(0 1.6)"/>
+    <path d="M14 11 C9 9 8 5 9 2.6 C14 3 17 6 18 9 Z" fill="#A9683A"/>
+    <path class="sh" d="M34 11 C39 9 40 5 39 2.6 C34 3 31 6 30 9 Z" fill="#815237" transform="translate(0 1.6)"/>
+    <path d="M34 11 C39 9 40 5 39 2.6 C34 3 31 6 30 9 Z" fill="#A9683A"/>
     </g>
     <g data-part="head">
-    <path class="sh" d="M24 4 C33 4 37 9 36 15 C39 19 38 24 34 25 C35 34 31 42 24 42 C17 42 13 34 14 25 C10 24 9 19 12 15 C11 9 15 4 24 4 Z" fill="#c1ad8f" transform="translate(0 1.6)"/>
-    <path d="M24 4 C33 4 37 9 36 15 C39 19 38 24 34 25 C35 34 31 42 24 42 C17 42 13 34 14 25 C10 24 9 19 12 15 C11 9 15 4 24 4 Z" fill="#FFE3B0"/>
+    <path class="sh" d="M24 4 C33 4 37 9 36 15 C39 19 38 24 34 25 C35 34 31 42 24 42 C17 42 13 34 14 25 C10 24 9 19 12 15 C11 9 15 4 24 4 Z" fill="#ac875b" transform="translate(0 1.6)"/>
+    <path d="M24 4 C33 4 37 9 36 15 C39 19 38 24 34 25 C35 34 31 42 24 42 C17 42 13 34 14 25 C10 24 9 19 12 15 C11 9 15 4 24 4 Z" fill="#E3B06A"/>
     <path d="M17 14 L20 17 L24 14 L28 17 L31 14" fill="none" stroke="#A9683A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="19" cy="25" r="2" fill="#A9683A"/>
     <circle cx="29" cy="25" r="2" fill="#A9683A"/>
