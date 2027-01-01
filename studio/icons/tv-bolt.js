@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-bolt", label: "Tv bolt", group: "Screens", story: "Screen flickers, bolt zaps", color: "#F2B632", accent: "#5B7CFF",
+  name: "tv-bolt", label: "TV bolt", group: "Screens", story: "Screen flickers, bolt zaps", color: "#F2B632", accent: "#5B7CFF",
   body: "plastic", size: 1.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

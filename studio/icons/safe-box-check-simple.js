@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "safe-box-check-simple",
-  label: "Safe box check simple",
+  label: "Safe check simple",
   group: "Money states",
   story: "Dial clicks, check lands",
   color: "#E0453F",

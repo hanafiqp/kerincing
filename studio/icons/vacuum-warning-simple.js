@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "vacuum-warning-simple",
-  label: "Vacuum warning simple",
+  label: "Vacuum cleaner warning simple",
   group: "Laundry & cleaning actions",
   story: "Vacuum hums, warning wobbles",
   color: "#FD7E14",

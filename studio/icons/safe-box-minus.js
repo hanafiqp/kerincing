@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "safe-box-minus", label: "Safe box minus", group: "Money states", story: "Dial clicks, minus slides", color: "#E0453F", accent: "#5B7CFF",
+  name: "safe-box-minus", label: "Safe minus", group: "Money states", story: "Dial clicks, minus slides", color: "#E0453F", accent: "#5B7CFF",
   body: "metal", size: 3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

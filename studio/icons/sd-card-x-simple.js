@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "sd-card-x-simple",
-  label: "Sd card x simple",
+  label: "SD card x simple",
   group: "Device actions",
   story: "Card clicks in, x shakes no",
   color: "#4F7BFF",

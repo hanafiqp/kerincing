@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ssh-key", label: "Ssh key", group: "API & keys", story: "Let me into the shell", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "ssh-key", label: "SSH key", group: "API & keys", story: "Let me into the shell", color: "#8B5CF6", accent: "#FFBE2E",
   body: "ui", size: 0.5,
   glass: { front: ["bow", "line"], back: ["shaft"], top: [] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

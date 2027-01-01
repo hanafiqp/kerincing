@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "rss", label: "Rss", group: "Gadgets", story: "News drifts out", color: "#FF8A3D", accent: "#FF5263",
+  name: "rss", label: "RSS", group: "Gadgets", story: "News drifts out", color: "#FF8A3D", accent: "#FF5263",
   body: "ui", size: 0.2,
   glass: { front: ["waves"], back: ["dot"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ufo", label: "Ufo", group: "Space", story: "Hovers, then beams down", color: "#8B7BFF", accent: "#5FD0F5",
+  name: "ufo", label: "UFO", group: "Space", story: "Hovers, then beams down", color: "#8B7BFF", accent: "#5FD0F5",
   body: "metal", size: 2.2,
   glass: { front: ["dish"], back: ["beam", "dome"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

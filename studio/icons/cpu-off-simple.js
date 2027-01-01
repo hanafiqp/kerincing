@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-off-simple",
-  label: "Cpu off simple",
+  label: "CPU off simple",
   group: "Device actions",
   story: "Chip clicks, line strikes it out",
   color: "#22B07D",

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-warning-simple",
-  label: "Keycard warning simple",
+  label: "Room keycard warning simple",
   group: "Room & key actions",
   story: "Card taps in, warning wobbles",
   color: "#D6409F",

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "vacuum-clock-simple",
-  label: "Vacuum clock simple",
+  label: "Vacuum cleaner clock simple",
   group: "Laundry & cleaning actions",
   story: "Vacuum hums, hands tick",
   color: "#FD7E14",

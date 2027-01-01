@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "elevator-settings-simple",
-  label: "Elevator settings simple",
+  label: "Elevator button settings simple",
   group: "Room & key actions",
   story: "Lift arrives, gear turns",
   color: "#F2A81D",

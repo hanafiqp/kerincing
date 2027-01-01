@@ -29,6 +29,7 @@ export default {
   <path data-part="juice" class="s" d="${JUICE}"/>
   <rect data-part="stream" class="s" x="22.5" y="16.5" width="3" height="10" rx="1.5" opacity="0"/>
   <g data-part="orange"><g data-part="squeeze"><path class="s" d="${ORANGE}"/><path class="s ac" d="${FLESH}"/><path class="dt" d="M24 15 V11"/></g></g>`,
+  glass: { filled: true },
   parts: { juice: null, stream: null, orange: null, squeeze: "orange" },
   motion: [
     { verb: "press", sfx: "none", part: "squeeze", depth: 2, hold: 900 },

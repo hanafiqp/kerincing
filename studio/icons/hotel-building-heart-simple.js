@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "hotel-building-heart-simple",
-  label: "Hotel building heart simple",
+  label: "Hotel heart simple",
   group: "Stays",
   story: "Lift dings, heart beats",
   color: "#8B5CF6",

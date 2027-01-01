@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "keycard-wifi", label: "Keycard wifi", group: "Room & key actions", story: "Card taps in, waves pulse", color: "#D6409F", accent: "#3F9BFF",
+  name: "keycard-wifi", label: "Room keycard wifi", group: "Room & key actions", story: "Card taps in, waves pulse", color: "#D6409F", accent: "#3F9BFF",
   body: "plastic", size: 0.1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

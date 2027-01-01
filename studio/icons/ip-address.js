@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ip-address", label: "Ip address", group: "API & keys", story: "Every machine lives somewhere", color: "#FF8A3D", accent: "#7C8DB5",
+  name: "ip-address", label: "IP address", group: "API & keys", story: "Every machine lives somewhere", color: "#FF8A3D", accent: "#7C8DB5",
   body: "ui", size: 0.5,
   glass: { front: ["pin"], back: ["dots"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

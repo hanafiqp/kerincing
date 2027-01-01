@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-front-clock-simple",
-  label: "Shop front clock simple",
+  label: "Shop clock simple",
   group: "Stays",
   story: "Awning flaps, hands tick",
   color: "#FF6B8A",

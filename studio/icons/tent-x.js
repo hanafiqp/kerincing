@@ -2,7 +2,7 @@
 export default {
   name: "tent-x", label: "Tent x", group: "Stock & transport actions", story: "Canvas flaps, x shakes no", color: "#3AA857", accent: "#FF5263",
   body: "cloth", size: 1.8,
-  glass: { front: ["mark"], back: ["base"] },
+  glass: { front: ["mark"], back: ["base"], filled: true },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="base">
     <path class="dt" d="M24 7 V3.5" stroke="#23803C" stroke-width="1.8" stroke-linecap="round"/>

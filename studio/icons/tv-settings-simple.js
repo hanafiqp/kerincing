@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-settings-simple",
-  label: "Tv settings simple",
+  label: "TV settings simple",
   group: "Screens",
   story: "Screen flickers, gear turns",
   color: "#F2B632",

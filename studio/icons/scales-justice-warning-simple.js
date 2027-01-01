@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "scales-justice-warning-simple",
-  label: "Scales justice warning simple",
+  label: "Scales of justice warning simple",
   group: "Money states",
   story: "Scales settle, warning wobbles",
   color: "#FFBE2E",

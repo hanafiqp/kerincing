@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "restaurant-front-heart-simple",
-  label: "Restaurant front heart simple",
+  label: "Restaurant heart simple",
   group: "Stays",
   story: "Door swings, heart beats",
   color: "#4CAF50",

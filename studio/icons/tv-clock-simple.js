@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-clock-simple",
-  label: "Tv clock simple",
+  label: "TV clock simple",
   group: "Screens",
   story: "Screen flickers, hands tick",
   color: "#F2B632",

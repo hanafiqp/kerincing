@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-search-simple",
-  label: "Tv search simple",
+  label: "TV search simple",
   group: "Screens",
   story: "Screen flickers, lens looks round",
   color: "#F2B632",

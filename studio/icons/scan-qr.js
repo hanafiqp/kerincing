@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "scan-qr", label: "Scan qr", group: "Plans & scans", story: "Little squares, big link", color: "#4C8DFF", accent: "#FFBE2E",
+  name: "scan-qr", label: "Scan QR", group: "Plans & scans", story: "Little squares, big link", color: "#4C8DFF", accent: "#FFBE2E",
   body: "ui", size: 0.5,
   glass: { front: ["frame"], back: ["inside"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "user-vip", label: "User vip", group: "User roles", story: "Head turns, crown is raised", color: "#12B5CB", accent: "#FFC83D",
+  name: "user-vip", label: "User VIP", group: "User roles", story: "Head turns, crown is raised", color: "#12B5CB", accent: "#FFC83D",
   body: "creature", size: 0.8,
   glass: { front: ["mark"], back: ["body", "head"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

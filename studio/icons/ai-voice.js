@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ai-voice", label: "Ai voice", group: "AI & data", story: "Says it your way", color: "#FF5C93", accent: "#FFBE2E",
+  name: "ai-voice", label: "AI voice", group: "AI & data", story: "Says it your way", color: "#FF5C93", accent: "#FFBE2E",
   body: "ui", size: 0.5,
   glass: { front: ["wave"], back: [], top: ["spark"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

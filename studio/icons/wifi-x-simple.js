@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-x-simple",
-  label: "Wifi x simple",
+  label: "Wi-Fi x simple",
   group: "Basic devices",
   story: "Waves pulse, x shakes no",
   color: "#1E9BF0",

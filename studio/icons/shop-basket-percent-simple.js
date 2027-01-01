@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-basket-percent-simple",
-  label: "Shop basket percent simple",
+  label: "Shopping basket percent simple",
   group: "Checkout actions",
   story: "Basket swings, percent tilts",
   color: "#E5484D",

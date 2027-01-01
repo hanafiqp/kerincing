@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "restaurant-front-percent", label: "Restaurant front percent", group: "Stays", story: "Door swings, percent tilts", color: "#4CAF50", accent: "#9B6BFF",
+  name: "restaurant-front-percent", label: "Restaurant percent", group: "Stays", story: "Door swings, percent tilts", color: "#4CAF50", accent: "#9B6BFF",
   body: "stone", size: 4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

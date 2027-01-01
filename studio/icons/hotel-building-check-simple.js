@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "hotel-building-check-simple",
-  label: "Hotel building check simple",
+  label: "Hotel check simple",
   group: "Stays",
   story: "Lift dings, check lands",
   color: "#8B5CF6",

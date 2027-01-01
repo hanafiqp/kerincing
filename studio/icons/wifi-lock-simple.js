@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-lock-simple",
-  label: "Wifi lock simple",
+  label: "Wi-Fi lock simple",
   group: "Basic devices",
   story: "Waves pulse, lock snaps",
   color: "#1E9BF0",

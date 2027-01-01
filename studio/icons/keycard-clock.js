@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "keycard-clock", label: "Keycard clock", group: "Room & key actions", story: "Card taps in, hands tick", color: "#D6409F", accent: "#B98CFF",
+  name: "keycard-clock", label: "Room keycard clock", group: "Room & key actions", story: "Card taps in, hands tick", color: "#D6409F", accent: "#B98CFF",
   body: "plastic", size: 0.1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

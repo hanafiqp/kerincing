@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "usb-drive-off-simple",
-  label: "Usb drive off simple",
+  label: "USB drive off simple",
   group: "Device actions",
   story: "Stick plugs in, line strikes it out",
   color: "#FF7A59",

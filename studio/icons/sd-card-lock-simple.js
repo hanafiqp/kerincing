@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "sd-card-lock-simple",
-  label: "Sd card lock simple",
+  label: "SD card lock simple",
   group: "Device actions",
   story: "Card clicks in, lock snaps",
   color: "#4F7BFF",

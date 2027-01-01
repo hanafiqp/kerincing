@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-bolt-simple",
-  label: "Tv bolt simple",
+  label: "TV bolt simple",
   group: "Screens",
   story: "Screen flickers, bolt zaps",
   color: "#F2B632",

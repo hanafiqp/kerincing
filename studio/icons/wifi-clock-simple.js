@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-clock-simple",
-  label: "Wifi clock simple",
+  label: "Wi-Fi clock simple",
   group: "Hardware",
   story: "Waves pulse, hands tick",
   color: "#1E9BF0",

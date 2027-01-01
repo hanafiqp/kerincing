@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "vacuum-check", label: "Vacuum check", group: "Laundry & cleaning actions", story: "Vacuum hums, check lands", color: "#FD7E14", accent: "#2FC274",
+  name: "vacuum-check", label: "Vacuum cleaner check", group: "Laundry & cleaning actions", story: "Vacuum hums, check lands", color: "#FD7E14", accent: "#2FC274",
   body: "plastic", size: 1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

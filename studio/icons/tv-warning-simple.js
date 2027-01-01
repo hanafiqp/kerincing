@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-warning-simple",
-  label: "Tv warning simple",
+  label: "TV warning simple",
   group: "Screens",
   story: "Screen flickers, warning wobbles",
   color: "#F2B632",

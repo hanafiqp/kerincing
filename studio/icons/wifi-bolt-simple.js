@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-bolt-simple",
-  label: "Wifi bolt simple",
+  label: "Wi-Fi bolt simple",
   group: "Hardware",
   story: "Waves pulse, bolt zaps",
   color: "#1E9BF0",

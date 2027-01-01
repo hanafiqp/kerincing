@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "hotel-building-warning-simple",
-  label: "Hotel building warning simple",
+  label: "Hotel warning simple",
   group: "Stays",
   story: "Lift dings, warning wobbles",
   color: "#8B5CF6",

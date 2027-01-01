@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-front-heart-simple",
-  label: "Shop front heart simple",
+  label: "Shop heart simple",
   group: "Stays",
   story: "Awning flaps, heart beats",
   color: "#FF6B8A",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ai-write", label: "Ai write", group: "AI & data", story: "Drafts it for you", color: "#4A90FF", accent: "#FFBE2E",
+  name: "ai-write", label: "AI write", group: "AI & data", story: "Drafts it for you", color: "#4A90FF", accent: "#FFBE2E",
   body: "ui", size: 0.5,
   glass: { front: ["pen"], back: ["spark"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

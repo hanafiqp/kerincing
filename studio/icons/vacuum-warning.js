@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "vacuum-warning", label: "Vacuum warning", group: "Laundry & cleaning actions", story: "Vacuum hums, warning wobbles", color: "#FD7E14", accent: "#FF5263",
+  name: "vacuum-warning", label: "Vacuum cleaner warning", group: "Laundry & cleaning actions", story: "Vacuum hums, warning wobbles", color: "#FD7E14", accent: "#FF5263",
   body: "plastic", size: 1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

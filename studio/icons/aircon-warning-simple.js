@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "aircon-warning-simple",
-  label: "Aircon warning simple",
+  label: "Air conditioner warning simple",
   group: "Room & key actions",
   story: "Cool air blows, warning wobbles",
   color: "#2FB4D6",

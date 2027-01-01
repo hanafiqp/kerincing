@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "scales-justice-clock-simple",
-  label: "Scales justice clock simple",
+  label: "Scales of justice clock simple",
   group: "Money states",
   story: "Scales settle, hands tick",
   color: "#FFBE2E",

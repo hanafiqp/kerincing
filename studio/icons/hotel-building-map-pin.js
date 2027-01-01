@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hotel-building-map-pin", label: "Hotel building map pin", group: "Stays", story: "Lift dings, pin lands", color: "#8B5CF6", accent: "#FF5263",
+  name: "hotel-building-map-pin", label: "Hotel map pin", group: "Stays", story: "Lift dings, pin lands", color: "#8B5CF6", accent: "#FF5263",
   body: "stone", size: 7,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

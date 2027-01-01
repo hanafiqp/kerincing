@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "qr-code-check-simple",
-  label: "Qr code check simple",
+  label: "QR code check simple",
   group: "Checkout actions",
   story: "Code scans, check lands",
   color: "#10B981",

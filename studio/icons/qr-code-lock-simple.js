@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "qr-code-lock-simple",
-  label: "Qr code lock simple",
+  label: "QR code lock simple",
   group: "Checkout actions",
   story: "Code scans, lock snaps",
   color: "#10B981",

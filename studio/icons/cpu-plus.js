@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cpu-plus", label: "Cpu plus", group: "Hardware", story: "Chip clicks, plus spins in", color: "#22B07D", accent: "#5B7CFF",
+  name: "cpu-plus", label: "CPU plus", group: "Hardware", story: "Chip clicks, plus spins in", color: "#22B07D", accent: "#5B7CFF",
   body: "metal", size: 0.3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

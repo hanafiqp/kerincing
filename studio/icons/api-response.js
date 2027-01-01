@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "api-response", label: "Api response", group: "Developer", story: "Asks, gets an answer", color: "#4A90FF", accent: "#2FC274",
+  name: "api-response", label: "API response", group: "Developer", story: "Asks, gets an answer", color: "#4A90FF", accent: "#2FC274",
   body: "ui", size: 0.3,
   glass: { front: ["ask"], back: ["answer"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

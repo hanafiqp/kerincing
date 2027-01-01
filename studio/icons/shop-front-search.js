@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shop-front-search", label: "Shop front search", group: "Stays", story: "Awning flaps, lens looks round", color: "#FF6B8A", accent: "#46C8FF",
+  name: "shop-front-search", label: "Shop search", group: "Stays", story: "Awning flaps, lens looks round", color: "#FF6B8A", accent: "#46C8FF",
   body: "stone", size: 4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

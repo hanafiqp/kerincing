@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-lock-simple",
-  label: "Keycard lock simple",
+  label: "Room keycard lock simple",
   group: "Room & key actions",
   story: "Card taps in, lock snaps",
   color: "#D6409F",

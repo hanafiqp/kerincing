@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-code-simple",
-  label: "Cpu code simple",
+  label: "CPU code simple",
   group: "Hardware",
   story: "Chip clicks, brackets type",
   color: "#22B07D",

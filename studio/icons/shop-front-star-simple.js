@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-front-star-simple",
-  label: "Shop front star simple",
+  label: "Shop star simple",
   group: "Stays",
   story: "Awning flaps, star twirls",
   color: "#FF6B8A",

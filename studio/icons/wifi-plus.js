@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "wifi-plus", label: "Wifi plus", group: "Basic devices", story: "Waves pulse, plus spins in", color: "#1E9BF0", accent: "#FFC83D",
+  name: "wifi-plus", label: "Wi-Fi plus", group: "Basic devices", story: "Waves pulse, plus spins in", color: "#1E9BF0", accent: "#FFC83D",
   body: "ui", size: 0.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

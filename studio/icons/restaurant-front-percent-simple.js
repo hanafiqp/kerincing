@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "restaurant-front-percent-simple",
-  label: "Restaurant front percent simple",
+  label: "Restaurant percent simple",
   group: "Stays",
   story: "Door swings, percent tilts",
   color: "#4CAF50",

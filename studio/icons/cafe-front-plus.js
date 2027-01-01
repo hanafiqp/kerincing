@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cafe-front-plus", label: "Cafe front plus", group: "Building actions", story: "Door opens, plus spins in", color: "#C98450", accent: "#5B7CFF",
+  name: "cafe-front-plus", label: "Cafe plus", group: "Building actions", story: "Door opens, plus spins in", color: "#C98450", accent: "#5B7CFF",
   body: "wood", size: 4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "keycard-lock", label: "Keycard lock", group: "Room & key actions", story: "Card taps in, lock snaps", color: "#D6409F", accent: "#FFC83D",
+  name: "keycard-lock", label: "Room keycard lock", group: "Room & key actions", story: "Card taps in, lock snaps", color: "#D6409F", accent: "#FFC83D",
   body: "plastic", size: 0.1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

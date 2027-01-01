@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "move-3d", label: "Move 3d", group: "Arrow ways", story: "Pulls along three axes", color: "#8B5CF6",
+  name: "move-3d", label: "Move 3D", group: "Arrow ways", story: "Pulls along three axes", color: "#8B5CF6",
   body: "ui", size: 0.8,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="arrow">

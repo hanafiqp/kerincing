@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ev-charger", label: "Ev charger", group: "Energy", story: "Plugs in and hums", color: "#2FC274", accent: "#7C8DB5",
+  name: "ev-charger", label: "EV charger", group: "Energy", story: "Plugs in and hums", color: "#2FC274", accent: "#7C8DB5",
   body: "metal", size: 2,
   glass: { front: ["post"], back: ["wire"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

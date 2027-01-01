@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "elevator-check", label: "Elevator check", group: "Room & key actions", story: "Lift arrives, check lands", color: "#F2A81D", accent: "#2FC274",
+  name: "elevator-check", label: "Elevator button check", group: "Room & key actions", story: "Lift arrives, check lands", color: "#F2A81D", accent: "#2FC274",
   body: "metal", size: 3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "elevator-clock", label: "Elevator clock", group: "Room & key actions", story: "Lift arrives, hands tick", color: "#F2A81D", accent: "#B98CFF",
+  name: "elevator-clock", label: "Elevator button clock", group: "Room & key actions", story: "Lift arrives, hands tick", color: "#F2A81D", accent: "#B98CFF",
   body: "metal", size: 3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

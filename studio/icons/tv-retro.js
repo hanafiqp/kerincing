@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-retro", label: "Tv retro", group: "Gadgets", story: "Snow on the screen", color: "#FF8A3D", accent: "#A3B1CC",
+  name: "tv-retro", label: "TV retro", group: "Gadgets", story: "Snow on the screen", color: "#FF8A3D", accent: "#A3B1CC",
   body: "wood", size: 2,
   glass: { front: ["set"], back: ["horns"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

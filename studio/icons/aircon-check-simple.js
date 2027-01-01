@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "aircon-check-simple",
-  label: "Aircon check simple",
+  label: "Air conditioner check simple",
   group: "Room & key actions",
   story: "Cool air blows, check lands",
   color: "#2FB4D6",

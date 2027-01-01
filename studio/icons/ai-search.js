@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ai-search", label: "Ai search", group: "AI & data", story: "Finds what you meant", color: "#16B8C4", accent: "#FF8A3D",
+  name: "ai-search", label: "AI search", group: "AI & data", story: "Finds what you meant", color: "#16B8C4", accent: "#FF8A3D",
   body: "glass", size: 0.3,
   glass: { front: ["lens"], back: ["handle"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

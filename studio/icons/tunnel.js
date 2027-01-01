@@ -27,6 +27,7 @@ export default {
   <path class="s lt" d="${ARCH}"/>
   <path class="s ac" d="${HOLE}"/>
   <g data-part="train" opacity="0"><path class="s" d="${TRAIN}"/><circle class="dot" cx="21.8" cy="37.5" r="1"/><circle class="dot" cx="26.2" cy="37.5" r="1"/></g>`,
+  glass: { filled: true },
   parts: { train: null },
   motion: [
     { verb: "light", glow: "train", hold: 700, tone: "none", sfx: "train" },

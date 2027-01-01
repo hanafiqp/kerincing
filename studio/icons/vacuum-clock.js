@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "vacuum-clock", label: "Vacuum clock", group: "Laundry & cleaning actions", story: "Vacuum hums, hands tick", color: "#FD7E14", accent: "#B98CFF",
+  name: "vacuum-clock", label: "Vacuum cleaner clock", group: "Laundry & cleaning actions", story: "Vacuum hums, hands tick", color: "#FD7E14", accent: "#B98CFF",
   body: "plastic", size: 1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

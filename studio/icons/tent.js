@@ -29,6 +29,7 @@ export default {
   <circle data-part="glow" class="lit" cx="24" cy="35" r="2.2" opacity="0"/>
   <path data-part="flapL" class="s" d="M24 17 V41.4 H14 Z"/>
   <path data-part="flapR" class="s" d="M24 17 L34 41.4 H24 Z"/>`,
+  glass: { filled: true },
   parts: { glow: null, flapL: null, flapR: null },
   motion: [
     { verb: "open", part: "flapL", hinge: [14, 34], mode: "fold", axis: "x", fold: 0.15, hold: 800, material: "soft" },

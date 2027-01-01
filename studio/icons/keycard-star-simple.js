@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-star-simple",
-  label: "Keycard star simple",
+  label: "Room keycard star simple",
   group: "Room & key actions",
   story: "Card taps in, star twirls",
   color: "#D6409F",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sd-card-off", label: "Sd card off", group: "Device actions", story: "Card clicks in, line strikes it out", color: "#4F7BFF", accent: "#FF5263", accent2: "#FFC940",
+  name: "sd-card-off", label: "SD card off", group: "Device actions", story: "Card clicks in, line strikes it out", color: "#4F7BFF", accent: "#FF5263", accent2: "#FFC940",
   body: "plastic", size: 0.15,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

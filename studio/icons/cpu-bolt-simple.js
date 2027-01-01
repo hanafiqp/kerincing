@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-bolt-simple",
-  label: "Cpu bolt simple",
+  label: "CPU bolt simple",
   group: "Device actions",
   story: "Chip clicks, bolt zaps",
   color: "#22B07D",

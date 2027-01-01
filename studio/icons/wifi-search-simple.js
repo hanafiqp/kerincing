@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-search-simple",
-  label: "Wifi search simple",
+  label: "Wi-Fi search simple",
   group: "Hardware",
   story: "Waves pulse, lens looks round",
   color: "#1E9BF0",

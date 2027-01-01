@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "aircon-snow-simple",
-  label: "Aircon snow simple",
+  label: "Air conditioner snow simple",
   group: "Room & key actions",
   story: "Cool air blows, flake turns",
   color: "#2FB4D6",

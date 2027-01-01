@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "scales-justice-plus-simple",
-  label: "Scales justice plus simple",
+  label: "Scales of justice plus simple",
   group: "Money states",
   story: "Scales settle, plus spins in",
   color: "#FFBE2E",

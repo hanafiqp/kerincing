@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "dns-simple",
-  label: "Dns simple",
+  label: "DNS simple",
   group: "Infrastructure",
   story: "Turns a name into a number",
   color: "#2FC274",

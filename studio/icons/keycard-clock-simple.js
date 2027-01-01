@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-clock-simple",
-  label: "Keycard clock simple",
+  label: "Room keycard clock simple",
   group: "Room & key actions",
   story: "Card taps in, hands tick",
   color: "#D6409F",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ai-image", label: "Ai image", group: "AI & data", story: "Paints what you typed", color: "#4A90FF", accent: "#FFBE2E",
+  name: "ai-image", label: "AI image", group: "AI & data", story: "Paints what you typed", color: "#4A90FF", accent: "#FFBE2E",
   body: "ui", size: 0.3,
   glass: { front: ["photo"], back: ["spark"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

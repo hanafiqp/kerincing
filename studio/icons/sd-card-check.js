@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sd-card-check", label: "Sd card check", group: "Device actions", story: "Card clicks in, check lands", color: "#4F7BFF", accent: "#2FC274", accent2: "#FFC940",
+  name: "sd-card-check", label: "SD card check", group: "Device actions", story: "Card clicks in, check lands", color: "#4F7BFF", accent: "#2FC274", accent2: "#FFC940",
   body: "plastic", size: 0.15,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

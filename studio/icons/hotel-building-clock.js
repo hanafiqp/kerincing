@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "hotel-building-clock", label: "Hotel building clock", group: "Stays", story: "Lift dings, hands tick", color: "#8B5CF6", accent: "#FFC83D",
+  name: "hotel-building-clock", label: "Hotel clock", group: "Stays", story: "Lift dings, hands tick", color: "#8B5CF6", accent: "#FFC83D",
   body: "stone", size: 7,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-minus-simple",
-  label: "Cpu minus simple",
+  label: "CPU minus simple",
   group: "Hardware",
   story: "Chip clicks, minus slides",
   color: "#22B07D",

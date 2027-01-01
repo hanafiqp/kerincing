@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-wifi-simple",
-  label: "Tv wifi simple",
+  label: "TV wifi simple",
   group: "Screens",
   story: "Screen flickers, waves pulse",
   color: "#F2B632",

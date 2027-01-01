@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "qr-code-clock-simple",
-  label: "Qr code clock simple",
+  label: "QR code clock simple",
   group: "Checkout actions",
   story: "Code scans, hands tick",
   color: "#10B981",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ai-code", label: "Ai code", group: "AI & data", story: "Writes the next line", color: "#8B5CF6", accent: "#5B6BD6",
+  name: "ai-code", label: "AI code", group: "AI & data", story: "Writes the next line", color: "#8B5CF6", accent: "#5B6BD6",
   body: "ui", size: 0.3,
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="code">

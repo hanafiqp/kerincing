@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "iv-drip", label: "Iv drip", group: "Medicine", story: "One drop at a time", color: "#4A90FF", accent: "#7C8DB5",
+  name: "iv-drip", label: "IV drip", group: "Medicine", story: "One drop at a time", color: "#4A90FF", accent: "#7C8DB5",
   body: "plastic", size: 0.6,
   glass: { front: ["bag"], back: ["pole", "tube"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

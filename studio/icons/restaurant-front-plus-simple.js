@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "restaurant-front-plus-simple",
-  label: "Restaurant front plus simple",
+  label: "Restaurant plus simple",
   group: "Stays",
   story: "Door swings, plus spins in",
   color: "#4CAF50",

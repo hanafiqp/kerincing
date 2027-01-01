@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "rotate-3d", label: "Rotate 3d", group: "Arrow ways", story: "Rolls round its axis", color: "#F06595", accent: "#2F9BFF",
+  name: "rotate-3d", label: "Rotate 3D", group: "Arrow ways", story: "Rolls round its axis", color: "#F06595", accent: "#2F9BFF",
   body: "ui", size: 0.8,
   glass: { front: ["arrow"], back: ["axis"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

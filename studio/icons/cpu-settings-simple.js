@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-settings-simple",
-  label: "Cpu settings simple",
+  label: "CPU settings simple",
   group: "Device actions",
   story: "Chip clicks, gear turns",
   color: "#22B07D",

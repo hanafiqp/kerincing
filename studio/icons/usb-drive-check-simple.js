@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "usb-drive-check-simple",
-  label: "Usb drive check simple",
+  label: "USB drive check simple",
   group: "Device actions",
   story: "Stick plugs in, check lands",
   color: "#FF7A59",

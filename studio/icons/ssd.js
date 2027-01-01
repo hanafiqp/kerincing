@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "ssd", label: "Ssd", group: "Gear & gadgets", story: "No moving parts", color: "#16B8C4", accent: "#FFBE2E",
+  name: "ssd", label: "SSD", group: "Gear & gadgets", story: "No moving parts", color: "#16B8C4", accent: "#FFBE2E",
   body: "metal", size: 0.2,
   glass: { front: ["drive"], back: ["pins"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

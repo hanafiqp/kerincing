@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-basket-star-simple",
-  label: "Shop basket star simple",
+  label: "Shopping basket star simple",
   group: "Checkout actions",
   story: "Basket swings, star twirls",
   color: "#E5484D",

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-sync-simple",
-  label: "Keycard sync simple",
+  label: "Room keycard sync simple",
   group: "Room & key actions",
   story: "Card taps in, arrows turn",
   color: "#D6409F",

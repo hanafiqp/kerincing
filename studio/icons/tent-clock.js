@@ -2,7 +2,7 @@
 export default {
   name: "tent-clock", label: "Tent clock", group: "Stock & transport actions", story: "Canvas flaps, hands tick", color: "#3AA857", accent: "#B98CFF",
   body: "cloth", size: 1.8,
-  glass: { front: ["mark"], back: ["base"] },
+  glass: { front: ["mark"], back: ["base"], filled: true },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
     <g data-part="base">
     <path class="dt" d="M24 7 V3.5" stroke="#23803C" stroke-width="1.8" stroke-linecap="round"/>

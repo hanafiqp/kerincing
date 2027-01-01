@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "hotel-building-clock-simple",
-  label: "Hotel building clock simple",
+  label: "Hotel clock simple",
   group: "Stays",
   story: "Lift dings, hands tick",
   color: "#8B5CF6",

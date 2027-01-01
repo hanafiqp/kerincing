@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-wifi", label: "Tv wifi", group: "Screens", story: "Screen flickers, waves pulse", color: "#F2B632", accent: "#3F9BFF",
+  name: "tv-wifi", label: "TV wifi", group: "Screens", story: "Screen flickers, waves pulse", color: "#F2B632", accent: "#3F9BFF",
   body: "plastic", size: 1.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

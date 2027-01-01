@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "vpn", label: "Vpn", group: "Infrastructure", story: "Tunnels through", color: "#8B5CF6", accent: "#FFBE2E",
+  name: "vpn", label: "VPN", group: "Infrastructure", story: "Tunnels through", color: "#8B5CF6", accent: "#FFBE2E",
   body: "metal", size: 0.8,
   glass: { front: ["shield"], back: ["key"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

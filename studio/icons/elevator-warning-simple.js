@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "elevator-warning-simple",
-  label: "Elevator warning simple",
+  label: "Elevator button warning simple",
   group: "Room & key actions",
   story: "Lift arrives, warning wobbles",
   color: "#F2A81D",

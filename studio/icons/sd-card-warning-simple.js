@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "sd-card-warning-simple",
-  label: "Sd card warning simple",
+  label: "SD card warning simple",
   group: "Device actions",
   story: "Card clicks in, warning wobbles",
   color: "#4F7BFF",

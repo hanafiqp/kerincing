@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "aircon-bolt-simple",
-  label: "Aircon bolt simple",
+  label: "Air conditioner bolt simple",
   group: "Room & key actions",
   story: "Cool air blows, bolt zaps",
   color: "#2FB4D6",

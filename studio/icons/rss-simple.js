@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "rss-simple",
-  label: "Rss simple",
+  label: "RSS simple",
   group: "Gadgets",
   story: "News drifts out",
   color: "#FF8A3D",

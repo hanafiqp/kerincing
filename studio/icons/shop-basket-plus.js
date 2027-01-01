@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shop-basket-plus", label: "Shop basket plus", group: "Checkout actions", story: "Basket swings, plus spins in", color: "#E5484D", accent: "#5B7CFF", accent2: "#7BC74D",
+  name: "shop-basket-plus", label: "Shopping basket plus", group: "Checkout actions", story: "Basket swings, plus spins in", color: "#E5484D", accent: "#5B7CFF", accent2: "#7BC74D",
   body: "plastic", size: 0.6,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

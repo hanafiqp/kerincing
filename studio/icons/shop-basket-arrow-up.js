@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shop-basket-arrow-up", label: "Shop basket arrow up", group: "Checkout actions", story: "Basket swings, arrow darts", color: "#E5484D", accent: "#2FC274", accent2: "#7BC74D",
+  name: "shop-basket-arrow-up", label: "Shopping basket arrow up", group: "Checkout actions", story: "Basket swings, arrow darts", color: "#E5484D", accent: "#2FC274", accent2: "#7BC74D",
   body: "plastic", size: 0.6,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

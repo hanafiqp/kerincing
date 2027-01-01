@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-front-search-simple",
-  label: "Shop front search simple",
+  label: "Shop search simple",
   group: "Stays",
   story: "Awning flaps, lens looks round",
   color: "#FF6B8A",

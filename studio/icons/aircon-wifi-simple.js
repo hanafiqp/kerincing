@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "aircon-wifi-simple",
-  label: "Aircon wifi simple",
+  label: "Air conditioner wifi simple",
   group: "Room & key actions",
   story: "Cool air blows, waves pulse",
   color: "#2FB4D6",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "elevator-warning", label: "Elevator warning", group: "Room & key actions", story: "Lift arrives, warning wobbles", color: "#F2A81D", accent: "#FF5263",
+  name: "elevator-warning", label: "Elevator button warning", group: "Room & key actions", story: "Lift arrives, warning wobbles", color: "#F2A81D", accent: "#FF5263",
   body: "metal", size: 3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -16,7 +16,7 @@ export const GLASS_CSS = `
   svg[data-glass][data-layer=glyph] .k-v .g-back { fill: #f00; }
   svg[data-glass][data-layer=glyph] .k-v .g-front { fill: #0f0; }
   svg[data-glass][data-layer=glyph] .k-v .g-top { fill: #00f; }
-  svg[data-glass][data-layer=glyph] .k-v .g-over { mix-blend-mode: normal; }
+  svg[data-glass][data-layer=glyph] .k-v .g-over { mix-blend-mode: normal; isolation: isolate; }
   svg[data-glass][data-layer=glyph] .k-v .lit { fill: #000; mix-blend-mode: normal; }
 `;
 
@@ -97,7 +97,8 @@ export function sortGlass(w, icon) {
   };
   const area = (b) => Math.max(0, b.r - b.x) * Math.max(0, b.b - b.y);
   const inside = (a, b) => { const o = area({ x: Math.max(a.x, b.x), y: Math.max(a.y, b.y), r: Math.min(a.r, b.r), b: Math.min(a.b, b.b) }); return area(a) ? o / area(a) : 0; };
-  const main = shapes.filter((e) => !e.closest(".ko")).map((e) => ({ e, b: box(e), said: said(e), hidden: hidden(e) }));
+  const boxes = new Map(shapes.map((e) => [e, box(e)])); // all measured before a class changes: reading in between makes the browser work twice
+  const main = shapes.filter((e) => !e.closest(".ko")).map((e) => ({ e, b: boxes.get(e), said: said(e), hidden: hidden(e) }));
   const seen = main.filter((m) => !m.hidden);
   const front = seen.filter((m) => m.said === "front");
   if (!front.length) {
@@ -123,18 +124,27 @@ export function sortGlass(w, icon) {
   }
   for (const e of shapes) if (e.closest(".ko")) e.classList.add("g-top");
   // A window is a cut with something drawn in it: the dots of a QR code, the lines on a clipboard. Cut and drawing would get one color.
-  // So the drawing covers the window, in the color of the shape the window is cut in.
-  for (const e of shapes) {
-    if (!e.closest(".ko")) continue;
-    const b = box(e), at = shapes.indexOf(e), ground = seen.findLast((m) => shapes.indexOf(m.e) < at && inside(b, m.b) > 0.85);
-    if (ground) for (const m of seen) if (shapes.indexOf(m.e) > at && inside(m.b, b) > 0.85 && area(m.b) < area(b) * 0.9) {
-      m.e.classList.remove("g-top", "g-back", "g-front"); m.e.classList.add(ground.e.classList.contains("g-back") ? "g-back" : ground.e.classList.contains("g-top") ? "g-top" : "g-front", "g-over");
-      // A group is blended as one picture, so a group of such drawings covers the window too.
-      for (let g = m.e.parentElement; g && g !== w && !g.contains(e); g = g.parentElement) {
-        if (!shapes.every((s) => !g.contains(s) || s.closest(".ko") || s.classList.contains("g-over"))) break;
-        g.classList.add("g-over");
-      }
+  // So the drawing covers the window, in the color of the shape the window is cut in. Not if it fills the window (juice in a glass); such an icon says so:  glass: { filled: true }
+  const cuts = shapes.filter((e) => e.closest(".ko")), at = new Map(shapes.map((e, n) => [e, n]));
+  for (const e of cuts) {
+    const b = boxes.get(e), ground = seen.findLast((m) => at.get(m.e) < at.get(e) && inside(b, m.b) > 0.85);
+    const drawn = ground ? seen.filter((m) => at.get(m.e) > at.get(e) && m.said !== "front" && inside(m.b, b) > 0.85 && area(m.b) < area(b) * 0.9) : [];
+    if (!drawn.length || icon.glass?.filled) continue;
+    const role = ["g-back", "g-top"].find((c) => ground.e.classList.contains(c)) ?? "g-front";
+    for (const m of drawn) { m.e.classList.remove("g-top", "g-back", "g-front"); m.e.classList.add(role, "g-over"); }
+    // A group is blended as one picture, so a group of such drawings covers the window too.
+    for (const m of drawn) for (let g = m.e.parentElement; g && g !== w && !g.contains(e); g = g.parentElement) {
+      const own = shapes.filter((s) => g.contains(s)), cover = own.filter((s) => s.classList.contains("g-over"));
+      // A cut in the group needs a shape of the group under it, or it would lose what it is cut from. Unless that is cut out here already.
+      if (!own.every((s) => cover.includes(s) || (s.closest(".ko") && ((role === "g-front" && inside(boxes.get(s), b) > 0.85) || cover.some((c) => inside(boxes.get(s), boxes.get(c)) > 0.85))))) break;
+      g.classList.add("g-over");
     }
+  }
+  // A badge on a window or another detail: its own sign would melt into that, so the whole badge covers it.
+  const badge = icon.glass?.front?.includes("mark") && w.querySelector('[data-part="mark"]');
+  if (badge) {
+    const own = seen.filter((m) => badge.contains(m.e));
+    if (shapes.some((e) => e.classList.contains("g-top") && !badge.contains(e) && !hidden(e) && own.some((m) => at.get(m.e) > at.get(e) && inside(m.b, boxes.get(e)) > 0.02))) badge.classList.add("g-over");
   }
   return behind === 0;
 }

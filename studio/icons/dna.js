@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "dna", label: "Dna", group: "Science", story: "Strands twist", color: "#16B8C4", accent: "#FF5C93",
+  name: "dna", label: "DNA", group: "Science", story: "Strands twist", color: "#16B8C4", accent: "#FF5C93",
   body: "creature", size: 0.4,
   glass: { front: ["front"], back: ["back", "rungs"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

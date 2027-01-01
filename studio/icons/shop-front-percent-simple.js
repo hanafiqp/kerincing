@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "shop-front-percent-simple",
-  label: "Shop front percent simple",
+  label: "Shop percent simple",
   group: "Stays",
   story: "Awning flaps, percent tilts",
   color: "#FF6B8A",

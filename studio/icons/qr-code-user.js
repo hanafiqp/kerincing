@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "qr-code-user", label: "Qr code user", group: "Checkout actions", story: "Code scans, face nods", color: "#10B981", accent: "#FFC83D",
+  name: "qr-code-user", label: "QR code user", group: "Checkout actions", story: "Code scans, face nods", color: "#10B981", accent: "#FFC83D",
   body: "ui", size: 0.3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

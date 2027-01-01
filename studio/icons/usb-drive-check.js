@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "usb-drive-check", label: "Usb drive check", group: "Device actions", story: "Stick plugs in, check lands", color: "#FF7A59", accent: "#2FC274",
+  name: "usb-drive-check", label: "USB drive check", group: "Device actions", story: "Stick plugs in, check lands", color: "#FF7A59", accent: "#2FC274",
   body: "metal", size: 0.2,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

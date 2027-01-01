@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-lock-simple",
-  label: "Tv lock simple",
+  label: "TV lock simple",
   group: "Screens",
   story: "Screen flickers, lock snaps",
   color: "#F2B632",

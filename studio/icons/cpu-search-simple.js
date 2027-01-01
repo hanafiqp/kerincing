@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-search-simple",
-  label: "Cpu search simple",
+  label: "CPU search simple",
   group: "Hardware",
   story: "Chip clicks, lens looks round",
   color: "#22B07D",

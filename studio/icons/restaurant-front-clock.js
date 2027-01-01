@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "restaurant-front-clock", label: "Restaurant front clock", group: "Stays", story: "Door swings, hands tick", color: "#4CAF50", accent: "#B98CFF",
+  name: "restaurant-front-clock", label: "Restaurant clock", group: "Stays", story: "Door swings, hands tick", color: "#4CAF50", accent: "#B98CFF",
   body: "stone", size: 4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

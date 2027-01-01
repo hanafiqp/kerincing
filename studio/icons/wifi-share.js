@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "wifi-share", label: "Wifi share", group: "Hardware", story: "Waves pulse, share spreads", color: "#1E9BF0", accent: "#FFC83D",
+  name: "wifi-share", label: "Wi-Fi share", group: "Hardware", story: "Waves pulse, share spreads", color: "#1E9BF0", accent: "#FFC83D",
   body: "ui", size: 0.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-clock", label: "Tv clock", group: "Screens", story: "Screen flickers, hands tick", color: "#F2B632", accent: "#B98CFF",
+  name: "tv-clock", label: "TV clock", group: "Screens", story: "Screen flickers, hands tick", color: "#F2B632", accent: "#B98CFF",
   body: "plastic", size: 1.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

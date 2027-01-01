@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-minus-simple",
-  label: "Tv minus simple",
+  label: "TV minus simple",
   group: "Screens",
   story: "Screen flickers, minus slides",
   color: "#F2B632",

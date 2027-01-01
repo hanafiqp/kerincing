@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-x-simple",
-  label: "Cpu x simple",
+  label: "CPU x simple",
   group: "Device actions",
   story: "Chip clicks, x shakes no",
   color: "#22B07D",

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "sim-card-x", label: "Sim card x", group: "Device states", story: "Card slots in, x shakes no", color: "#4A90FF", accent: "#FF5263", accent2: "#FFBE2E",
+  name: "sim-card-x", label: "SIM card x", group: "Device states", story: "Card slots in, x shakes no", color: "#4A90FF", accent: "#FF5263", accent2: "#FFBE2E",
   body: "plastic", size: 0.1,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

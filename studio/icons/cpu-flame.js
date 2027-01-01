@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cpu-flame", label: "Cpu flame", group: "Hardware", story: "Chip clicks, flame flickers", color: "#22B07D", accent: "#FF8F4A",
+  name: "cpu-flame", label: "CPU flame", group: "Hardware", story: "Chip clicks, flame flickers", color: "#22B07D", accent: "#FF8F4A",
   body: "metal", size: 0.3,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

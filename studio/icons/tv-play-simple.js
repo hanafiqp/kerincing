@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "tv-play-simple",
-  label: "Tv play simple",
+  label: "TV play simple",
   group: "Device actions",
   story: "Screen flickers, play pops",
   color: "#F2B632",

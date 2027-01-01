@@ -185,7 +185,11 @@ const BASES = {
 };
 const KIND = { settings: "gear" }, WORD = { check: "check lands", x: "x shakes no", plus: "plus spins in", minus: "minus slides", warning: "warning wobbles", info: "i hops", question: "question tilts", download: "arrow drops in", upload: "arrow flies up", code: "brackets type", text: "lines write", sync: "arrows turn", heart: "heart beats", star: "star twirls", lock: "lock snaps", clock: "hands tick", gear: "gear turns", search: "lens looks round", edit: "pencil scribbles", user: "face nods", dot: "dot blinks", music: "note dances", video: "play pops", chart: "bars grow", off: "line strikes it out" };
 const said = (kind) => { const w = WORD[kind] ?? STROKES[kind]?.says; if (!w) throw new Error(`mark ${kind} has no words for the story`); return w; };
-const say = (name) => { const w = name.replaceAll("-", " "); return w[0].toUpperCase() + w.slice(1); };
+const SHORT = /\b(ai|api|cpu|dna|dns|ev|ip|iv|nfc|ok|qr|rss|sd|sim|ssd|ssh|tv|ufo|usb|vip|vpn|3d)\b/g, WORDS = { "scales-justice": "Scales of justice", "paw-print": "Paw print" };
+const say = (name) => { const w = WORDS[name] ?? name.replaceAll("-", " ").replace(SHORT, (x) => x.toUpperCase()); return w[0].toUpperCase() + w.slice(1); };
+
+// A thing keeps its own words with a sign on it: qr-code-check is "QR code check". word: [icon, label].
+const named = (name, word) => (word && name.startsWith(`${word[0]}-`) ? `${WORDS[word[0]] ?? word[1]} ${name.slice(word[0].length + 1).replaceAll("-", " ")}` : say(name));
 
 // Every icon goes in here once.
 // The lists below would also make these, but they are an icon we already have under another name. That name is in studio/aliases.js.
@@ -204,9 +208,9 @@ function add(name, group, base, kind, over = {}) {
   // The mark tells the news. Under it each family has one small sound of its own, or none.
   const under = B.under;
   if (m && under) for (const s of hit) s.sfx = under;
-  icons[name] = { name, label: over.name ?? say(name), group, story: over.story ?? (m ? `${B.noun}, ${said(off ? "off" : kind)}` : B.noun), color: B.color, ...(m && !face && { accent }), ...(B.accent2 && { accent2: B.accent2 }), body: B.body, size: B.size,
+  icons[name] = { name, label: over.name ?? named(name, B.word), group, story: over.story ?? (m ? `${B.noun}, ${said(off ? "off" : kind)}` : B.noun), color: B.color, ...(m && !face && { accent }), ...(B.accent2 && { accent2: B.accent2 }), body: B.body, size: B.size,
     svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${put("svg")}</svg>`, glyph: put("glyph"), line: put("line"), parts,
-    ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside], ...(d.top?.length && { top: d.top }) } }), motion: [...hit, ...then] };
+    ...(m && !face && { glass: { front: [...(d.front ?? []), "mark"], back: d.back.length ? d.back : [d.inside], ...(d.top?.length && { top: d.top }), ...(d.filled && { filled: true }) } }), motion: [...hit, ...then] };
 }
 const family = (group, base, kinds, over) => { for (const k of kinds.split(" ")) add(BASES[base].last ? `${k}-${base}` : `${base}-${k}`, group, base, KIND[k] ?? k, over); };
 
@@ -262,7 +266,7 @@ const from = async (icon, base) => {
   const i = await known(icon), inside = nesting(i), own = [...new Set([...Object.keys(i.parts ?? {}), ...Object.keys(inside)])], taken = ["base", "mark", "face", "hands", "shackle"].filter((p) => own.includes(p)), name = (p) => (taken.includes(p) ? `${p}0` : p);
   const wrap = (s) => `<g data-part="base">${taken.reduce((t, p) => t.replaceAll(`data-part="${p}"`, `data-part="${p}0"`), s.replace(/<svg[^>]*>|<\/svg>|<!--.*?-->/g, "").replace(/\s*\n\s*/g, ""))}</g>`;
   const parts = { base: null, ...Object.fromEntries(own.map((p) => [name(p), i.parts?.[p] ?? inside[p] ? name(i.parts?.[p] ?? inside[p]) : "base"])) };
-  return { color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"], top: (i.glass?.top ?? []).filter((p) => own.includes(p)).map(name) }) };
+  return { word: [icon, i.label], color: i.color, accent2: i.accent, on: "disc", at: [35.6, 34.6], ...base, draw: () => ({ svg: wrap(i.svg), glyph: wrap(i.glyph), line: wrap(i.line).replaceAll('class="s ac"', 'class="s a2"'), parts, steps: [base.step].flat().map((s) => ({ ...s, part: name(s.part ?? "base") })), back: ["base"], top: (i.glass?.top ?? []).filter((p) => own.includes(p)).map(name), filled: i.glass?.filled }) };
 };
 // A base we draw here: parts is a list of [name, what layer() takes, the part it sits in].
 const own = (base, parts) => ({ on: "disc", at: [35.6, 34.6], ...base, draw: (C) => { const ls = parts(C); return { ...stack(...ls.map(([p, l]) => (l.svg ? l : layer(p, C, l)))), parts: Object.fromEntries(ls.map(([p, , up]) => [p, up ?? null])), steps: [base.step].flat(), back: ls.filter(([, , up]) => !up).map(([p]) => p) }; } });

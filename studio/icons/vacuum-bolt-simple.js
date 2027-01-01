@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "vacuum-bolt-simple",
-  label: "Vacuum bolt simple",
+  label: "Vacuum cleaner bolt simple",
   group: "Laundry & cleaning actions",
   story: "Vacuum hums, bolt zaps",
   color: "#FD7E14",

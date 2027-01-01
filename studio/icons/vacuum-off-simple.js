@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "vacuum-off-simple",
-  label: "Vacuum off simple",
+  label: "Vacuum cleaner off simple",
   group: "Laundry & cleaning actions",
   story: "Vacuum hums, line strikes it out",
   color: "#FD7E14",

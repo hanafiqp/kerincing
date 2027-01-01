@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "aircon-clock", label: "Aircon clock", group: "Room & key actions", story: "Cool air blows, hands tick", color: "#2FB4D6", accent: "#B98CFF",
+  name: "aircon-clock", label: "Air conditioner clock", group: "Room & key actions", story: "Cool air blows, hands tick", color: "#2FB4D6", accent: "#B98CFF",
   body: "plastic", size: 1.4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

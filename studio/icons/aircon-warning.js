@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "aircon-warning", label: "Aircon warning", group: "Room & key actions", story: "Cool air blows, warning wobbles", color: "#2FB4D6", accent: "#FFC83D",
+  name: "aircon-warning", label: "Air conditioner warning", group: "Room & key actions", story: "Cool air blows, warning wobbles", color: "#2FB4D6", accent: "#FFC83D",
   body: "plastic", size: 1.4,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

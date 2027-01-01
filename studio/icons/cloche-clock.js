@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cloche-clock", label: "Cloche clock", group: "Kitchen & dining actions", story: "Lid lifts, hands tick", color: "#F5B82E", accent: "#B98CFF",
+  name: "cloche-clock", label: "Room service clock", group: "Kitchen & dining actions", story: "Lid lifts, hands tick", color: "#F5B82E", accent: "#B98CFF",
   body: "metal", size: 0.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-share-simple",
-  label: "Wifi share simple",
+  label: "Wi-Fi share simple",
   group: "Hardware",
   story: "Waves pulse, share spreads",
   color: "#1E9BF0",

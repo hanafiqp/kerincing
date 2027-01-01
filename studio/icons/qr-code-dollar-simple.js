@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "qr-code-dollar-simple",
-  label: "Qr code dollar simple",
+  label: "QR code dollar simple",
   group: "Checkout actions",
   story: "Code scans, dollar chimes",
   color: "#10B981",

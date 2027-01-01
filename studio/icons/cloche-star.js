@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "cloche-star", label: "Cloche star", group: "Kitchen & dining actions", story: "Lid lifts, star twirls", color: "#F5B82E", accent: "#5B7CFF",
+  name: "cloche-star", label: "Room service star", group: "Kitchen & dining actions", story: "Lid lifts, star twirls", color: "#F5B82E", accent: "#5B7CFF",
   body: "metal", size: 0.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

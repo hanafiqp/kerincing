@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "nfc", label: "Nfc", group: "Gadgets", story: "Taps to connect", color: "#4A90FF", accent: "#FF8A3D",
+  name: "nfc", label: "NFC", group: "Gadgets", story: "Taps to connect", color: "#4A90FF", accent: "#FF8A3D",
   body: "ui", size: 0.1,
   glass: { front: ["card"], back: ["waves"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

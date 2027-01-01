@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-flame-simple",
-  label: "Cpu flame simple",
+  label: "CPU flame simple",
   group: "Hardware",
   story: "Chip clicks, flame flickers",
   color: "#22B07D",

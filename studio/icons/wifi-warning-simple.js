@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "wifi-warning-simple",
-  label: "Wifi warning simple",
+  label: "Wi-Fi warning simple",
   group: "Basic devices",
   story: "Waves pulse, warning wobbles",
   color: "#1E9BF0",

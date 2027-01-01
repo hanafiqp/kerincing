@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-warning-simple",
-  label: "Cpu warning simple",
+  label: "CPU warning simple",
   group: "Hardware",
   story: "Chip clicks, warning wobbles",
   color: "#22B07D",

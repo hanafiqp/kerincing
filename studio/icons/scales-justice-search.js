@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "scales-justice-search", label: "Scales justice search", group: "Money states", story: "Scales settle, lens looks round", color: "#FFBE2E", accent: "#46C8FF", accent2: "#FF8A3D",
+  name: "scales-justice-search", label: "Scales of justice search", group: "Money states", story: "Scales settle, lens looks round", color: "#FFBE2E", accent: "#46C8FF", accent2: "#FF8A3D",
   body: "metal", size: 1.2,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

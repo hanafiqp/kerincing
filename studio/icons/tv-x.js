@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-x", label: "Tv x", group: "Device actions", story: "Screen flickers, x shakes no", color: "#F2B632", accent: "#FF5263",
+  name: "tv-x", label: "TV x", group: "Device actions", story: "Screen flickers, x shakes no", color: "#F2B632", accent: "#FF5263",
   body: "plastic", size: 1.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "shop-basket-lock", label: "Shop basket lock", group: "Checkout actions", story: "Basket swings, lock snaps", color: "#E5484D", accent: "#FFC83D", accent2: "#7BC74D",
+  name: "shop-basket-lock", label: "Shopping basket lock", group: "Checkout actions", story: "Basket swings, lock snaps", color: "#E5484D", accent: "#FFC83D", accent2: "#7BC74D",
   body: "plastic", size: 0.6,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

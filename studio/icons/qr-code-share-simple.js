@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "qr-code-share-simple",
-  label: "Qr code share simple",
+  label: "QR code share simple",
   group: "Checkout actions",
   story: "Code scans, share spreads",
   color: "#10B981",

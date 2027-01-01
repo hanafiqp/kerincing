@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-user-simple",
-  label: "Keycard user simple",
+  label: "Room keycard user simple",
   group: "Room & key actions",
   story: "Slides out and back",
   color: "#D6409F",

@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "restaurant-front-clock-simple",
-  label: "Restaurant front clock simple",
+  label: "Restaurant clock simple",
   group: "Stays",
   story: "Door swings, hands tick",
   color: "#4CAF50",

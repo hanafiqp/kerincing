@@ -1,6 +1,6 @@
 // Written by tools/family/make.mjs. Change the drawing there, so the whole family follows.
 export default {
-  name: "tv-warning", label: "Tv warning", group: "Screens", story: "Screen flickers, warning wobbles", color: "#F2B632", accent: "#FF5263",
+  name: "tv-warning", label: "TV warning", group: "Screens", story: "Screen flickers, warning wobbles", color: "#F2B632", accent: "#FF5263",
   body: "plastic", size: 1.8,
   glass: { front: ["mark"], back: ["base"] },
   svg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

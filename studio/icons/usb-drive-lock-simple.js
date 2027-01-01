@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "usb-drive-lock-simple",
-  label: "Usb drive lock simple",
+  label: "USB drive lock simple",
   group: "Device actions",
   story: "Stick plugs in, lock snaps",
   color: "#FF7A59",

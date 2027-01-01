@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "cpu-check-simple",
-  label: "Cpu check simple",
+  label: "CPU check simple",
   group: "Device actions",
   story: "Chip clicks, check lands",
   color: "#22B07D",

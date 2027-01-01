@@ -1,7 +1,7 @@
 // Written by tools/plain/run.mjs from the drawing in tools/plain/sets. Change it there.
 export default {
   name: "keycard-wifi-simple",
-  label: "Keycard wifi simple",
+  label: "Room keycard wifi simple",
   group: "Room & key actions",
   story: "Card taps in, waves pulse",
   color: "#D6409F",
